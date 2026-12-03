@@ -29,6 +29,15 @@
   <meta name="twitter:description" content="Iconic Himalayan trekking in Solukhumbu. Everest Base Camp, Gokyo Lakes, and high passes.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80">
 
+  <!-- Brand Typography: Outfit (Display & Headings) & Inter (UI & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  </noscript>
+
   <link rel="stylesheet" href="../index.css">
 
   <!-- JSON-LD Structured Data Schema -->
@@ -349,12 +358,35 @@
       }
     }
 
+    /* Prevent CSS grid children from blowing out narrow mobile viewports */
+    .compare-map-grid > *,
+    .three-col-guide-grid > *,
+    .four-col-travel-grid > *,
+    .cta-banner-grid > *,
+    .faq-planner-grid > * {
+      min-width: 0;
+    }
+    .compare-table-wrapper,
+    .map-card-wrapper {
+      max-width: 100%;
+    }
+
     @media (max-width: 480px) {
       .hero-title-responsive {
         font-size: 1.65rem !important;
       }
       .category-filter-card {
         padding: 16px 12px;
+      }
+      .compare-table th,
+      .compare-table td {
+        padding: 10px 12px;
+      }
+      .map-card-wrapper {
+        padding: 16px;
+      }
+      .map-visual-box {
+        padding: 12px;
       }
     }
   </style>
@@ -385,7 +417,28 @@
         <ul class="nav-menu">
           <!-- Mega Menu Dropdown for All Treks -->
           <li class="nav-item-dropdown mega-nav-item">
-            <a href="../nepal-trekking-packages/" class="nav-link ">All Treks ▾</a>
+            <div class="nav-link-row">
+              <a href="../nepal-trekking-packages/" class="nav-link">All Treks <span class="nav-link-arrow-desktop">▾</span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle All Treks submenu">▾</button>
+            </div>
+            <!-- Mobile Accordion Menu for All Treks -->
+            <div class="mobile-accordion-menu">
+              <a href="../nepal-trekking-packages/" class="mobile-accordion-overview-link">Explore All 34+ Trek Packages →</a>
+              <div class="mobile-accordion-group-title">Popular Himalayan Treks</div>
+              <a href="../treks/mera-peak-climbing/" class="nav-dropdown-link"><span>Mera Peak Climbing</span> <span class="days-badge">18 DAYS</span></a>
+              <a href="../treks/everest-base-camp-trek/" class="nav-dropdown-link"><span>Everest Base Camp Trek</span> <span class="days-badge">14 DAYS</span></a>
+              <a href="../treks/everest-base-camp-luxury-trek/" class="nav-dropdown-link"><span>Everest Base Camp Luxury Trek</span> <span class="days-badge">12 DAYS</span></a>
+              <a href="../treks/annapurna-base-camp-luxury-trek/" class="nav-dropdown-link"><span>Annapurna Base Camp Luxury Trek</span> <span class="days-badge">15 DAYS</span></a>
+              <a href="../treks/everest-base-camp-with-cho-la-pass-trek/" class="nav-dropdown-link"><span>EBC with Cho La Pass Trek</span> <span class="days-badge">18 DAYS</span></a>
+              <a href="../treks/annapurna-circuit-trek/" class="nav-dropdown-link"><span>Annapurna Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
+              <a href="../treks/manaslu-circuit-trek/" class="nav-dropdown-link"><span>Manaslu Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
+              <a href="../treks/annapurna-base-camp-trek/" class="nav-dropdown-link"><span>Annapurna Base Camp Trek</span> <span class="days-badge">12 DAYS</span></a>
+              <a href="../treks/langtang-valley-trek/" class="nav-dropdown-link"><span>Langtang Valley Trek</span> <span class="days-badge">8 DAYS</span></a>
+              <a href="../treks/ghorepani-poon-hill-trek/" class="nav-dropdown-link"><span>Ghorepani Poon Hill Trek</span> <span class="days-badge">4 DAYS</span></a>
+              <a href="../treks/mardi-himal-trek/" class="nav-dropdown-link"><span>Mardi Base Camp Trek</span> <span class="days-badge">6 DAYS</span></a>
+              <a href="../treks/everest-three-high-passes-trek/" class="nav-dropdown-link"><span>Everest Three Passes Trek</span> <span class="days-badge">19 DAYS</span></a>
+              <a href="../treks/kanchenjunga-base-camp-trek/" class="nav-dropdown-link"><span>Kanchenjunga Circuit Trek</span> <span class="days-badge">18 DAYS</span></a>
+            </div>
             <div class="mega-menu-dropdown">
               <div class="mega-menu-container">
                 
@@ -467,8 +520,8 @@
                   <div class="mega-tab-content" id="tab-everest">
                     <div class="mega-content-grid">
                       <div class="mega-col">
-                        <div class="mega-col-title">High Expedition
-                        <a href="../treks/mera-peak-climbing/" class="mega-trek-link"><span>Mera Peak Climbing</span> <span class="days-badge">18 DAYS</span></a></div>
+                        <div class="mega-col-title">High Expedition</div>
+                        <a href="../treks/mera-peak-climbing/" class="mega-trek-link"><span>Mera Peak Climbing</span> <span class="days-badge">18 DAYS</span></a>
                         <a href="../treks/everest-base-camp-trek/" class="mega-trek-link"><span>Everest Base Camp Trek</span> <span class="days-badge">14 DAYS</span></a>
                         <a href="../treks/everest-base-camp-luxury-trek/" class="mega-trek-link"><span>Everest Base Camp Luxury Trek</span> <span class="days-badge">12 DAYS</span></a>
                         <a href="../treks/everest-three-high-passes-trek/" class="mega-trek-link"><span>Everest Three Passes Trek</span> <span class="days-badge">19 DAYS</span></a>
@@ -584,21 +637,27 @@
 
           <!-- Standard Tour Packages Dropdown -->
           <li class="nav-item-dropdown">
-            <a href="../nepal-tour-packages/" class="nav-link">Nepal Tours ▾</a>
+            <div class="nav-link-row">
+              <a href="../nepal-tour-packages/" class="nav-link">Nepal Tours <span class="nav-link-arrow-desktop">▾</span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Nepal Tours submenu">▾</button>
+            </div>
             <div class="nav-dropdown-menu">
               <a href="../tour/kathmandu-pokhara-chitwan-tour/" class="nav-dropdown-link">Best of Nepal (8 Days)</a>
               <a href="../tour/kathmandu-cultural-heritage-tour/" class="nav-dropdown-link">Kathmandu Heritage (4 Days)</a>
               <a href="../tour/pokhara-valley-nature-tour/" class="nav-dropdown-link">Pokhara Scenic (4 Days)</a>
               <a href="../tour/chitwan-national-park-safari/" class="nav-dropdown-link">Chitwan Jungle Safari (3 Days)</a>
               <a href="../tour/nagarkot-sunrise-bhaktapur-tour/" class="nav-dropdown-link">Nagarkot Sunrise (3 Days)</a>
-              <a href="../tour/lumbini-birthplace-of-buddha-tour/" class="nav-dropdown-link">Lumbini Buddhist Tour (4 Days)</a>
+              <a href="../nepal-tour-packages/" class="nav-dropdown-link">Lumbini Buddhist Tour (4 Days)</a>
               <a href="../tour/nepal-luxury-helicopter-tour/" class="nav-dropdown-link">Luxury Helicopter Tour (5 Days)</a>
             </div>
           </li>
 
           <!-- Standard Trekking Regions Dropdown -->
           <li class="nav-item-dropdown">
-            <a href="../trekking-regions-nepal/" class="nav-link active">Trekking Regions ▾</a>
+            <div class="nav-link-row">
+              <a href="../trekking-regions-nepal/" class="nav-link active">Trekking Regions <span class="nav-link-arrow-desktop">▾</span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Trekking Regions submenu">▾</button>
+            </div>
             <div class="nav-dropdown-menu">
               <a href="../everest-region-treks/" class="nav-dropdown-link">Everest Region Treks</a>
               <a href="../annapurna-region-treks/" class="nav-dropdown-link">Annapurna Region Treks</a>
@@ -618,7 +677,10 @@
           
           <!-- Travel Guide Dropdown -->
           <li class="nav-item-dropdown">
-            <a href="../nepal-travel-guide/" class="nav-link">Travel Guide ▾</a>
+            <div class="nav-link-row">
+              <a href="../nepal-travel-guide/" class="nav-link">Travel Guide <span class="nav-link-arrow-desktop">▾</span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Travel Guide submenu">▾</button>
+            </div>
             <div class="nav-dropdown-menu">
               <a href="../nepal-visa/" class="nav-dropdown-link">Nepal Visa</a>
               <a href="../equipment-checklist/" class="nav-dropdown-link">Equipment Checklist</a>
@@ -628,18 +690,34 @@
           </li>
           <!-- Company Info Dropdown (Non-page Trigger) -->
           <li class="nav-item-dropdown">
-            <span class="nav-link ">Company Info ▾</span>
+            <div class="nav-link-row">
+              <span class="nav-link">Company Info <span class="nav-link-arrow-desktop">▾</span></span>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Company Info submenu">▾</button>
+            </div>
             <div class="nav-dropdown-menu">
+              <a href="../why-us.html" class="nav-dropdown-link">Why Us</a>
               <a href="../about-us.html" class="nav-dropdown-link">About Us</a>
-              <a href="../legal-documents/" class="nav-dropdown-link">Legal Documents</a>
+              <a href="../csr.html" class="nav-dropdown-link">CSR</a>
+              <a href="../legal-documents.html" class="nav-dropdown-link">Legal Documents</a>
               <a href="../team.html" class="nav-dropdown-link">Meet Our Team</a>
               <a href="../careers.html" class="nav-dropdown-link">Careers & Jobs</a>
               <a href="../reviews.html" class="nav-dropdown-link">Reviews & Testimonials</a>
             </div>
           </li>
 
-          <li><a href="../blogs.html" class="nav-link ">Blog</a></li>
-          <li><a href="../contact.html" class="nav-link ">Contact</a></li>
+          <li><a href="../blogs.html" class="nav-link">Blog</a></li>
+          <li><a href="../contact.html" class="nav-link">Contact</a></li>
+
+          <!-- Mobile Drawer Action Strip -->
+          <li class="mobile-nav-drawer-actions">
+            <button class="btn btn-primary open-inquiry-btn mobile-drawer-cta">
+              <span>Book Your Trek</span> <span>↗</span>
+            </button>
+            <a href="https://wa.me/9779849009919" target="_blank" class="mobile-drawer-whatsapp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -788,7 +866,7 @@
               <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
                 <div>
                   <span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span>
-                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);"><strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">,210</strong>
+                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,210</strong>
                 </div>
                 <a href="../treks/gokyo-lakes-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; gap: 4px;">Explore →</a>
               </div>
@@ -851,18 +929,7 @@
               <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
                 <div>
                   <span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span>
-                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">Short EBC Trek" style="width:100%; height:100%; object-fit:cover;">
-              <span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">10 DAYS</span>
-            </div>
-            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Short EBC Trek</h3>
-                <p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Experience Everest Base Camp in a faster, time-efficient itinerary for experienced hikers.</p>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div>
-                  <span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span>
-                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">,235</strong>
+                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,235</strong>
                 </div>
                 <a href="../treks/everest-base-camp-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; gap: 4px;">Explore →</a>
               </div>
@@ -893,7 +960,7 @@
           <!-- Package Card 7 -->
           <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
             <div class="exotic-img-wrapper" style="position: relative; height: 200px;">
-              <img src="https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=80" alt="Everest Luxury Trek" style="width:100%; height:100%; object-fit:cover;">
+              <img src="../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg" alt="Everest Luxury Trek" style="width:100%; height:100%; object-fit:cover;">
               <span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">16 DAYS</span>
             </div>
             <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
@@ -925,13 +992,7 @@
               <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
                 <div>
                   <span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span>
-                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">Jiri to Everest Base Camp</h3>
-                <p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Follow the classic historic route taken by Hillary & Tenzing before Lukla airport existed.</p>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
-                <div>
-                  <span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span>
-                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">,880</strong>
+                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,880</strong>
                 </div>
                 <a href="../treks/everest-base-camp-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; gap: 4px;">Explore →</a>
               </div>
@@ -1053,34 +1114,34 @@
 
               <!-- Map Visual Diagram Box -->
               <div class="map-visual-box">
-                <svg viewBox="0 0 400 240" style="width: 100%; height: auto;">
-                  <path d="M 50 180 Q 120 160 180 130 T 260 80 T 340 40" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 4" />
-                  <path d="M 180 130 Q 200 90 230 60 T 300 40" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="4 3" />
-                  <path d="M 260 80 Q 290 110 350 100" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3" />
+                <svg viewBox="0 0 420 250" role="img" aria-label="Everest Region Trekking Map showing Lukla, Phakding, Namche Bazaar, Tengboche, Gokyo Ri, Dingboche, Lobuche, and Everest Base Camp" style="width: 100%; height: auto;">
+                  <path d="M 48 208 Q 112 188 174 148 T 274 96 T 368 48" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 4" />
+                  <path d="M 174 148 Q 186 94 226 62 Q 268 38 317 76" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="4 3" />
+                  <path d="M 274 96 Q 328 112 378 110" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3" />
 
-                  <circle cx="50" cy="180" r="6" fill="#0C2B4E" />
-                  <text x="50" y="200" font-size="10" font-weight="bold" fill="#0C2B4E" text-anchor="middle">Lukla (2,860m)</text>
+                  <circle cx="48" cy="208" r="6" fill="#0C2B4E" />
+                  <text x="52" y="229" font-size="10" font-weight="bold" fill="#0C2B4E" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Lukla (2,860m)</text>
 
-                  <circle cx="120" cy="160" r="5" fill="#0C2B4E" />
-                  <text x="120" y="178" font-size="9" fill="#475569" text-anchor="middle">Phakding</text>
+                  <circle cx="112" cy="183" r="5" fill="#0C2B4E" />
+                  <text x="106" y="169" font-size="9.5" fill="#475569" text-anchor="end" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Phakding</text>
 
-                  <circle cx="180" cy="130" r="7" fill="#10B981" />
-                  <text x="180" y="148" font-size="10" font-weight="bold" fill="#0C2B4E" text-anchor="middle">Namche Bazaar (3,440m)</text>
+                  <circle cx="174" cy="148" r="7" fill="#10B981" />
+                  <text x="184" y="168" font-size="10" font-weight="bold" fill="#0C2B4E" text-anchor="start" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Namche Bazaar (3,440m)</text>
 
-                  <circle cx="230" cy="100" r="5" fill="#0C2B4E" />
-                  <text x="230" y="118" font-size="9" fill="#475569" text-anchor="middle">Tengboche</text>
+                  <circle cx="230" cy="116" r="5" fill="#0C2B4E" />
+                  <text x="236" y="136" font-size="9.5" fill="#475569" text-anchor="start" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Tengboche</text>
 
-                  <circle cx="260" cy="80" r="5" fill="#0C2B4E" />
-                  <text x="260" y="96" font-size="9" fill="#475569" text-anchor="middle">Dingboche</text>
+                  <circle cx="274" cy="96" r="5" fill="#0C2B4E" />
+                  <text x="272" y="81" font-size="9.5" fill="#475569" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Dingboche</text>
 
-                  <circle cx="300" cy="55" r="5" fill="#0C2B4E" />
-                  <text x="300" y="70" font-size="9" fill="#475569" text-anchor="middle">Lobuche</text>
+                  <circle cx="317" cy="76" r="5" fill="#0C2B4E" />
+                  <text x="326" y="92" font-size="9.5" fill="#475569" text-anchor="start" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Lobuche</text>
 
-                  <circle cx="340" cy="40" r="8" fill="#D97706" />
-                  <text x="340" y="30" font-size="10" font-weight="bold" fill="#D97706" text-anchor="middle">EBC (5,364m)</text>
+                  <circle cx="368" cy="48" r="8" fill="#D97706" />
+                  <text x="368" y="31" font-size="10" font-weight="bold" fill="#D97706" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke">EBC (5,364m)</text>
 
-                  <circle cx="230" cy="60" r="6" fill="#2563eb" />
-                  <text x="230" y="50" font-size="9" font-weight="bold" fill="#2563eb" text-anchor="middle">Gokyo Ri (5,357m)</text>
+                  <circle cx="226" cy="62" r="6" fill="#2563eb" />
+                  <text x="212" y="45" font-size="9.5" font-weight="bold" fill="#2563eb" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Gokyo Ri (5,357m)</text>
                 </svg>
               </div>
 
@@ -1160,7 +1221,7 @@
 
           <!-- Card 5 -->
           <div class="experience-card">
-            <img src="https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=600&q=80" alt="Comfort Seekers" class="experience-img">
+            <img src="../images/treks/everest-base-camp/everest-base-camp-island-peak-view-dingboche-32.jpg" alt="Comfort Seekers" class="experience-img">
             <div class="experience-body">
               <div>
                 <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 6px;">Comfort Seekers</h3>
@@ -1797,9 +1858,10 @@
         </button>
         <ul class="footer-links-list">
           <li><a href="../about-us.html">Our Story</a></li>
+          <li><a href="../why-us.html">Why Us</a></li>
           <li><a href="../team.html">Meet Our Team</a></li>
-          <li><a href="../legal-documents/">Official Registrations & Legal Docs</a></li>
-          <li><a href="../about-us.html#why-choose-us">Why Trek With Us</a></li>
+          <li><a href="../csr.html">CSR</a></li>
+          <li><a href="../legal-documents.html">Official Registrations & Legal Docs</a></li>
           <li><a href="../reviews.html">Traveler Reviews</a></li>
           <li><a href="../about-us.html#sustainability">Responsible Travel</a></li>
           <li><a href="../contact.html">Contact Us</a></li>
