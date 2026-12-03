@@ -23,6 +23,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Sync shared header and footer
+        run: node scripts/sync-layout.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
