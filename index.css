@@ -1685,7 +1685,7 @@ textarea {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, filter 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -1697,52 +1697,30 @@ textarea {
 
 .footer-social-badge.social-facebook {
   background: #3B5998;
-  box-shadow: 0 4px 10px rgba(59, 89, 152, 0.28);
-}
-.footer-social-badge.social-facebook:hover {
-  box-shadow: 0 6px 16px rgba(59, 89, 152, 0.5);
 }
 
 .footer-social-badge.social-x {
   background: #000000;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 .footer-social-badge.social-x:hover {
-  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.25);
   border-color: rgba(255, 255, 255, 0.35);
 }
 
 .footer-social-badge.social-instagram {
   background: #D8226D;
-  box-shadow: 0 4px 10px rgba(216, 34, 109, 0.28);
-}
-.footer-social-badge.social-instagram:hover {
-  box-shadow: 0 6px 16px rgba(216, 34, 109, 0.5);
 }
 
 .footer-social-badge.social-linkedin {
   background: #0077B5;
-  box-shadow: 0 4px 10px rgba(0, 119, 181, 0.28);
-}
-.footer-social-badge.social-linkedin:hover {
-  box-shadow: 0 6px 16px rgba(0, 119, 181, 0.5);
 }
 
 .footer-social-badge.social-youtube {
   background: #CD201F;
-  box-shadow: 0 4px 10px rgba(205, 32, 31, 0.28);
-}
-.footer-social-badge.social-youtube:hover {
-  box-shadow: 0 6px 16px rgba(205, 32, 31, 0.5);
 }
 
 .footer-social-badge.social-pinterest {
   background: #BD081C;
-  box-shadow: 0 4px 10px rgba(189, 8, 28, 0.28);
-}
-.footer-social-badge.social-pinterest:hover {
-  box-shadow: 0 6px 16px rgba(189, 8, 28, 0.5);
 }
 
 /* Fallback / legacy support */
