@@ -1,25 +1,36 @@
 // Hero Section Multi-Video Background Crossfade Controller
-// Seamlessly cycles through Clip Video First -> Fifth in an infinite loop
+// Seamlessly cycles through Clips 1 -> 5 in an infinite loop with mobile-optimized streams
 
 (function () {
-  function initHeroVideo() {
+  function setupHeroVideo() {
     const video1 = document.getElementById('hero-bg-video-1');
     const video2 = document.getElementById('hero-bg-video-2');
 
     if (!video1 || !video2) return;
 
-    // Mobile & Bandwidth Optimization:
-    // On mobile devices (<768px) or low-bandwidth/save-data connections, do not load heavy 20MB+ video files.
-    // Display the crisp, preloaded hero poster image instead to ensure blazing fast LCP.
-    const isMobile = window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
-    const isSaveData = navigator.connection && (navigator.connection.saveData || navigator.connection.effectiveType === '2g' || navigator.connection.effectiveType === 'slow-2g');
-    if (isMobile || isSaveData) {
-      if (video1) { video1.removeAttribute('src'); video1.preload = 'none'; }
-      if (video2) { video2.removeAttribute('src'); video2.preload = 'none'; }
+    // Respect user reduced-motion preference & Save-Data / ultra-slow 2G connections
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const isSaveData =
+      conn &&
+      (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g');
+
+    if (prefersReducedMotion || isSaveData) {
+      [video1, video2].forEach(v => {
+        v.removeAttribute('src');
+        v.preload = 'none';
+      });
       return;
     }
 
-    const playlist = [
+    const isMobileViewport =
+      window.innerWidth < 768 ||
+      (window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+    const isMediumConnection = conn && conn.effectiveType === '3g';
+    const useMobileStreams = isMobileViewport || isMediumConnection;
+
+    const desktopPlaylist = [
       'video/Clip%20Video%20First.mp4',
       'video/Clip%20Video%20Second.mp4',
       'video/Clip%20Video%20Third.mp4',
@@ -27,83 +38,133 @@
       'video/Clip%20Video%20Fifth.mp4'
     ];
 
+    const mobilePlaylist = [
+      'video/mobile/clip-1.mp4',
+      'video/mobile/clip-2.mp4',
+      'video/mobile/clip-3.mp4',
+      'video/mobile/clip-4.mp4',
+      'video/mobile/clip-5.mp4'
+    ];
+
+    const playlist = useMobileStreams ? mobilePlaylist : desktopPlaylist;
+
     let currentIndex = 0;
     let activeVideo = video1;
     let nextVideo = video2;
     let isTransitioning = false;
     let transitionLockTimer = null;
+    let nextPreloaded = false;
     const CROSSFADE_SEC = 1.2;
 
-    // Initialize attributes for reliable autoplay
+    // Initialize attributes for reliable mobile & desktop muted inline autoplay
     [video1, video2].forEach(v => {
+      v.defaultMuted = true;
       v.muted = true;
       v.playsInline = true;
+      v.autoplay = true;
       v.setAttribute('muted', '');
       v.setAttribute('playsinline', '');
-      v.autoplay = true;
+      v.setAttribute('webkit-playsinline', '');
     });
 
-    // Set initial sources
+    function bindInteractionResume() {
+      const resume = () => {
+        if (activeVideo && activeVideo.paused && !document.hidden) {
+          activeVideo.muted = true;
+          activeVideo.play().catch(() => {});
+        }
+        document.removeEventListener('pointerdown', resume);
+        document.removeEventListener('touchstart', resume);
+        document.removeEventListener('click', resume);
+      };
+      document.addEventListener('pointerdown', resume, { once: true, passive: true });
+      document.addEventListener('touchstart', resume, { once: true, passive: true });
+      document.addEventListener('click', resume, { once: true });
+    }
+
+    function safePlay(video, onSuccess, onBlocked) {
+      video.muted = true;
+      const p = video.play();
+      if (p !== undefined) {
+        p.then(() => {
+          if (onSuccess) onSuccess();
+        }).catch(() => {
+          bindInteractionResume();
+          if (onBlocked) onBlocked();
+        });
+      } else if (onSuccess) {
+        onSuccess();
+      }
+    }
+
+    function preloadNextClip() {
+      if (nextPreloaded) return;
+      nextPreloaded = true;
+      const nextIdx = (currentIndex + 1) % playlist.length;
+      nextVideo.preload = useMobileStreams ? 'metadata' : 'auto';
+      nextVideo.src = playlist[nextIdx];
+      nextVideo.load();
+    }
+
+    // Set initial source after page load so hero poster paints first for fast LCP
+    video1.preload = 'auto';
     video1.src = playlist[0];
     video1.classList.add('active');
     video2.classList.remove('active');
+    video1.load();
 
-    function safePlay(video) {
-      const p = video.play();
-      if (p !== undefined) {
-        p.catch(() => {
-          // If browser policy blocks autoplay, resume on first user interaction
-          const resume = () => {
-            if (activeVideo.paused) activeVideo.play();
-            document.removeEventListener('click', resume);
-            document.removeEventListener('touchstart', resume);
-          };
-          document.addEventListener('click', resume, { once: true });
-          document.addEventListener('touchstart', resume, { once: true });
-        });
-      }
+    if (useMobileStreams) {
+      // Wait for clip 1 to begin playing before queueing clip 2 on cellular connections
+      video1.addEventListener('playing', preloadNextClip, { once: true });
+      setTimeout(preloadNextClip, 3500);
+    } else {
+      preloadNextClip();
     }
 
     safePlay(video1);
 
-    // Preload next clip into standby slot
-    const firstPreloadIdx = (currentIndex + 1) % playlist.length;
-    nextVideo.src = playlist[firstPreloadIdx];
-    nextVideo.load();
-
     function transitionToNext() {
-      if (isTransitioning) return;
+      if (isTransitioning || document.hidden) return;
       isTransitioning = true;
 
-      currentIndex = (currentIndex + 1) % playlist.length;
+      if (!nextPreloaded || !nextVideo.getAttribute('src')) {
+        preloadNextClip();
+      }
+
+      const upcomingIndex = (currentIndex + 1) % playlist.length;
       const upcomingVideo = nextVideo;
       const outgoingVideo = activeVideo;
 
-      // Start playing the incoming video
-      safePlay(upcomingVideo);
+      const completeSwap = () => {
+        currentIndex = upcomingIndex;
 
-      // Perform the visual crossfade
-      upcomingVideo.classList.add('active');
-      outgoingVideo.classList.remove('active');
+        // Perform the visual crossfade
+        upcomingVideo.classList.add('active');
+        outgoingVideo.classList.remove('active');
 
-      // Swap active and next references
-      activeVideo = upcomingVideo;
-      nextVideo = outgoingVideo;
+        // Swap active and next references
+        activeVideo = upcomingVideo;
+        nextVideo = outgoingVideo;
 
-      // Reset transition lock after crossfade completes
-      clearTimeout(transitionLockTimer);
-      transitionLockTimer = setTimeout(() => {
-        try {
-          outgoingVideo.pause();
-          outgoingVideo.currentTime = 0;
-        } catch (e) {}
+        clearTimeout(transitionLockTimer);
+        transitionLockTimer = setTimeout(() => {
+          try {
+            outgoingVideo.pause();
+            outgoingVideo.currentTime = 0;
+          } catch (e) {}
 
-        // Preload the next upcoming clip in the background
-        const nextPreloadIdx = (currentIndex + 1) % playlist.length;
-        outgoingVideo.src = playlist[nextPreloadIdx];
-        outgoingVideo.load();
+          const nextPreloadIdx = (currentIndex + 1) % playlist.length;
+          outgoingVideo.preload = useMobileStreams ? 'metadata' : 'auto';
+          outgoingVideo.src = playlist[nextPreloadIdx];
+          outgoingVideo.load();
+          isTransitioning = false;
+        }, (CROSSFADE_SEC * 1000) + 150);
+      };
+
+      safePlay(upcomingVideo, completeSwap, () => {
+        // Keep outgoingVideo visible if autoplay was blocked (e.g. iOS Low Power Mode)
         isTransitioning = false;
-      }, (CROSSFADE_SEC * 1000) + 150);
+      });
     }
 
     function handleTimeUpdate(e) {
@@ -128,23 +189,33 @@
       v.addEventListener('error', (e) => {
         console.warn('Video slot warning, transitioning:', e);
         if (v === activeVideo) {
+          isTransitioning = false;
           setTimeout(transitionToNext, 500);
         }
       });
+    });
+
+    // Pause when tab/app is backgrounded, resume when visible again
+    document.addEventListener('visibilitychange', () => {
+      if (!activeVideo) return;
+      if (document.hidden) {
+        try { activeVideo.pause(); } catch (e) {}
+      } else if (activeVideo.paused) {
+        safePlay(activeVideo);
+      }
     });
 
     // Failsafe Watchdog: checks every 1.5 seconds so video never freezes
     let lastTime = 0;
     let stallCount = 0;
     setInterval(() => {
-      if (!activeVideo || isTransitioning) return;
+      if (!activeVideo || isTransitioning || document.hidden) return;
 
-      // Ensure active video is playing
-      if (activeVideo.paused && !document.hidden) {
+      if (activeVideo.paused) {
         safePlay(activeVideo);
+        return;
       }
 
-      // Check if video is at or past end without triggering ended event
       if (activeVideo.duration && activeVideo.duration > 0) {
         if (activeVideo.currentTime >= activeVideo.duration - 0.5) {
           transitionToNext();
@@ -152,10 +223,10 @@
         }
       }
 
-      // Check for freeze / stall
-      if (Math.abs(activeVideo.currentTime - lastTime) < 0.1 && !activeVideo.paused) {
+      if (Math.abs(activeVideo.currentTime - lastTime) < 0.1) {
         stallCount++;
-        if (stallCount >= 4) { // Stalled for ~6 seconds
+        // Allow up to ~9s before skipping to accommodate mobile buffering
+        if (stallCount >= 6) {
           stallCount = 0;
           transitionToNext();
         }
@@ -166,9 +237,28 @@
     }, 1500);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeroVideo);
-  } else {
-    initHeroVideo();
+  function initHeroVideo() {
+    let started = false;
+    const startOnce = () => {
+      if (started) return;
+      started = true;
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(setupHeroVideo, { timeout: 600 });
+      } else {
+        setTimeout(setupHeroVideo, 100);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      startOnce();
+    } else {
+      window.addEventListener('load', startOnce, { once: true });
+      // Fallback in case external resources delay window.load
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(startOnce, 2500);
+      }, { once: true });
+    }
   }
+
+  initHeroVideo();
 })();

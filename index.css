@@ -648,6 +648,10 @@ textarea {
 @media (max-width: 1024px) {
   .mobile-nav-toggle {
     display: flex;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
   }
 
   .nav-link-arrow-desktop {
@@ -678,8 +682,8 @@ textarea {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: 8px;
     background: rgba(12, 43, 78, 0.05);
     border: 1px solid rgba(12, 43, 78, 0.1);
@@ -749,10 +753,17 @@ textarea {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 12px;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 12px;
     font-size: 0.92rem;
     color: #334155;
     border-radius: 6px;
+  }
+
+  .nav-dropdown-link .days-badge {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .nav-dropdown-link:hover,
@@ -1014,6 +1025,22 @@ textarea {
   }
 }
 
+@media (max-width: 640px) {
+  .trek-finder-box {
+    padding: 22px 16px;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .filter-select,
+  .trek-finder-box .btn {
+    min-height: 44px;
+  }
+}
+
 /* ==================== Himalayan Trekking Experience Gallery & CSR ==================== */
 .csr-impact-row {
   display: grid;
@@ -1118,6 +1145,32 @@ textarea {
 .gallery-card.card-stacked-item {
   height: calc(50% - 10px);
   width: 100%;
+}
+
+@media (max-width: 640px) {
+  .trekking-gallery-container {
+    padding: 10px 16px 24px 16px;
+  }
+
+  .gallery-card.card-tall {
+    width: 260px;
+    height: 360px;
+  }
+
+  .gallery-card.card-wide {
+    width: 300px;
+    height: 360px;
+  }
+
+  .gallery-stacked-col {
+    width: 280px;
+    height: 360px;
+    gap: 14px;
+  }
+
+  .gallery-card.card-stacked-item {
+    height: calc(50% - 7px);
+  }
 }
 
 /* Overlay & Content styling */
@@ -1515,6 +1568,20 @@ textarea {
   }
   .recommended-logos-row {
     gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .recommended-logos-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 14px;
+    width: 100%;
+  }
+
+  .rec-logo-item {
+    min-height: 44px;
+    justify-content: flex-start;
   }
 }
 
@@ -2153,8 +2220,24 @@ textarea {
   .footer-trust-badges {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 12px 14px;
     width: 100%;
+  }
+
+  .footer-trust-badge {
+    min-height: 44px;
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+
+  .footer-contact-link {
+    min-height: 44px;
+    margin-bottom: 4px;
+  }
+
+  .footer-social-badge {
+    width: 44px;
+    height: 44px;
   }
 
   .footer-bottom-bar {
@@ -2166,7 +2249,21 @@ textarea {
   .footer-bottom-legal {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px 20px;
+    gap: 8px 16px;
+  }
+
+  .footer-bottom-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 400px) {
+  .footer-trust-badges {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }
 
@@ -2197,13 +2294,9 @@ textarea {
 
 .hero-bg-video {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  min-width: 100%;
-  min-height: 100%;
-  width: auto;
-  height: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   opacity: 0;
   transition: opacity 1.2s ease-in-out;
@@ -2214,6 +2307,12 @@ textarea {
 .hero-bg-video.active {
   opacity: 1;
   z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-video {
+    display: none;
+  }
 }
 
 /* Semi-transparent dark overlay for high contrast text readability */
@@ -2534,14 +2633,23 @@ textarea {
   }
 
   .google-review-badge-light {
-    padding: 6px 14px;
-    gap: 10px;
+    padding: 6px 12px;
+    gap: 8px;
     margin-bottom: 18px;
     max-width: 100%;
   }
 
+  .gr-mini-stars {
+    white-space: nowrap;
+  }
+
   .gr-rating-title {
     font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  #hero-learn-more-btn {
+    padding: 8px 4px;
   }
 
   .hero-bottom-bar {
@@ -2569,6 +2677,16 @@ textarea {
 
   .proof-cta-pill .btn-cta-green {
     width: 100%;
+    min-height: 44px;
+  }
+
+  .gr-mini-stars svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .gr-rating-title {
+    font-size: 0.78rem;
   }
 
   .video-thumb-card {
@@ -3017,6 +3135,27 @@ textarea {
   color: var(--color-primary-navy);
 }
 
+@media (max-width: 640px) {
+  .platform-summary-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .platform-rating-info {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 8px;
+    text-align: center;
+  }
+
+  .platform-summary-banner .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
 .stars-gold {
   color: #F59E0B;
   letter-spacing: 2px;
@@ -3254,6 +3393,35 @@ textarea {
   max-height: 600px;
   padding: 0 24px 24px 24px;
   opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .faq-frame-container {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .faq-accordion-header {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .faq-header-left {
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .faq-question-title {
+    font-size: 0.94rem;
+    line-height: 1.4;
+    display: block;
+  }
+
+  .faq-accordion-item.active .faq-accordion-body,
+  .faq-accordion-item.open .faq-accordion-body {
+    padding: 0 14px 16px 14px;
+  }
 }
 
 .faq-accordion-body p {
@@ -3712,6 +3880,21 @@ textarea {
 
   .resources-section {
     padding: 60px 0;
+  }
+
+  .res-tab-btn,
+  .dest-pill-btn,
+  .btn-inquire-orange,
+  .founder-message-section .btn-outline {
+    min-height: 44px;
+  }
+
+  .dest-pill-btn {
+    padding: 10px 18px;
+  }
+
+  .res-tab-btn {
+    padding: 10px 20px;
   }
 }
 
@@ -4250,6 +4433,35 @@ textarea {
     top: 0;
     transform: none;
     width: 300px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .newsletter-card {
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+
+  .newsletter-form-pill {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 18px;
+    padding: 10px;
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  .newsletter-input {
+    min-height: 44px;
+    padding: 8px 12px;
+    width: 100%;
+  }
+
+  .newsletter-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 20px;
   }
 }
 
@@ -4296,7 +4508,7 @@ textarea {
   }
 
   .skyline-scroll-wrap .skyline-container {
-    min-width: 650px;
+    min-width: 780px;
   }
 
   .skyline-mobile-hint {
@@ -4683,6 +4895,11 @@ textarea {
   }
 }
 
+.act-panel-layout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 /* Left Category Sidebar Card */
 .act-category-sidebar {
   background: #FFFFFF;
@@ -4778,6 +4995,33 @@ textarea {
 .act-package-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+@media (max-width: 768px) {
+  .act-category-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .act-category-btn {
+    width: auto;
+    flex: 1 1 calc(50% - 4px);
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .act-package-card {
+    flex: 0 0 86%;
+    min-width: 260px;
+  }
 }
 
 /* Image Banner Container with Duration Badge & Hover Info Overlay */
@@ -5716,6 +5960,7 @@ textarea {
   .how-works-cards-track .how-step-card {
     flex: 0 0 calc(100% - 0px);
   }
+
   .how-it-works-section {
     padding: 60px 0;
   }
@@ -5748,6 +5993,13 @@ textarea {
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .how-nav-btn {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .how-nav-btn.prev-btn {
@@ -6033,12 +6285,31 @@ textarea {
 }
 
 @media (max-width: 768px) {
+  .peak-carousel-arrow {
+    top: 120px;
+    width: 40px;
+    height: 40px;
+  }
+
   .peak-carousel-arrow.arrow-left {
-    left: 4px;
+    left: 6px;
   }
 
   .peak-carousel-arrow.arrow-right {
-    right: 4px;
+    right: 6px;
+  }
+
+  .carousel-dot,
+  .tour-carousel-dot {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .carousel-dot::before,
+  .tour-carousel-dot::before {
+    content: '';
+    position: absolute;
+    inset: -19px -8px;
   }
 }
 
@@ -6403,13 +6674,12 @@ textarea {
   .footer-associations-bar {
     padding: 40px 0;
   }
+  .associations-subtitle a {
+    display: inline-block;
+    padding: 10px 6px;
+  }
   .associations-grid {
     gap: 12px;
-  }
-  .association-card {
-    width: 135px;
-    height: 58px;
-    padding: 8px 10px;
   }
 }
 
@@ -9261,6 +9531,27 @@ textarea {
   box-shadow: 0 4px 12px rgba(0, 128, 96, 0.25);
 }
 
+@media (max-width: 640px) {
+  .review-tabs-container,
+  .review-section .segmented-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 20px;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .review-tab-btn {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    min-height: 44px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
 .review-pane-content {
   width: 100%;
   min-width: 0;
@@ -11274,6 +11565,37 @@ textarea {
 .faq-accordion-item.active {
   border-color: #10B981;
   box-shadow: 0 6px 20px rgba(16, 185, 129, 0.1);
+}
+
+@media (max-width: 640px) {
+  .faq-frame-container {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .faq-accordion-header {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+
+  .faq-header-left {
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .faq-icon-bubble {
+    width: 28px;
+    height: 28px;
+  }
+
+  .faq-question-title {
+    font-size: 0.94rem;
+    line-height: 1.4;
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
 }
 
 /* ==========================================================================
