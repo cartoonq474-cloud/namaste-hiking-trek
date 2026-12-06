@@ -728,38 +728,38 @@ const trekAltitudeProfiles = {
   "abc": {
     name: "Annapurna Base Camp Trek (12 Days)",
     points: [
-      { day: "Day 1", spot: "Kathmandu (Arrival)", altitudeM: 1400, altitudeFt: 4593 },
-      { day: "Day 2", spot: "Pokhara (Drive)", altitudeM: 910, altitudeFt: 2985 },
-      { day: "Day 3", spot: "Ulleri (via Nayapul)", altitudeM: 1960, altitudeFt: 6430 },
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 },
+      { day: "Day 2", spot: "Pokhara", altitudeM: 910, altitudeFt: 2985 },
+      { day: "Day 3", spot: "Ulleri", altitudeM: 1960, altitudeFt: 6430 },
       { day: "Day 4", spot: "Ghorepani", altitudeM: 2850, altitudeFt: 9350 },
-      { day: "Day 5", spot: "Poon Hill (3,210 m) / Tadapani", altitudeM: 2500, altitudeFt: 8202 },
-      { day: "Day 6", spot: "Sinuwa (via Chhomrong)", altitudeM: 2360, altitudeFt: 7743 },
+      { day: "Day 5", spot: "Tadapani", altitudeM: 2500, altitudeFt: 8202 },
+      { day: "Day 6", spot: "Sinuwa", altitudeM: 2360, altitudeFt: 7743 },
       { day: "Day 7", spot: "Deurali", altitudeM: 3230, altitudeFt: 10597 },
-      { day: "Day 8", spot: "Annapurna Base Camp (ABC)", altitudeM: 4130, altitudeFt: 13550 },
+      { day: "Day 8", spot: "Annapurna BC", altitudeM: 4130, altitudeFt: 13550 },
       { day: "Day 9", spot: "Bamboo", altitudeM: 2310, altitudeFt: 7579 },
-      { day: "Day 10", spot: "Jhinu Danda / Pokhara", altitudeM: 910, altitudeFt: 2985 },
-      { day: "Day 11", spot: "Kathmandu (Return)", altitudeM: 1400, altitudeFt: 4593 },
-      { day: "Day 12", spot: "Kathmandu (Departure)", altitudeM: 1400, altitudeFt: 4593 }
+      { day: "Day 10", spot: "Pokhara", altitudeM: 910, altitudeFt: 2985 },
+      { day: "Day 11", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 },
+      { day: "Day 12", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 }
     ]
   },
   "abc_luxury": {
     name: "Annapurna Base Camp Luxury Trek",
     points: [
       { day: "Day 1", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 },
-      { day: "Day 2", spot: "Pokhara (Flight)", altitudeM: 820, altitudeFt: 2690 },
-      { day: "Day 3", spot: "Ghandruk (Lodge)", altitudeM: 2000, altitudeFt: 6561 },
+      { day: "Day 2", spot: "Pokhara", altitudeM: 820, altitudeFt: 2690 },
+      { day: "Day 3", spot: "Ghandruk", altitudeM: 2000, altitudeFt: 6561 },
       { day: "Day 4", spot: "Chhomrong", altitudeM: 2150, altitudeFt: 7053 },
-      { day: "Day 5", spot: "Bamboo (via Sinuwa)", altitudeM: 2300, altitudeFt: 7545 },
+      { day: "Day 5", spot: "Bamboo", altitudeM: 2300, altitudeFt: 7545 },
       { day: "Day 6", spot: "Dovan", altitudeM: 2600, altitudeFt: 8530 },
       { day: "Day 7", spot: "Himalaya", altitudeM: 2870, altitudeFt: 9416 },
       { day: "Day 8", spot: "Deurali", altitudeM: 3200, altitudeFt: 10498 },
-      { day: "Day 9", spot: "MBC (Machhapuchhre)", altitudeM: 3700, altitudeFt: 12139 },
-      { day: "Day 10", spot: "ABC (Base Camp)", altitudeM: 4130, altitudeFt: 13549 },
-      { day: "Day 11", spot: "Bamboo (Descent)", altitudeM: 2300, altitudeFt: 7545 },
-      { day: "Day 12", spot: "Pokhara (via Jhinu Exit)", altitudeM: 820, altitudeFt: 2690 },
-      { day: "Day 13", spot: "Kathmandu (Flight)", altitudeM: 1400, altitudeFt: 4593 },
-      { day: "Day 14", spot: "Kathmandu (Flexible Day)", altitudeM: 1400, altitudeFt: 4593 },
-      { day: "Day 15", spot: "Kathmandu (Departure)", altitudeM: 1400, altitudeFt: 4593 }
+      { day: "Day 9", spot: "MBC", altitudeM: 3700, altitudeFt: 12139 },
+      { day: "Day 10", spot: "Annapurna BC", altitudeM: 4130, altitudeFt: 13549 },
+      { day: "Day 11", spot: "Bamboo", altitudeM: 2300, altitudeFt: 7545 },
+      { day: "Day 12", spot: "Pokhara", altitudeM: 820, altitudeFt: 2690 },
+      { day: "Day 13", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 },
+      { day: "Day 14", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 },
+      { day: "Day 15", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 }
     ]
   },
   "annapurna_circuit_tilicho": {
@@ -997,15 +997,19 @@ let localUnitState = 'm';
 
 function getActiveUnit() {
   if (typeof window.getCurrentUnit === 'function') return window.getCurrentUnit();
+  if (window.__namasteElevationUnit === 'm' || window.__namasteElevationUnit === 'ft') {
+    return window.__namasteElevationUnit;
+  }
   return localUnitState;
 }
 
 function setActiveUnit(unit) {
   localUnitState = unit;
+  window.__namasteElevationUnit = unit;
   if (typeof window.setUnit === 'function') {
     window.setUnit(unit);
   } else {
-    window.dispatchEvent(new Event('unitchange'));
+    window.dispatchEvent(new CustomEvent('unitchange', { detail: { unit } }));
   }
 }
 
@@ -1058,6 +1062,7 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
           <option value="everest-view" ${trekKey === 'everest-view' ? 'selected' : ''}>Everest View Trek (7 Days)</option>
           <option value="ebc" ${trekKey === 'ebc' ? 'selected' : ''}>Everest Base Camp</option>
           <option value="abc" ${trekKey === 'abc' ? 'selected' : ''}>Annapurna Base Camp</option>
+          <option value="abc_luxury" ${trekKey === 'abc_luxury' ? 'selected' : ''}>Annapurna Base Camp Luxury (15 Days)</option>
           <option value="annapurna_circuit" ${trekKey === 'annapurna_circuit' ? 'selected' : ''}>Annapurna Circuit</option>
           <option value="manaslu" ${trekKey === 'manaslu' ? 'selected' : ''}>Manaslu Circuit</option>
           <option value="langtang" ${trekKey === 'langtang' ? 'selected' : ''}>Langtang Valley</option>

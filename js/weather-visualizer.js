@@ -15,6 +15,36 @@ const monthData = [
   { name: "December", min: -10, max: 10 }
 ];
 
+const abcMonthData = [
+  { name: "January", min: -12, max: 12 },
+  { name: "February", min: -10, max: 14 },
+  { name: "March", min: -3, max: 17 },
+  { name: "April", min: 1, max: 20 },
+  { name: "May", min: 4, max: 22 },
+  { name: "June", min: 8, max: 23 },
+  { name: "July", min: 9, max: 22 },
+  { name: "August", min: 9, max: 22 },
+  { name: "September", min: 7, max: 21 },
+  { name: "October", min: 1, max: 19 },
+  { name: "November", min: -4, max: 15 },
+  { name: "December", min: -9, max: 13 }
+];
+
+const trekMonthlyWeather = {
+  "abc": abcMonthData,
+  "abc_luxury": abcMonthData,
+  "annapurna_sanctuary": abcMonthData,
+  "poon_hill_abc": abcMonthData
+};
+
+const trekAverageTitles = {
+  "ebc": "Everest Averages",
+  "abc": "Annapurna Base Camp Averages",
+  "abc_luxury": "Annapurna Base Camp Averages",
+  "annapurna_sanctuary": "Annapurna Sanctuary Averages",
+  "poon_hill_abc": "Poon Hill & ABC Averages"
+};
+
 const baseDailyData = [
   { label: "Day 1 (1300 m / 4265 ft)", min: 5, max: 19 },
   { label: "Day 2 (2651 m / 8697 ft)", min: -10, max: 11 },
@@ -729,18 +759,25 @@ export function renderWeatherChart(containerId) {
   const isFahrenheit = tempUnit === "f";
 
   // Data to render
+  const trekKey = container.getAttribute('data-trek-key') || 'ebc';
+  const monthlyData = trekMonthlyWeather[trekKey] || monthData;
+  const averageTitle = trekAverageTitles[trekKey] || "Monthly Averages";
+  const dailyAliases = {
+    annapurna_sanctuary: trekDailyWeather.abc,
+    poon_hill_abc: trekDailyWeather.abc
+  };
+
   let points = [];
   if (isDaily) {
     const offset = monthOffsets[currentMonth] || 0;
-    const trekKey = container.getAttribute('data-trek-key') || 'ebc';
-    const dailyData = trekDailyWeather[trekKey] || baseDailyData;
+    const dailyData = trekDailyWeather[trekKey] || dailyAliases[trekKey] || baseDailyData;
     points = dailyData.map(d => ({
       label: d.label,
       min: d.min + offset,
       max: d.max + offset
     }));
   } else {
-    points = monthData.map(m => ({
+    points = monthlyData.map(m => ({
       label: m.name,
       min: m.min,
       max: m.max
@@ -819,10 +856,10 @@ export function renderWeatherChart(containerId) {
       <div>
         ${isDaily ? `
           <select id="weather-month-selector" class="control-select" aria-label="Select month for weather data" style="background: #ffffff; color: var(--color-primary-navy); border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 16px; font-size: 0.95rem; font-weight: bold; cursor: pointer; outline: none;">
-            ${monthData.map(m => `<option value="${m.name}" ${currentMonth === m.name ? 'selected' : ''}>${m.name}</option>`).join('')}
+            ${monthlyData.map(m => `<option value="${m.name}" ${currentMonth === m.name ? 'selected' : ''}>${m.name}</option>`).join('')}
           </select>
         ` : `
-          <span style="font-size: 1.1rem; font-weight: 700; color: var(--color-primary-navy);">Everest Averages</span>
+          <span style="font-size: 1.1rem; font-weight: 700; color: var(--color-primary-navy);">${averageTitle}</span>
         `}
       </div>
 
