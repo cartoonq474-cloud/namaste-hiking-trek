@@ -967,6 +967,331 @@ const trekAltitudeProfiles = {
       { day: "Day 12", spot: "Jomsom", altitudeM: 2720 },
       { day: "Day 13", spot: "Pokhara", altitudeM: 822 }
     ]
+  },
+  "everest-view": {
+    name: "Everest View Trek (7 Days)",
+    points: [
+      { day: "Day 1", spot: "Phakding", altitudeM: 2610 },
+      { day: "Day 2", spot: "Namche Bazaar", altitudeM: 3440 },
+      { day: "Day 3", spot: "Namche Acclim", altitudeM: 3440 },
+      { day: "Day 4", spot: "Everest View Hotel", altitudeM: 3880 },
+      { day: "Day 5", spot: "Phakding", altitudeM: 2610 },
+      { day: "Day 6", spot: "Lukla", altitudeM: 2860 },
+      { day: "Day 7", spot: "Kathmandu", altitudeM: 1300 }
+    ]
+  },
+  "ebc_gokyo": {
+    name: "Everest Base Camp via Gokyo Lakes (18 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Phakding", altitudeM: 2610 },
+      { day: "Day 3", spot: "Namche Bazaar", altitudeM: 3440 },
+      { day: "Day 4", spot: "Namche Acclim", altitudeM: 3440 },
+      { day: "Day 5", spot: "Dole", altitudeM: 4110 },
+      { day: "Day 6", spot: "Machhermo", altitudeM: 4470 },
+      { day: "Day 7", spot: "Gokyo Lakes", altitudeM: 4790 },
+      { day: "Day 8", spot: "Gokyo Ri (5,357m)", altitudeM: 5357 },
+      { day: "Day 9", spot: "Thagnak", altitudeM: 4700 },
+      { day: "Day 10", spot: "Cho La Pass (5,420m)", altitudeM: 5420 },
+      { day: "Day 11", spot: "Lobuche", altitudeM: 4940 },
+      { day: "Day 12", spot: "Everest BC (5,364m)", altitudeM: 5364 },
+      { day: "Day 13", spot: "Kala Patthar (5,545m)", altitudeM: 5545 },
+      { day: "Day 14", spot: "Pangboche", altitudeM: 3985 },
+      { day: "Day 15", spot: "Namche Bazaar", altitudeM: 3440 },
+      { day: "Day 16", spot: "Lukla", altitudeM: 2860 },
+      { day: "Day 17", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 18", spot: "Departure", altitudeM: 1400 }
+    ]
+  },
+  "annapurna_sanctuary": {
+    name: "Annapurna Sanctuary Trek (11 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Pokhara", altitudeM: 820 },
+      { day: "Day 3", spot: "Ghandruk", altitudeM: 1940 },
+      { day: "Day 4", spot: "Chhomrong", altitudeM: 2170 },
+      { day: "Day 5", spot: "Bamboo", altitudeM: 2310 },
+      { day: "Day 6", spot: "Deurali", altitudeM: 3230 },
+      { day: "Day 7", spot: "Annapurna BC", altitudeM: 4130 },
+      { day: "Day 8", spot: "Bamboo", altitudeM: 2310 },
+      { day: "Day 9", spot: "Jhinu Danda", altitudeM: 1780 },
+      { day: "Day 10", spot: "Pokhara", altitudeM: 820 },
+      { day: "Day 11", spot: "Kathmandu", altitudeM: 1400 }
+    ]
+  },
+  "poon_hill_abc": {
+    name: "Poon Hill & Annapurna Base Camp Trek (14 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Pokhara", altitudeM: 820 },
+      { day: "Day 3", spot: "Ulleri", altitudeM: 1960 },
+      { day: "Day 4", spot: "Ghorepani", altitudeM: 2850 },
+      { day: "Day 5", spot: "Poon Hill / Tadapani", altitudeM: 3210 },
+      { day: "Day 6", spot: "Chhomrong", altitudeM: 2170 },
+      { day: "Day 7", spot: "Dovan", altitudeM: 2600 },
+      { day: "Day 8", spot: "Deurali", altitudeM: 3230 },
+      { day: "Day 9", spot: "Annapurna BC", altitudeM: 4130 },
+      { day: "Day 10", spot: "Bamboo", altitudeM: 2310 },
+      { day: "Day 11", spot: "Jhinu Danda", altitudeM: 1780 },
+      { day: "Day 12", spot: "Pokhara", altitudeM: 820 },
+      { day: "Day 13", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 14", spot: "Departure", altitudeM: 1400 }
+    ]
+  },
+  "mardi_himal": {
+    name: "Mardi Himal Ridge Trek (8 Days)",
+    points: [
+      { day: "Day 1", spot: "Pokhara", altitudeM: 820 },
+      { day: "Day 2", spot: "Forest Camp", altitudeM: 2550 },
+      { day: "Day 3", spot: "Low Camp", altitudeM: 3000 },
+      { day: "Day 4", spot: "High Camp", altitudeM: 3580 },
+      { day: "Day 5", spot: "Mardi Base Camp", altitudeM: 4500 },
+      { day: "Day 6", spot: "Siding Village", altitudeM: 1750 },
+      { day: "Day 7", spot: "Pokhara", altitudeM: 820 },
+      { day: "Day 8", spot: "Kathmandu", altitudeM: 1400 }
+    ]
+  },
+  "khopra": {
+    name: "Khopra Ridge Trek (15 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Pokhara", altitudeM: 822 },
+      { day: "Day 3", spot: "Ghandruk", altitudeM: 1940 },
+      { day: "Day 4", spot: "Tadapani", altitudeM: 2630 },
+      { day: "Day 5", spot: "Bayeli Kharka", altitudeM: 3420 },
+      { day: "Day 6", spot: "Upper Chistibung", altitudeM: 2975 },
+      { day: "Day 7", spot: "Khopra Ridge", altitudeM: 3660 },
+      { day: "Day 8", spot: "Khayer Lake (4,660m)", altitudeM: 4660 },
+      { day: "Day 9", spot: "Swanta Village", altitudeM: 2260 },
+      { day: "Day 10", spot: "Ghorepani", altitudeM: 2880 },
+      { day: "Day 11", spot: "Poon Hill / Mohare", altitudeM: 3300 },
+      { day: "Day 12", spot: "Tikhedhunga", altitudeM: 1540 },
+      { day: "Day 13", spot: "Pokhara", altitudeM: 822 },
+      { day: "Day 14", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 15", spot: "Departure", altitudeM: 1400 }
+    ]
+  },
+  "mohare_danda": {
+    name: "Mohare Danda Eco-Ridge Trek (6 Days)",
+    points: [
+      { day: "Day 1", spot: "Pokhara / Galeshwor", altitudeM: 1170 },
+      { day: "Day 2", spot: "Bans Kharka", altitudeM: 1526 },
+      { day: "Day 3", spot: "Nangi Village", altitudeM: 2300 },
+      { day: "Day 4", spot: "Mohare Danda", altitudeM: 3300 },
+      { day: "Day 5", spot: "Deurali / Ulleri", altitudeM: 2070 },
+      { day: "Day 6", spot: "Pokhara", altitudeM: 822 }
+    ]
+  },
+  "panchase": {
+    name: "Panchase Cultural Hill Trek (5 Days)",
+    points: [
+      { day: "Day 1", spot: "Pokhara / Bumdi", altitudeM: 1520 },
+      { day: "Day 2", spot: "Panchase Bhanjyang", altitudeM: 2065 },
+      { day: "Day 3", spot: "Panchase Peak (2,500m)", altitudeM: 2500 },
+      { day: "Day 4", spot: "Bhadaure", altitudeM: 1670 },
+      { day: "Day 5", spot: "Pokhara", altitudeM: 822 }
+    ]
+  },
+  "lower_mustang": {
+    name: "Lower Mustang & Muktinath Trek (8 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Pokhara", altitudeM: 822 },
+      { day: "Day 3", spot: "Kagbeni", altitudeM: 2810 },
+      { day: "Day 4", spot: "Muktinath", altitudeM: 3800 },
+      { day: "Day 5", spot: "Marpha", altitudeM: 2670 },
+      { day: "Day 6", spot: "Jomsom", altitudeM: 2720 },
+      { day: "Day 7", spot: "Pokhara", altitudeM: 822 },
+      { day: "Day 8", spot: "Kathmandu", altitudeM: 1400 }
+    ]
+  },
+  "nar_phu": {
+    name: "Nar Phu Valley Trek (16 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Jagat", altitudeM: 1300 },
+      { day: "Day 3", spot: "Dharapani", altitudeM: 1960 },
+      { day: "Day 4", spot: "Koto", altitudeM: 2600 },
+      { day: "Day 5", spot: "Meta", altitudeM: 3560 },
+      { day: "Day 6", spot: "Phu Village", altitudeM: 4080 },
+      { day: "Day 7", spot: "Phu Acclim", altitudeM: 4080 },
+      { day: "Day 8", spot: "Nar Phedi", altitudeM: 3490 },
+      { day: "Day 9", spot: "Nar Village", altitudeM: 4110 },
+      { day: "Day 10", spot: "Kang La Pass (5,320m)", altitudeM: 5320 },
+      { day: "Day 11", spot: "Manang", altitudeM: 3540 },
+      { day: "Day 12", spot: "Yak Kharka", altitudeM: 4050 },
+      { day: "Day 13", spot: "Thorong Phedi", altitudeM: 4450 },
+      { day: "Day 14", spot: "Thorong La / Muktinath", altitudeM: 5416 },
+      { day: "Day 15", spot: "Pokhara", altitudeM: 822 },
+      { day: "Day 16", spot: "Kathmandu", altitudeM: 1400 }
+    ]
+  },
+  "gosaikunda": {
+    name: "Gosaikunda Sacred Lakes Trek (8 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Dhunche", altitudeM: 1960 },
+      { day: "Day 3", spot: "Sing Gompa", altitudeM: 3330 },
+      { day: "Day 4", spot: "Gosaikunda Lake", altitudeM: 4380 },
+      { day: "Day 5", spot: "Laurebina La / Ghopte", altitudeM: 4610 },
+      { day: "Day 6", spot: "Kutumsang", altitudeM: 2470 },
+      { day: "Day 7", spot: "Sundarijal / KTM", altitudeM: 1400 },
+      { day: "Day 8", spot: "Departure", altitudeM: 1400 }
+    ]
+  },
+  "helambu": {
+    name: "Helambu Cultural Circuit Trek (6 Days)",
+    points: [
+      { day: "Day 1", spot: "Chisapani", altitudeM: 2165 },
+      { day: "Day 2", spot: "Kutumsang", altitudeM: 2470 },
+      { day: "Day 3", spot: "Thadepati", altitudeM: 3650 },
+      { day: "Day 4", spot: "Tarkeghyang", altitudeM: 2600 },
+      { day: "Day 5", spot: "Sermathang", altitudeM: 2590 },
+      { day: "Day 6", spot: "Melamchi / KTM", altitudeM: 1400 }
+    ]
+  },
+  "tamang_heritage": {
+    name: "Tamang Heritage Trail Trek (9 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Syabrubesi", altitudeM: 1460 },
+      { day: "Day 3", spot: "Gatlang", altitudeM: 2238 },
+      { day: "Day 4", spot: "Tatopani", altitudeM: 2607 },
+      { day: "Day 5", spot: "Nagthali / Thuman", altitudeM: 3165 },
+      { day: "Day 6", spot: "Briddim", altitudeM: 2229 },
+      { day: "Day 7", spot: "Syabrubesi", altitudeM: 1460 },
+      { day: "Day 8", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 9", spot: "Departure", altitudeM: 1400 }
+    ]
+  },
+  "ruby_valley": {
+    name: "Ganesh Himal Ruby Valley Trek (10 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Syabrubesi", altitudeM: 1460 },
+      { day: "Day 3", spot: "Gatlang", altitudeM: 2238 },
+      { day: "Day 4", spot: "Somdang", altitudeM: 3270 },
+      { day: "Day 5", spot: "Pangsang Pass (3,842m)", altitudeM: 3842 },
+      { day: "Day 6", spot: "Tipling", altitudeM: 2078 },
+      { day: "Day 7", spot: "Sertung / Chalish", altitudeM: 1875 },
+      { day: "Day 8", spot: "Borlang / Darkha", altitudeM: 1380 },
+      { day: "Day 9", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 10", spot: "Departure", altitudeM: 1400 }
+    ]
+  },
+  "manaslu_tsum": {
+    name: "Manaslu & Tsum Valley Trek (21 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Machha Khola", altitudeM: 900 },
+      { day: "Day 3", spot: "Jagat", altitudeM: 1340 },
+      { day: "Day 4", spot: "Lokpa", altitudeM: 2240 },
+      { day: "Day 5", spot: "Chhokangparo", altitudeM: 3010 },
+      { day: "Day 6", spot: "Nile", altitudeM: 3360 },
+      { day: "Day 7", spot: "Mu Gompa", altitudeM: 3700 },
+      { day: "Day 8", spot: "Rachen Gompa", altitudeM: 3240 },
+      { day: "Day 9", spot: "Deng", altitudeM: 1860 },
+      { day: "Day 10", spot: "Namrung", altitudeM: 2630 },
+      { day: "Day 11", spot: "Lho", altitudeM: 3180 },
+      { day: "Day 12", spot: "Samagaon", altitudeM: 3530 },
+      { day: "Day 13", spot: "Samagaon Acclim", altitudeM: 3530 },
+      { day: "Day 14", spot: "Samdo", altitudeM: 3860 },
+      { day: "Day 15", spot: "Dharamsala", altitudeM: 4460 },
+      { day: "Day 16", spot: "Larkya La (5,106m)", altitudeM: 5106 },
+      { day: "Day 17", spot: "Bimthang", altitudeM: 3720 },
+      { day: "Day 18", spot: "Tilije", altitudeM: 2300 },
+      { day: "Day 19", spot: "Dharapani / Besisahar", altitudeM: 1860 },
+      { day: "Day 20", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 21", spot: "Departure", altitudeM: 1400 }
+    ]
+  },
+  "tsum_valley": {
+    name: "Sacred Tsum Valley Trek (16 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Machha Khola", altitudeM: 900 },
+      { day: "Day 3", spot: "Jagat", altitudeM: 1340 },
+      { day: "Day 4", spot: "Lokpa", altitudeM: 2240 },
+      { day: "Day 5", spot: "Chumling", altitudeM: 2386 },
+      { day: "Day 6", spot: "Chhokangparo", altitudeM: 3010 },
+      { day: "Day 7", spot: "Nile", altitudeM: 3361 },
+      { day: "Day 8", spot: "Mu Gompa (3,700m)", altitudeM: 3700 },
+      { day: "Day 9", spot: "Mu Gompa Explore", altitudeM: 3700 },
+      { day: "Day 10", spot: "Rachen Gompa", altitudeM: 3240 },
+      { day: "Day 11", spot: "Chumling", altitudeM: 2386 },
+      { day: "Day 12", spot: "Philim", altitudeM: 1570 },
+      { day: "Day 13", spot: "Machha Khola", altitudeM: 900 },
+      { day: "Day 14", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 15", spot: "Kathmandu Leisure", altitudeM: 1400 },
+      { day: "Day 16", spot: "Departure", altitudeM: 1400 }
+    ]
+  },
+  "kanchenjunga": {
+    name: "Kanchenjunga Circuit Trek (26 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1355 },
+      { day: "Day 3", spot: "Mitlung", altitudeM: 921 },
+      { day: "Day 5", spot: "Sukathum", altitudeM: 1600 },
+      { day: "Day 7", spot: "Gyabla", altitudeM: 2730 },
+      { day: "Day 8", spot: "Ghunsa", altitudeM: 3475 },
+      { day: "Day 10", spot: "Khambachen", altitudeM: 4050 },
+      { day: "Day 12", spot: "Lhonak", altitudeM: 4770 },
+      { day: "Day 13", spot: "Pangpema North BC", altitudeM: 5143 },
+      { day: "Day 16", spot: "Sele Le", altitudeM: 4290 },
+      { day: "Day 18", spot: "Ramche South BC", altitudeM: 4580 },
+      { day: "Day 20", spot: "Yamphudin", altitudeM: 2100 },
+      { day: "Day 23", spot: "Suketar", altitudeM: 2419 },
+      { day: "Day 24", spot: "Kathmandu", altitudeM: 1355 }
+    ]
+  },
+  "makalu": {
+    name: "Makalu Base Camp Trek (18 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Tumlingtar / Num", altitudeM: 1560 },
+      { day: "Day 4", spot: "Seduwa", altitudeM: 1500 },
+      { day: "Day 6", spot: "Tashigaon", altitudeM: 2100 },
+      { day: "Day 8", spot: "Khongma Danda", altitudeM: 3500 },
+      { day: "Day 9", spot: "Shipton La / Dobate", altitudeM: 4210 },
+      { day: "Day 11", spot: "Yangri Kharka", altitudeM: 3557 },
+      { day: "Day 12", spot: "Langmale Kharka", altitudeM: 4410 },
+      { day: "Day 13", spot: "Makalu Base Camp", altitudeM: 4870 },
+      { day: "Day 15", spot: "Dobate", altitudeM: 3650 },
+      { day: "Day 17", spot: "Num / Tumlingtar", altitudeM: 1560 },
+      { day: "Day 18", spot: "Kathmandu", altitudeM: 1400 }
+    ]
+  },
+  "rolwaling": {
+    name: "Rolwaling & Tashi Lapcha Pass Trek (19 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Gongar / Simigaon", altitudeM: 2019 },
+      { day: "Day 4", spot: "Dongang", altitudeM: 2791 },
+      { day: "Day 6", spot: "Beding", altitudeM: 3690 },
+      { day: "Day 8", spot: "Na Gaon", altitudeM: 4180 },
+      { day: "Day 10", spot: "Tsho Rolpa Lake", altitudeM: 4540 },
+      { day: "Day 12", spot: "Tashi Lapcha BC", altitudeM: 5010 },
+      { day: "Day 13", spot: "Tashi Lapcha Pass", altitudeM: 5755 },
+      { day: "Day 15", spot: "Thame", altitudeM: 3820 },
+      { day: "Day 16", spot: "Namche Bazaar", altitudeM: 3440 },
+      { day: "Day 17", spot: "Lukla", altitudeM: 2860 },
+      { day: "Day 19", spot: "Kathmandu", altitudeM: 1400 }
+    ]
+  },
+  "rara_lake": {
+    name: "Rara Lake Wilderness Trek (10 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Nepalgunj", altitudeM: 150 },
+      { day: "Day 3", spot: "Talcha / Jumla", altitudeM: 2370 },
+      { day: "Day 4", spot: "Chere Chaur", altitudeM: 3055 },
+      { day: "Day 5", spot: "Sinjha / Chala Chaur", altitudeM: 2900 },
+      { day: "Day 6", spot: "Rara Lake (2,990m)", altitudeM: 2990 },
+      { day: "Day 7", spot: "Chuchemara Ridge", altitudeM: 4039 },
+      { day: "Day 8", spot: "Talcha Airport", altitudeM: 2735 },
+      { day: "Day 9", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 10", spot: "Departure", altitudeM: 1400 }
+    ]
   }
 };
 
@@ -1061,15 +1386,42 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
         <select id="altitude-trek-selector" class="control-select" aria-label="Select trek itinerary for altitude profile" style="background: #ffffff; color: var(--color-primary-navy); border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; font-weight: 600; cursor: pointer; outline: none; transition: border-color var(--transition-fast);">
           <option value="everest-view" ${trekKey === 'everest-view' ? 'selected' : ''}>Everest View Trek (7 Days)</option>
           <option value="ebc" ${trekKey === 'ebc' ? 'selected' : ''}>Everest Base Camp</option>
-          <option value="abc" ${trekKey === 'abc' ? 'selected' : ''}>Annapurna Base Camp</option>
-          <option value="abc_luxury" ${trekKey === 'abc_luxury' ? 'selected' : ''}>Annapurna Base Camp Luxury (15 Days)</option>
-          <option value="annapurna_circuit" ${trekKey === 'annapurna_circuit' ? 'selected' : ''}>Annapurna Circuit</option>
-          <option value="manaslu" ${trekKey === 'manaslu' ? 'selected' : ''}>Manaslu Circuit</option>
-          <option value="langtang" ${trekKey === 'langtang' ? 'selected' : ''}>Langtang Valley</option>
-          <option value="poonhill" ${trekKey === 'poonhill' ? 'selected' : ''}>Ghorepani Poon Hill</option>
+          <option value="ebc_luxury" ${trekKey === 'ebc_luxury' ? 'selected' : ''}>Everest Base Camp Luxury</option>
+          <option value="ebc_gokyo" ${trekKey === 'ebc_gokyo' ? 'selected' : ''}>EBC via Gokyo Lakes</option>
+          <option value="ebc_cho_la" ${trekKey === 'ebc_cho_la' ? 'selected' : ''}>EBC with Cho La Pass</option>
+          <option value="three-passes" ${trekKey === 'three-passes' ? 'selected' : ''}>Everest Three High Passes</option>
           <option value="gokyo" ${trekKey === 'gokyo' ? 'selected' : ''}>Gokyo Lakes Trek (15 Days)</option>
           <option value="gokyo_chola" ${trekKey === 'gokyo_chola' ? 'selected' : ''}>Gokyo Lakes & Cho La</option>
+          <option value="mera-peak" ${trekKey === 'mera-peak' ? 'selected' : ''}>Mera Peak Climbing</option>
+          <option value="pikey_peak" ${trekKey === 'pikey_peak' ? 'selected' : ''}>Pikey Peak Trek</option>
+          <option value="abc" ${trekKey === 'abc' ? 'selected' : ''}>Annapurna Base Camp</option>
+          <option value="abc_luxury" ${trekKey === 'abc_luxury' ? 'selected' : ''}>Annapurna Base Camp Luxury (15 Days)</option>
+          <option value="annapurna_sanctuary" ${trekKey === 'annapurna_sanctuary' ? 'selected' : ''}>Annapurna Sanctuary (11 Days)</option>
+          <option value="poon_hill_abc" ${trekKey === 'poon_hill_abc' ? 'selected' : ''}>Poon Hill & ABC (14 Days)</option>
+          <option value="annapurna_circuit" ${trekKey === 'annapurna_circuit' ? 'selected' : ''}>Annapurna Circuit</option>
+          <option value="annapurna_circuit_tilicho" ${trekKey === 'annapurna_circuit_tilicho' ? 'selected' : ''}>Annapurna Circuit & Tilicho</option>
+          <option value="dhaulagiri_circuit" ${trekKey === 'dhaulagiri_circuit' ? 'selected' : ''}>Dhaulagiri Circuit</option>
+          <option value="mardi_himal" ${trekKey === 'mardi_himal' ? 'selected' : ''}>Mardi Himal Ridge</option>
+          <option value="khopra" ${trekKey === 'khopra' ? 'selected' : ''}>Khopra Ridge Trek</option>
+          <option value="poonhill" ${trekKey === 'poonhill' ? 'selected' : ''}>Ghorepani Poon Hill</option>
+          <option value="mohare_danda" ${trekKey === 'mohare_danda' ? 'selected' : ''}>Mohare Danda Trek</option>
+          <option value="panchase" ${trekKey === 'panchase' ? 'selected' : ''}>Panchase Hill Trek</option>
+          <option value="manaslu" ${trekKey === 'manaslu' ? 'selected' : ''}>Manaslu Circuit</option>
+          <option value="manaslu_tsum" ${trekKey === 'manaslu_tsum' ? 'selected' : ''}>Manaslu & Tsum Valley</option>
+          <option value="tsum_valley" ${trekKey === 'tsum_valley' ? 'selected' : ''}>Tsum Valley Trek</option>
+          <option value="nar_phu" ${trekKey === 'nar_phu' ? 'selected' : ''}>Nar Phu Valley Trek</option>
+          <option value="langtang" ${trekKey === 'langtang' ? 'selected' : ''}>Langtang Valley</option>
+          <option value="langtang_gosaikunda" ${trekKey === 'langtang_gosaikunda' ? 'selected' : ''}>Langtang Gosaikunda</option>
+          <option value="gosaikunda" ${trekKey === 'gosaikunda' ? 'selected' : ''}>Gosaikunda Lake Trek</option>
+          <option value="helambu" ${trekKey === 'helambu' ? 'selected' : ''}>Helambu Trek</option>
+          <option value="tamang_heritage" ${trekKey === 'tamang_heritage' ? 'selected' : ''}>Tamang Heritage Trail</option>
+          <option value="ruby_valley" ${trekKey === 'ruby_valley' ? 'selected' : ''}>Ruby Valley Trek</option>
           <option value="mustang" ${trekKey === 'mustang' ? 'selected' : ''}>Upper Mustang</option>
+          <option value="lower_mustang" ${trekKey === 'lower_mustang' ? 'selected' : ''}>Lower Mustang</option>
+          <option value="kanchenjunga" ${trekKey === 'kanchenjunga' ? 'selected' : ''}>Kanchenjunga Circuit</option>
+          <option value="makalu" ${trekKey === 'makalu' ? 'selected' : ''}>Makalu Base Camp</option>
+          <option value="rolwaling" ${trekKey === 'rolwaling' ? 'selected' : ''}>Rolwaling & Tashi Lapcha</option>
+          <option value="rara_lake" ${trekKey === 'rara_lake' ? 'selected' : ''}>Rara Lake Trek</option>
         </select>
 
         <!-- Inline Unit Selector Toggle -->

@@ -30,19 +30,122 @@ const abcMonthData = [
   { name: "December", min: -9, max: 13 }
 ];
 
+const langtangMonthData = [
+  { name: "January", min: -10, max: 11 },
+  { name: "February", min: -8, max: 13 },
+  { name: "March", min: -2, max: 16 },
+  { name: "April", min: 2, max: 19 },
+  { name: "May", min: 5, max: 21 },
+  { name: "June", min: 9, max: 22 },
+  { name: "July", min: 10, max: 21 },
+  { name: "August", min: 10, max: 21 },
+  { name: "September", min: 8, max: 20 },
+  { name: "October", min: 2, max: 18 },
+  { name: "November", min: -4, max: 14 },
+  { name: "December", min: -8, max: 12 }
+];
+
+const transHimalayanMonthData = [
+  { name: "January", min: -16, max: 8 },
+  { name: "February", min: -14, max: 10 },
+  { name: "March", min: -5, max: 14 },
+  { name: "April", min: 0, max: 17 },
+  { name: "May", min: 4, max: 20 },
+  { name: "June", min: 8, max: 22 },
+  { name: "July", min: 10, max: 22 },
+  { name: "August", min: 10, max: 21 },
+  { name: "September", min: 6, max: 19 },
+  { name: "October", min: 0, max: 16 },
+  { name: "November", min: -7, max: 11 },
+  { name: "December", min: -13, max: 9 }
+];
+
 const trekMonthlyWeather = {
   "abc": abcMonthData,
   "abc_luxury": abcMonthData,
   "annapurna_sanctuary": abcMonthData,
-  "poon_hill_abc": abcMonthData
+  "poon_hill_abc": abcMonthData,
+  "mardi_himal": abcMonthData,
+  "khopra": abcMonthData,
+  "poonhill": abcMonthData,
+  "mohare_danda": abcMonthData,
+  "panchase": abcMonthData,
+  "annapurna_circuit": transHimalayanMonthData,
+  "annapurna_circuit_tilicho": transHimalayanMonthData,
+  "tilicho_circuit": transHimalayanMonthData,
+  "dhaulagiri_circuit": transHimalayanMonthData,
+  "manaslu": transHimalayanMonthData,
+  "manaslu-circuit": transHimalayanMonthData,
+  "manaslu_tsum": transHimalayanMonthData,
+  "tsum_valley": transHimalayanMonthData,
+  "nar_phu": transHimalayanMonthData,
+  "mustang": transHimalayanMonthData,
+  "lower_mustang": transHimalayanMonthData,
+  "langtang": langtangMonthData,
+  "langtang_gosaikunda": langtangMonthData,
+  "langtang-gosaikunda": langtangMonthData,
+  "gosaikunda": langtangMonthData,
+  "helambu": langtangMonthData,
+  "tamang_heritage": langtangMonthData,
+  "ruby_valley": langtangMonthData,
+  "rara_lake": langtangMonthData,
+  "pikey_peak": langtangMonthData,
+  "ebc": monthData,
+  "ebc_luxury": monthData,
+  "ebc_gokyo": monthData,
+  "ebc_cho_la": monthData,
+  "three-passes": monthData,
+  "everest-view": monthData,
+  "gokyo": monthData,
+  "gokyo_chola": monthData,
+  "mera-peak": monthData,
+  "rolwaling": monthData,
+  "kanchenjunga": monthData,
+  "makalu": monthData
 };
 
 const trekAverageTitles = {
   "ebc": "Everest Averages",
+  "ebc_luxury": "Everest Luxury Averages",
+  "ebc_gokyo": "EBC & Gokyo Averages",
+  "ebc_cho_la": "EBC & Cho La Averages",
+  "three-passes": "Three High Passes Averages",
+  "everest-view": "Everest View Averages",
+  "gokyo": "Gokyo Lakes Averages",
+  "gokyo_chola": "Gokyo & Cho La Averages",
+  "mera-peak": "Mera Peak Averages",
+  "pikey_peak": "Pikey Peak Averages",
+  "rolwaling": "Rolwaling Averages",
   "abc": "Annapurna Base Camp Averages",
   "abc_luxury": "Annapurna Base Camp Averages",
   "annapurna_sanctuary": "Annapurna Sanctuary Averages",
-  "poon_hill_abc": "Poon Hill & ABC Averages"
+  "poon_hill_abc": "Poon Hill & ABC Averages",
+  "annapurna_circuit": "Annapurna Circuit Averages",
+  "annapurna_circuit_tilicho": "Annapurna & Tilicho Averages",
+  "tilicho_circuit": "Annapurna & Tilicho Averages",
+  "dhaulagiri_circuit": "Dhaulagiri Circuit Averages",
+  "mardi_himal": "Mardi Himal Averages",
+  "khopra": "Khopra Ridge Averages",
+  "poonhill": "Ghorepani Poon Hill Averages",
+  "mohare_danda": "Mohare Danda Averages",
+  "panchase": "Panchase Hill Averages",
+  "manaslu": "Manaslu Circuit Averages",
+  "manaslu-circuit": "Manaslu Circuit Averages",
+  "manaslu_tsum": "Manaslu & Tsum Averages",
+  "tsum_valley": "Tsum Valley Averages",
+  "nar_phu": "Nar Phu Valley Averages",
+  "mustang": "Upper Mustang Averages",
+  "lower_mustang": "Lower Mustang Averages",
+  "langtang": "Langtang Valley Averages",
+  "langtang_gosaikunda": "Langtang & Gosaikunda Averages",
+  "langtang-gosaikunda": "Langtang & Gosaikunda Averages",
+  "gosaikunda": "Gosaikunda Lake Averages",
+  "helambu": "Helambu Circuit Averages",
+  "tamang_heritage": "Tamang Heritage Averages",
+  "ruby_valley": "Ruby Valley Averages",
+  "kanchenjunga": "Kanchenjunga Circuit Averages",
+  "makalu": "Makalu Base Camp Averages",
+  "rara_lake": "Rara Lake Averages"
 };
 
 const baseDailyData = [
@@ -698,7 +801,181 @@ const trekDailyWeather = {
     { label: "Day 12 (Kathmandu Rest 1400 m)", min: 5, max: 19 },
     { label: "Day 13 (Kathmandu Culture 1400 m)", min: 5, max: 19 },
     { label: "Day 14 (Departure 1400 m)", min: 5, max: 19 }
+  ],
+  "three-passes": [
+    { label: "Day 1 (Kathmandu 1355 m)", min: 5, max: 19 },
+    { label: "Day 3 (Phakding 2650 m)", min: -8, max: 12 },
+    { label: "Day 4 (Namche 3443 m)", min: -14, max: 7 },
+    { label: "Day 6 (Tengboche 3860 m)", min: -16, max: 5 },
+    { label: "Day 7 (Dingboche 4450 m)", min: -20, max: 1 },
+    { label: "Day 9 (Chhukung 4700 m)", min: -22, max: -1 },
+    { label: "Day 10 (Kongma La 5535 m / Lobuche)", min: -27, max: -5 },
+    { label: "Day 11 (Everest BC 5364 m / Gorak Shep)", min: -26, max: -4 },
+    { label: "Day 12 (Kala Patthar 5545 m / Dzongla)", min: -25, max: -3 },
+    { label: "Day 13 (Cho La 5420 m / Thangnak)", min: -26, max: -4 },
+    { label: "Day 15 (Gokyo Ri 5357 m)", min: -25, max: -3 },
+    { label: "Day 16 (Renjo La 5360 m / Lungden)", min: -24, max: -2 },
+    { label: "Day 17 (Namche 3443 m)", min: -14, max: 7 },
+    { label: "Day 18 (Lukla 2850 m)", min: -10, max: 11 },
+    { label: "Day 21 (Kathmandu 1355 m)", min: 5, max: 19 }
+  ],
+  "ebc_gokyo": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 2 (Phakding 2610 m)", min: -8, max: 12 },
+    { label: "Day 3 (Namche 3440 m)", min: -14, max: 7 },
+    { label: "Day 5 (Dole 4110 m)", min: -18, max: 3 },
+    { label: "Day 7 (Gokyo 4790 m)", min: -24, max: -2 },
+    { label: "Day 8 (Gokyo Ri 5357 m)", min: -26, max: -4 },
+    { label: "Day 10 (Cho La 5420 m / Lobuche)", min: -27, max: -5 },
+    { label: "Day 12 (Everest BC 5364 m)", min: -26, max: -4 },
+    { label: "Day 13 (Kala Patthar 5545 m)", min: -26, max: -4 },
+    { label: "Day 15 (Namche 3440 m)", min: -14, max: 7 },
+    { label: "Day 16 (Lukla 2860 m)", min: -10, max: 11 },
+    { label: "Day 18 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "mardi_himal": [
+    { label: "Day 1 (Pokhara 820 m)", min: 9, max: 23 },
+    { label: "Day 2 (Forest Camp 2550 m)", min: 1, max: 14 },
+    { label: "Day 3 (Low Camp 3000 m)", min: -2, max: 11 },
+    { label: "Day 4 (High Camp 3580 m)", min: -7, max: 7 },
+    { label: "Day 5 (Mardi Viewpoint 4500 m)", min: -14, max: 2 },
+    { label: "Day 6 (Siding 1750 m)", min: 5, max: 18 },
+    { label: "Day 7 (Pokhara 820 m)", min: 9, max: 23 },
+    { label: "Day 8 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "khopra": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 2 (Pokhara 822 m)", min: 9, max: 23 },
+    { label: "Day 3 (Ghandruk 1940 m)", min: 4, max: 17 },
+    { label: "Day 4 (Tadapani 2630 m)", min: 1, max: 14 },
+    { label: "Day 5 (Bayeli Kharka 3420 m)", min: -5, max: 9 },
+    { label: "Day 7 (Khopra Ridge 3660 m)", min: -8, max: 7 },
+    { label: "Day 8 (Khayer Lake 4660 m)", min: -15, max: 1 },
+    { label: "Day 10 (Ghorepani 2880 m)", min: 0, max: 13 },
+    { label: "Day 11 (Mohare Hill 3300 m)", min: -3, max: 10 },
+    { label: "Day 13 (Pokhara 822 m)", min: 9, max: 23 },
+    { label: "Day 15 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "poonhill": [
+    { label: "Day 1 (Ulleri 1960 m)", min: 4, max: 17 },
+    { label: "Day 2 (Ghorepani 2874 m)", min: 0, max: 13 },
+    { label: "Day 3 (Poon Hill 3210 m / Tadapani)", min: -2, max: 12 },
+    { label: "Day 4 (Ghandruk 1940 m)", min: 4, max: 17 },
+    { label: "Day 5 (Pokhara 822 m)", min: 9, max: 23 }
+  ],
+  "mohare_danda": [
+    { label: "Day 1 (Bans Kharka 1526 m)", min: 6, max: 19 },
+    { label: "Day 2 (Nangi 2300 m)", min: 2, max: 15 },
+    { label: "Day 3 (Mohare Danda 3300 m)", min: -3, max: 10 },
+    { label: "Day 4 (Deurali 2070 m)", min: 4, max: 17 },
+    { label: "Day 5 (Pokhara 822 m)", min: 9, max: 23 }
+  ],
+  "panchase": [
+    { label: "Day 1 (Bumdi 1520 m)", min: 7, max: 20 },
+    { label: "Day 2 (Panchase Bhanjyang 2065 m)", min: 4, max: 17 },
+    { label: "Day 3 (Panchase Peak 2500 m)", min: 2, max: 15 },
+    { label: "Day 4 (Bhadaure 1670 m)", min: 6, max: 19 },
+    { label: "Day 5 (Pokhara 822 m)", min: 9, max: 23 }
+  ],
+  "nar_phu": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 3 (Dharapani 1960 m)", min: 3, max: 16 },
+    { label: "Day 5 (Meta 3560 m)", min: -6, max: 8 },
+    { label: "Day 6 (Phu Village 4080 m)", min: -12, max: 4 },
+    { label: "Day 9 (Nar Village 4110 m)", min: -12, max: 4 },
+    { label: "Day 10 (Kang La 5320 m / Ngawal)", min: -22, max: -2 },
+    { label: "Day 13 (Thorong Phedi 4450 m)", min: -18, max: 0 },
+    { label: "Day 14 (Thorong La 5416 m / Muktinath)", min: -24, max: -4 },
+    { label: "Day 16 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "gosaikunda": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 2 (Dhunche 1960 m)", min: 4, max: 17 },
+    { label: "Day 3 (Sing Gompa 3330 m)", min: -4, max: 11 },
+    { label: "Day 4 (Gosaikunda 4380 m)", min: -12, max: 4 },
+    { label: "Day 5 (Laurebina La 4610 m)", min: -15, max: 2 },
+    { label: "Day 6 (Kutumsang 2470 m)", min: 2, max: 16 },
+    { label: "Day 7 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "helambu": [
+    { label: "Day 1 (Chisapani 2165 m)", min: 3, max: 17 },
+    { label: "Day 2 (Kutumsang 2470 m)", min: 2, max: 16 },
+    { label: "Day 3 (Thadepati 3650 m)", min: -5, max: 9 },
+    { label: "Day 4 (Tarkeghyang 2600 m)", min: 1, max: 15 },
+    { label: "Day 5 (Sermathang 2590 m)", min: 1, max: 15 },
+    { label: "Day 6 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "tamang_heritage": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 2 (Syabrubesi 1460 m)", min: 6, max: 20 },
+    { label: "Day 3 (Gatlang 2238 m)", min: 3, max: 16 },
+    { label: "Day 4 (Tatopani 2607 m)", min: 1, max: 14 },
+    { label: "Day 5 (Nagthali 3165 m)", min: -2, max: 11 },
+    { label: "Day 6 (Briddim 2229 m)", min: 3, max: 16 },
+    { label: "Day 8 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "ruby_valley": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 3 (Gatlang 2238 m)", min: 3, max: 16 },
+    { label: "Day 4 (Somdang 3270 m)", min: -3, max: 10 },
+    { label: "Day 5 (Pangsang Pass 3842 m)", min: -8, max: 6 },
+    { label: "Day 6 (Tipling 2078 m)", min: 4, max: 17 },
+    { label: "Day 8 (Darkha 1380 m)", min: 7, max: 21 },
+    { label: "Day 9 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "kanchenjunga": [
+    { label: "Day 1 (Kathmandu 1355 m)", min: 5, max: 19 },
+    { label: "Day 4 (Chirwa 1270 m)", min: 8, max: 21 },
+    { label: "Day 8 (Ghunsa 3475 m)", min: -6, max: 8 },
+    { label: "Day 10 (Khambachen 4050 m)", min: -12, max: 4 },
+    { label: "Day 13 (Pangpema 5143 m)", min: -22, max: -3 },
+    { label: "Day 16 (Sele Le 4290 m)", min: -15, max: 2 },
+    { label: "Day 18 (Ramche 4580 m)", min: -18, max: 0 },
+    { label: "Day 20 (Yamphudin 2100 m)", min: 4, max: 16 },
+    { label: "Day 24 (Kathmandu 1355 m)", min: 5, max: 19 }
+  ],
+  "makalu": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 4 (Seduwa 1500 m)", min: 7, max: 20 },
+    { label: "Day 8 (Khongma Danda 3500 m)", min: -5, max: 9 },
+    { label: "Day 9 (Shipton La 4210 m)", min: -12, max: 3 },
+    { label: "Day 11 (Yangri Kharka 3557 m)", min: -7, max: 7 },
+    { label: "Day 13 (Makalu BC 4870 m)", min: -19, max: -1 },
+    { label: "Day 17 (Num 1560 m)", min: 7, max: 20 },
+    { label: "Day 18 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "rolwaling": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 3 (Simigaon 2019 m)", min: 4, max: 17 },
+    { label: "Day 6 (Beding 3690 m)", min: -7, max: 7 },
+    { label: "Day 8 (Na Gaon 4180 m)", min: -12, max: 3 },
+    { label: "Day 10 (Tsho Rolpa 4540 m)", min: -16, max: 1 },
+    { label: "Day 13 (Tashi Lapcha 5755 m)", min: -28, max: -6 },
+    { label: "Day 15 (Thame 3820 m)", min: -9, max: 6 },
+    { label: "Day 16 (Namche 3440 m)", min: -6, max: 9 },
+    { label: "Day 19 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "rara_lake": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 3 (Jumla 2370 m)", min: 2, max: 16 },
+    { label: "Day 4 (Chere Chaur 3055 m)", min: -2, max: 12 },
+    { label: "Day 6 (Rara Lake 2990 m)", min: -2, max: 13 },
+    { label: "Day 7 (Chuchemara 4039 m)", min: -9, max: 6 },
+    { label: "Day 8 (Talcha 2735 m)", min: 0, max: 14 },
+    { label: "Day 10 (Kathmandu 1400 m)", min: 5, max: 19 }
   ]
+};
+
+const dailyAliases = {
+  annapurna_sanctuary: trekDailyWeather.abc,
+  poon_hill_abc: trekDailyWeather.abc,
+  annapurna_circuit_tilicho: trekDailyWeather.tilicho_circuit,
+  ebc_luxury: baseDailyData,
+  ebc_cho_la: trekDailyWeather.ebc_gokyo,
+  gokyo_chola: trekDailyWeather.ebc_gokyo,
+  manaslu_tsum: trekDailyWeather.manaslu,
+  tsum_valley: trekDailyWeather.manaslu,
+  lower_mustang: trekDailyWeather.mustang
 };
 
 const monthOffsets = {
@@ -762,10 +1039,6 @@ export function renderWeatherChart(containerId) {
   const trekKey = container.getAttribute('data-trek-key') || 'ebc';
   const monthlyData = trekMonthlyWeather[trekKey] || monthData;
   const averageTitle = trekAverageTitles[trekKey] || "Monthly Averages";
-  const dailyAliases = {
-    annapurna_sanctuary: trekDailyWeather.abc,
-    poon_hill_abc: trekDailyWeather.abc
-  };
 
   let points = [];
   if (isDaily) {
