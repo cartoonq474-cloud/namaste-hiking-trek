@@ -390,7 +390,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="../../index.css?v=7">
+  <link rel="stylesheet" href="../../index.css?v=35">
   <style>
     .trek-sub-nav-btn.active {
       border-bottom-color: var(--color-copper-orange) !important;
@@ -519,7 +519,7 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Classic Treks</div>
-                        <a href="../../treks/annapurna-base-camp-luxury-trek/" class="mega-trek-link" style="color: var(--color-copper-orange); font-weight: 700;"><span>Annapurna Base Camp Luxury Trek</span> <span class="days-badge" style="background: var(--color-copper-orange); color: white;">15 DAYS</span></a>
+                        <a href="../../treks/annapurna-base-camp-luxury-trek/" class="mega-trek-link" style="color: #047857; font-weight: 700;"><span>Annapurna Base Camp Luxury Trek</span> <span class="days-badge" style="background: var(--color-copper-orange); color: white;">15 DAYS</span></a>
                         <a href="../../treks/annapurna-base-camp-trek/" class="mega-trek-link"><span>Annapurna Base Camp Trek</span> <span class="days-badge">12 DAYS</span></a>
                         <a href="../../treks/annapurna-sanctuary-trek/" class="mega-trek-link"><span>Annapurna Sanctuary Trek</span> <span class="days-badge">11 DAYS</span></a>
                         <a href="../../treks/annapurna-circuit-trek/" class="mega-trek-link"><span>Annapurna Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
@@ -3216,7 +3216,7 @@
                   <span style="font-size: 0.95rem; color: var(--color-neutral-600); font-weight: 500;">
                     Essential Info: Don’t have it? Rent it with us — <strong>USD 1/day per item</strong>
                   </span>
-                  <a href="#" onclick="window.print(); return false;" style="font-size: 0.9rem; color: var(--color-copper-orange); text-decoration: underline; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                  <a href="#" onclick="window.print(); return false;" style="font-size: 0.9rem; color: #047857; text-decoration: underline; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     Printable PDF
                   </a>
@@ -3237,8 +3237,8 @@
               <h3 class="gear-section-title">Hiking Gear <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(11 items)</span></h3>
               <div class="gear-grid">
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-1" class="gear-item-checkbox" data-gear-id="gear-item-1">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-1" class="gear-item-checkbox" data-gear-id="gear-item-1" aria-label="Backpack (40–50L)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-1" class="gear-item-label">Backpack (40–50L)</label>
                   <span class="gear-item-desc">Comfortable daypack with hip belt for daily essentials carried personally.</span>
@@ -3246,8 +3246,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-2" class="gear-item-checkbox" data-gear-id="gear-item-2">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-2" class="gear-item-checkbox" data-gear-id="gear-item-2" aria-label="Daypack Rain Cover" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-2" class="gear-item-label">Daypack Rain Cover</label>
                   <span class="gear-item-desc">Waterproof elastic cover sized to fit your daypack.</span>
@@ -3255,8 +3255,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-3" class="gear-item-checkbox" data-gear-id="gear-item-3">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-3" class="gear-item-checkbox" data-gear-id="gear-item-3" aria-label="Trekking Poles" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-3" class="gear-item-label">Trekking Poles</label>
                   <span class="gear-item-desc">Adjustable flick-lock poles for knee stability on steep glacial descents.</span>
@@ -3264,8 +3264,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-4" class="gear-item-checkbox" data-gear-id="gear-item-4">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-4" class="gear-item-checkbox" data-gear-id="gear-item-4" aria-label="Water Bottles (2x 1L)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-4" class="gear-item-label">Water Bottles (2x 1L)</label>
                   <span class="gear-item-desc">Wide-mouth Nalgene bottles capable of holding boiling water.</span>
@@ -3273,8 +3273,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-5" class="gear-item-checkbox" data-gear-id="gear-item-5">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-5" class="gear-item-checkbox" data-gear-id="gear-item-5" aria-label="Hydration Bladder (2L)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-5" class="gear-item-label">Hydration Bladder (2L)</label>
                   <span class="gear-item-desc">Hands-free drinking bladder (with insulated tube to prevent freezing).</span>
@@ -3282,8 +3282,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-6" class="gear-item-checkbox" data-gear-id="gear-item-6">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-6" class="gear-item-checkbox" data-gear-id="gear-item-6" aria-label="Water Purification System" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-6" class="gear-item-label">Water Purification System</label>
                   <span class="gear-item-desc">Aquatabs, chlorine dioxide drops, or UV SteriPEN system.</span>
@@ -3291,8 +3291,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-7" class="gear-item-checkbox" data-gear-id="gear-item-7">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-7" class="gear-item-checkbox" data-gear-id="gear-item-7" aria-label="LED Headlamp" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-7" class="gear-item-label">LED Headlamp</label>
                   <span class="gear-item-desc">Reliable headlamp (200+ lumens) for Kala Patthar pre-dawn start.</span>
@@ -3300,8 +3300,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-8" class="gear-item-checkbox" data-gear-id="gear-item-8">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-8" class="gear-item-checkbox" data-gear-id="gear-item-8" aria-label="Spare Batteries / Charging Cable" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-8" class="gear-item-label">Spare Batteries / Charging Cable</label>
                   <span class="gear-item-desc">Lithium batteries or cold-resistant power cable for headlamp.</span>
@@ -3309,8 +3309,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-9" class="gear-item-checkbox" data-gear-id="gear-item-9">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-9" class="gear-item-checkbox" data-gear-id="gear-item-9" aria-label="UV400 Polarized Sunglasses" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-9" class="gear-item-label">UV400 Polarized Sunglasses</label>
                   <span class="gear-item-desc">Category 3 or 4 glacier glasses protecting against snow blindness.</span>
@@ -3318,8 +3318,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-10" class="gear-item-checkbox" data-gear-id="gear-item-10">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-10" class="gear-item-checkbox" data-gear-id="gear-item-10" aria-label="Dry Sacks / Stuff Sacks" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-10" class="gear-item-label">Dry Sacks / Stuff Sacks</label>
                   <span class="gear-item-desc">Waterproof roll-top bags to organize clothing inside duffel and daypack.</span>
@@ -3327,8 +3327,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-11" class="gear-item-checkbox" data-gear-id="gear-item-11">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-11" class="gear-item-checkbox" data-gear-id="gear-item-11" aria-label="Heavy-Duty Duffel Bag" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-11" class="gear-item-label">Heavy-Duty Duffel Bag</label>
                   <span class="gear-item-desc">Durable 80–100L water-resistant duffel carried by porters.</span>
@@ -3344,8 +3344,8 @@
               <h3 class="gear-section-title">Footwear & Socks <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(10 items)</span></h3>
               <div class="gear-grid">
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-12" class="gear-item-checkbox" data-gear-id="gear-item-12">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-12" class="gear-item-checkbox" data-gear-id="gear-item-12" aria-label="Waterproof Trekking Boots" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-12" class="gear-item-label">Waterproof Trekking Boots</label>
                   <span class="gear-item-desc">Sturdy, broken-in ankle-support boots with Vibram or lugged soles.</span>
@@ -3353,8 +3353,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-13" class="gear-item-checkbox" data-gear-id="gear-item-13">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-13" class="gear-item-checkbox" data-gear-id="gear-item-13" aria-label="Lodge Camp Shoes" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-13" class="gear-item-label">Lodge Camp Shoes</label>
                   <span class="gear-item-desc">Lightweight running shoes, down booties, or warm slip-ons for evening lodge relaxation.</span>
@@ -3362,8 +3362,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-14" class="gear-item-checkbox" data-gear-id="gear-item-14">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-14" class="gear-item-checkbox" data-gear-id="gear-item-14" aria-label="Heavyweight Wool Socks (3 pairs)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-14" class="gear-item-label">Heavyweight Wool Socks (3 pairs)</label>
                   <span class="gear-item-desc">Thick Merino wool socks for high-altitude trekking days above 4,000m.</span>
@@ -3371,8 +3371,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-15" class="gear-item-checkbox" data-gear-id="gear-item-15">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-15" class="gear-item-checkbox" data-gear-id="gear-item-15" aria-label="Midweight Trekking Socks (4 pairs)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-15" class="gear-item-label">Midweight Trekking Socks (4 pairs)</label>
                   <span class="gear-item-desc">Breathable moisture-wicking wool/synthetic socks for lower trail days.</span>
@@ -3380,8 +3380,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-16" class="gear-item-checkbox" data-gear-id="gear-item-16">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-16" class="gear-item-checkbox" data-gear-id="gear-item-16" aria-label="Liner Socks (3 pairs)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-16" class="gear-item-label">Liner Socks (3 pairs)</label>
                   <span class="gear-item-desc">Thin synthetic or silk liners to minimize friction and blisters.</span>
@@ -3389,8 +3389,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-17" class="gear-item-checkbox" data-gear-id="gear-item-17">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-17" class="gear-item-checkbox" data-gear-id="gear-item-17" aria-label="Gaiters (Optional/Seasonal)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-17" class="gear-item-label">Gaiters (Optional/Seasonal)</label>
                   <span class="gear-item-desc">Breathable gaiters to keep snow, gravel, and mud out of boots.</span>
@@ -3398,8 +3398,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-18" class="gear-item-checkbox" data-gear-id="gear-item-18">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-18" class="gear-item-checkbox" data-gear-id="gear-item-18" aria-label="Microspikes / Traction Cleats" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-18" class="gear-item-label">Microspikes / Traction Cleats</label>
                   <span class="gear-item-desc">Lightweight slip-on crampons for icy sections around Lobuche and Gorak Shep.</span>
@@ -3407,8 +3407,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-19" class="gear-item-checkbox" data-gear-id="gear-item-19">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-19" class="gear-item-checkbox" data-gear-id="gear-item-19" aria-label="Spare Boot Laces" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-19" class="gear-item-label">Spare Boot Laces</label>
                   <span class="gear-item-desc">Durable backup laces matched to your trekking boots.</span>
@@ -3416,8 +3416,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-20" class="gear-item-checkbox" data-gear-id="gear-item-20">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-20" class="gear-item-checkbox" data-gear-id="gear-item-20" aria-label="Blister Treatment Kit" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-20" class="gear-item-label">Blister Treatment Kit</label>
                   <span class="gear-item-desc">Compeed hydrocolloid patches, athletic tape, and sterile lancets.</span>
@@ -3425,8 +3425,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-21" class="gear-item-checkbox" data-gear-id="gear-item-21">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-21" class="gear-item-checkbox" data-gear-id="gear-item-21" aria-label="Anti-Chafe Foot Powder / Balm" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-21" class="gear-item-label">Anti-Chafe Foot Powder / Balm</label>
                   <span class="gear-item-desc">Keeps feet dry and reduces skin maceration inside heavy boots.</span>
@@ -3442,8 +3442,8 @@
               <h3 class="gear-section-title">Clothing & Layering <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(16 items)</span></h3>
               <div class="gear-grid">
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-22" class="gear-item-checkbox" data-gear-id="gear-item-22">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-22" class="gear-item-checkbox" data-gear-id="gear-item-22" aria-label="Heavy Down Jacket (-15°C to -20°C)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-22" class="gear-item-label">Heavy Down Jacket (-15°C to -20°C)</label>
                   <span class="gear-item-desc">Warm baffled 700–800 fill power down coat for sub-zero evenings and Kala Patthar.</span>
@@ -3451,8 +3451,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-23" class="gear-item-checkbox" data-gear-id="gear-item-23">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-23" class="gear-item-checkbox" data-gear-id="gear-item-23" aria-label="Waterproof & Windproof Hard Shell Jacket" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-23" class="gear-item-label">Waterproof & Windproof Hard Shell Jacket</label>
                   <span class="gear-item-desc">Breathable Gore-Tex shell with adjustable hood for wind, rain, and snow.</span>
@@ -3460,8 +3460,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-24" class="gear-item-checkbox" data-gear-id="gear-item-24">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-24" class="gear-item-checkbox" data-gear-id="gear-item-24" aria-label="Waterproof & Windproof Hard Shell Pants" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-24" class="gear-item-label">Waterproof & Windproof Hard Shell Pants</label>
                   <span class="gear-item-desc">Full-zip or articulated rain pants to block high-altitude glacial winds.</span>
@@ -3469,8 +3469,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-25" class="gear-item-checkbox" data-gear-id="gear-item-25">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-25" class="gear-item-checkbox" data-gear-id="gear-item-25" aria-label="Midweight Fleece Jacket" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-25" class="gear-item-label">Midweight Fleece Jacket</label>
                   <span class="gear-item-desc">Breathable thermal mid-layer for active morning trekking.</span>
@@ -3478,8 +3478,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-26" class="gear-item-checkbox" data-gear-id="gear-item-26">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-26" class="gear-item-checkbox" data-gear-id="gear-item-26" aria-label="Lightweight Insulated Vest" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-26" class="gear-item-label">Lightweight Insulated Vest</label>
                   <span class="gear-item-desc">Synthetic or down vest providing core warmth without arm bulk.</span>
@@ -3487,8 +3487,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-27" class="gear-item-checkbox" data-gear-id="gear-item-27">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-27" class="gear-item-checkbox" data-gear-id="gear-item-27" aria-label="Softshell Trekking Pants (2 pairs)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-27" class="gear-item-label">Softshell Trekking Pants (2 pairs)</label>
                   <span class="gear-item-desc">Durable, stretch-woven hiking trousers for daily walking.</span>
@@ -3496,8 +3496,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-28" class="gear-item-checkbox" data-gear-id="gear-item-28">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-28" class="gear-item-checkbox" data-gear-id="gear-item-28" aria-label="Thermal Base Layer Tops (3 tops)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-28" class="gear-item-label">Thermal Base Layer Tops (3 tops)</label>
                   <span class="gear-item-desc">Merino wool or synthetic long-sleeve base layers (200g/m²).</span>
@@ -3505,8 +3505,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-29" class="gear-item-checkbox" data-gear-id="gear-item-29">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-29" class="gear-item-checkbox" data-gear-id="gear-item-29" aria-label="Thermal Base Layer Bottoms (2 bottoms)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-29" class="gear-item-label">Thermal Base Layer Bottoms (2 bottoms)</label>
                   <span class="gear-item-desc">Merino wool or synthetic thermal tights for high camps and sleeping.</span>
@@ -3514,8 +3514,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-30" class="gear-item-checkbox" data-gear-id="gear-item-30">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-30" class="gear-item-checkbox" data-gear-id="gear-item-30" aria-label="Short-Sleeve Technical Shirts (3 shirts)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-30" class="gear-item-label">Short-Sleeve Technical Shirts (3 shirts)</label>
                   <span class="gear-item-desc">Moisture-wicking synthetic trekking t-shirts for lower elevations.</span>
@@ -3523,8 +3523,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-31" class="gear-item-checkbox" data-gear-id="gear-item-31">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-31" class="gear-item-checkbox" data-gear-id="gear-item-31" aria-label="Long-Sleeve Sun Shirts (2 shirts)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-31" class="gear-item-label">Long-Sleeve Sun Shirts (2 shirts)</label>
                   <span class="gear-item-desc">UPF 50+ lightweight shirts protecting against high-altitude solar radiation.</span>
@@ -3532,8 +3532,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-32" class="gear-item-checkbox" data-gear-id="gear-item-32">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-32" class="gear-item-checkbox" data-gear-id="gear-item-32" aria-label="Warm Wool / Fleece Beanie" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-32" class="gear-item-label">Warm Wool / Fleece Beanie</label>
                   <span class="gear-item-desc">Fleece-lined winter hat covering ears fully during cold mornings.</span>
@@ -3541,8 +3541,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-33" class="gear-item-checkbox" data-gear-id="gear-item-33">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-33" class="gear-item-checkbox" data-gear-id="gear-item-33" aria-label="Wide-Brim Sun Hat" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-33" class="gear-item-label">Wide-Brim Sun Hat</label>
                   <span class="gear-item-desc">Sun protection hat with neck cape for clear valley days.</span>
@@ -3550,8 +3550,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-34" class="gear-item-checkbox" data-gear-id="gear-item-34">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-34" class="gear-item-checkbox" data-gear-id="gear-item-34" aria-label="Buff / Neck Gaiters (2 units)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-34" class="gear-item-label">Buff / Neck Gaiters (2 units)</label>
                   <span class="gear-item-desc">Essential for filtering cold dust and preventing the infamous 'Khumbu cough'.</span>
@@ -3559,8 +3559,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-35" class="gear-item-checkbox" data-gear-id="gear-item-35">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-35" class="gear-item-checkbox" data-gear-id="gear-item-35" aria-label="Heavyweight Insulated Gloves / Mittens" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-35" class="gear-item-label">Heavyweight Insulated Gloves / Mittens</label>
                   <span class="gear-item-desc">Windproof, waterproof insulated gloves for Kala Patthar pre-dawn ascent.</span>
@@ -3568,8 +3568,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-36" class="gear-item-checkbox" data-gear-id="gear-item-36">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-36" class="gear-item-checkbox" data-gear-id="gear-item-36" aria-label="Lightweight Liner Gloves" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-36" class="gear-item-label">Lightweight Liner Gloves</label>
                   <span class="gear-item-desc">Fleece or touch-screen compatible gloves for daytime photography.</span>
@@ -3577,8 +3577,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-37" class="gear-item-checkbox" data-gear-id="gear-item-37">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-37" class="gear-item-checkbox" data-gear-id="gear-item-37" aria-label="Moisture-Wicking Underwear (5–6 pairs)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-37" class="gear-item-label">Moisture-Wicking Underwear (5–6 pairs)</label>
                   <span class="gear-item-desc">Quick-drying breathable sports underwear.</span>
@@ -3594,8 +3594,8 @@
               <h3 class="gear-section-title">Personal Hygiene & Toiletries <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(11 items)</span></h3>
               <div class="gear-grid">
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-38" class="gear-item-checkbox" data-gear-id="gear-item-38">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-38" class="gear-item-checkbox" data-gear-id="gear-item-38" aria-label="Biodegradable Wet Wipes (2 large packs)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-38" class="gear-item-label">Biodegradable Wet Wipes (2 large packs)</label>
                   <span class="gear-item-desc">Primary hygiene solution for days when hot water showers are unavailable or ill-advised.</span>
@@ -3603,8 +3603,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-39" class="gear-item-checkbox" data-gear-id="gear-item-39">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-39" class="gear-item-checkbox" data-gear-id="gear-item-39" aria-label="High-SPF Sunscreen (SPF 50+)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-39" class="gear-item-label">High-SPF Sunscreen (SPF 50+)</label>
                   <span class="gear-item-desc">Broad-spectrum UV protection formulated for intense high-altitude radiation.</span>
@@ -3612,8 +3612,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-40" class="gear-item-checkbox" data-gear-id="gear-item-40">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-40" class="gear-item-checkbox" data-gear-id="gear-item-40" aria-label="SPF 30+ Lip Balm / Sunblock Stick" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-40" class="gear-item-label">SPF 30+ Lip Balm / Sunblock Stick</label>
                   <span class="gear-item-desc">Zinc-infused moisturizing lip balm preventing painful windburn and chapping.</span>
@@ -3621,8 +3621,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-41" class="gear-item-checkbox" data-gear-id="gear-item-41">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-41" class="gear-item-checkbox" data-gear-id="gear-item-41" aria-label="Alcohol-Based Hand Sanitizer (2 bottles)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-41" class="gear-item-label">Alcohol-Based Hand Sanitizer (2 bottles)</label>
                   <span class="gear-item-desc">Compact bottles used before every meal and after bathroom visits.</span>
@@ -3630,8 +3630,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-42" class="gear-item-checkbox" data-gear-id="gear-item-42">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-42" class="gear-item-checkbox" data-gear-id="gear-item-42" aria-label="Quick-Dry Microfiber Towel" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-42" class="gear-item-label">Quick-Dry Microfiber Towel</label>
                   <span class="gear-item-desc">Compact, antimicrobial towel for washing and lodge freshening.</span>
@@ -3639,8 +3639,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-43" class="gear-item-checkbox" data-gear-id="gear-item-43">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-43" class="gear-item-checkbox" data-gear-id="gear-item-43" aria-label="Travel Toothbrush & Toothpaste" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-43" class="gear-item-label">Travel Toothbrush & Toothpaste</label>
                   <span class="gear-item-desc">Compact oral hygiene supplies.</span>
@@ -3648,8 +3648,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-44" class="gear-item-checkbox" data-gear-id="gear-item-44">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-44" class="gear-item-checkbox" data-gear-id="gear-item-44" aria-label="Biodegradable Multi-Use Soap" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-44" class="gear-item-label">Biodegradable Multi-Use Soap</label>
                   <span class="gear-item-desc">Concentrated camp soap for hands, face, and clothing.</span>
@@ -3657,8 +3657,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-45" class="gear-item-checkbox" data-gear-id="gear-item-45">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-45" class="gear-item-checkbox" data-gear-id="gear-item-45" aria-label="Pocket Toilet Paper / Tissues (3 rolls)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-45" class="gear-item-label">Pocket Toilet Paper / Tissues (3 rolls)</label>
                   <span class="gear-item-desc">Lodge facilities do not provide paper; keep stored in a zip-lock dry bag.</span>
@@ -3666,8 +3666,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-46" class="gear-item-checkbox" data-gear-id="gear-item-46">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-46" class="gear-item-checkbox" data-gear-id="gear-item-46" aria-label="Nail Clippers & Tweezers" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-46" class="gear-item-label">Nail Clippers & Tweezers</label>
                   <span class="gear-item-desc">Essential personal grooming tools to keep toenails short for descents.</span>
@@ -3675,8 +3675,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-47" class="gear-item-checkbox" data-gear-id="gear-item-47">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-47" class="gear-item-checkbox" data-gear-id="gear-item-47" aria-label="Moisturizing Skin Cream / Salve" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-47" class="gear-item-label">Moisturizing Skin Cream / Salve</label>
                   <span class="gear-item-desc">Combats dry, cracked skin from arid high-altitude alpine air.</span>
@@ -3684,8 +3684,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-48" class="gear-item-checkbox" data-gear-id="gear-item-48">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-48" class="gear-item-checkbox" data-gear-id="gear-item-48" aria-label="Sanitary Waste Bags" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-48" class="gear-item-label">Sanitary Waste Bags</label>
                   <span class="gear-item-desc">Sealable zip-lock bags for pack-it-out personal hygiene waste.</span>
@@ -3701,8 +3701,8 @@
               <h3 class="gear-section-title">Medical & First Aid <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(11 items)</span></h3>
               <div class="gear-grid">
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-49" class="gear-item-checkbox" data-gear-id="gear-item-49">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-49" class="gear-item-checkbox" data-gear-id="gear-item-49" aria-label="Acetazolamide (Diamox 125–250mg)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-49" class="gear-item-label">Acetazolamide (Diamox 125–250mg)</label>
                   <span class="gear-item-desc">Prescription medication used to prevent and accelerate acclimatization.</span>
@@ -3710,8 +3710,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-50" class="gear-item-checkbox" data-gear-id="gear-item-50">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-50" class="gear-item-checkbox" data-gear-id="gear-item-50" aria-label="Ibuprofen / Paracetamol" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-50" class="gear-item-label">Ibuprofen / Paracetamol</label>
                   <span class="gear-item-desc">Pain relievers for high-altitude tension headaches and muscle aches.</span>
@@ -3719,8 +3719,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-51" class="gear-item-checkbox" data-gear-id="gear-item-51">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-51" class="gear-item-checkbox" data-gear-id="gear-item-51" aria-label="Broad-Spectrum Antibiotic (Ciprofloxacin/Azithromycin)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-51" class="gear-item-label">Broad-Spectrum Antibiotic (Ciprofloxacin/Azithromycin)</label>
                   <span class="gear-item-desc">Doctor-prescribed treatment for traveler's diarrhea or chest infections.</span>
@@ -3728,8 +3728,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-52" class="gear-item-checkbox" data-gear-id="gear-item-52">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-52" class="gear-item-checkbox" data-gear-id="gear-item-52" aria-label="Antidiarrheal Medication (Loperamide/Imodium)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-52" class="gear-item-label">Antidiarrheal Medication (Loperamide/Imodium)</label>
                   <span class="gear-item-desc">Temporary relief for acute gastrointestinal discomfort.</span>
@@ -3737,8 +3737,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-53" class="gear-item-checkbox" data-gear-id="gear-item-53">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-53" class="gear-item-checkbox" data-gear-id="gear-item-53" aria-label="Oral Rehydration Salts (ORS Electrolytes, 10 packets)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-53" class="gear-item-label">Oral Rehydration Salts (ORS Electrolytes, 10 packets)</label>
                   <span class="gear-item-desc">Prevents critical dehydration caused by rapid breathing in dry mountain air.</span>
@@ -3746,8 +3746,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-54" class="gear-item-checkbox" data-gear-id="gear-item-54">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-54" class="gear-item-checkbox" data-gear-id="gear-item-54" aria-label="Throat Lozenges / Antiseptic Candies" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-54" class="gear-item-label">Throat Lozenges / Antiseptic Candies</label>
                   <span class="gear-item-desc">Soothes dry airway irritation and the persistent Khumbu trail cough.</span>
@@ -3755,8 +3755,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-55" class="gear-item-checkbox" data-gear-id="gear-item-55">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-55" class="gear-item-checkbox" data-gear-id="gear-item-55" aria-label="Antihistamines & Decongestants" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-55" class="gear-item-label">Antihistamines & Decongestants</label>
                   <span class="gear-item-desc">Relief for dust allergies and cold-induced nasal congestion.</span>
@@ -3764,8 +3764,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-56" class="gear-item-checkbox" data-gear-id="gear-item-56">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-56" class="gear-item-checkbox" data-gear-id="gear-item-56" aria-label="Assorted Bandages & Adhesive Dressing" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-56" class="gear-item-label">Assorted Bandages & Adhesive Dressing</label>
                   <span class="gear-item-desc">Sterile gauze, adhesive strips, and wound cleaning pads.</span>
@@ -3773,8 +3773,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-57" class="gear-item-checkbox" data-gear-id="gear-item-57">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-57" class="gear-item-checkbox" data-gear-id="gear-item-57" aria-label="Antiseptic Cream (Savlon/Betadine)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-57" class="gear-item-label">Antiseptic Cream (Savlon/Betadine)</label>
                   <span class="gear-item-desc">Prevents infection on small cuts, scrapes, and abrasions.</span>
@@ -3782,8 +3782,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-58" class="gear-item-checkbox" data-gear-id="gear-item-58">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-58" class="gear-item-checkbox" data-gear-id="gear-item-58" aria-label="Waterproof Medical Adhesive Tape" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-58" class="gear-item-label">Waterproof Medical Adhesive Tape</label>
                   <span class="gear-item-desc">Zinc oxide adhesive tape for strapping and hot-spot blister protection.</span>
@@ -3791,8 +3791,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-59" class="gear-item-checkbox" data-gear-id="gear-item-59">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-59" class="gear-item-checkbox" data-gear-id="gear-item-59" aria-label="Personal Prescription Medications" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-59" class="gear-item-label">Personal Prescription Medications</label>
                   <span class="gear-item-desc">Adequate supply of daily personal medications kept in personal daypack.</span>
@@ -3808,8 +3808,8 @@
               <h3 class="gear-section-title">Electronics, Documents & Valuables <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(11 items)</span></h3>
               <div class="gear-grid">
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-60" class="gear-item-checkbox" data-gear-id="gear-item-60">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-60" class="gear-item-checkbox" data-gear-id="gear-item-60" aria-label="Passport (Original + 2 Copies)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-60" class="gear-item-label">Passport (Original + 2 Copies)</label>
                   <span class="gear-item-desc">Valid for at least 6 months beyond the intended departure date.</span>
@@ -3817,8 +3817,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-61" class="gear-item-checkbox" data-gear-id="gear-item-61">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-61" class="gear-item-checkbox" data-gear-id="gear-item-61" aria-label="Insurance Certificate with Emergency Contact" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-61" class="gear-item-label">Insurance Certificate with Emergency Contact</label>
                   <span class="gear-item-desc">Copy showing policy number, emergency hotline, and altitude helicopter coverage.</span>
@@ -3826,8 +3826,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-62" class="gear-item-checkbox" data-gear-id="gear-item-62">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-62" class="gear-item-checkbox" data-gear-id="gear-item-62" aria-label="Passport Photos (4 copies)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-62" class="gear-item-label">Passport Photos (4 copies)</label>
                   <span class="gear-item-desc">Required for trekking documentation, permit records, and local SIM cards.</span>
@@ -3835,8 +3835,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-63" class="gear-item-checkbox" data-gear-id="gear-item-63">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-63" class="gear-item-checkbox" data-gear-id="gear-item-63" aria-label="Cash in Nepalese Rupees (NPR 30,000–50,000)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-63" class="gear-item-label">Cash in Nepalese Rupees (NPR 30,000–50,000)</label>
                   <span class="gear-item-desc">ATMs in Namche are unreliable; cash is essential for hot water, drinks, and tips.</span>
@@ -3844,8 +3844,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-64" class="gear-item-checkbox" data-gear-id="gear-item-64">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-64" class="gear-item-checkbox" data-gear-id="gear-item-64" aria-label="High-Capacity Power Bank (20,000 mAh)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-64" class="gear-item-label">High-Capacity Power Bank (20,000 mAh)</label>
                   <span class="gear-item-desc">Kept inside sleeping bag at night; sub-zero temperatures rapidly drain lithium batteries.</span>
@@ -3853,8 +3853,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-65" class="gear-item-checkbox" data-gear-id="gear-item-65">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-65" class="gear-item-checkbox" data-gear-id="gear-item-65" aria-label="Universal Travel Plug Adapter" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-65" class="gear-item-label">Universal Travel Plug Adapter</label>
                   <span class="gear-item-desc">Nepal uses Type C, D, and M outlets; multi-plug adapter fits all lodges.</span>
@@ -3862,8 +3862,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-66" class="gear-item-checkbox" data-gear-id="gear-item-66">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-66" class="gear-item-checkbox" data-gear-id="gear-item-66" aria-label="Multi-Port USB Charging Hub" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-66" class="gear-item-label">Multi-Port USB Charging Hub</label>
                   <span class="gear-item-desc">Enables simultaneous charging of phone, camera, and watch from single outlet.</span>
@@ -3871,8 +3871,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-67" class="gear-item-checkbox" data-gear-id="gear-item-67">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-67" class="gear-item-checkbox" data-gear-id="gear-item-67" aria-label="Charging Cables (2 sets)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-67" class="gear-item-label">Charging Cables (2 sets)</label>
                   <span class="gear-item-desc">Reinforced cables kept protected in daypack.</span>
@@ -3880,8 +3880,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-68" class="gear-item-checkbox" data-gear-id="gear-item-68">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-68" class="gear-item-checkbox" data-gear-id="gear-item-68" aria-label="Camera with Extra Batteries" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-68" class="gear-item-label">Camera with Extra Batteries</label>
                   <span class="gear-item-desc">Keep batteries inside your inner jacket layer to retain charge in extreme cold.</span>
@@ -3889,8 +3889,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-69" class="gear-item-checkbox" data-gear-id="gear-item-69">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-69" class="gear-item-checkbox" data-gear-id="gear-item-69" aria-label="Local Nepal SIM Card (Ncell / Nepal Telecom)" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-69" class="gear-item-label">Local Nepal SIM Card (Ncell / Nepal Telecom)</label>
                   <span class="gear-item-desc">Purchased in Kathmandu for mobile data coverage through Namche and Dingboche.</span>
@@ -3898,8 +3898,8 @@
               </div>
       
 
-              <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                <input type="checkbox" id="gear-item-70" class="gear-item-checkbox" data-gear-id="gear-item-70">
+              <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                <input type="checkbox" id="gear-item-70" class="gear-item-checkbox" data-gear-id="gear-item-70" aria-label="Small Luggage Padlocks" onclick="event.stopPropagation();">
                 <div class="gear-item-content">
                   <label for="gear-item-70" class="gear-item-label">Small Luggage Padlocks</label>
                   <span class="gear-item-desc">TSA combination locks to secure duffel bag and lodge room doors.</span>
@@ -4604,7 +4604,7 @@
               Find out the temperature ranges you will experience along the trail. Toggle between daily variation and monthly averages, and switch units below to convert between Celsius (°C) and Fahrenheit (°F).
             </p>
             <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
-              <div id="weather-chart-wrapper" data-trek-key="ebc"></div>
+              <div id="weather-chart-wrapper" data-trek-key="ebc_luxury"></div>
             </div>
           </section>
 
@@ -5206,7 +5206,7 @@
                 <button type="button" id="video-modal-close" class="video-modal-close-btn">&times;</button>
                 <div class="video-modal-header">
                   <h3 id="video-modal-title" style="color: var(--color-primary-navy); margin-bottom: 4px;">Video Review</h3>
-                  <span id="video-modal-sub" style="color: var(--color-copper-orange); font-weight: 600; font-size: 0.9rem;">Namaste Hiking Trek Experience</span>
+                  <span id="video-modal-sub" style="color: #047857; font-weight: 600; font-size: 0.9rem;">Namaste Hiking Trek Experience</span>
                 </div>
                 <div class="video-modal-player-wrapper">
                   <video id="video-modal-player" controls poster="../../images/video-thumb-david.png" style="width: 100%; height: 100%; border-radius: 12px; object-fit: cover;">
@@ -5898,7 +5898,7 @@
     <div class="footer-associations-bar">
       <div class="container">
         <h3 class="associations-title">WE'RE ASSOCIATED WITH</h3>
-        <p class="associations-subtitle">Officially licensed, accredited, and affiliated with national tourism boards and global sustainable adventure alliances • <a href="../../legal-documents.html" style="color: #10B981; font-weight: 700; text-decoration: underline; margin-left: 4px;">View Legal Certificates & Licenses ↗</a></p>
+        <p class="associations-subtitle">Officially licensed, accredited, and affiliated with national tourism boards and global sustainable adventure alliances • <a href="../../legal-documents.html" style="color: #047857; font-weight: 700; text-decoration: underline; margin-left: 4px;">View Legal Certificates & Licenses ↗</a></p>
         <div class="associations-grid">
 
           <!-- 1. Government of Nepal -->
@@ -6342,8 +6342,8 @@
   <script type="module" src="../../js/weather-visualizer.js"></script>
   <script src="../../js/form-delivery.js"></script>
   <script type="module" src="../../js/inquiry-modal.js"></script>
-  <script src="../../js/trek-details.js?v=11"></script>
-  <script src="../../js/header-scroll.js"></script>
+  <script defer src="../../js/trek-details.js?v=12"></script>
+  <script defer src="../../js/header-scroll.js"></script>
   <!-- Mobile Floating Book CTA — hidden on desktop via CSS -->
   <a href="#booking-calculator" class="mobile-book-cta" aria-label="Book Everest Base Camp Trek">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -6352,8 +6352,8 @@
     Book This Trek — From $2,075
   </a>
 
-  <script src="../../js/mega-menu.js"></script>
+  <script defer src="../../js/mega-menu.js"></script>
   <!-- Luxury Footer Interactions (Mobile Accordion & Newsletter Toast) -->
-  <script src="../../js/footer-interactions.js"></script>
+  <script defer src="../../js/footer-interactions.js"></script>
 </body>
 </html>

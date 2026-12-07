@@ -156,7 +156,7 @@
 
 
 
-  <link rel="stylesheet" href="../../index.css?v=7">
+  <link rel="stylesheet" href="../../index.css?v=35">
   <style>
     .trek-sub-nav-btn.active {
       border-bottom-color: var(--color-copper-orange) !important;
@@ -276,7 +276,7 @@
                     <div class="mega-content-grid">
                       <div class="mega-col">
                         <div class="mega-col-title">Classic Treks</div>
-                        <a href="../../treks/annapurna-base-camp-luxury-trek/" class="mega-trek-link" style="color: var(--color-copper-orange); font-weight: 700;"><span>Annapurna Base Camp Luxury Trek</span> <span class="days-badge" style="background: var(--color-copper-orange); color: white;">15 DAYS</span></a>
+                        <a href="../../treks/annapurna-base-camp-luxury-trek/" class="mega-trek-link" style="color: #047857; font-weight: 700;"><span>Annapurna Base Camp Luxury Trek</span> <span class="days-badge" style="background: var(--color-copper-orange); color: white;">15 DAYS</span></a>
                         <a href="../../treks/annapurna-base-camp-trek/" class="mega-trek-link"><span>Annapurna Base Camp Trek</span> <span class="days-badge">12 DAYS</span></a>
                         <a href="../../treks/annapurna-sanctuary-trek/" class="mega-trek-link"><span>Annapurna Sanctuary Trek</span> <span class="days-badge">11 DAYS</span></a>
                         <a href="../../treks/annapurna-circuit-trek/" class="mega-trek-link"><span>Annapurna Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
@@ -2380,7 +2380,7 @@
                   <span style="font-size: 0.95rem; color: var(--color-neutral-600); font-weight: 500;">
                     Essential Info: Don’t have it? Rent it with us — <strong>USD 1/day per item</strong>
                   </span>
-                  <a href="#" onclick="window.print(); return false;" style="font-size: 0.9rem; color: var(--color-copper-orange); text-decoration: underline; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                  <a href="#" onclick="window.print(); return false;" style="font-size: 0.9rem; color: #047857; text-decoration: underline; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     Printable PDF
                   </a>
@@ -2397,54 +2397,54 @@
               <h3 class="gear-section-title" style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-navy); margin-bottom: 12px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px;">Hiking & Trail Gear <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(10 items)</span></h3>
               <div class="gear-grid">
                 
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-poles" class="gear-item-checkbox" data-gear-id="mardi-gear-poles" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Trekking Poles</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-poles" class="gear-item-checkbox" data-gear-id="mardi-gear-poles" onclick="event.stopPropagation();" aria-label="Trekking Poles">
+                  <label for="mardi-gear-poles" class="gear-item-label">Trekking Poles</label>
                   <span class="gear-item-desc">Adjustable flick-lock poles to protect knees on steep forest descents • 1 pair</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-daypack" class="gear-item-checkbox" data-gear-id="mardi-gear-daypack" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Daypack (25L - 30L)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-daypack" class="gear-item-checkbox" data-gear-id="mardi-gear-daypack" onclick="event.stopPropagation();" aria-label="Daypack (25L - 30L)">
+                  <label for="mardi-gear-daypack" class="gear-item-label">Daypack (25L - 30L)</label>
                   <span class="gear-item-desc">Comfortable pack with hip support for water, jacket, snacks, and camera • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-raincover" class="gear-item-checkbox" data-gear-id="mardi-gear-raincover" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Waterproof Daypack Rain Cover</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-raincover" class="gear-item-checkbox" data-gear-id="mardi-gear-raincover" onclick="event.stopPropagation();" aria-label="Waterproof Daypack Rain Cover">
+                  <label for="mardi-gear-raincover" class="gear-item-label">Waterproof Daypack Rain Cover</label>
                   <span class="gear-item-desc">Keeps electronics and extra layers completely dry • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-headlamp" class="gear-item-checkbox" data-gear-id="mardi-gear-headlamp" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">LED Headlamp (300+ Lumens)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-headlamp" class="gear-item-checkbox" data-gear-id="mardi-gear-headlamp" onclick="event.stopPropagation();" aria-label="LED Headlamp (300+ Lumens)">
+                  <label for="mardi-gear-headlamp" class="gear-item-label">LED Headlamp (300+ Lumens)</label>
                   <span class="gear-item-desc">Essential for 4:00 AM summit walk to Upper Viewpoint & teahouse nights • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-sunglasses" class="gear-item-checkbox" data-gear-id="mardi-gear-sunglasses" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">UV400 Polarized Sunglasses</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-sunglasses" class="gear-item-checkbox" data-gear-id="mardi-gear-sunglasses" onclick="event.stopPropagation();" aria-label="UV400 Polarized Sunglasses">
+                  <label for="mardi-gear-sunglasses" class="gear-item-label">UV400 Polarized Sunglasses</label>
                   <span class="gear-item-desc">Critical protection against intense alpine UV reflection on Badal Danda • 1 pair</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-bottles" class="gear-item-checkbox" data-gear-id="mardi-gear-bottles" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Water Bottles (2x 1-Liter Nalgene)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-bottles" class="gear-item-checkbox" data-gear-id="mardi-gear-bottles" onclick="event.stopPropagation();" aria-label="Water Bottles (2x 1-Liter Nalgene)">
+                  <label for="mardi-gear-bottles" class="gear-item-label">Water Bottles (2x 1-Liter Nalgene)</label>
                   <span class="gear-item-desc">Wide-mouth bottles capable of holding boiling water inside sleeping bag • 2 bottles</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-purification" class="gear-item-checkbox" data-gear-id="mardi-gear-purification" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Water Purification Tablets / Filter</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-purification" class="gear-item-checkbox" data-gear-id="mardi-gear-purification" onclick="event.stopPropagation();" aria-label="Water Purification Tablets / Filter">
+                  <label for="mardi-gear-purification" class="gear-item-label">Water Purification Tablets / Filter</label>
                   <span class="gear-item-desc">Aquatabs, Micropur, or Sawyer Squeeze filter for safe drinking • 1 set</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-drybags" class="gear-item-checkbox" data-gear-id="mardi-gear-drybags" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Waterproof Dry Sacks (5L - 10L)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-drybags" class="gear-item-checkbox" data-gear-id="mardi-gear-drybags" onclick="event.stopPropagation();" aria-label="Waterproof Dry Sacks (5L - 10L)">
+                  <label for="mardi-gear-drybags" class="gear-item-label">Waterproof Dry Sacks (5L - 10L)</label>
                   <span class="gear-item-desc">For organizing and waterproofing clothing inside main duffel bag • 3 pieces</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-gaiters" class="gear-item-checkbox" data-gear-id="mardi-gear-gaiters" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Lightweight Trail Gaiters</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-gaiters" class="gear-item-checkbox" data-gear-id="mardi-gear-gaiters" onclick="event.stopPropagation();" aria-label="Lightweight Trail Gaiters">
+                  <label for="mardi-gear-gaiters" class="gear-item-label">Lightweight Trail Gaiters</label>
                   <span class="gear-item-desc">Keeps forest dirt, gravel, and snow out of trekking boots • 1 pair</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-towel" class="gear-item-checkbox" data-gear-id="mardi-gear-towel" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Quick-Dry Microfiber Towel</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-towel" class="gear-item-checkbox" data-gear-id="mardi-gear-towel" onclick="event.stopPropagation();" aria-label="Quick-Dry Microfiber Towel">
+                  <label for="mardi-gear-towel" class="gear-item-label">Quick-Dry Microfiber Towel</label>
                   <span class="gear-item-desc">Ultra-absorbent, fast-drying towel for teahouse washings • 1 piece</span>
                 </div>
               </div>
@@ -2453,74 +2453,74 @@
               <h3 class="gear-section-title" style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-navy); margin-bottom: 12px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px;">Garments & Thermal Layering <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(14 items)</span></h3>
               <div class="gear-grid">
                 
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-thermal-top" class="gear-item-checkbox" data-gear-id="mardi-gear-thermal-top" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Merino Wool Thermal Tops</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-thermal-top" class="gear-item-checkbox" data-gear-id="mardi-gear-thermal-top" onclick="event.stopPropagation();" aria-label="Merino Wool Thermal Tops">
+                  <label for="mardi-gear-thermal-top" class="gear-item-label">Merino Wool Thermal Tops</label>
                   <span class="gear-item-desc">Breathable base layer, moisture-wicking and odor-resistant • 2 pieces</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-thermal-bottom" class="gear-item-checkbox" data-gear-id="mardi-gear-thermal-bottom" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Merino Wool Thermal Bottoms</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-thermal-bottom" class="gear-item-checkbox" data-gear-id="mardi-gear-thermal-bottom" onclick="event.stopPropagation();" aria-label="Merino Wool Thermal Bottoms">
+                  <label for="mardi-gear-thermal-bottom" class="gear-item-label">Merino Wool Thermal Bottoms</label>
                   <span class="gear-item-desc">Snug-fitting long johns for cold nights at High Camp (3,580 m) • 2 pieces</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-trek-shirts" class="gear-item-checkbox" data-gear-id="mardi-gear-trek-shirts" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Technical Hiking T-Shirts / Long Sleeves</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-trek-shirts" class="gear-item-checkbox" data-gear-id="mardi-gear-trek-shirts" onclick="event.stopPropagation();" aria-label="Technical Hiking T-Shirts / Long Sleeves">
+                  <label for="mardi-gear-trek-shirts" class="gear-item-label">Technical Hiking T-Shirts / Long Sleeves</label>
                   <span class="gear-item-desc">Quick-drying synthetic or merino fabric for lower forest walks • 3 shirts</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-fleece" class="gear-item-checkbox" data-gear-id="mardi-gear-fleece" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Mid-Weight Fleece Jacket</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-fleece" class="gear-item-checkbox" data-gear-id="mardi-gear-fleece" onclick="event.stopPropagation();" aria-label="Mid-Weight Fleece Jacket">
+                  <label for="mardi-gear-fleece" class="gear-item-label">Mid-Weight Fleece Jacket</label>
                   <span class="gear-item-desc">Insulating middle layer for cool mornings and evening dining halls • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-hardshell" class="gear-item-checkbox" data-gear-id="mardi-gear-hardshell" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Waterproof & Windproof Hard Shell Jacket</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-hardshell" class="gear-item-checkbox" data-gear-id="mardi-gear-hardshell" onclick="event.stopPropagation();" aria-label="Waterproof & Windproof Hard Shell Jacket">
+                  <label for="mardi-gear-hardshell" class="gear-item-label">Waterproof & Windproof Hard Shell Jacket</label>
                   <span class="gear-item-desc">Breathable membrane (Gore-Tex or equivalent) with adjustable hood • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-down-jacket" class="gear-item-checkbox" data-gear-id="mardi-gear-down-jacket" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Heavy Down Insulated Jacket (-10°C)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-down-jacket" class="gear-item-checkbox" data-gear-id="mardi-gear-down-jacket" onclick="event.stopPropagation();" aria-label="Heavy Down Insulated Jacket (-10°C)">
+                  <label for="mardi-gear-down-jacket" class="gear-item-label">Heavy Down Insulated Jacket (-10°C)</label>
                   <span class="gear-item-desc">Warm high-loft down jacket (available to rent for $1/day in Pokhara) • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-trek-pants" class="gear-item-checkbox" data-gear-id="mardi-gear-trek-pants" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Quick-Dry Trekking Pants</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-trek-pants" class="gear-item-checkbox" data-gear-id="mardi-gear-trek-pants" onclick="event.stopPropagation();" aria-label="Quick-Dry Trekking Pants">
+                  <label for="mardi-gear-trek-pants" class="gear-item-label">Quick-Dry Trekking Pants</label>
                   <span class="gear-item-desc">Durable convertible or stretch hiking trousers • 2 pairs</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-rain-pants" class="gear-item-checkbox" data-gear-id="mardi-gear-rain-pants" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Waterproof Breathable Rain Pants</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-rain-pants" class="gear-item-checkbox" data-gear-id="mardi-gear-rain-pants" onclick="event.stopPropagation();" aria-label="Waterproof Breathable Rain Pants">
+                  <label for="mardi-gear-rain-pants" class="gear-item-label">Waterproof Breathable Rain Pants</label>
                   <span class="gear-item-desc">Protects against sudden Himalayan showers and ridge winds • 1 pair</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-liner-gloves" class="gear-item-checkbox" data-gear-id="mardi-gear-liner-gloves" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Lightweight Liner Gloves</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-liner-gloves" class="gear-item-checkbox" data-gear-id="mardi-gear-liner-gloves" onclick="event.stopPropagation();" aria-label="Lightweight Liner Gloves">
+                  <label for="mardi-gear-liner-gloves" class="gear-item-label">Lightweight Liner Gloves</label>
                   <span class="gear-item-desc">Touchscreen-compatible thin fleece or wool gloves • 1 pair</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-heavy-mitts" class="gear-item-checkbox" data-gear-id="mardi-gear-heavy-mitts" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Windproof & Insulated Outer Mittens</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-heavy-mitts" class="gear-item-checkbox" data-gear-id="mardi-gear-heavy-mitts" onclick="event.stopPropagation();" aria-label="Windproof & Insulated Outer Mittens">
+                  <label for="mardi-gear-heavy-mitts" class="gear-item-label">Windproof & Insulated Outer Mittens</label>
                   <span class="gear-item-desc">Keeps fingers warm during freezing dawn push to Upper Viewpoint • 1 pair</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-beanie" class="gear-item-checkbox" data-gear-id="mardi-gear-beanie" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Thermal Fleece / Wool Beanie</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-beanie" class="gear-item-checkbox" data-gear-id="mardi-gear-beanie" onclick="event.stopPropagation();" aria-label="Thermal Fleece / Wool Beanie">
+                  <label for="mardi-gear-beanie" class="gear-item-label">Thermal Fleece / Wool Beanie</label>
                   <span class="gear-item-desc">Covers ears fully against ridge gusts above 3,500 m • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-sun-hat" class="gear-item-checkbox" data-gear-id="mardi-gear-sun-hat" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Wide-Brim Sun Hat</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-sun-hat" class="gear-item-checkbox" data-gear-id="mardi-gear-sun-hat" onclick="event.stopPropagation();" aria-label="Wide-Brim Sun Hat">
+                  <label for="mardi-gear-sun-hat" class="gear-item-label">Wide-Brim Sun Hat</label>
                   <span class="gear-item-desc">Shields neck and face from high-altitude UV radiation • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-buff" class="gear-item-checkbox" data-gear-id="mardi-gear-buff" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Neck Gaiter / Buff</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-buff" class="gear-item-checkbox" data-gear-id="mardi-gear-buff" onclick="event.stopPropagation();" aria-label="Neck Gaiter / Buff">
+                  <label for="mardi-gear-buff" class="gear-item-label">Neck Gaiter / Buff</label>
                   <span class="gear-item-desc">Protects throat from cold mountain air, dust, and wind • 2 pieces</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-underwear" class="gear-item-checkbox" data-gear-id="mardi-gear-underwear" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Moisture-Wicking Sports Underwear</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-underwear" class="gear-item-checkbox" data-gear-id="mardi-gear-underwear" onclick="event.stopPropagation();" aria-label="Moisture-Wicking Sports Underwear">
+                  <label for="mardi-gear-underwear" class="gear-item-label">Moisture-Wicking Sports Underwear</label>
                   <span class="gear-item-desc">Breathable synthetic or merino briefs to prevent chafing • 4-5 pairs</span>
                 </div>
               </div>
@@ -2529,24 +2529,24 @@
               <h3 class="gear-section-title" style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-navy); margin-bottom: 12px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px;">Footwear & Foot Care <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(4 items)</span></h3>
               <div class="gear-grid">
                 
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-boots" class="gear-item-checkbox" data-gear-id="mardi-gear-boots" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Sturdy Waterproof Trekking Boots</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-boots" class="gear-item-checkbox" data-gear-id="mardi-gear-boots" onclick="event.stopPropagation();" aria-label="Sturdy Waterproof Trekking Boots">
+                  <label for="mardi-gear-boots" class="gear-item-label">Sturdy Waterproof Trekking Boots</label>
                   <span class="gear-item-desc">Ankle-support boots with Vibram soles, thoroughly broken in • 1 pair</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-camp-shoes" class="gear-item-checkbox" data-gear-id="mardi-gear-camp-shoes" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Camp Shoes / Sandals / Slip-ons</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-camp-shoes" class="gear-item-checkbox" data-gear-id="mardi-gear-camp-shoes" onclick="event.stopPropagation();" aria-label="Camp Shoes / Sandals / Slip-ons">
+                  <label for="mardi-gear-camp-shoes" class="gear-item-label">Camp Shoes / Sandals / Slip-ons</label>
                   <span class="gear-item-desc">Lightweight footwear to give feet rest inside cozy teahouse lodges • 1 pair</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-wool-socks" class="gear-item-checkbox" data-gear-id="mardi-gear-wool-socks" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Merino Wool Trekking Socks</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-wool-socks" class="gear-item-checkbox" data-gear-id="mardi-gear-wool-socks" onclick="event.stopPropagation();" aria-label="Merino Wool Trekking Socks">
+                  <label for="mardi-gear-wool-socks" class="gear-item-label">Merino Wool Trekking Socks</label>
                   <span class="gear-item-desc">Cushioned, seamless high-altitude trekking socks • 4 pairs</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-liner-socks" class="gear-item-checkbox" data-gear-id="mardi-gear-liner-socks" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Thin Synthetic Liner Socks</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-liner-socks" class="gear-item-checkbox" data-gear-id="mardi-gear-liner-socks" onclick="event.stopPropagation();" aria-label="Thin Synthetic Liner Socks">
+                  <label for="mardi-gear-liner-socks" class="gear-item-label">Thin Synthetic Liner Socks</label>
                   <span class="gear-item-desc">Worn under wool socks to eliminate friction and prevent blisters • 2 pairs</span>
                 </div>
               </div>
@@ -2555,24 +2555,24 @@
               <h3 class="gear-section-title" style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-navy); margin-bottom: 12px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px;">Sleeping & Camp Rest <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(4 items)</span></h3>
               <div class="gear-grid">
                 
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-sleeping-bag" class="gear-item-checkbox" data-gear-id="mardi-gear-sleeping-bag" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Four-Season Sleeping Bag (-10°C Comfort)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-sleeping-bag" class="gear-item-checkbox" data-gear-id="mardi-gear-sleeping-bag" onclick="event.stopPropagation();" aria-label="Four-Season Sleeping Bag (-10°C Comfort)">
+                  <label for="mardi-gear-sleeping-bag" class="gear-item-label">Four-Season Sleeping Bag (-10°C Comfort)</label>
                   <span class="gear-item-desc">Keeps you warm during sub-zero nights at High Camp (rentable $1/day) • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-silk-liner" class="gear-item-checkbox" data-gear-id="mardi-gear-silk-liner" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Silk / Fleece Sleeping Bag Liner</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-silk-liner" class="gear-item-checkbox" data-gear-id="mardi-gear-silk-liner" onclick="event.stopPropagation();" aria-label="Silk / Fleece Sleeping Bag Liner">
+                  <label for="mardi-gear-silk-liner" class="gear-item-label">Silk / Fleece Sleeping Bag Liner</label>
                   <span class="gear-item-desc">Adds 3-5°C thermal warmth and keeps sleeping bag clean • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-earplugs" class="gear-item-checkbox" data-gear-id="mardi-gear-earplugs" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Silicone Earplugs & Sleep Eye Mask</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-earplugs" class="gear-item-checkbox" data-gear-id="mardi-gear-earplugs" onclick="event.stopPropagation();" aria-label="Silicone Earplugs & Sleep Eye Mask">
+                  <label for="mardi-gear-earplugs" class="gear-item-label">Silicone Earplugs & Sleep Eye Mask</label>
                   <span class="gear-item-desc">Ensures deep sleep in plywood-walled mountain teahouses • 2 pairs</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-pillow" class="gear-item-checkbox" data-gear-id="mardi-gear-pillow" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Inflatable Travel Pillow</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-pillow" class="gear-item-checkbox" data-gear-id="mardi-gear-pillow" onclick="event.stopPropagation();" aria-label="Inflatable Travel Pillow">
+                  <label for="mardi-gear-pillow" class="gear-item-label">Inflatable Travel Pillow</label>
                   <span class="gear-item-desc">Compact packable pillow for extra lodge bed comfort • 1 piece</span>
                 </div>
               </div>
@@ -2581,74 +2581,74 @@
               <h3 class="gear-section-title" style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-navy); margin-bottom: 12px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px;">Toiletries & Personal Medical <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(14 items)</span></h3>
               <div class="gear-grid">
                 
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-first-aid" class="gear-item-checkbox" data-gear-id="mardi-gear-first-aid" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Personal First Aid & Blister Kit</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-first-aid" class="gear-item-checkbox" data-gear-id="mardi-gear-first-aid" onclick="event.stopPropagation();" aria-label="Personal First Aid & Blister Kit">
+                  <label for="mardi-gear-first-aid" class="gear-item-label">Personal First Aid & Blister Kit</label>
                   <span class="gear-item-desc">Compeed blister pads, sterile gauze, medical tape, and antiseptic wipes • 1 kit</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-diamox" class="gear-item-checkbox" data-gear-id="mardi-gear-diamox" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Diamox (Acetazolamide 125mg/250mg)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-diamox" class="gear-item-checkbox" data-gear-id="mardi-gear-diamox" onclick="event.stopPropagation();" aria-label="Diamox (Acetazolamide 125mg/250mg)">
+                  <label for="mardi-gear-diamox" class="gear-item-label">Diamox (Acetazolamide 125mg/250mg)</label>
                   <span class="gear-item-desc">Altitude sickness prevention (consult physician before trip) • 1 strip</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-pain-relief" class="gear-item-checkbox" data-gear-id="mardi-gear-pain-relief" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Pain Relief (Ibuprofen / Paracetamol)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-pain-relief" class="gear-item-checkbox" data-gear-id="mardi-gear-pain-relief" onclick="event.stopPropagation();" aria-label="Pain Relief (Ibuprofen / Paracetamol)">
+                  <label for="mardi-gear-pain-relief" class="gear-item-label">Pain Relief (Ibuprofen / Paracetamol)</label>
                   <span class="gear-item-desc">Relieves muscle soreness and mild altitude headaches • 1 strip</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-electrolytes" class="gear-item-checkbox" data-gear-id="mardi-gear-electrolytes" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Oral Rehydration Electrolyte Salts</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-electrolytes" class="gear-item-checkbox" data-gear-id="mardi-gear-electrolytes" onclick="event.stopPropagation();" aria-label="Oral Rehydration Electrolyte Salts">
+                  <label for="mardi-gear-electrolytes" class="gear-item-label">Oral Rehydration Electrolyte Salts</label>
                   <span class="gear-item-desc">Maintains mineral balance after intense uphill trail climbs • 6-8 packets</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-anti-diarrhea" class="gear-item-checkbox" data-gear-id="mardi-gear-anti-diarrhea" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Imodium & Antibiotic (Ciprofloxacin)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-anti-diarrhea" class="gear-item-checkbox" data-gear-id="mardi-gear-anti-diarrhea" onclick="event.stopPropagation();" aria-label="Imodium & Antibiotic (Ciprofloxacin)">
+                  <label for="mardi-gear-anti-diarrhea" class="gear-item-label">Imodium & Antibiotic (Ciprofloxacin)</label>
                   <span class="gear-item-desc">Emergency traveler stomach treatment prescribed by doctor • 1 strip</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-lip-balm" class="gear-item-checkbox" data-gear-id="mardi-gear-lip-balm" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Lip Balm with SPF 30+</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-lip-balm" class="gear-item-checkbox" data-gear-id="mardi-gear-lip-balm" onclick="event.stopPropagation();" aria-label="Lip Balm with SPF 30+">
+                  <label for="mardi-gear-lip-balm" class="gear-item-label">Lip Balm with SPF 30+</label>
                   <span class="gear-item-desc">Prevents painful dry cracked lips in high dry ridge air • 2 tubes</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-sunscreen" class="gear-item-checkbox" data-gear-id="mardi-gear-sunscreen" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Broad Spectrum Sunscreen SPF 50+</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-sunscreen" class="gear-item-checkbox" data-gear-id="mardi-gear-sunscreen" onclick="event.stopPropagation();" aria-label="Broad Spectrum Sunscreen SPF 50+">
+                  <label for="mardi-gear-sunscreen" class="gear-item-label">Broad Spectrum Sunscreen SPF 50+</label>
                   <span class="gear-item-desc">Sweat-resistant sunscreen formulated for alpine exposure • 1 bottle</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-wipes" class="gear-item-checkbox" data-gear-id="mardi-gear-wipes" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Biodegradable Wet Wipes</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-wipes" class="gear-item-checkbox" data-gear-id="mardi-gear-wipes" onclick="event.stopPropagation();" aria-label="Biodegradable Wet Wipes">
+                  <label for="mardi-gear-wipes" class="gear-item-label">Biodegradable Wet Wipes</label>
                   <span class="gear-item-desc">Crucial for personal hygiene when sub-zero teahouse showers freeze • 2 packs</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-sanitizer" class="gear-item-checkbox" data-gear-id="mardi-gear-sanitizer" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Pocket Hand Sanitizer</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-sanitizer" class="gear-item-checkbox" data-gear-id="mardi-gear-sanitizer" onclick="event.stopPropagation();" aria-label="Pocket Hand Sanitizer">
+                  <label for="mardi-gear-sanitizer" class="gear-item-label">Pocket Hand Sanitizer</label>
                   <span class="gear-item-desc">Alcohol-based hand gel used before every meal • 2 bottles</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-soap" class="gear-item-checkbox" data-gear-id="mardi-gear-soap" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Biodegradable Camp Soap</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-soap" class="gear-item-checkbox" data-gear-id="mardi-gear-soap" onclick="event.stopPropagation();" aria-label="Biodegradable Camp Soap">
+                  <label for="mardi-gear-soap" class="gear-item-label">Biodegradable Camp Soap</label>
                   <span class="gear-item-desc">Eco-friendly soap for face and body washing • 1 bottle</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-dental" class="gear-item-checkbox" data-gear-id="mardi-gear-dental" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Travel Toothbrush & Toothpaste</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-dental" class="gear-item-checkbox" data-gear-id="mardi-gear-dental" onclick="event.stopPropagation();" aria-label="Travel Toothbrush & Toothpaste">
+                  <label for="mardi-gear-dental" class="gear-item-label">Travel Toothbrush & Toothpaste</label>
                   <span class="gear-item-desc">Compact hygiene kit • 1 set</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-toilet-paper" class="gear-item-checkbox" data-gear-id="mardi-gear-toilet-paper" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Toilet Paper Rolls in Ziplock Bag</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-toilet-paper" class="gear-item-checkbox" data-gear-id="mardi-gear-toilet-paper" onclick="event.stopPropagation();" aria-label="Toilet Paper Rolls in Ziplock Bag">
+                  <label for="mardi-gear-toilet-paper" class="gear-item-label">Toilet Paper Rolls in Ziplock Bag</label>
                   <span class="gear-item-desc">Keep dry inside daypack (not provided in teahouse restrooms) • 2 rolls</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-throat-lozenges" class="gear-item-checkbox" data-gear-id="mardi-gear-throat-lozenges" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Throat Lozenges / Hard Candy</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-throat-lozenges" class="gear-item-checkbox" data-gear-id="mardi-gear-throat-lozenges" onclick="event.stopPropagation();" aria-label="Throat Lozenges / Hard Candy">
+                  <label for="mardi-gear-throat-lozenges" class="gear-item-label">Throat Lozenges / Hard Candy</label>
                   <span class="gear-item-desc">Soothes dry cough caused by crisp, dry Himalayan air • 1 pack</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-nail-clipper" class="gear-item-checkbox" data-gear-id="mardi-gear-nail-clipper" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Nail Clipper & Small Scissors</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-nail-clipper" class="gear-item-checkbox" data-gear-id="mardi-gear-nail-clipper" onclick="event.stopPropagation();" aria-label="Nail Clipper & Small Scissors">
+                  <label for="mardi-gear-nail-clipper" class="gear-item-label">Nail Clipper & Small Scissors</label>
                   <span class="gear-item-desc">Keeps toenails trimmed short to prevent bruised toes on descents • 1 piece</span>
                 </div>
               </div>
@@ -2657,54 +2657,54 @@
               <h3 class="gear-section-title" style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-navy); margin-bottom: 12px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px;">Electronics, Navigation & Documents <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(10 items)</span></h3>
               <div class="gear-grid">
                 
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-powerbank" class="gear-item-checkbox" data-gear-id="mardi-gear-powerbank" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Heavy-Duty Power Bank (20,000 mAh)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-powerbank" class="gear-item-checkbox" data-gear-id="mardi-gear-powerbank" onclick="event.stopPropagation();" aria-label="Heavy-Duty Power Bank (20,000 mAh)">
+                  <label for="mardi-gear-powerbank" class="gear-item-label">Heavy-Duty Power Bank (20,000 mAh)</label>
                   <span class="gear-item-desc">Cold drains phone batteries quickly; teahouse charging costs $3-$5 • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-spares-cam" class="gear-item-checkbox" data-gear-id="mardi-gear-spares-cam" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Spare Camera Batteries & Memory Cards</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-spares-cam" class="gear-item-checkbox" data-gear-id="mardi-gear-spares-cam" onclick="event.stopPropagation();" aria-label="Spare Camera Batteries & Memory Cards">
+                  <label for="mardi-gear-spares-cam" class="gear-item-label">Spare Camera Batteries & Memory Cards</label>
                   <span class="gear-item-desc">Keep batteries inside your inner jacket pocket next to body heat • 2-3 pieces</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-charger-cables" class="gear-item-checkbox" data-gear-id="mardi-gear-charger-cables" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Multi-Cable & Universal Wall Adapter</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-charger-cables" class="gear-item-checkbox" data-gear-id="mardi-gear-charger-cables" onclick="event.stopPropagation();" aria-label="Multi-Cable & Universal Wall Adapter">
+                  <label for="mardi-gear-charger-cables" class="gear-item-label">Multi-Cable & Universal Wall Adapter</label>
                   <span class="gear-item-desc">For charging phone, watch, and headlamp simultaneously • 1 set</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-phone-pouch" class="gear-item-checkbox" data-gear-id="mardi-gear-phone-pouch" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Waterproof Smartphone Pouch</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-phone-pouch" class="gear-item-checkbox" data-gear-id="mardi-gear-phone-pouch" onclick="event.stopPropagation();" aria-label="Waterproof Smartphone Pouch">
+                  <label for="mardi-gear-phone-pouch" class="gear-item-label">Waterproof Smartphone Pouch</label>
                   <span class="gear-item-desc">Protects phone from rain and allows easy access for photos • 1 piece</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-passport" class="gear-item-checkbox" data-gear-id="mardi-gear-passport" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Original Passport (6+ Months Validity)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-passport" class="gear-item-checkbox" data-gear-id="mardi-gear-passport" onclick="event.stopPropagation();" aria-label="Original Passport (6+ Months Validity)">
+                  <label for="mardi-gear-passport" class="gear-item-label">Original Passport (6+ Months Validity)</label>
                   <span class="gear-item-desc">Required for ACAP permit checkpoints at Kande and Pothana • 1 document</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-permit-copies" class="gear-item-checkbox" data-gear-id="mardi-gear-permit-copies" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">ACAP & TIMS Permit Paper Copies</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-permit-copies" class="gear-item-checkbox" data-gear-id="mardi-gear-permit-copies" onclick="event.stopPropagation();" aria-label="ACAP & TIMS Permit Paper Copies">
+                  <label for="mardi-gear-permit-copies" class="gear-item-label">ACAP & TIMS Permit Paper Copies</label>
                   <span class="gear-item-desc">Carried in daypack alongside passport • 2 copies</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-pass-photos" class="gear-item-checkbox" data-gear-id="mardi-gear-pass-photos" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Passport-Size Photos</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-pass-photos" class="gear-item-checkbox" data-gear-id="mardi-gear-pass-photos" onclick="event.stopPropagation();" aria-label="Passport-Size Photos">
+                  <label for="mardi-gear-pass-photos" class="gear-item-label">Passport-Size Photos</label>
                   <span class="gear-item-desc">For on-arrival permits or emergency paperwork • 4 photos</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-insurance-cert" class="gear-item-checkbox" data-gear-id="mardi-gear-insurance-cert" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Travel Insurance Policy Document</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-insurance-cert" class="gear-item-checkbox" data-gear-id="mardi-gear-insurance-cert" onclick="event.stopPropagation();" aria-label="Travel Insurance Policy Document">
+                  <label for="mardi-gear-insurance-cert" class="gear-item-label">Travel Insurance Policy Document</label>
                   <span class="gear-item-desc">Must specify emergency helicopter evacuation cover up to 5,000 m • 2 copies</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-cash-npr" class="gear-item-checkbox" data-gear-id="mardi-gear-cash-npr" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Cash in Nepalese Rupees (NPR 25,000 - 35,000)</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-cash-npr" class="gear-item-checkbox" data-gear-id="mardi-gear-cash-npr" onclick="event.stopPropagation();" aria-label="Cash in Nepalese Rupees (NPR 25,000 - 35,000)">
+                  <label for="mardi-gear-cash-npr" class="gear-item-label">Cash in Nepalese Rupees (NPR 25,000 - 35,000)</label>
                   <span class="gear-item-desc">No ATMs on Mardi ridge trail; needed for hot showers, snacks, and tips • Cash</span>
                 </div>
-                <div class="gear-item-row" onclick="this.querySelector('input').click(); event.stopPropagation();">
-                  <input type="checkbox" id="mardi-gear-pen-notebook" class="gear-item-checkbox" data-gear-id="mardi-gear-pen-notebook" onclick="event.stopPropagation();">
-                  <span class="gear-item-label">Ballpoint Pen & Travel Journal</span>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="mardi-gear-pen-notebook" class="gear-item-checkbox" data-gear-id="mardi-gear-pen-notebook" onclick="event.stopPropagation();" aria-label="Ballpoint Pen & Travel Journal">
+                  <label for="mardi-gear-pen-notebook" class="gear-item-label">Ballpoint Pen & Travel Journal</label>
                   <span class="gear-item-desc">For immigration cards, trail log, and personal reflections • 1 set</span>
                 </div>
               </div>
@@ -3174,54 +3174,11 @@
               The Mardi Himal route climbs steadily from Pokhara (800 m) and Kande (1,770 m) up to High Camp (3,580 m), with Day 5 reaching the Upper Viewpoint (approx. 4,200 m) and the conditional Base Camp area (approx. 4,500 m) before descending back to sleep at 3,580 m.
             </p>
 
-            <div style="background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 24px;">
-              
-              <!-- Interactive Altitude Visualizer Canvas -->
-              <div id="altitude-visualizer-container" style="width: 100%; height: 320px; position: relative;">
-                <!-- Fallback SVG Chart with brand emerald green and navy -->
-                <svg viewBox="0 0 800 280" style="width: 100%; height: 100%; display: block;" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Grid Lines -->
-                  <line x1="60" y1="30" x2="760" y2="30" stroke="#f1f5f9" stroke-width="1" />
-                  <line x1="60" y1="80" x2="760" y2="80" stroke="#f1f5f9" stroke-width="1" />
-                  <line x1="60" y1="130" x2="760" y2="130" stroke="#f1f5f9" stroke-width="1" />
-                  <line x1="60" y1="180" x2="760" y2="180" stroke="#f1f5f9" stroke-width="1" />
-                  <line x1="60" y1="230" x2="760" y2="230" stroke="#e2e8f0" stroke-width="2" />
-
-                  <!-- Y-Axis Labels -->
-                  <text x="50" y="35" font-size="11" fill="#64748b" text-anchor="end" font-weight="600">4,500m</text>
-                  <text x="50" y="85" font-size="11" fill="#64748b" text-anchor="end" font-weight="600">4,000m</text>
-                  <text x="50" y="135" font-size="11" fill="#64748b" text-anchor="end" font-weight="600">3,000m</text>
-                  <text x="50" y="185" font-size="11" fill="#64748b" text-anchor="end" font-weight="600">2,000m</text>
-                  <text x="50" y="235" font-size="11" fill="#64748b" text-anchor="end" font-weight="600">800m</text>
-
-                  <!-- Mountain Profile Area & Line with brand green #10B981 -->
-                  <polygon points="80,230 160,195 240,155 330,130 420,100 510,30 550,100 630,195 720,230 80,230" fill="rgba(16, 185, 129, 0.12)" />
-                  <polyline points="80,230 160,195 240,155 330,130 420,100 510,30 550,100 630,195 720,230" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-
-                  <!-- Waypoint Dots & Labels -->
-                  <circle cx="80" cy="230" r="5" fill="#10B981" stroke="#ffffff" stroke-width="2" />
-                  <text x="80" y="252" font-size="11" fill="#334155" text-anchor="middle" font-weight="600">Pokhara (800m)</text>
-
-                  <circle cx="240" cy="155" r="5" fill="#10B981" stroke="#ffffff" stroke-width="2" />
-                  <text x="240" y="175" font-size="11" fill="#334155" text-anchor="middle" font-weight="600">Forest Camp (2,550m)</text>
-
-                  <circle cx="330" cy="130" r="5" fill="#10B981" stroke="#ffffff" stroke-width="2" />
-                  <text x="330" y="120" font-size="11" fill="#334155" text-anchor="middle" font-weight="600">Low Camp (3,000m)</text>
-
-                  <circle cx="420" cy="100" r="6" fill="#10B981" stroke="#ffffff" stroke-width="2" />
-                  <text x="420" y="90" font-size="11" fill="#008060" text-anchor="middle" font-weight="700">High Camp (3,580m)</text>
-
-                  <circle cx="510" cy="30" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
-                  <text x="510" y="20" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="800">Base Camp (4,500m)</text>
-
-                  <circle cx="630" cy="195" r="5" fill="#10B981" stroke="#ffffff" stroke-width="2" />
-                  <text x="630" y="215" font-size="11" fill="#334155" text-anchor="middle" font-weight="600">Siding (1,750m)</text>
-
-                  <circle cx="720" cy="230" r="5" fill="#10B981" stroke="#ffffff" stroke-width="2" />
-                  <text x="720" y="252" font-size="11" fill="#334155" text-anchor="middle" font-weight="600">Pokhara (800m)</text>
-                </svg>
-              </div>
-
+            <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
+              <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin-bottom: 20px;">
+                Interactive elevation map showing daily gain and acclimatization stopping points. Switch units below to convert between meters (m) and feet (ft).
+              </p>
+              <div id="altitude-chart-wrapper" data-trek-key="mardi_himal"></div>
             </div>
 
             <!-- Elevation Data Table -->
@@ -3291,61 +3248,21 @@
           </section>
   
             
-          <!-- Section 8: Weather -->
+          <!-- Section 9: Map -->
+          <!-- Section 8: Weather & Temperatures -->
           <section id="section-weather" class="trek-detail-section">
             <div class="details-title-wrapper" style="margin-bottom: 24px;">
               <h2 class="details-main-title">Weather on the Mardi Himal Trek</h2>
               <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
             </div>
-            
-            <p style="font-size: 1.05rem; color: var(--color-neutral-600); line-height: 1.6; margin-bottom: 24px;">
-              Temperatures vary drastically between Pokhara (800 m) and High Camp (3,580 m) / Base Camp (4,500 m). Below is our seasonal climatic breakdown to help you plan your trek with confidence.
+            <p style="font-size: 0.95rem; color: var(--color-neutral-700); line-height: 1.6; margin-bottom: 24px;">
+              Find out the temperature ranges you will experience along the trail. Toggle between daily variation and monthly averages, and switch units below to convert between Celsius (°C) and Fahrenheit (°F).
             </p>
-
-            <div style="background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm);">
-              
-              <!-- Season Tabs Grid -->
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-                
-                <!-- Spring -->
-                <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-sm); padding: 16px;">
-                  <strong style="color: #166534; font-size: 1rem; display: block; margin-bottom: 6px;">Spring (March to May)</strong>
-                  <span style="font-size: 0.85rem; color: #14532d; display: block; margin-bottom: 4px;"><strong>Day:</strong> 10&deg;C to 18&deg;C (Ridge) | 24&deg;C (Pokhara)</span>
-                  <span style="font-size: 0.85rem; color: #14532d; display: block; margin-bottom: 6px;"><strong>Night:</strong> -2&deg;C to 4&deg;C at High Camp</span>
-                  <p style="font-size: 0.85rem; color: #166534; margin: 0; line-height: 1.4;">Prime trekking season with blooming rhododendrons, long daylight, and pleasant climbing conditions.</p>
-                </div>
-
-                <!-- Autumn -->
-                <div style="background: #e6f7f0; border: 1px solid #a7f3d0; border-radius: var(--radius-sm); padding: 16px;">
-                  <strong style="color: #008060; font-size: 1rem; display: block; margin-bottom: 6px;">Autumn (Sept to Nov)</strong>
-                  <span style="font-size: 0.85rem; color: #065f46; display: block; margin-bottom: 4px;"><strong>Day:</strong> 8&deg;C to 15&deg;C (Ridge) | 22&deg;C (Pokhara)</span>
-                  <span style="font-size: 0.85rem; color: #065f46; display: block; margin-bottom: 6px;"><strong>Night:</strong> -6&deg;C to 2&deg;C at High Camp</span>
-                  <p style="font-size: 0.85rem; color: #008060; margin: 0; line-height: 1.4;">Crystal-clear skies, razor-sharp mountain panoramas, and dry trails following the monsoon retreat.</p>
-                </div>
-
-                <!-- Winter -->
-                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-sm); padding: 16px;">
-                  <strong style="color: #334155; font-size: 1rem; display: block; margin-bottom: 6px;">Winter (Dec to Feb)</strong>
-                  <span style="font-size: 0.85rem; color: #1e293b; display: block; margin-bottom: 4px;"><strong>Day:</strong> 2&deg;C to 8&deg;C (Ridge) | 16&deg;C (Pokhara)</span>
-                  <span style="font-size: 0.85rem; color: #1e293b; display: block; margin-bottom: 6px;"><strong>Night:</strong> -12&deg;C to -5&deg;C at High Camp</span>
-                  <p style="font-size: 0.85rem; color: #334155; margin: 0; line-height: 1.4;">Clear, crisp days with snow and ice on the upper ridge. Requires microspikes and heavy cold-weather layers.</p>
-                </div>
-
-                <!-- Monsoon -->
-                <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius-sm); padding: 16px;">
-                  <strong style="color: #92400e; font-size: 1rem; display: block; margin-bottom: 6px;">Monsoon (June to August)</strong>
-                  <span style="font-size: 0.85rem; color: #78350f; display: block; margin-bottom: 4px;"><strong>Day:</strong> 15&deg;C to 22&deg;C (Humid)</span>
-                  <span style="font-size: 0.85rem; color: #78350f; display: block; margin-bottom: 6px;"><strong>Night:</strong> 8&deg;C to 12&deg;C</span>
-                  <p style="font-size: 0.85rem; color: #92400e; margin: 0; line-height: 1.4;">Frequent heavy afternoon rain, muddy forest tracks, leeches, and cloudy mountain views.</p>
-                </div>
-
-              </div>
-
+            <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
+              <div id="weather-chart-wrapper" data-trek-key="mardi_himal"></div>
             </div>
           </section>
-  
-            
-          <!-- Section 9: Map -->
+
           <section id="section-map" class="trek-detail-section">
             <div class="details-title-wrapper" style="margin-bottom: 24px;">
               <h2 class="details-main-title">Mardi Himal Trek Map</h2>
@@ -3358,7 +3275,8 @@
 
             <div style="background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); padding: 16px;">
               <div style="border-radius: var(--radius-sm); overflow: hidden; background: #f8fafc; text-align: center;">
-                <img src="../../images/map-annapurna.png" alt="Mardi Himal Trek Route Map" style="max-width: 100%; height: auto; display: block; margin: 0 auto;" loading="lazy">
+                <div style="position: relative; border-radius: var(--radius-md); overflow: hidden;"><img src="../../images/annapurna-base-camp-trek-map.jpg" alt="Mardi Himal Trek Route Map" style="max-width: 100%; height: auto; display: block; margin: 0 auto;" loading="lazy">
+              <a href="../../images/annapurna-base-camp-trek-map.jpg" target="_blank" style="position: absolute; bottom: 20px; right: 20px; display: inline-flex; align-items: center; background: #ffffff; color: var(--color-neutral-900); font-weight: 700; font-size: 0.82rem; padding: 8px 18px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>View the map</a></div>
               </div>
               <div style="padding: 16px 8px 8px 8px; font-size: 0.92rem; color: var(--color-neutral-600); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                 <span><strong>Trailhead:</strong> Kande (1,770 m)</span>
@@ -4057,7 +3975,7 @@
           <div class="sidebar-booking-card" style="position: sticky; top: 125px; align-self: start; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden;">
               
               <!-- Top Right Best Seller Ribbon Badge -->
-              <div style="position: absolute; top: 18px; right: 0; background: #F59E0B; color: #ffffff; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 4px 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);">
+              <div style="position: absolute; top: 18px; right: 0; background: #B45309; color: #ffffff; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 4px 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 2px 6px rgba(180, 83, 9, 0.3);">
                 BEST SELLER
               </div>
 
@@ -4236,7 +4154,7 @@
     <div class="footer-associations-bar">
       <div class="container">
         <h3 class="associations-title">WE'RE ASSOCIATED WITH</h3>
-        <p class="associations-subtitle">Officially licensed, accredited, and affiliated with national tourism boards and global sustainable adventure alliances • <a href="../../legal-documents.html" style="color: #10B981; font-weight: 700; text-decoration: underline; margin-left: 4px;">View Legal Certificates & Licenses ↗</a></p>
+        <p class="associations-subtitle">Officially licensed, accredited, and affiliated with national tourism boards and global sustainable adventure alliances • <a href="../../legal-documents.html" style="color: #047857; font-weight: 700; text-decoration: underline; margin-left: 4px;">View Legal Certificates & Licenses ↗</a></p>
         <div class="associations-grid">
 
           <!-- 1. Government of Nepal -->
@@ -4682,11 +4600,11 @@
   <script type="module" src="../../js/weather-visualizer.js"></script>
   <script src="../../js/form-delivery.js"></script>
   <script type="module" src="../../js/inquiry-modal.js"></script>
-  <script src="../../js/trek-details.js?v=11"></script>
-  <script src="../../js/header-scroll.js"></script>
-  <script src="../../js/mega-menu.js"></script>
+  <script defer src="../../js/trek-details.js?v=12"></script>
+  <script defer src="../../js/header-scroll.js"></script>
+  <script defer src="../../js/mega-menu.js"></script>
   <!-- Luxury Footer Interactions (Mobile Accordion & Newsletter Toast) -->
-  <script src="../../js/footer-interactions.js"></script>
+  <script defer src="../../js/footer-interactions.js"></script>
 </body>
 </html>
 
