@@ -274,6 +274,42 @@ const TOUR_META = {
   }
 };
 
+const TOUR_ORIGINAL_FAQS = {
+  'chitwan-national-park-safari': [
+    { q: 'What is the chance of seeing one-horned rhinos?', a: 'Over 95%! One-horned rhinos are frequently spotted during the jeep safari and river canoe ride.' },
+    { q: 'Are all resort meals included?', a: 'Yes! Breakfast, lunch, and dinner are 100% included during your Chitwan resort stay.' }
+  ],
+  'kathmandu-cultural-heritage-tour': [
+    { q: 'Is airport transfer included in this tour package?', a: 'Yes! We provide private AC car/van airport pickup and drop-off service for all flights.' },
+    { q: 'What category of hotels are provided?', a: 'We provide deluxe 3-Star to 4-Star boutique heritage hotels in Kathmandu with daily breakfast included.' },
+    { q: 'Are monument entrance fees included?', a: 'Yes, all UNESCO heritage site entrance tickets and local monument fees are 100% included in the package price.' },
+    { q: 'Can this tour be customized?', a: 'Absolutely! We can extend your stay, add mountain flights, or upgrade to 5-star luxury hotels upon request.' }
+  ],
+  'kathmandu-pokhara-chitwan-tour': [
+    { q: 'Is this tour suitable for families and senior citizens?', a: 'Yes! This Golden Triangle tour is easy-paced, uses private AC vehicles, and is suitable for all age groups.' },
+    { q: 'Are meals included in Chitwan National Park?', a: 'Yes! All breakfast, lunch, and dinner meals during the Chitwan jungle safari resort stay are 100% included.' },
+    { q: 'What vehicles are used for transfers?', a: 'We use private AC cars for 1-2 passengers, luxury AC vans for 3-5 passengers, and coaster buses for larger groups.' }
+  ],
+  'nagarkot-sunrise-bhaktapur-tour': [
+    { q: 'Can we see Mt. Everest from Nagarkot?', a: 'Yes! On clear days (especially Oct-Nov &amp; Mar-Apr), Mt. Everest is visible as a white peak on the eastern horizon.' }
+  ],
+  'nepal-luxury-helicopter-tour': [
+    { q: 'Do we land at Everest Base Camp / Kala Patthar?', a: 'Yes! Weather permitting, the helicopter lands at Kala Patthar (5,545m) for 10-15 minutes for photo opportunities.' },
+    { q: 'Is oxygen available on board the helicopter?', a: 'Yes, emergency medical oxygen cylinders are equipped in all our helicopters for high-altitude comfort.' }
+  ],
+  'pokhara-valley-nature-tour': [
+    { q: 'Can we take a domestic flight to Pokhara instead of driving?', a: 'Yes! Domestic flights between Kathmandu and Pokhara (25 minutes) can be added to your package.' },
+    { q: 'Is Sarangkot sunrise trip early in the morning?', a: 'Yes, we depart hotel around 5:00 AM to catch the golden morning light over the Annapurna peak range.' },
+    { q: 'Is boating on Phewa Lake safe?', a: 'Yes, all boats are equipped with life jackets and guided by professional local boatmen.' }
+  ],
+  'lumbini-birthplace-of-buddha-tour': [
+    { q: 'How do we reach Lumbini from Kathmandu on this 4-day tour?', a: 'You can travel comfortably overland via private AC vehicle or upgrade to a scenic 35-minute domestic flight from Kathmandu to Gautam Buddha International Airport (Bhairahawa), 20 minutes from Lumbini Sacred Garden.' },
+    { q: 'Are Maya Devi Temple and Tilaurakot ruins included?', a: 'Yes! Guided visits inside Maya Devi Temple, Emperor Ashoka’s Pillar, Puskarini Sacred Pond, the Eternal Peace Flame, the international monastic enclave, and ancient Kapilvastu ruins at Tilaurakot are included.' },
+    { q: 'Are vegetarian meals and peaceful retreat resorts available?', a: 'Yes, peaceful heritage resorts near the Sacred Garden include daily breakfast and offer fresh vegetarian, vegan, and sattvic meals.' },
+    { q: 'What dress code should we follow inside Lumbini sacred zones?', a: 'Modest attire covering shoulders and knees is appreciated around Maya Devi Temple and international monasteries, with easy slip-on footwear helpful at courtyard entrances.' }
+  ]
+};
+
 const COMPACT_POOL_TOURS = [
   'kathmandu-cultural-heritage-tour',
   'pokhara-valley-nature-tour',
@@ -851,19 +887,29 @@ function normalizeTourFaqsHtml(rawFaqInner, slug, title) {
 
   const pushQa = (rawQ, rawAHtml) => {
     const cleanQ = decodeHtmlEntities(stripTags(rawQ)).replace(/^Q\s*:\s*/i, '').trim();
+    const innerText = stripTags(rawAHtml).trim();
     const cleanA = rawAHtml.trim();
     const key = cleanQ.toLowerCase();
-    if (!cleanQ || !cleanA || seenQs.has(key)) return;
+    if (!cleanQ || !innerText || seenQs.has(key)) return;
     seenQs.add(key);
-    items.push({ q: cleanQ, aHtml: cleanA.startsWith('<p') ? cleanA : `<p>${cleanA}</p>` });
+    items.push({ q: cleanQ, aHtml: /^<p\b/i.test(cleanA) ? cleanA : `<p>${cleanA}</p>` });
   };
 
-  // Extract from already-migrated EBC .faq-item OR pre-migration .itinerary-card FAQs
+  // Seed tour-specific Q&As first so unique highlights are always preserved verbatim
+  for (const seed of TOUR_ORIGINAL_FAQS[slug] || []) {
+    pushQa(seed.q, seed.a);
+  }
+
+  // Also extract any additional FAQs present in existing DOM (both .faq-item and legacy .itinerary-card)
   if (rawFaqInner.includes('faq-item-question')) {
     for (const el of findAllElementsByClass(rawFaqInner, 'faq-item')) {
-      const qM = el.innerHtml.match(/class=["'][^"']*faq-item-question[^"']*["'][^>]*>([\s\S]*?)<\/button>/i);
+      const qEl = findElementByClass(el.outerHtml, 'faq-item-question');
       const aEl = findElementByClass(el.outerHtml, 'faq-item-answer-inner') || findElementByClass(el.outerHtml, 'faq-item-answer');
-      if (qM && aEl) pushQa(qM[1], aEl.innerHtml);
+      if (qEl && aEl) {
+        const titleEl = findElementByClass(qEl.outerHtml, 'faq-question-title') || findElementByClass(qEl.outerHtml, 'faq-question-text');
+        const qText = titleEl ? titleEl.innerHtml : qEl.innerHtml.replace(/<span\b[^>]*faq-toggle-circle[\s\S]*?<\/span>/gi, '');
+        pushQa(qText, aEl.innerHtml);
+      }
     }
   } else {
     for (const card of findAllElementsByClass(rawFaqInner, 'itinerary-card')) {
@@ -873,8 +919,9 @@ function normalizeTourFaqsHtml(rawFaqInner, slug, title) {
     }
   }
 
-  // Curated tour-specific expansion FAQs to ensure 14 rich Q&As across 4 tabs on every tour page
+  // Curated tour-specific expansion FAQs to ensure 14 rich Q&As across 4 categories
   const extraPool = [
+    { q: `What is the best time of year for ${title}?`, a: `${meta.season} delivers crisp clear Himalayan panoramas and comfortable daytime sightseeing warmth, though cultural programs run year-round.` },
     { q: `Can ${title} be booked as a completely private departure?`, a: 'Yes! You can travel purely with your private party on any arrival date of the year, with dedicated AC vehicle, driver, and licensed local guide.' },
     { q: 'Are Tribhuvan Airport arrival and departure pickups included?', a: 'Yes, complimentary private AC vehicle pickups and drop-offs at Kathmandu International Airport are included for every guest, even on late evening flights.' },
     { q: 'Can we upgrade hotels to 4-star heritage boutiques or 5-star luxury resorts?', a: 'Absolutely. While standard pricing covers vetted 3-star hotels/resorts, we offer instant transparent upgrades to luxury courtyard or 5-star properties in Kathmandu, Pokhara, and Chitwan.' },
@@ -885,7 +932,6 @@ function normalizeTourFaqsHtml(rawFaqInner, slug, title) {
     { q: 'Can we customize flight legs instead of long overland drives?', a: 'Yes! Any Pokhara, Chitwan (Bharatpur), or Lumbini (Bhairahawa) sector can be upgraded to a quick 25–30 minute domestic flight upon request.' },
     { q: 'Is there a single-room private supplement option for solo travelers?', a: 'Yes, solo guests can book either solo private departures or join a small group with a private room supplement cleanly priced upfront.' },
     { q: 'What travel insurance is recommended for Nepal sightseeing tours?', a: 'Comprehensive trip cancellation, delayed baggage, and emergency medical coverage is recommended for every international trip to Nepal.' },
-    { q: `What is the best time of year for ${title}?`, a: `${meta.season} delivers crisp clear Himalayan panoramas and comfortable daytime sightseeing warmth, though cultural programs run year-round.` },
     { q: 'Are local guides licensed and English-fluent?', a: 'Yes — every guide holds an official Nepal Ministry of Tourism sightseeing or naturalist license with fluent English (plus German, French, Spanish, or Japanese guides on request).' },
     { q: 'Can extra nights in Kathmandu or Pokhara be added before or after the tour?', a: 'Yes! Let our trip planner know in the enquiry box and we extend boutique hotel nights, mountain scenic flights, or spa days seamlessly.' },
     { q: 'What payment methods and flexible date changes do you offer?', a: 'We accept online cards and wire deposits with zero hidden fees, and allow complimentary date rescheduling up to 14 days prior to your arrival date.' }
@@ -897,28 +943,47 @@ function normalizeTourFaqsHtml(rawFaqInner, slug, title) {
   }
 
   const buckets = {
-    booking: { key: 'booking', title: 'Booking, Flights &amp; Customization', items: [] },
-    transport: { key: 'transport', title: 'Transport, Hotels &amp; Dining', items: [] },
-    itinerary: { key: 'itinerary', title: 'Sightseeing, Pace &amp; Weather', items: [] },
-    practical: { key: 'practical', title: 'Permits, Visa &amp; Practicalities', items: [] }
+    general: {
+      key: 'general',
+      label: 'General Information',
+      iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      items: []
+    },
+    transport: {
+      key: 'transport',
+      label: 'Transport &amp; Stays',
+      iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+      items: []
+    },
+    booking: {
+      key: 'booking',
+      label: 'Booking &amp; Flights',
+      iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+      items: []
+    },
+    practical: {
+      key: 'practical',
+      label: 'Permits &amp; Safety',
+      iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      items: []
+    }
   };
 
   for (const item of items) {
     const low = item.q.toLowerCase();
-    if (/hotel|accommodation|resort|vehicle|car|van|flight|meal|food|dining|eat|driver/.test(low)) {
+    if (/hotel|accommodation|resort|vehicle|car|van|meal|food|dining|eat|driver|vegetarian/.test(low)) {
       buckets.transport.items.push(item);
-    } else if (/book|custom|group|solo|single|pay|cancel|refund|reschedul|date|pickup|airport|upgrade|extra night/.test(low)) {
+    } else if (/book|custom|group|solo|single|pay|cancel|refund|reschedul|date|pickup|airport|upgrade|extra night|reach|flight/.test(low)) {
       buckets.booking.items.push(item);
-    } else if (/visa|permit|fee|ticket|insur|guide|language|tip|cash|rupee|oxygen/.test(low)) {
+    } else if (/visa|permit|fee|ticket|insur|guide|language|tip|cash|rupee|oxygen|safe|dress/.test(low)) {
       buckets.practical.items.push(item);
     } else {
-      buckets.itinerary.items.push(item);
+      buckets.general.items.push(item);
     }
   }
 
   const activeGroups = Object.values(buckets).filter(b => b.items.length > 0);
   if (activeGroups.length < 3) {
-    // Distribute evenly if keyword matching leaves too few buckets
     const all = [...items];
     activeGroups.length = 0;
     const defs = Object.values(buckets);
@@ -927,48 +992,46 @@ function normalizeTourFaqsHtml(rawFaqInner, slug, title) {
   }
 
   const firstGroup = activeGroups[0];
-  const categoryBtnsHtml = activeGroups.map((g, i) => `
-                <button type="button" class="faq-category-btn${i === 0 ? ' active' : ''}" data-category="${g.key}">
-                  <span style="display: inline-flex; align-items: center; gap: 10px;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    ${g.title}
-                  </span>
-                  <span style="font-size: 0.78rem; font-weight: 700; opacity: 0.75;">${g.items.length}</span>
-                </button>`).join('\n');
+  const categoryBtnsHtml = activeGroups.map((g, i) => `                  <button type="button" class="faq-category-btn${i === 0 ? ' active' : ''}" data-category="${g.key}">
+                    <span class="faq-cat-icon">
+                      ${g.iconSvg}
+                    </span>
+                    ${g.label}
+                  </button>`).join('\n');
 
   const panelsHtml = activeGroups.map((g, gi) => {
-    const itemsHtml = g.items.map((it, ii) => normalizeFaqItemMarkup(`
-              <div class="faq-item${gi === 0 && ii === 0 ? ' active' : ''}">
-                <button type="button" class="faq-item-question">
-                  <span class="faq-question-text">${it.q}</span>
-                  <span class="faq-toggle-circle">+</span>
-                </button>
-                <div class="faq-item-answer"${gi === 0 && ii === 0 ? ' style="max-height: 400px;"' : ''}>
-                  <div class="faq-item-answer-inner">${it.aHtml}</div>
-                </div>
-              </div>`)).join('\n');
+    const itemsHtml = g.items.map(it => normalizeFaqItemMarkup(`                  <div class="faq-item">
+                    <div class="faq-item-question">
+                      <h3 class="faq-question-title">${it.q}</h3>
+                      <span class="faq-toggle-circle">∨</span>
+                    </div>
+                    <div class="faq-item-answer">
+                      ${it.aHtml}
+                    </div>
+                  </div>`)).join('\n');
 
-    return `
-            <div class="faq-category-panel${gi === 0 ? ' active' : ''}" id="faq-cat-${g.key}"${gi > 0 ? ' style="display: none;"' : ''}>
+    return `                <div class="faq-category-content${gi === 0 ? ' active' : ''}" id="faq-cat-${g.key}">
 ${itemsHtml}
-            </div>`;
-  }).join('\n');
+                </div>`;
+  }).join('\n\n');
 
-  const mainPanelHtml = buildFaqMainPanelHtml(firstGroup.title, panelsHtml);
+  const mainPanelHtml = buildFaqMainPanelHtml(firstGroup.label, panelsHtml);
 
-  return `
-            <div class="details-title-wrapper" style="margin-bottom: 24px;">
-              <span class="faq-section-accent-title">${title} — Frequently Asked Questions</span>
-              <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
-            </div>
-            <div class="faq-layout-wrapper">
+  return `<h2 class="faq-section-accent-title">
+              <span class="faq-accent-bar"></span>
+              Frequently Asked Questions for ${title}
+            </h2>
+
+            <div class="faq-layout-container">
+              <!-- Left Sidebar Category Navigation -->
               <div class="faq-sidebar-card">
-                <h3 style="font-size: 1rem; color: var(--color-primary-navy); margin: 0 0 14px 4px; font-weight: 800;">Browse Topics</h3>
-                <div class="faq-category-list">
+                <div class="faq-category-nav">
 ${categoryBtnsHtml}
                 </div>
               </div>
-${mainPanelHtml}
+
+              <!-- Right FAQ Content Panel -->
+              ${mainPanelHtml}
             </div>`;
 }
 
@@ -1415,8 +1478,20 @@ function validateTourStructure(slug, html) {
   if (!html.includes('review-tabs-container') || !html.includes('video-review-modal')) {
     issues.push(`tour/${slug}/index.html: missing 3-tab Reviews UI or video modal`);
   }
-  if (!html.includes('faq-sidebar-card') || !html.includes('faq-main-panel') || !html.includes('faq-toggle-circle')) {
-    issues.push(`tour/${slug}/index.html: missing multi-category FAQ layout`);
+  if (
+    !html.includes('faq-section-accent-title') ||
+    !html.includes('faq-accent-bar') ||
+    !html.includes('faq-layout-container') ||
+    !html.includes('faq-sidebar-card') ||
+    !html.includes('faq-category-nav') ||
+    !html.includes('faq-main-panel') ||
+    !html.includes('faq-category-content') ||
+    !html.includes('faq-question-title') ||
+    !html.includes('faq-toggle-circle') ||
+    html.includes('faq-layout-wrapper') ||
+    html.includes('faq-category-list')
+  ) {
+    issues.push(`tour/${slug}/index.html: FAQ section does not match EBC .faq-layout-container structure`);
   }
   if (!html.includes('you-might-like-section') || !html.includes('mobile-book-cta')) {
     issues.push(`tour/${slug}/index.html: missing YML recommendations or mobile CTA`);
