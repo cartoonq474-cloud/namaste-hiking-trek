@@ -182,8 +182,11 @@ function stripTags(str) {
 }
 
 function decodeHtmlEntities(str) {
-  return String(str || '')
-    .replace(/&amp;/g, '&')
+  let out = String(str || '');
+  while (/&amp;/i.test(out)) {
+    out = out.replace(/&amp;/gi, '&');
+  }
+  return out
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
@@ -194,7 +197,7 @@ function decodeHtmlEntities(str) {
 
 function getAttr(tagHtml, attrName) {
   const m = tagHtml.match(new RegExp(`\\b${escapeRegExp(attrName)}=(["'])([\\s\\S]*?)\\1`, 'i'));
-  return m ? m[2] : '';
+  return m ? decodeHtmlEntities(m[2]) : '';
 }
 
 function stripRedundantStyles(html, { keepDetailsScoped = false } = {}) {
@@ -310,7 +313,7 @@ function extractSeo(html, slug) {
     const re1 = new RegExp(`<meta\\b[^>]*\\b${attr}=["']${escapeRegExp(key)}["'][^>]*\\bcontent=(["'])([\\s\\S]*?)\\1`, 'i');
     const re2 = new RegExp(`<meta\\b[^>]*\\bcontent=(["'])([\\s\\S]*?)\\1[^>]*\\b${attr}=["']${escapeRegExp(key)}["']`, 'i');
     const m = head.match(re1) || head.match(re2);
-    return m ? (m[2] || '').trim() : '';
+    return m ? decodeHtmlEntities((m[2] || '').trim()) : '';
   };
 
   const titleMatch = head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
@@ -318,13 +321,13 @@ function extractSeo(html, slug) {
   const jsonLdMatch = head.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i);
 
   const defaultCanonical = `https://namastehikingtrek.com/treks/${slug}/`;
-  const title = titleMatch ? titleMatch[1].trim() : slug;
+  const title = titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : slug;
   const description = getMeta('name', 'description');
 
   return {
     title,
     description,
-    canonical: canonicalMatch ? canonicalMatch[1].trim() : defaultCanonical,
+    canonical: canonicalMatch ? decodeHtmlEntities(canonicalMatch[1].trim()) : defaultCanonical,
     ogType: getMeta('property', 'og:type') || 'article',
     ogUrl: getMeta('property', 'og:url') || (canonicalMatch ? canonicalMatch[1].trim() : defaultCanonical),
     ogTitle: getMeta('property', 'og:title') || title,
@@ -458,11 +461,176 @@ function extractTripFacts(mainHtml) {
   return facts;
 }
 
+const CANONICAL_TRIP_FACT_DEFS = [
+  {
+    label: 'Duration',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+  },
+  {
+    label: 'Difficulty',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
+  },
+  {
+    label: 'Max Altitude',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22L12 2l8 20H4z"/><path d="M9 22l3-7 3 7H9z" fill="#008060"/></svg>'
+  },
+  {
+    label: 'Destination',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+  },
+  {
+    label: 'Activity',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>'
+  },
+  {
+    label: 'Accommodation',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
+  },
+  {
+    label: 'Transport',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM3 10h18M7 15h.01M11 15h.01"/></svg>'
+  },
+  {
+    label: 'Meals',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>'
+  },
+  {
+    label: 'Season',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+  },
+  {
+    label: 'Trek Starts',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 7 17 12 12 17 12 7"/></svg>'
+  },
+  {
+    label: 'Trek End At',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>'
+  },
+  {
+    label: 'Trek Region',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+  },
+  {
+    label: 'Package Start Point',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
+  },
+  {
+    label: 'Package End Point',
+    iconSvg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
+  }
+];
+
+function normalizeTripFacts(facts, { slug, title, regionPill }) {
+  const byCanonical = new Map();
+  const pickNumericMeters = html => {
+    const m = stripTags(html).replace(/,/g, '').match(/(\d{4})\s*m/i);
+    return m ? parseInt(m[1], 10) : 0;
+  };
+  const setIfMissing = (key, val) => {
+    const clean = decodeHtmlEntities(String(val || '').trim());
+    if (!clean) return;
+    if (!byCanonical.has(key)) byCanonical.set(key, clean);
+  };
+
+  let bestAltMeters = 0;
+  for (const f of facts) {
+    const rawLabel = decodeHtmlEntities(f.label).trim();
+    const lbl = rawLabel.toLowerCase();
+    const val = decodeHtmlEntities(f.valueHtml).trim();
+
+    if (/^(total\s+|trip\s+|trek\s+)?duration$/.test(lbl)) {
+      setIfMissing('Duration', val);
+    } else if (/^(trekking\s+)?difficulty|^(trek|climbing)\s+grade|^trek grading/.test(lbl)) {
+      setIfMissing('Difficulty', val);
+    } else if (/^(max(imum)?|highest|summit)\s*(altitude|elevation|point|viewpoint|sleeping altitude)$|^tilicho lake$|^pass elevations$/.test(lbl)) {
+      const m = pickNumericMeters(val);
+      if (!byCanonical.has('Max Altitude') || m > bestAltMeters) {
+        bestAltMeters = m;
+        byCanonical.set('Max Altitude', val);
+      }
+    } else if (/^destination$/.test(lbl)) {
+      setIfMissing('Destination', val);
+    } else if (/^activity$|^style$/.test(lbl)) {
+      setIfMissing('Activity', val);
+    } else if (/^accommodation(\s+style)?$/.test(lbl)) {
+      setIfMissing('Accommodation', val);
+    } else if (/^(main\s+)?transport|^inbound/.test(lbl)) {
+      setIfMissing('Transport', val);
+    } else if (/^meals(\s+included)?$/.test(lbl)) {
+      setIfMissing('Meals', val);
+    } else if (/^(best\s+)?seasons?$/.test(lbl)) {
+      setIfMissing('Season', val);
+    } else if (/^(trek\s+)?starts?$|^starting point$|^trailhead start$/.test(lbl)) {
+      setIfMissing('Trek Starts', val);
+    } else if (/^trek\s*end(\s*at|s)?$|^ending point$|^turnaround point$/.test(lbl)) {
+      setIfMissing('Trek End At', val);
+    } else if (/^starting\/finishing$|^start\s*&\s*finish$/.test(lbl)) {
+      const parts = stripTags(val).split(/\s*(?:→|\/|–|-|\bto\b)\s*/).filter(Boolean);
+      setIfMissing('Trek Starts', parts[0] || val);
+      setIfMissing('Trek End At', parts[parts.length - 1] || parts[0] || val);
+    } else if (/^(trek(king)?\s+)?region$/.test(lbl)) {
+      setIfMissing('Trek Region', val);
+    } else if (/^package start/.test(lbl)) {
+      setIfMissing('Package Start Point', val);
+    } else if (/^package end/.test(lbl)) {
+      setIfMissing('Package End Point', val);
+    }
+  }
+
+  const regionClean = regionPill.split('•')[0].replace(/\s*Region\s*/i, '').trim() || 'Nepal Himalayas';
+  const isKhumbu = /everest|gokyo|mera|pikey|rolwaling/i.test(slug);
+  const isAnnapurna = /annapurna|poon-hill|mardi|khopra|mohare|panchase|tilicho|mustang/i.test(slug);
+  const isLangtang = /langtang|gosaikunda|helambu|tamang|ruby/i.test(slug);
+  const isManaslu = /manaslu|tsum|nar-phu/i.test(slug);
+
+  setIfMissing('Duration', (title.match(/(\d+)\s*Days?/i) || [])[0] || '14 days');
+  setIfMissing('Difficulty', /everest-three|dhaulagiri|kanchenjunga|makalu|mera-peak|rolwaling/i.test(slug) ? 'Challenging' : 'Moderate');
+  setIfMissing('Max Altitude', 'N/A');
+  setIfMissing('Destination', 'Nepal');
+  setIfMissing('Activity', /peak|climbing/i.test(slug) ? 'Peak Climbing' : 'Trekking');
+  setIfMissing('Accommodation', /luxury/i.test(slug) ? 'Luxury Lodges & Hotels' : 'Teahouses & Hotels');
+  setIfMissing(
+    'Transport',
+    isKhumbu
+      ? (/pikey/i.test(slug) ? 'Private Jeep / Flight' : 'Both way Flight')
+      : (/rara|dolpo|kanchenjunga|makalu|upper-mustang|lower-mustang/i.test(slug)
+          ? 'Domestic Flight & Drive'
+          : 'Tourist Bus / Private Vehicle')
+  );
+  setIfMissing('Meals', 'B.L.D. during trek');
+  setIfMissing('Season', 'Mar–May & Sep–Nov');
+  setIfMissing(
+    'Trek Starts',
+    isKhumbu
+      ? (/pikey/i.test(slug) ? 'Dhap / Phaplu' : 'Lukla')
+      : isManaslu
+        ? (/nar-phu/i.test(slug) ? 'Besisahar / Koto' : 'Machha Khola')
+        : isLangtang
+          ? 'Syabrubesi'
+          : isAnnapurna
+            ? (/mustang/i.test(slug) ? 'Jomsom / Kagbeni' : 'Pokhara')
+            : 'Trailhead'
+  );
+  setIfMissing('Trek End At', byCanonical.get('Trek Starts') || 'Trailhead');
+  setIfMissing('Trek Region', regionClean);
+  setIfMissing(
+    'Package Start Point',
+    /pokhara|mohare|panchase/i.test(slug) && /pokhara/i.test(byCanonical.get('Trek Starts') || '') ? 'Pokhara' : 'Kathmandu'
+  );
+  setIfMissing('Package End Point', byCanonical.get('Package Start Point') || 'Kathmandu');
+
+  return CANONICAL_TRIP_FACT_DEFS.map(def => ({
+    iconSvg: def.iconSvg,
+    label: def.label,
+    valueHtml: byCanonical.get(def.label)
+  }));
+}
+
 /**
  * Normalizes langtang-gosaikunda-trek's .itinerary-day-card into EBC's .itinerary-card structure,
  * and ensures every trek's #section-itinerary header has a working Expand All toggle button.
  */
-function normalizeItineraryHtml(innerHtml) {
+function normalizeItineraryHtml(innerHtml, title = '') {
   let out = stripRedundantStyles(innerHtml).trim();
   if (out.includes('itinerary-day-card')) {
     const dayCards = findAllElementsByClass(out, 'itinerary-day-card');
@@ -520,23 +688,122 @@ function normalizeItineraryHtml(innerHtml) {
     }
   }
 
-  // Ensure every trek has a working Expand All / Collapse All button in #section-itinerary
-  if (!/id=["'](toggle-all-itinerary|itin-expand-all-btn|itineraryExpandAllBtn)["']/i.test(out)) {
-    const expandBtn = `<button type="button" id="toggle-all-itinerary" class="guides-bulk-toggle-btn">
+  // Remove quick-reference overview <table> cards inside #section-itinerary (preserving day cards)
+  for (let pass = 0; pass < 3 && /<table\b/i.test(out); pass++) {
+    const topEls = getTopLevelElements(out);
+    const tblHolder = topEls.find(el => /<table\b/i.test(el.outerHtml) && !el.outerHtml.includes('itinerary-card'));
+    if (!tblHolder) break;
+    out = balanceDivs(`${out.slice(0, tblHolder.start)}\n${out.slice(tblHolder.end)}`.trim());
+  }
+
+  // Convert legacy toggle icon (<span class="itinerary-toggle-icon">) -> EBC's <div class="itinerary-toggle-btn-new">
+  out = out.replace(
+    /<span\b[^>]*class=["'][^"']*itinerary-toggle-icon[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi,
+    '<div class="itinerary-toggle-btn-new">$1</div>'
+  );
+
+  // Convert ABC Luxury .itinerary-meta-badges into EBC's .itinerary-metrics-list
+  while (out.includes('itinerary-meta-badges')) {
+    const badgesEl = findElementByClass(out, 'itinerary-meta-badges');
+    if (!badgesEl) break;
+    const badgeSpans = [...badgesEl.innerHtml.matchAll(/<span\b[^>]*class=["'][^"']*itinerary-meta-badge[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi)];
+    const itemsHtml = badgeSpans.map(m => {
+      const svgM = m[1].match(/<svg\b[\s\S]*?<\/svg>/i);
+      const txt = stripTags(m[1]).trim();
+      const svg = svgM
+        ? svgM[0].replace(/width=["']\d+["']/i, 'width="16"').replace(/height=["']\d+["']/i, 'height="16"')
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+      return `                      <div class="itinerary-metric-item">\n                        ${svg}\n                        <span>${txt}</span>\n                      </div>`;
+    });
+    const listHtml = `<div class="itinerary-metrics-list">\n${itemsHtml.join('\n')}\n                    </div>`;
+    out = `${out.slice(0, badgesEl.start)}${listHtml}${out.slice(badgesEl.end)}`;
+  }
+
+  // Convert Langtang-Gosaikunda inline grid metrics bar into EBC's .itinerary-metrics-list using balanced <div> bounds
+  while (/<div\b[^>]*style=["'][^"']*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(130px/i.test(out)) {
+    const m = out.match(/<div\b[^>]*style=["'][^"']*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(130px/i);
+    if (!m) break;
+    const gridEl = findBalancedElement(out, m.index);
+    if (!gridEl) break;
+    const cols = getTopLevelElements(gridEl.innerHtml).filter(el => /^<div\b/i.test(el.outerHtml));
+    if (!cols.length) break;
+    const metricItems = cols.map(c => {
+      const text = stripTags(c.outerHtml).replace(/\s+/g, ' ').trim();
+      const spanM = c.innerHtml.match(/<span\b[^>]*>([\s\S]*?)<\/span>/i);
+      const strongM = c.innerHtml.match(/<strong\b[^>]*>([\s\S]*?)<\/strong>/i);
+      const lbl = spanM ? stripTags(spanM[1]).replace(/:\s*$/, '') : '';
+      const val = strongM ? stripTags(strongM[1]) : text.replace(lbl, '').trim();
+      const finalTxt = lbl && val ? `${lbl}: ${val}` : text;
+      const icon = /time|hour/i.test(lbl)
+        ? '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
+        : /stay|accomm|sleep/i.test(lbl)
+          ? '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'
+          : '<polygon points="12 2 2 22 22 22"/>';
+      return `                      <div class="itinerary-metric-item">\n                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>\n                        <span>${finalTxt}</span>\n                      </div>`;
+    });
+    const replacement = `<div class="itinerary-metrics-list">\n${metricItems.join('\n')}\n                    </div>`;
+    out = `${out.slice(0, gridEl.start)}${replacement}${out.slice(gridEl.end)}`;
+  }
+
+  // Ensure every .itinerary-content wraps its body in .itinerary-content-inner
+  if (out.includes('itinerary-content') && !out.includes('itinerary-content-inner')) {
+    const contentEls = findAllElementsByClass(out, 'itinerary-content');
+    for (let i = contentEls.length - 1; i >= 0; i--) {
+      const el = contentEls[i];
+      if (el.innerHtml.includes('itinerary-content-inner')) continue;
+      const openTag = el.outerHtml.slice(0, el.openEnd - el.start + 1);
+      const wrapped = `${openTag}\n                  <div class="itinerary-content-inner">\n${el.innerHtml.trim()}\n                  </div>\n                </div>`;
+      out = `${out.slice(0, el.start)}${wrapped}${out.slice(el.end)}`;
+    }
+  }
+
+  // Ensure all .itinerary-card blocks sit inside .itinerary-timeline
+  if (!out.includes('itinerary-timeline')) {
+    const cards = findAllElementsByClass(out, 'itinerary-card');
+    if (cards.length) {
+      const parentList = findElementByClass(out, 'itinerary-list') || findElementByClass(out, 'itinerary-accordion');
+      if (parentList && cards[0].start > parentList.start && cards[cards.length - 1].end < parentList.end) {
+        out = `${out.slice(0, parentList.start)}${parentList.outerHtml.replace(/class=["'][^"']*(?:itinerary-list|itinerary-accordion)[^"']*["']/i, 'class="itinerary-timeline"')}${out.slice(parentList.end)}`;
+      } else {
+        const first = cards[0].start;
+        const last = cards[cards.length - 1].end;
+        out = `${out.slice(0, first)}<div class="itinerary-timeline">\n${out.slice(first, last)}\n            </div>${out.slice(last)}`;
+      }
+    }
+  }
+
+  // Standardize top section header + #toggle-all-itinerary Expand All button
+  const headingText = title ? `${title} Itinerary: Day by Day Details` : 'Trek Itinerary: Day by Day Details';
+  const canonicalHeader = `<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+              <div>
+                <h2 class="trek-section-title">${headingText}</h2>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button type="button" id="toggle-all-itinerary" class="guides-bulk-toggle-btn">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                   <span>Expand All</span>
-                </button>`;
-    if (/^<div\b[^>]*display:\s*flex/i.test(out)) {
-      const flexHeader = findBalancedElement(out, 0);
-      if (flexHeader) {
-        out = `${out.slice(0, flexHeader.closeStart)}\n              <div style="display: flex; gap: 10px;">\n                ${expandBtn}\n              </div>\n            ${out.slice(flexHeader.closeStart)}`;
+                </button>
+              </div>
+            </div>`;
+
+  const topEls = getTopLevelElements(out);
+  if (topEls.length) {
+    const firstEl = topEls[0];
+    if (firstEl.outerHtml.includes('<h2') && !firstEl.outerHtml.includes('itinerary-card')) {
+      out = `${canonicalHeader}\n\n            ${out.slice(firstEl.end).trim()}`;
+    } else if (/^<h2\b/i.test(firstEl.outerHtml)) {
+      let cut = firstEl.end;
+      if (topEls[1] && /^<div\b[^>]*height:\s*[34]px/i.test(topEls[1].outerHtml)) {
+        cut = topEls[1].end;
       }
-    } else {
-      out = out.replace(
-        /^(\s*<h2\b[^>]*>[\s\S]*?<\/h2>(?:\s*<div\b[^>]*background:\s*var\(--color-copper-orange\)[^>]*><\/div>)?)/i,
-        `<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">\n              <div>\n                $1\n              </div>\n              <div style="display: flex; gap: 10px;">\n                ${expandBtn}\n              </div>\n            </div>`
-      );
+      out = `${canonicalHeader}\n\n            ${out.slice(cut).trim()}`;
     }
+  }
+
+  // Ensure Day 1 .itinerary-card starts expanded (.active)
+  const firstCardM = out.match(/<div\b[^>]*class=["']([^"']*\bitinerary-card\b[^"']*)["']/i);
+  if (firstCardM && !/\bactive\b/.test(firstCardM[1])) {
+    out = out.replace(firstCardM[0], firstCardM[0].replace(firstCardM[1], `${firstCardM[1]} active`));
   }
 
   return out;
@@ -560,23 +827,21 @@ function normalizeIncludesHtml(innerHtml, title) {
     /<div class="inc-exc-card-title">\s*(?:<\/span>\s*)?<span>((?:(?!<div\b)[\s\S])*?)(?:<\/span>)?\s*<\/div>/gi,
     (_, itemHtml) => `<div class="inc-exc-card-title">${itemHtml.trim()}</div>`
   );
-  if (out.includes('inc-exc-container') && out.includes('inc-exc-grid')) {
-    return out;
-  }
 
-  const cards = findAllElementsByClass(out, 'inc-exc-card');
-  if (!cards.length) return out;
+  // If raw legacy includes without .inc-exc-container / .inc-exc-grid, build EBC's structure from .inc-exc-card items
+  if (!out.includes('inc-exc-container') || !out.includes('inc-exc-grid')) {
+    const cards = findAllElementsByClass(out, 'inc-exc-card');
+    if (cards.length) {
+      const includesCards = [];
+      const excludesCards = [];
+      for (const c of cards) {
+        const isExclude = /exclude-card/i.test(c.outerHtml) || /#ef4444/i.test(c.outerHtml);
+        const textEl = c.innerHtml.replace(/<div[^>]*inc-exc-icon-box[\s\S]*?<\/div>/i, '').trim();
+        const cardTitleM = c.innerHtml.match(/class=["']inc-exc-card-title["'][^>]*>([\s\S]*?)<\/div>/i);
+        const titleHtml = cardTitleM ? cardTitleM[1].trim() : stripTags(textEl);
 
-  const includesCards = [];
-  const excludesCards = [];
-  for (const c of cards) {
-    const isExclude = /exclude-card/i.test(c.outerHtml) || /#ef4444/i.test(c.outerHtml);
-    const textEl = c.innerHtml.replace(/<div[^>]*inc-exc-icon-box[\s\S]*?<\/div>/i, '').trim();
-    const cardTitleM = c.innerHtml.match(/class=["']inc-exc-card-title["'][^>]*>([\s\S]*?)<\/div>/i);
-    const titleHtml = cardTitleM ? cardTitleM[1].trim() : stripTags(textEl);
-
-    if (isExclude) {
-      excludesCards.push(`
+        if (isExclude) {
+          excludesCards.push(`
                 <div class="inc-exc-card exclude-card">
                   <div class="inc-exc-icon-box">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -589,8 +854,8 @@ function normalizeIncludesHtml(innerHtml, title) {
                     <div class="inc-exc-card-title">${titleHtml}</div>
                   </div>
                 </div>`);
-    } else {
-      includesCards.push(`
+        } else {
+          includesCards.push(`
                 <div class="inc-exc-card">
                   <div class="inc-exc-icon-box">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -602,15 +867,16 @@ function normalizeIncludesHtml(innerHtml, title) {
                     <div class="inc-exc-card-title">${titleHtml}</div>
                   </div>
                 </div>`);
-    }
-  }
+        }
+      }
 
-  return `
+      out = `
             <div class="inc-exc-container">
               <div class="inc-exc-section-title-wrapper">
                 <h2 class="inc-exc-section-title">What's Included in ${title}?</h2>
                 <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
               </div>
+              <p class="inc-exc-lead-text" style="font-size: 1rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0 0 24px 0;">The supplied standard package lists the following included services.</p>
               <div class="inc-exc-grid">
                 ${includesCards.join('\n')}
               </div>
@@ -623,6 +889,76 @@ function normalizeIncludesHtml(innerHtml, title) {
                 ${excludesCards.join('\n')}
               </div>
             </div>`;
+    }
+  }
+
+  // Strip redundant outer <h2> + intro <p> sitting before .inc-exc-container (e.g. Mera Peak)
+  const contEl = findElementByClass(out, 'inc-exc-container');
+  let extraLeadText = '';
+  if (contEl && contEl.start > 0) {
+    const preP = out.slice(0, contEl.start).match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
+    if (preP) extraLeadText = preP[1].trim();
+    out = out.slice(contEl.start).trim();
+  }
+
+  // Standardize every .inc-exc-section-title-wrapper -> <h2 class="inc-exc-section-title"> + 48px copper accent bar
+  const wrapEls = findAllElementsByClass(out, 'inc-exc-section-title-wrapper');
+  for (let i = wrapEls.length - 1; i >= 0; i--) {
+    const w = wrapEls[i];
+    const hM = w.innerHtml.match(/<h([23])\b[^>]*>([\s\S]*?)<\/h\1>/i);
+    if (!hM) continue;
+    const cleanHeadingText = stripTags(hM[2].replace(/<svg\b[\s\S]*?<\/svg>/gi, '')).trim();
+    const isSecond = i > 0;
+    const styleAttr = isSecond ? ' style="margin-top: 10px;"' : '';
+    const replacement = `<div class="inc-exc-section-title-wrapper"${styleAttr}>
+                <h2 class="inc-exc-section-title">${cleanHeadingText}</h2>
+                <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+              </div>`;
+    out = `${out.slice(0, w.start)}${replacement}${out.slice(w.end)}`;
+  }
+
+  // Ensure Includes has .inc-exc-lead-text paragraph
+  if (!out.includes('inc-exc-lead-text')) {
+    const firstGrid = findElementByClass(out, 'inc-exc-grid');
+    const firstWrap = findElementByClass(out, 'inc-exc-section-title-wrapper');
+    if (firstWrap && firstGrid && firstGrid.start > firstWrap.end) {
+      const between = out.slice(firstWrap.end, firstGrid.start);
+      if (/<p\b/i.test(between)) {
+        const fixedBetween = between.replace(/<p\b([^>]*)>/i, (_, attrs) => {
+          if (/\bclass=/i.test(attrs)) {
+            return `<p${attrs.replace(/\bclass=(["'])([^"']*)\1/i, 'class="$2 inc-exc-lead-text"')}>`;
+          }
+          return `<p class="inc-exc-lead-text"${attrs}>`;
+        });
+        out = `${out.slice(0, firstWrap.end)}${fixedBetween}${out.slice(firstGrid.start)}`;
+      } else {
+        const leadCopy =
+          extraLeadText ||
+          'The supplied standard package lists the following services. Your dated booking confirmation specifies exact hotel, meal basis, transport arrangements, and applicable permits.';
+        out = `${out.slice(0, firstWrap.end)}\n\n              <p class="inc-exc-lead-text" style="font-size: 1rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0 0 24px 0;">${leadCopy}</p>\n\n              ${out.slice(firstGrid.start)}`;
+      }
+    }
+  }
+
+  // Normalize any card using inline icon box styling into EBC's .inc-exc-icon-box
+  const allCards = findAllElementsByClass(out, 'inc-exc-card');
+  for (let i = allCards.length - 1; i >= 0; i--) {
+    const c = allCards[i];
+    if (c.innerHtml.includes('inc-exc-icon-box')) continue;
+    const isExclude = /\bexclude-card\b/i.test(c.outerHtml);
+    const iconSvg = isExclude
+      ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">\n                      <circle cx="12" cy="12" r="10"></circle>\n                      <line x1="15" y1="9" x2="9" y2="15"></line>\n                      <line x1="9" y1="9" x2="15" y2="15"></line>\n                    </svg>`
+      : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">\n                      <circle cx="12" cy="12" r="10"></circle>\n                      <polyline points="16 10 11 15 8 12"></polyline>\n                    </svg>`;
+    const kids = getTopLevelElements(c.innerHtml);
+    if (kids.length >= 2 && /^<div\b/i.test(kids[0].outerHtml) && /<svg\b/i.test(kids[0].outerHtml)) {
+      const replacementIcon = `<div class="inc-exc-icon-box">\n                    ${iconSvg}\n                  </div>`;
+      const newInner = `${c.innerHtml.slice(0, kids[0].start)}${replacementIcon}${c.innerHtml.slice(kids[0].end)}`;
+      const openTag = c.outerHtml.slice(0, c.openEnd - c.start + 1);
+      out = `${out.slice(0, c.start)}${openTag}${newInner}</div>${out.slice(c.end)}`;
+    }
+  }
+
+  return out;
 }
 
 /**
@@ -748,7 +1084,7 @@ function normalizeDatesHtml(datesEl, title, price, durationDays) {
     return buildStandardDatesHtml(title, price, durationDays);
   }
   const inner = stripRedundantStyles(datesEl.innerHtml).trim();
-  if (!inner.includes('dates-group-view') || !inner.includes('dual-calendar-mount')) {
+  if (!inner.includes('dates-group-view') || !inner.includes('dual-calendar-mount') || !inner.includes('calendar-ring-dots')) {
     return buildStandardDatesHtml(title, price, durationDays);
   }
   let out = inner;
@@ -785,9 +1121,87 @@ ${panelsHtml}
               </div>`;
 }
 
+const FAQ_EBC_CATEGORIES = [
+  {
+    key: 'general',
+    label: 'General Information',
+    iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'
+  },
+  {
+    key: 'permits',
+    label: 'Permits and Logistic',
+    iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>'
+  },
+  {
+    key: 'accommodation',
+    label: 'Accommodation and Food',
+    iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>'
+  },
+  {
+    key: 'health',
+    label: 'Health and Safety',
+    iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>'
+  },
+  {
+    key: 'payments',
+    label: 'Payments &amp; Extra Costs',
+    iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>'
+  },
+  {
+    key: 'cultural',
+    label: 'Cultural Insights',
+    iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>'
+  }
+];
+
+function classifyFaqTopic(qText, aText) {
+  const txt = `${qText} ${aText}`.toLowerCase();
+  if (/\b(?:altitude|ams|acute mountain|acclimat|insur|rescue|evacuat|medical|doctor|oxygen|health|emergenc|fitness|beginner|older|child)\b/i.test(txt)) {
+    return 'health';
+  }
+  if (/\b(?:hotel|lodge|teahouse|tea house|room|shower|wifi|wi-fi|charg|toilet|food|meal|eat|vegetarian|vegan|water|drink|sleeping bag|gear|packing)\b/i.test(txt)) {
+    return 'accommodation';
+  }
+  if (/\b(?:pay|price|cost|fee|usd|rupee|npr|atm|cash|card|tip|tipping|deposit|refund|cancel|budget|extra)\b/i.test(txt)) {
+    return 'payments';
+  }
+  if (/\b(?:permit|tims|restricted|visa|flight|lukla|airport|drive|jeep|transport|porter|luggage|weight|baggage|guide|helicopter|transfer)\b/i.test(txt)) {
+    return 'permits';
+  }
+  if (/\b(?:cultur|custom|temple|monaster|stupa|prayer|sherpa|tamang|gurung|mustang|ethnic|festiv|tradit|religion|etiquette|mani)\b/i.test(txt)) {
+    return 'cultural';
+  }
+  return 'general';
+}
+
+function normalizeFaqItemMarkup(itemOuterHtml) {
+  if (itemOuterHtml.includes('faq-toggle-circle') && /<h3\b[^>]*class=["'][^"']*faq-question-title/i.test(itemOuterHtml)) {
+    return itemOuterHtml.replace(
+      /(<div\b[^>]*class=["'][^"']*\bfaq-item\b[^"']*["'][^>]*)\s+style=["']\s*display:\s*none;?\s*["']/gi,
+      '$1'
+    );
+  }
+  const qWrap = findElementByClass(itemOuterHtml, 'faq-item-question') || findElementByClass(itemOuterHtml, 'faq-question');
+  const aWrap = findElementByClass(itemOuterHtml, 'faq-item-answer') || findElementByClass(itemOuterHtml, 'faq-answer');
+  if (!qWrap || !aWrap) return itemOuterHtml;
+  const titleEl = findElementByClass(qWrap.outerHtml, 'faq-question-title') || qWrap.innerHtml.match(/<h[34]\b[^>]*>([\s\S]*?)<\/h[34]>/i);
+  const qHtml = titleEl
+    ? (titleEl.innerHtml !== undefined ? titleEl.innerHtml.trim() : titleEl[1].trim())
+    : stripTags(qWrap.innerHtml.replace(/<span\b[^>]*faq-(?:toggle-circle|chevron)[\s\S]*?<\/span>/gi, ''));
+  return `<div class="faq-item">
+                    <div class="faq-item-question">
+                      <h3 class="faq-question-title">${qHtml}</h3>
+                      <span class="faq-toggle-circle">∨</span>
+                    </div>
+                    <div class="faq-item-answer">
+                      ${aWrap.innerHtml.trim()}
+                    </div>
+                  </div>`;
+}
+
 /**
- * Normalizes FAQs: converts legacy .faq-split-layout, .faq-content-card (.faq-panel),
- * and flat .faq-accordion-container layouts to EBC's .faq-layout-container + .faq-main-panel.
+ * Normalizes FAQs: converts legacy layouts to EBC's .faq-layout-container + .faq-main-panel,
+ * standardizes headings/item markup, and splits 1-category treks into EBC's multi-category tabs.
  */
 function normalizeFaqsHtml(faqEl, title) {
   if (!faqEl) return '';
@@ -849,15 +1263,76 @@ function normalizeFaqsHtml(faqEl, title) {
     out = `${out.slice(0, accEl.start)}${replacement}${out.slice(accEl.end)}`;
   }
 
-  // Remove inline display:none from individual .faq-item cards so category panels control visibility cleanly
-  out = out.replace(/(<div\b[^>]*class=["'][^"']*\bfaq-item\b[^"']*["'][^>]*)\s+style=["']\s*display:\s*none;?\s*["']/gi, '$1');
+  // Normalize all .faq-item elements (fixes Mardi button questions + inline display:none)
+  const faqItems = findAllElementsByClass(out, 'faq-item');
+  for (let i = faqItems.length - 1; i >= 0; i--) {
+    const it = faqItems[i];
+    const norm = normalizeFaqItemMarkup(it.outerHtml);
+    if (norm !== it.outerHtml) {
+      out = `${out.slice(0, it.start)}${norm}${out.slice(it.end)}`;
+    }
+  }
 
-  // Ensure heading uses .faq-section-accent-title with accent bar
-  if (out.includes('faq-section-accent-title') && !out.includes('faq-accent-bar')) {
-    out = out.replace(
-      /<h2 class="faq-section-accent-title">\s*([\s\S]*?)\s*<\/h2>/i,
-      '<h2 class="faq-section-accent-title">\n              <span class="faq-accent-bar"></span>\n              $1\n            </h2>'
-    );
+  // Split 1-category treks (18 treks with < 3 tabs) into EBC's multi-category topic tabs
+  const btnCount = (out.match(/class=["'][^"']*\bfaq-category-btn\b/gi) || []).length;
+  if (btnCount < 3) {
+    const allItems = findAllElementsByClass(out, 'faq-item').map(x => normalizeFaqItemMarkup(x.outerHtml));
+    if (allItems.length >= 3) {
+      const buckets = new Map(FAQ_EBC_CATEGORIES.map(c => [c.key, []]));
+      for (const itemHtml of allItems) {
+        const qM = itemHtml.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i);
+        const aM = findElementByClass(itemHtml, 'faq-item-answer');
+        const topic = classifyFaqTopic(qM ? stripTags(qM[1]) : '', aM ? stripTags(aM.innerHtml) : '');
+        buckets.get(topic).push(itemHtml);
+      }
+      // Guarantee at least 3 populated categories if keyword distribution is skewed
+      const populatedCount = () => [...buckets.values()].filter(arr => arr.length > 0).length;
+      if (populatedCount() < 3) {
+        const keys = FAQ_EBC_CATEGORIES.map(c => c.key);
+        for (const k of keys) buckets.get(k).length = 0;
+        allItems.forEach((itemHtml, idx) => {
+          buckets.get(keys[idx % 4]).push(itemHtml);
+        });
+      }
+      const activeCats = FAQ_EBC_CATEGORIES.filter(c => buckets.get(c.key).length > 0);
+      const navHtml = activeCats
+        .map((c, idx) => `                  <button type="button" class="faq-category-btn${idx === 0 ? ' active' : ''}" data-category="${c.key}">\n                    <span class="faq-cat-icon">\n                      ${c.iconSvg}\n                    </span>\n                    ${c.label}\n                  </button>`)
+        .join('\n');
+      const panelsHtml = activeCats
+        .map((c, idx) => `                <div class="faq-category-content${idx === 0 ? ' active' : ''}" id="faq-cat-${c.key}">\n${buckets.get(c.key).join('\n')}\n                </div>`)
+        .join('\n\n');
+      const layoutEl = findElementByClass(out, 'faq-layout-container');
+      const newLayout = `<div class="faq-layout-container">
+              <!-- Left Sidebar Category Navigation -->
+              <div class="faq-sidebar-card">
+                <div class="faq-category-nav">
+${navHtml}
+                </div>
+              </div>
+
+              <!-- Right FAQ Content Panel -->
+              ${buildFaqMainPanelHtml(activeCats[0].label, panelsHtml)}
+            </div>`;
+      if (layoutEl) {
+        out = `${out.slice(0, layoutEl.start)}${newLayout}${out.slice(layoutEl.end)}`;
+      } else {
+        out = newLayout;
+      }
+    }
+  }
+
+  // Standardize section heading -> EBC's <h2 class="faq-section-accent-title"> with accent bar
+  const canonicalTitle = `<h2 class="faq-section-accent-title">\n              <span class="faq-accent-bar"></span>\n              Frequently Asked Questions for ${title}\n            </h2>`;
+  const layoutAfter = findElementByClass(out, 'faq-layout-container');
+  if (layoutAfter) {
+    if (!out.slice(0, layoutAfter.start).includes('faq-section-accent-title')) {
+      out = `${canonicalTitle}\n\n            ${out.slice(layoutAfter.start)}`;
+    } else if (!out.slice(0, layoutAfter.start).includes('faq-accent-bar')) {
+      out = out.replace(
+        /<h2 class="faq-section-accent-title">\s*([\s\S]*?)\s*<\/h2>/i,
+        '<h2 class="faq-section-accent-title">\n              <span class="faq-accent-bar"></span>\n              $1\n            </h2>'
+      );
+    }
   }
 
   return out;
@@ -1016,28 +1491,110 @@ function normalizePackingHtml(packingEl, title, slug = '') {
     }
   }
 
+  // Ensure auto-save helper paragraph is present right before the first .gear-section
+  if (!out.includes('saved automatically')) {
+    const helperP = `<p style="color: var(--color-neutral-600); font-size: 0.95rem; margin-bottom: 24px;">\n              Check off items as you pack them. Your packing state is saved automatically in your browser!\n            </p>\n\n            `;
+    if (/<div\b[^>]*class=["'][^"']*\bgear-section\b/i.test(out)) {
+      out = out.replace(/(<div\b[^>]*class=["'][^"']*\bgear-section\b)/i, `${helperP}$1`);
+    } else {
+      out = `${out}\n\n            ${helperP}`;
+    }
+  }
+
+  // Ensure EBC's bottom Kathmandu rental & gear-check emerald callout note is present
+  if (!out.includes('This packing list is a guide')) {
+    const bottomNote = `<p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin-top: 30px; padding: 16px; background: #e6f7f0; border-left: 4px solid var(--color-copper-orange); border-radius: 0 12px 12px 0;">
+              This packing list is a guide, not a rulebook. On the meeting day in Kathmandu we go through your gear together — anything missing you can rent from us for USD 1 a day per item, or we’ll point you to the right shop for your budget. Almost everything is available in Kathmandu, so first-time trekkers arrive light and leave prepared.
+            </p>`;
+    out = `${out}\n\n            ${bottomNote}`;
+  }
+
   return out;
 }
 
 /**
- * Normalizes #section-details so every trek has #detailsAccordionWrapper, #guideSearchInput
- * live search bar, and #guidesToggleAllBtn Expand/Collapse All controls matching trek-details.js.
+ * Normalizes #section-details to EBC's exact .details-section-container layout:
+ * title wrapper + WhatsApp subtitle + .details-progress-wrapper (0/N read ring) +
+ * .guides-controls-card (#guideSearchInput + #guidesToggleAllBtn) + #detailsAccordionWrapper.
  */
 function normalizeDetailsHtml(detailsEl, title) {
   if (!detailsEl) return '';
-  let out = stripRedundantStyles(detailsEl.innerHtml, { keepDetailsScoped: true }).trim();
+  let out = stripRedundantStyles(detailsEl.innerHtml, { keepDetailsScoped: false }).trim();
 
-  if (!out.includes('detailsAccordionWrapper')) {
-    if (/class=["'][^"']*\bdetail-accordion-list\b/i.test(out)) {
-      out = out.replace(/(<div\b[^>]*class=["'][^"']*\bdetail-accordion-list\b[^"']*["'])/i, '$1 id="detailsAccordionWrapper"');
-    } else if (/class=["'][^"']*\bguides-accordion-container\b/i.test(out)) {
-      out = out.replace(/(<div\b[^>]*class=["'][^"']*\bguides-accordion-container\b[^"']*["'])/i, '$1 id="detailsAccordionWrapper"');
+  if (
+    out.includes('details-section-container') &&
+    out.includes('details-progress-wrapper') &&
+    out.includes('guides-controls-card') &&
+    !out.includes('guide-filter-pill') &&
+    out.includes('detailsAccordionWrapper')
+  ) {
+    return out;
+  }
+
+  const cardEls = findAllElementsByClass(out, 'detail-accordion-card');
+  if (!cardEls.length) {
+    if (!out.includes('detailsAccordionWrapper') && /class=["'][^"']*\b(?:detail-accordion-list|guides-accordion-container)\b/i.test(out)) {
+      out = out.replace(/(<div\b[^>]*class=["'][^"']*\b(?:detail-accordion-list|guides-accordion-container)\b[^"']*["'])/i, '$1 id="detailsAccordionWrapper"');
+    }
+    return out;
+  }
+
+  const containerEl = findElementByClass(out, 'details-section-container');
+  const tailSearchScope = containerEl ? containerEl.innerHtml : out;
+  const listEl =
+    findElementById(tailSearchScope, 'detailsAccordionWrapper') ||
+    findElementByClass(tailSearchScope, 'detail-accordion-list') ||
+    findElementByClass(tailSearchScope, 'guides-accordion-container');
+  let tailAfterList = '';
+  if (listEl) {
+    const rawTail = tailSearchScope.slice(listEl.end).trim();
+    if (rawTail) {
+      tailAfterList = balanceDivs(rawTail).trim();
+    }
+  } else if (cardEls.length) {
+    const rawTail = out.slice(cardEls[cardEls.length - 1].end).trim();
+    if (rawTail) {
+      tailAfterList = balanceDivs(rawTail).trim();
     }
   }
 
-  if (!out.includes('guideSearchInput') && !out.includes('guide-search-input')) {
-    const searchPlaceholder = escapeHtmlAttr(`Search ${title} guides (e.g. altitude, permits, packing, food)...`);
-    const controlsHtml = `<div class="guides-controls-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px;">
+  const cardsHtml = cardEls
+    .map(c =>
+      c.outerHtml
+        .replace(/(<div\b[^>]*class=["'][^"']*\bdetail-accordion-card\b[^"']*["'][^>]*)\s+style=["']\s*display:\s*(?:none|block);?\s*["']/gi, '$1')
+    )
+    .join('\n\n                ');
+
+  const searchPlaceholder = escapeHtmlAttr(`Search ${title} guides (e.g. altitude, permits, packing, food)...`);
+  return `<div class="details-section-container">
+              <!-- Heading -->
+              <div class="details-title-wrapper">
+                <h2 class="details-main-title">Read before you book, ${title}</h2>
+                <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+              </div>
+
+              <!-- Subtitle Paragraphs -->
+              <p class="details-subtitle-text">To help you decide if the ${title} is for you, we have provided information on route conditions, trek difficulty, permits, and the best time to visit.</p>
+              <p class="details-subtitle-text" style="margin-bottom: 24px;">If you are still unsure if this trek is for you, then email or <a href="https://wa.me/9779849009919" target="_blank">WhatsApp us</a>. We will get back to you within 24 hours to answer any more questions.</p>
+
+              <!-- Interactive Progress Tracker Badge -->
+              <div class="details-progress-wrapper">
+                <div class="details-progress-badge">
+                  <div class="details-progress-ring-box">
+                    <svg width="44" height="44">
+                      <circle class="details-progress-ring-bg" r="18" cx="22" cy="22"></circle>
+                      <circle class="details-progress-ring-bar" r="18" cx="22" cy="22"></circle>
+                    </svg>
+                  </div>
+                  <div class="details-progress-text-box">
+                    <span class="details-progress-count">0/${cardEls.length} read</span>
+                    <span class="details-progress-status">Nice start — keep going</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Search & Expand Controls -->
+              <div class="guides-controls-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px;">
                 <div class="guides-search-row" style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
                   <div style="position: relative; flex-grow: 1; max-width: 480px;">
                     <input type="text" id="guideSearchInput" placeholder="${searchPlaceholder}" aria-label="Search trip detail guides" style="width: 100%; padding: 10px 36px 10px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; outline: none;">
@@ -1048,12 +1605,12 @@ function normalizeDetailsHtml(detailsEl, title) {
                     <span>Expand All</span>
                   </button>
                 </div>
-              </div>\n\n              `;
+              </div>
 
-    out = out.replace(/(<div\b[^>]*\bid=["']detailsAccordionWrapper["'])/i, `${controlsHtml}$1`);
-  }
-
-  return out;
+              <div class="detail-accordion-list" id="detailsAccordionWrapper">
+                ${cardsHtml}
+              </div>${tailAfterList ? `\n\n              ${tailAfterList}` : ''}
+            </div>`;
 }
 
 const KNOWN_IMAGE_FIXES = [
@@ -1077,6 +1634,60 @@ function fixKnownMissingImages(str) {
     out = out.replaceAll(broken, fixed);
   }
   return out;
+}
+
+const SLUG_IMAGE_POOL_CONFIG = {
+  'annapurna-sanctuary-trek': { folders: ['annapurna-base-camp', 'mardi-himal'], offset: 1 },
+  'poon-hill-abc-trek': { folders: ['annapurna-base-camp', 'mardi-himal'], offset: 4 },
+  'ghorepani-poon-hill-trek': { folders: ['mardi-himal', 'annapurna-base-camp'], offset: 2 },
+  'khopra-ridge-trek': { folders: ['mardi-himal', 'annapurna-base-camp'], offset: 8 },
+  'mohare-danda-trek': { folders: ['mardi-himal', 'annapurna-base-camp'], offset: 14 },
+  'panchase-trek': { folders: ['mardi-himal', 'annapurna-base-camp'], offset: 20 },
+  'everest-base-camp-via-gokyo-lakes': { folders: ['gokyo-lakes', 'everest-cho-la-pass'], offset: 2 },
+  'everest-view-trek': { folders: ['pikey-peak', 'everest-base-camp'], offset: 0 },
+  'helambu-trek': { folders: ['langtang-valley', 'gosaikunda-lake'], offset: 1 },
+  'ruby-valley-trek': { folders: ['langtang-valley', 'gosaikunda-lake'], offset: 3 },
+  'tamang-heritage-trail-trek': { folders: ['gosaikunda-lake', 'langtang-valley'], offset: 2 },
+  'manaslu-tsum-valley-trek': { folders: ['manaslu-circuit', 'annapurna-circuit'], offset: 2 },
+  'tsum-valley-trek': { folders: ['manaslu-circuit', 'annapurna-circuit'], offset: 6 },
+  'nar-phu-valley-trek': { folders: ['annapurna-circuit', 'manaslu-circuit'], offset: 4 },
+  'lower-mustang-trek': { folders: ['upper-mustang', 'annapurna-circuit'], offset: 0 },
+  'upper-mustang-trek': { folders: ['upper-mustang', 'annapurna-circuit'], offset: 0 },
+  'kanchenjunga-base-camp-trek': { folders: ['mera-peak', 'everest-cho-la-pass'], offset: 0 },
+  'makalu-base-camp-trek': { folders: ['mera-peak', 'everest-cho-la-pass'], offset: 4 },
+  'rolwaling-valley-trek': { folders: ['everest-cho-la-pass', 'gokyo-lakes'], offset: 5 },
+  'rara-lake-trek': { folders: ['gokyo-lakes', 'gosaikunda-lake'], offset: 6 }
+};
+
+const _trekImagePoolCache = new Map();
+function getLocalTrekImagePool(slug) {
+  if (_trekImagePoolCache.has(slug)) return _trekImagePoolCache.get(slug);
+  const cfg = SLUG_IMAGE_POOL_CONFIG[slug] || { folders: ['annapurna-base-camp', 'everest-base-camp'], offset: 0 };
+  const combined = [];
+  for (const folder of cfg.folders) {
+    const dir = path.join(ROOT_DIR, 'images', 'treks', folder);
+    if (!fs.existsSync(dir)) continue;
+    const files = fs
+      .readdirSync(dir)
+      .filter(f => /\.(jpg|jpeg|png|webp)$/i.test(f) && !/route-map|map\./i.test(f))
+      .sort();
+    for (const f of files) {
+      combined.push(`../../images/treks/${folder}/${f}`);
+    }
+  }
+  const len = combined.length || 1;
+  const off = cfg.offset % len;
+  const rotated = [...combined.slice(off), ...combined.slice(0, off)];
+  _trekImagePoolCache.set(slug, rotated);
+  return rotated;
+}
+
+function replaceUnsplashInHtml(str, slug) {
+  if (!str || !/unsplash\.com/i.test(str)) return str;
+  const pool = getLocalTrekImagePool(slug);
+  if (!pool.length) return str;
+  let idx = 0;
+  return str.replace(/https?:\/\/images\.unsplash\.com\/[^"'\s)]+/gi, () => pool[idx++ % pool.length]);
 }
 
 function buildStandardWhyBookHtml(title, regionPill) {
@@ -1254,6 +1865,399 @@ function buildStandardWhyBookHtml(title, regionPill) {
  * Normalizes #section-overview's Why Book section so all 39 treks match EBC's
  * 10-card .why-book-container template (leaving treks that already have all 10 cards untouched).
  */
+function getTopLevelElements(html) {
+  const elements = [];
+  let pos = 0;
+  while (pos < html.length) {
+    const lt = html.indexOf('<', pos);
+    if (lt === -1) break;
+    if (html.startsWith('<!--', lt)) {
+      const ce = html.indexOf('-->', lt + 4);
+      pos = ce === -1 ? html.length : ce + 3;
+      continue;
+    }
+    if (html.startsWith('</', lt)) {
+      const gt = html.indexOf('>', lt + 2);
+      pos = gt === -1 ? html.length : gt + 1;
+      continue;
+    }
+    const el = findBalancedElement(html, lt);
+    if (!el) {
+      pos = lt + 1;
+      continue;
+    }
+    elements.push(el);
+    pos = el.end;
+  }
+  return elements;
+}
+
+const DEFAULT_HIGHLIGHT_SVG =
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+function normalizeHighlightIconSvg(rawSvg) {
+  if (!rawSvg) return DEFAULT_HIGHLIGHT_SVG;
+  return rawSvg
+    .replace(/<svg\b([^>]*)>/i, (_, attrs) => {
+      let clean = attrs
+        .replace(/\s*\b(width|height|class|style)=["'][^"']*["']/gi, '')
+        .replace(/\s*\bstroke=["'][^"']*["']/gi, '');
+      if (!/\bviewBox=/i.test(clean)) clean += ' viewBox="0 0 24 24"';
+      return `<svg width="22" height="22" stroke="currentColor"${clean}>`;
+    });
+}
+
+function parseHighlightCardParts(cardHtml) {
+  const svgM = cardHtml.match(/<svg\b[\s\S]*?<\/svg>/i);
+  const iconSvg = normalizeHighlightIconSvg(svgM ? svgM[0] : '');
+
+  const headingM = cardHtml.match(/<h([2-6])\b[^>]*>([\s\S]*?)<\/h\1>/i);
+  let cardTitleHtml = '';
+  if (headingM) {
+    cardTitleHtml = headingM[2].replace(/<\/?(?:strong|b)\b[^>]*>/gi, '').trim();
+  }
+
+  let bodyHtml = '';
+  const pMatches = [...cardHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1].trim()).filter(Boolean);
+  if (pMatches.length) {
+    bodyHtml = pMatches.join(' ');
+  } else {
+    let stripped = cardHtml
+      .replace(/<div\b[^>]*class=["'][^"']*(?:icon|badge)[^"']*["'][^>]*>[\s\S]*?<\/div>/gi, '')
+      .replace(/<svg\b[\s\S]*?<\/svg>/gi, '');
+    if (headingM) stripped = stripped.replace(headingM[0], '');
+    const liMatches = [...stripped.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(m => stripTags(m[1])).filter(Boolean);
+    if (liMatches.length) {
+      bodyHtml = liMatches.join(' • ');
+    } else {
+      bodyHtml = stripped.replace(/<\/?div\b[^>]*>/gi, '').replace(/\s+/g, ' ').trim();
+    }
+  }
+
+  if (!cardTitleHtml) {
+    const strongM = (bodyHtml || cardHtml).match(/<strong\b[^>]*>([\s\S]*?)<\/strong>/i);
+    if (strongM) {
+      cardTitleHtml = strongM[1].replace(/:\s*$/, '').trim();
+      bodyHtml = bodyHtml.replace(strongM[0], '').replace(/^\s*[:–—-]\s*/, '').trim();
+    }
+  }
+
+  return {
+    iconSvg,
+    cardTitleHtml: cardTitleHtml || 'Trek Highlight',
+    bodyHtml: bodyHtml || cardTitleHtml
+  };
+}
+
+function buildEbcHighlightsSectionHtml(highlightsTitle, introPs, cards) {
+  const introHtml = (introPs || [])
+    .filter(Boolean)
+    .map(p => `              <p class="ebc-highlights-intro-p">${p}</p>`)
+    .join('\n');
+
+  const cardsHtml = cards
+    .map(
+      c => `                <div class="ebc-highlight-card">
+                  <div class="ebc-highlight-top">
+                    <div class="ebc-highlight-icon-box">
+                      ${c.iconSvg}
+                    </div>
+                    <h3 class="ebc-highlight-card-title">${c.cardTitleHtml}</h3>
+                  </div>
+                  <p class="ebc-highlight-body">${c.bodyHtml}</p>
+                </div>`
+    )
+    .join('\n\n');
+
+  return `<div class="ebc-highlights-section">
+              <div class="ebc-highlights-header">
+                <h2 class="ebc-highlights-title">${highlightsTitle}</h2>
+              </div>
+${introHtml ? `${introHtml}\n` : ''}
+              <div class="ebc-highlights-grid">
+${cardsHtml}
+              </div>
+            </div>`;
+}
+
+function buildEbcGlanceBoxHtml(items) {
+  const cleanItems = items.slice(0, 10).map(itemHtml => `                  <div class="ebc-glance-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="16 10 11 15 8 12"></polyline></svg>
+                    <div>${itemHtml}</div>
+                  </div>`);
+  return `<div class="ebc-glance-box">
+                <div class="ebc-glance-header">
+                  <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(217, 119, 6, 0.12); color: var(--color-copper-orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 11l3 3L22 4"></path>
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                  </div>
+                  <h3>At a glance: the highlights you will experience</h3>
+                </div>
+
+                <div class="ebc-glance-grid">
+${cleanItems.join('\n')}
+                </div>
+              </div>`;
+}
+
+/**
+ * Standardizes #section-overview across all treks to match EBC's flow:
+ * Narrative (<h2.trek-section-title>, <h3.trek-overview-subtitle>) ->
+ * .ebc-highlights-section -> .ebc-glance-box -> .why-book-container.
+ */
+function normalizeOverviewHtml(overviewHtml, title, regionPill, tripFacts = []) {
+  let out = normalizeWhyBookHtml(overviewHtml, title, regionPill);
+  const whyIdx = out.indexOf('<div class="why-book-container"');
+  let body = whyIdx !== -1 ? out.slice(0, whyIdx).trim() : out.trim();
+  const whyPart = whyIdx !== -1 ? out.slice(whyIdx).trim() : '';
+
+  // Map Dhaulagiri's alias classes onto EBC's classes directly
+  body = body
+    .replace(/\bdhaulagiri-highlights-/g, 'ebc-highlights-')
+    .replace(/\bdhaulagiri-highlight-/g, 'ebc-highlight-')
+    .replace(/\bdhaulagiri-peak-/g, 'ebc-peak-')
+    .replace(/\bdhaulagiri-glance-/g, 'ebc-glance-');
+
+  // Ensure main section heading uses .trek-section-title and strip duplicate inline copper bar under it
+  body = body.replace(/^(\s*<h2\b)(?![^>]*class=)/i, '$1 class="trek-section-title"');
+  body = body.replace(
+    /^(<h2\b[^>]*class=["'][^"']*trek-section-title[^"']*["'][^>]*>[\s\S]*?<\/h2>)\s*<div\b[^>]*height:\s*4px;[^>]*><\/div>/i,
+    '$1'
+  );
+
+  // Extract rows from any Overview summary tables (for .ebc-glance-box) and remove raw <table> blocks
+  const tableGlanceItems = [];
+  for (let pass = 0; pass < 4 && /<table\b/i.test(body); pass++) {
+    const tblM = body.match(/<table\b[\s\S]*?<\/table>/i);
+    if (!tblM) break;
+    const trMatches = [...tblM[0].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
+    for (const trM of trMatches) {
+      const cells = [...trM[1].matchAll(/<(td)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m =>
+        stripTags(m[2]).replace(/\s+/g, ' ').trim()
+      );
+      if (cells.length >= 2 && cells[0] && cells[1]) {
+        const lbl = cells[0].replace(/:\s*$/, '').trim();
+        const val = cells.slice(1).join(' — ').trim();
+        if (lbl && val) tableGlanceItems.push(`<strong>${lbl}:</strong> ${val}`);
+      }
+    }
+
+    // Find smallest enclosing non-body container wrapping ONLY this table (and optional table heading)
+    const tblStart = tblM.index;
+    const tblEnd = tblStart + tblM[0].length;
+    const topEls = getTopLevelElements(body);
+    let removeStart = tblStart;
+    let removeEnd = tblEnd;
+    for (let i = 0; i < topEls.length; i++) {
+      const el = topEls[i];
+      if (tblStart >= el.start && tblEnd <= el.end) {
+        const elTextLen = stripTags(el.outerHtml).length;
+        const tblTextLen = stripTags(tblM[0]).length;
+        // If this top-level element is purely a table/fact card (very little extra text beyond the table)
+        if (/^<table\b/i.test(el.outerHtml) || elTextLen <= tblTextLen + 140) {
+          removeStart = el.start;
+          removeEnd = el.end;
+          if (i > 0 && /^<h[234]\b/i.test(topEls[i - 1].outerHtml) && /at a glance|fact sheet|comparison|summary|overview table|quick specs|quick facts/i.test(stripTags(topEls[i - 1].outerHtml))) {
+            removeStart = topEls[i - 1].start;
+          }
+        } else {
+          // Table is nested inside a wrapper with narrative text: remove nearest inner card div containing only table
+          const innerEls = getTopLevelElements(el.innerHtml);
+          for (const innerEl of innerEls) {
+            const absStart = el.openEnd + 1 + innerEl.start;
+            const absEnd = el.openEnd + 1 + innerEl.end;
+            if (tblStart >= absStart && tblEnd <= absEnd && stripTags(innerEl.outerHtml).length <= tblTextLen + 140) {
+              removeStart = absStart;
+              removeEnd = absEnd;
+              break;
+            }
+          }
+        }
+        break;
+      }
+    }
+    body = balanceDivs(`${body.slice(0, removeStart)}\n${body.slice(removeEnd)}`.trim());
+  }
+
+  // Convert highlights blocks into .ebc-highlights-section if not already converted
+  let extractedCards = [];
+  if (!body.includes('ebc-highlights-section')) {
+    let replaceStart = -1;
+    let replaceEnd = -1;
+    let highlightsTitle = `${title} Highlights`;
+    let introPs = [];
+    let rawCards = [];
+
+    const richCont = findElementByClass(body, 'rich-highlights-container');
+    const luxGrid = findElementByClass(body, 'highlight-card-grid');
+    const richGrid = findElementByClass(body, 'rich-highlights-grid');
+    const ebcGrid = findElementByClass(body, 'ebc-highlights-grid');
+
+    if (richCont) {
+      replaceStart = richCont.start;
+      replaceEnd = richCont.end;
+      const hM = richCont.innerHtml.match(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/i);
+      if (hM) highlightsTitle = stripTags(hM[1]);
+      const gridEl = findElementByClass(richCont.innerHtml, 'rich-highlights-grid');
+      const preGrid = gridEl ? richCont.innerHtml.slice(0, gridEl.start) : '';
+      introPs = [...preGrid.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1].trim()).filter(Boolean);
+      const itemEls = findAllElementsByClass(richCont.innerHtml, 'rich-highlight-item');
+      const cardEls = itemEls.length ? itemEls : findAllElementsByClass(richCont.innerHtml, 'rich-highlight-card');
+      rawCards = cardEls.map(c => c.outerHtml);
+    } else if (luxGrid || richGrid || ebcGrid) {
+      const g = luxGrid || richGrid || ebcGrid;
+      const topEls = getTopLevelElements(body);
+      const holder = topEls.find(el => g.start >= el.start && g.end <= el.end);
+      if (holder && /^<div\b/i.test(holder.outerHtml) && holder.start !== g.start && stripTags(holder.outerHtml.slice(0, g.start - holder.start)).length < 400) {
+        replaceStart = holder.start;
+        replaceEnd = holder.end;
+        const hM = holder.innerHtml.slice(0, g.start - (holder.openEnd + 1)).match(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/i);
+        if (hM) highlightsTitle = stripTags(hM[1]);
+        introPs = [...holder.innerHtml.slice(0, g.start - (holder.openEnd + 1)).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1].trim()).filter(Boolean);
+      } else {
+        replaceStart = g.start;
+        replaceEnd = g.end;
+        const pre = body.slice(0, g.start);
+        const hMatches = [...pre.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)];
+        const lastH = hMatches[hMatches.length - 1];
+        if (lastH && /highlight/i.test(lastH[1]) && g.start - lastH.index < 600) {
+          replaceStart = lastH.index;
+          highlightsTitle = stripTags(lastH[1]);
+          introPs = [...body.slice(lastH.index + lastH[0].length, g.start).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1].trim()).filter(Boolean);
+        }
+      }
+      const gridChildren = getTopLevelElements(g.innerHtml).filter(el => /^<div\b/i.test(el.outerHtml));
+      rawCards = gridChildren.map(c => c.outerHtml);
+    } else {
+      // Inline grid or <ul> highlights (ABC, Cho La/Tilicho, EBC Luxury, Three Passes, Gokyo, Langtang Gosaikunda, Manaslu, Mera Peak, Pikey Peak)
+      const hiHeadingRe = /<h([23])\b[^>]*>(?:(?!<\/h\1\b)[\s\S])*(?:Highlights?|Makes\s+the\s+(?:(?!<\/h\1\b)[\s\S])*?\s+Special)(?:(?!<\/h\1\b)[\s\S])*<\/h\1>/i;
+      const topEls = getTopLevelElements(body);
+      let matchedBlock = topEls.find(el => /^<div\b/i.test(el.outerHtml) && hiHeadingRe.test(el.outerHtml));
+      if (matchedBlock && stripTags(matchedBlock.outerHtml).length < 15000) {
+        const hM = matchedBlock.outerHtml.match(hiHeadingRe);
+        highlightsTitle = stripTags(hM[0]);
+        const cardDivs = getTopLevelElements(matchedBlock.innerHtml).find(e => /grid-template-columns|highlight-feature-card/i.test(e.outerHtml));
+        const gridTarget = cardDivs && /grid-template-columns/i.test(cardDivs.outerHtml) ? cardDivs : findElementByClass(matchedBlock.innerHtml, 'highlight-feature-card') ? matchedBlock : null;
+        if (gridTarget) {
+          const cardsInGrid = cardDivs
+            ? getTopLevelElements(cardDivs.innerHtml).filter(e => /^<div\b/i.test(e.outerHtml))
+            : findAllElementsByClass(matchedBlock.innerHtml, 'highlight-feature-card');
+          if (cardsInGrid.length >= 3) {
+            replaceStart = matchedBlock.start;
+            replaceEnd = matchedBlock.end;
+            const beforeGrid = matchedBlock.innerHtml.slice(0, cardDivs ? cardDivs.start : matchedBlock.innerHtml.length);
+            introPs = [...beforeGrid.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1].trim()).filter(Boolean);
+            rawCards = cardsInGrid.map(c => c.outerHtml);
+          }
+        }
+      }
+
+      if (rawCards.length === 0) {
+        const hm = body.match(hiHeadingRe);
+        if (hm) {
+          const afterH = body.slice(hm.index + hm[0].length);
+          const nextEls = getTopLevelElements(afterH);
+          const firstNonP = nextEls.find(el => !/^<p\b/i.test(el.outerHtml));
+          if (firstNonP && (/grid-template-columns|highlight/i.test(firstNonP.outerHtml) || /^<ul\b/i.test(firstNonP.outerHtml))) {
+            replaceStart = hm.index;
+            replaceEnd = hm.index + hm[0].length + firstNonP.end;
+            highlightsTitle = stripTags(hm[0]);
+            introPs = [...afterH.slice(0, firstNonP.start).matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1].trim()).filter(Boolean);
+            if (/^<ul\b/i.test(firstNonP.outerHtml)) {
+              rawCards = [...firstNonP.innerHtml.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(m => m[1]);
+            } else {
+              rawCards = getTopLevelElements(firstNonP.innerHtml).filter(e => /^<div\b/i.test(e.outerHtml)).map(e => e.outerHtml);
+            }
+          }
+        } else {
+          // e.g. Tilicho Lake / Circuit + Tilicho "6 Feature Highlight Cards Grid" without a Highlights heading
+          const gridEl = topEls.find(el => /grid-template-columns:\s*repeat\(2/i.test(el.outerHtml));
+          if (gridEl) {
+            const kids = getTopLevelElements(gridEl.innerHtml).filter(e => /^<div\b/i.test(e.outerHtml));
+            if (kids.length >= 4) {
+              replaceStart = gridEl.start;
+              replaceEnd = gridEl.end;
+              rawCards = kids.map(k => k.outerHtml);
+            }
+          }
+        }
+      }
+    }
+
+    if (rawCards.length > 0 && replaceStart !== -1 && replaceEnd > replaceStart) {
+      extractedCards = rawCards.map(parseHighlightCardParts);
+      const ebcHighlightsHtml = buildEbcHighlightsSectionHtml(highlightsTitle, introPs, extractedCards);
+      body = balanceDivs(`${body.slice(0, replaceStart)}\n${ebcHighlightsHtml}\n${body.slice(replaceEnd)}`.trim());
+    }
+  } else {
+    extractedCards = findAllElementsByClass(body, 'ebc-highlight-card').map(c => parseHighlightCardParts(c.outerHtml));
+  }
+
+  // Fallback: if any trek still lacks .ebc-highlights-section, synthesize cleanly from glance/facts
+  if (!body.includes('ebc-highlights-section')) {
+    const fallbackCards = (tripFacts || []).slice(0, 6).map(f => ({
+      iconSvg: normalizeHighlightIconSvg(f.iconSvg),
+      cardTitleHtml: f.label,
+      bodyHtml: `${f.label}: ${f.valueHtml}`
+    }));
+    if (fallbackCards.length) {
+      body = `${body}\n\n            ${buildEbcHighlightsSectionHtml(`${title} Highlights`, [], fallbackCards)}`;
+    }
+  }
+
+  // Move or build .ebc-glance-box after .ebc-highlights-section
+  const existingGlance = findElementByClass(body, 'ebc-glance-box');
+  let glanceHtml = existingGlance ? existingGlance.outerHtml : '';
+  if (existingGlance) {
+    body = balanceDivs(`${body.slice(0, existingGlance.start)}${body.slice(existingGlance.end)}`.trim());
+  } else {
+    const items = [...tableGlanceItems];
+    if (items.length < 4) {
+      for (const c of extractedCards.slice(0, 6)) {
+        const cleanTitle = stripTags(c.cardTitleHtml).trim();
+        const firstSentence = stripTags(c.bodyHtml).split(/(?<=[.!?])\s+/)[0] || cleanTitle;
+        if (cleanTitle) {
+          items.push(`<strong>${cleanTitle}:</strong> ${firstSentence}`);
+        }
+      }
+    }
+    if (items.length < 4) {
+      for (const f of (tripFacts || []).slice(0, 6)) {
+        items.push(`<strong>${f.label}:</strong> ${stripTags(f.valueHtml)}`);
+      }
+    }
+    glanceHtml = buildEbcGlanceBoxHtml(items);
+  }
+
+  // Standardize narrative <h3> tags outside .ebc-highlights-section / .ebc-glance-box / .trek-expert-cta-card
+  const hiSec = findElementByClass(body, 'ebc-highlights-section');
+  const beforeHi = hiSec ? body.slice(0, hiSec.start) : body;
+  const hiAndAfter = hiSec ? body.slice(hiSec.start) : '';
+  const styledBeforeHi = beforeHi.replace(/<h3\b([^>]*)>/gi, (full, attrs) => {
+    if (/\bclass=/i.test(attrs)) {
+      return /\btrek-overview-subtitle\b/i.test(attrs)
+        ? full
+        : `<h3${attrs.replace(/\bclass=(["'])([^"']*)\1/i, 'class="$2 trek-overview-subtitle"')}>`;
+    }
+    return `<h3 class="trek-overview-subtitle"${attrs}>`;
+  });
+
+  // Order: Narrative -> Highlights -> Glance Box -> Why Book
+  let orderedBody = `${styledBeforeHi}${hiAndAfter}`.trim();
+  const finalHi = findElementByClass(orderedBody, 'ebc-highlights-section');
+  if (finalHi && glanceHtml) {
+    const beforeEnd = orderedBody.slice(0, finalHi.end).trimEnd();
+    const afterEnd = orderedBody.slice(finalHi.end).trim();
+    orderedBody = [beforeEnd, glanceHtml, afterEnd].filter(Boolean).join('\n\n            ');
+  } else if (glanceHtml) {
+    orderedBody = [orderedBody.trimEnd(), glanceHtml].filter(Boolean).join('\n\n            ');
+  }
+
+  return balanceDivs([orderedBody.trimEnd(), whyPart.trim()].filter(Boolean).join('\n\n            ')).replace(/[ \t]+$/gm, '');
+}
+
 function normalizeWhyBookHtml(overviewHtml, title, regionPill) {
   let out = balanceDivs(overviewHtml);
   const exactCardRe = /class=["'](?:[^"']*\s)?why-book-card(?:\s[^"']*)?["']/gi;
@@ -1571,12 +2575,30 @@ function extractTrekData(slug, html) {
   const mainHtml = mainStart !== -1 && mainEnd !== -1 ? html.slice(mainStart, mainEnd + 7) : html;
 
   const hero = extractHero(mainHtml, seo);
-  hero.gallery = hero.gallery.map(item => ({ ...item, src: fixKnownMissingImages(item.src) }));
+  const localPool = getLocalTrekImagePool(slug);
+  hero.gallery = hero.gallery.map((item, idx) => {
+    const fixedSrc = fixKnownMissingImages(item.src);
+    return {
+      ...item,
+      src: /unsplash\.com/i.test(fixedSrc) && localPool.length ? localPool[idx % localPool.length] : fixedSrc
+    };
+  });
+  const canonicalCoverUrl = hero.gallery[0]
+    ? `https://namastehikingtrek.com/${hero.gallery[0].src.replace(/^\.\.\/\.\.\//, '')}`
+    : '';
+  if (canonicalCoverUrl) {
+    if (!seo.ogImage || /unsplash\.com/i.test(seo.ogImage)) seo.ogImage = canonicalCoverUrl;
+    if (!seo.twitterImage || /unsplash\.com/i.test(seo.twitterImage)) seo.twitterImage = canonicalCoverUrl;
+  }
   if (slug === 'annapurna-base-camp-trek' && !hero.introMoreHtml) {
     hero.introMoreHtml = 'Leading deep into a natural mountain amphitheater beneath Machhapuchhre, Hiunchuli, Annapurna South and Annapurna I (8,091 m), the route winds through traditional villages, stone staircases at Ulleri and Chhomrong, rhododendron forests, and the Modi Khola valley.';
     hero.introMoreBlock = true;
   }
-  const tripFacts = extractTripFacts(mainHtml);
+  const tripFacts = normalizeTripFacts(extractTripFacts(mainHtml), {
+    slug,
+    title: hero.title,
+    regionPill: hero.regionPill
+  });
 
   // Determine numeric duration
   const durFact = tripFacts.find(f => /duration/i.test(f.label));
@@ -1593,20 +2615,18 @@ function extractTrekData(slug, html) {
 
   const overviewEl = findElementById(mainHtml, 'section-overview');
   let overviewHtml = overviewEl ? stripRedundantStyles(overviewEl.innerHtml).trim() : '';
-  overviewHtml = overviewHtml.replace(/^(\s*<h2\b)(?![^>]*class=)/i, '$1 class="trek-section-title"');
-  overviewHtml = balanceDivs(fixKnownMissingImages(normalizeWhyBookHtml(overviewHtml, hero.title, hero.regionPill)));
+  overviewHtml = balanceDivs(fixKnownMissingImages(normalizeOverviewHtml(overviewHtml, hero.title, hero.regionPill, tripFacts)));
 
   const itineraryEl = findElementById(mainHtml, 'section-itinerary');
-  let itineraryHtml = balanceDivs(fixKnownMissingImages(itineraryEl ? normalizeItineraryHtml(itineraryEl.innerHtml) : ''));
+  let itineraryHtml = balanceDivs(
+    replaceUnsplashInHtml(fixKnownMissingImages(itineraryEl ? normalizeItineraryHtml(itineraryEl.innerHtml, hero.title) : ''), slug)
+  );
 
-  const customCtaEl = findElementByClass(mainHtml, 'custom-trip-cta-card');
   const embeddedCta = findElementByClass(itineraryHtml, 'custom-trip-cta-card');
   if (embeddedCta) {
     itineraryHtml = balanceDivs(`${itineraryHtml.slice(0, embeddedCta.start)}${itineraryHtml.slice(embeddedCta.end)}`.trim());
   }
-  const customTripCtaHtml = balanceDivs(customCtaEl
-    ? customCtaEl.outerHtml
-    : `<div class="custom-trip-cta-card">
+  const customTripCtaHtml = `<div class="custom-trip-cta-card">
             <div class="custom-trip-cta-left">
               <h3 class="custom-trip-cta-title">Not satisfied with this Itinerary?</h3>
               <p class="custom-trip-cta-subtitle">Are you interested on planning custom trip? It only takes 2 minutes.</p>
@@ -1615,7 +2635,7 @@ function extractTrekData(slug, html) {
               <div class="cta-dotted-arc"></div>
               <a href="#" class="btn-plan-trip-cyan open-inquiry-modal-btn" data-inquiry-type="Tailor-Made Custom Trip">Plan Your Trip</a>
             </div>
-          </div>`);
+          </div>`;
 
   const includesEl = findElementById(mainHtml, 'section-includes');
   const includesHtml = balanceDivs(includesEl ? normalizeIncludesHtml(includesEl.innerHtml, hero.title) : '');
@@ -1879,7 +2899,7 @@ function runExtract() {
   for (const slug of slugs) {
     const filePath = path.join(TREKS_DIR, slug, 'index.html');
     if (!fs.existsSync(filePath)) continue;
-    const raw = fs.readFileSync(filePath, 'utf8');
+    const raw = fs.readFileSync(filePath, 'utf8').replace(/\r+\n/g, '\n');
     if (/http-equiv=["']refresh["']/i.test(raw)) {
       skippedRedirects.push(slug);
       continue;
@@ -1898,9 +2918,19 @@ function runExtract() {
     price: t.sidebar.price
   }));
 
+  const coverBySlug = new Map(allMeta.map(m => [m.slug, m.coverImg]));
   for (const trek of extracted) {
     if (!trek.ymlHtml) {
       trek.ymlHtml = buildFallbackYmlHtml(trek.slug, trek.hero.regionPill, allMeta);
+    } else if (/unsplash\.com/i.test(trek.ymlHtml)) {
+      trek.ymlHtml = trek.ymlHtml.replace(
+        /(<a\b[^>]*href=["'][^"']*\/treks\/([a-z0-9-]+)\/["'][^>]*>[\s\S]*?<img\b[^>]*\bsrc=["'])https?:\/\/images\.unsplash\.com\/[^"']+(["'][^>]*>)/gi,
+        (full, prefix, targetSlug, suffix) => {
+          const cover = coverBySlug.get(targetSlug) || allMeta[0]?.coverImg || '../../images/hero-himalayas.jpg';
+          return `${prefix}${escapeHtmlAttr(cover)}${suffix}`;
+        }
+      );
+      trek.ymlHtml = replaceUnsplashInHtml(trek.ymlHtml, trek.slug);
     }
     writeFileSafe(
       path.join(DATA_TREKS_DIR, `${trek.slug}.json`),
@@ -1924,6 +2954,34 @@ function runExtract() {
 
 function validateRenderedStructure(slug, html) {
   const issues = [];
+  if (/images\.unsplash\.com/i.test(html)) {
+    issues.push(`treks/${slug}/index.html: contains disallowed external Unsplash image URL`);
+  }
+  if (/&amp;amp;/i.test(html)) {
+    issues.push(`treks/${slug}/index.html: contains double-escaped &amp;amp; HTML entity`);
+  }
+  for (const imgM of html.matchAll(/<img\b[^>]*\bsrc=["'](\.\.\/\.\.\/images\/[^"']+)["']/gi)) {
+    const rel = imgM[1].replace(/^\.\.\/\.\.\//, '').split('?')[0];
+    if (!fs.existsSync(path.join(ROOT_DIR, rel))) {
+      issues.push(`treks/${slug}/index.html: missing image file on disk (${rel})`);
+      break;
+    }
+  }
+  const factEls = findAllElementsByClass(html, 'trip-fact-item');
+  const canonicalLabels = CANONICAL_TRIP_FACT_DEFS.map(d => d.label);
+  if (factEls.length !== 14) {
+    issues.push(`treks/${slug}/index.html: expected 14 .trip-fact-item slots, found ${factEls.length}`);
+  } else {
+    for (let i = 0; i < 14; i++) {
+      const m = factEls[i].innerHtml.match(/<span\b[^>]*>([\s\S]*?)<\/span>/i);
+      const lbl = m ? stripTags(m[1]).trim() : '';
+      if (lbl !== canonicalLabels[i]) {
+        issues.push(`treks/${slug}/index.html: tripFact #${i + 1} expected "${canonicalLabels[i]}", found "${lbl}"`);
+        break;
+      }
+    }
+  }
+
   const altCount = (html.match(/id=["']altitude-chart-wrapper["']/gi) || []).length;
   const wthCount = (html.match(/id=["']weather-chart-wrapper["']/gi) || []).length;
   if (altCount !== 1 || wthCount !== 1) {
@@ -1936,7 +2994,7 @@ function validateRenderedStructure(slug, html) {
   }
   const faqCats = (html.match(/class=["'](?:[^"']*\s)?faq-category-btn(?:\s[^"']*)?["']/gi) || []).length;
   const faqPanels = (html.match(/class=["'](?:[^"']*\s)?faq-category-(?:content|panel)(?:\s[^"']*)?["']/gi) || []).length;
-  if (!html.includes('faq-main-panel') || !html.includes('faq-expand-all-btn') || faqCats === 0 || faqCats !== faqPanels) {
+  if (!html.includes('faq-main-panel') || !html.includes('faq-expand-all-btn') || faqCats < 3 || faqCats !== faqPanels) {
     issues.push(`treks/${slug}/index.html: FAQ panel mismatch (mainPanel=${html.includes('faq-main-panel')}, expandBtn=${html.includes('faq-expand-all-btn')}, cats=${faqCats}, panels=${faqPanels})`);
   }
   const ctaCount = (html.match(/class=["'](?:[^"']*\s)?custom-trip-cta-card(?:\s[^"']*)?["']/gi) || []).length;
@@ -1946,16 +3004,17 @@ function validateRenderedStructure(slug, html) {
   if (!html.includes('data-intro-toggle')) {
     issues.push(`treks/${slug}/index.html: missing hero data-intro-toggle ("Learn more")`);
   }
-  if (!/id=["'](toggle-all-itinerary|itin-expand-all-btn|itineraryExpandAllBtn)["']/i.test(html)) {
-    issues.push(`treks/${slug}/index.html: missing itinerary Expand All button`);
+  if (!/id=["']toggle-all-itinerary["']/i.test(html)) {
+    issues.push(`treks/${slug}/index.html: missing #toggle-all-itinerary button`);
   }
-  if (!/(guideSearchInput|guide-search-input)/i.test(html) || !/(guidesToggleAllBtn|toggle-all-guides-btn)/i.test(html)) {
-    issues.push(`treks/${slug}/index.html: missing Details search or Expand All button`);
+  if (!html.includes('id="guideSearchInput"') || !html.includes('id="guidesToggleAllBtn"')) {
+    issues.push(`treks/${slug}/index.html: missing #guideSearchInput or #guidesToggleAllBtn`);
   }
 
   for (const secMatch of html.matchAll(/<section\b[^>]*\bid=["'](section-[^"']+)["'][^>]*>([\s\S]*?)<\/section>/gi)) {
     const secId = secMatch[1];
-    const cleaned = secMatch[2]
+    const rawSec = secMatch[2];
+    const cleaned = rawSec
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
@@ -1977,7 +3036,29 @@ function validateRenderedStructure(slug, html) {
       issues.push(`treks/${slug}/index.html #${secId}: unbalanced <div> tags (divEnd=${divDepth}, divMin=${minDepth})`);
     }
 
+    if (secId === 'section-overview') {
+      if (!cleaned.includes('ebc-highlights-section') || !cleaned.includes('ebc-glance-box') || !cleaned.includes('why-book-container')) {
+        issues.push(`treks/${slug}/index.html #section-overview: missing .ebc-highlights-section, .ebc-glance-box, or .why-book-container`);
+      }
+      if (/<table\b/i.test(cleaned)) {
+        issues.push(`treks/${slug}/index.html #section-overview: unexpected raw <table> element`);
+      }
+    }
+
+    if (secId === 'section-itinerary') {
+      if (!cleaned.includes('itinerary-timeline') || !cleaned.includes('itinerary-card') || !cleaned.includes('itinerary-metrics-list') || !cleaned.includes('itinerary-toggle-btn-new')) {
+        issues.push(`treks/${slug}/index.html #section-itinerary: missing EBC itinerary classes`);
+      }
+      if (/<table\b/i.test(cleaned)) {
+        issues.push(`treks/${slug}/index.html #section-itinerary: unexpected raw <table> element`);
+      }
+    }
+
     if (secId === 'section-includes') {
+      const incH2s = (cleaned.match(/<h2\b[^>]*class=["'][^"']*inc-exc-section-title/gi) || []).length;
+      if (incH2s !== 2 || !cleaned.includes('inc-exc-icon-box') || !cleaned.includes('inc-exc-lead-text')) {
+        issues.push(`treks/${slug}/index.html #section-includes: expected 2 h2.inc-exc-section-title, .inc-exc-icon-box, and .inc-exc-lead-text`);
+      }
       if (/<ul\b|<li\b/i.test(cleaned)) {
         issues.push(`treks/${slug}/index.html #section-includes: unnormalized <ul>/<li> markup detected`);
       }
@@ -1999,6 +3080,33 @@ function validateRenderedStructure(slug, html) {
           issues.push(`treks/${slug}/index.html #section-includes: malformed .inc-exc-card-title markup detected`);
           break;
         }
+      }
+    }
+
+    if (secId === 'section-dates') {
+      if (!cleaned.includes('dates-mode-toggle') || !cleaned.includes('calendar-ring-dots') || !cleaned.includes('dual-calendar-mount')) {
+        issues.push(`treks/${slug}/index.html #section-dates: missing EBC dates UI components`);
+      }
+    }
+
+    if (secId === 'section-packing') {
+      if (!cleaned.includes('gear-checked-count') || !cleaned.includes('saved automatically') || !cleaned.includes('This packing list is a guide')) {
+        issues.push(`treks/${slug}/index.html #section-packing: missing EBC packing counter, helper text, or rental note`);
+      }
+    }
+
+    if (secId === 'section-details') {
+      if (/<style\b/i.test(rawSec)) {
+        issues.push(`treks/${slug}/index.html #section-details: inline <style> block still present`);
+      }
+      if (!cleaned.includes('details-section-container') || !cleaned.includes('details-progress-wrapper')) {
+        issues.push(`treks/${slug}/index.html #section-details: missing .details-section-container or .details-progress-wrapper`);
+      }
+    }
+
+    if (secId === 'section-faqs') {
+      if (!cleaned.includes('faq-section-accent-title') || !cleaned.includes('faq-sidebar-card') || !cleaned.includes('faq-toggle-circle')) {
+        issues.push(`treks/${slug}/index.html #section-faqs: missing EBC FAQ heading, sidebar, or toggle circle`);
       }
     }
   }
@@ -2025,7 +3133,7 @@ function runApplyOrCheck({ isCheck = false } = {}) {
     const existingRaw = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf8') : '';
     const usesCRLF = existingRaw.includes('\r\n');
 
-    let rendered = renderTrekPage(trek, templateHtml, headerHtml, footerHtml);
+    let rendered = renderTrekPage(trek, templateHtml, headerHtml, footerHtml).replace(/\r+\n/g, '\n');
     rendered = usesCRLF ? rendered.replace(/\n/g, '\r\n') : rendered;
 
     if (rendered !== existingRaw) {
