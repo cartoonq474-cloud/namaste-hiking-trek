@@ -10,9 +10,13 @@ function setupSubNavScrollSpy() {
   
   if (!subNavButtons.length) return;
 
-  const headerHeight = 80;
-  const subNavHeight = 58;
-  const offset = headerHeight + subNavHeight + 15; // Offset compensation for sticky navigation bars
+  const getStickyOffset = () => {
+    const headerEl = document.querySelector('.main-header');
+    const subNavEl = document.querySelector('.trek-sub-nav');
+    const headerHeight = headerEl ? headerEl.offsetHeight : 80;
+    const subNavHeight = subNavEl ? subNavEl.offsetHeight : 54;
+    return headerHeight + subNavHeight + 20;
+  };
 
   // Smooth scroll to section on button click
   subNavButtons.forEach(btn => {
@@ -32,7 +36,7 @@ function setupSubNavScrollSpy() {
         btn.classList.add('active');
 
         const elementPosition = targetSection.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = elementPosition - offset + 5;
+        const offsetPosition = elementPosition - getStickyOffset();
 
         window.scrollTo({
           top: offsetPosition,
@@ -51,6 +55,7 @@ function setupSubNavScrollSpy() {
   function handleScrollSpy() {
     let activeTabId = '';
     const scrollPos = window.scrollY || document.documentElement.scrollTop;
+    const offset = getStickyOffset();
 
     sections.forEach(sec => {
       const idAttr = sec.getAttribute('id');
@@ -1109,6 +1114,130 @@ function setupFaqSection() {
   }
 }
 
+// Setup Intro "Learn more" Toggle
+function setupIntroExpand() {
+  const toggleBtn = document.querySelector('[data-intro-toggle]') || document.getElementById('trek-toggle-btn') || document.getElementById('ebc-toggle-btn');
+  const moreText = document.querySelector('[data-intro-more]') || document.getElementById('trek-more-text') || document.getElementById('ebc-more-text');
+  if (!toggleBtn || !moreText || toggleBtn.dataset.boundIntro === '1') return;
+  toggleBtn.dataset.boundIntro = '1';
+
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = getComputedStyle(moreText).display === 'none';
+    const showValue = moreText.tagName === 'DIV' ? 'block' : 'inline';
+    moreText.style.display = isHidden ? showValue : 'none';
+    toggleBtn.innerHTML = isHidden
+      ? 'Learn less <span style="font-size: 1.1rem; margin-left: 2px;">↑</span>'
+      : 'Learn more <span style="font-size: 1.1rem; margin-left: 2px;">→</span>';
+  });
+}
+
+// Setup Photo Gallery Lightbox ("See all photos" & collage clicks)
+function setupPhotoGalleryLightbox() {
+  const collageImgs = Array.from(document.querySelectorAll('.trek-gallery-collage img, .gallery-grid img'));
+  const itineraryImgs = Array.from(document.querySelectorAll('.itinerary-photos-grid img'));
+  const allImgs = [];
+  const seenSrc = new Set();
+
+  [...collageImgs, ...itineraryImgs].forEach((img) => {
+    const src = img.getAttribute('src') || img.src;
+    if (!src || seenSrc.has(src)) return;
+    seenSrc.add(src);
+    allImgs.push({
+      src,
+      alt: img.getAttribute('alt') || 'Himalayan Trek Photo'
+    });
+  });
+
+  if (!allImgs.length) return;
+
+  let modal = document.getElementById('trek-gallery-lightbox');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'trek-gallery-lightbox';
+    modal.className = 'trek-gallery-lightbox';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Trek Photo Gallery');
+    modal.innerHTML = `
+      <div class="trek-gallery-lightbox-card">
+        <div class="trek-gallery-lightbox-top">
+          <span class="trek-gallery-lightbox-counter">1 / ${allImgs.length}</span>
+          <button type="button" class="trek-gallery-lightbox-close" aria-label="Close photo gallery">&times;</button>
+        </div>
+        <div class="trek-gallery-lightbox-stage">
+          <button type="button" class="trek-gallery-lightbox-nav prev" aria-label="Previous photo">&#8249;</button>
+          <img src="" alt="">
+          <button type="button" class="trek-gallery-lightbox-nav next" aria-label="Next photo">&#8250;</button>
+        </div>
+        <div class="trek-gallery-lightbox-caption"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+
+  const counterEl = modal.querySelector('.trek-gallery-lightbox-counter');
+  const stageImg = modal.querySelector('.trek-gallery-lightbox-stage img');
+  const captionEl = modal.querySelector('.trek-gallery-lightbox-caption');
+  const closeBtn = modal.querySelector('.trek-gallery-lightbox-close');
+  const prevBtn = modal.querySelector('.trek-gallery-lightbox-nav.prev');
+  const nextBtn = modal.querySelector('.trek-gallery-lightbox-nav.next');
+
+  let currentIndex = 0;
+
+  const showPhoto = (idx) => {
+    currentIndex = (idx + allImgs.length) % allImgs.length;
+    const item = allImgs[currentIndex];
+    if (stageImg) {
+      stageImg.src = item.src;
+      stageImg.alt = item.alt;
+    }
+    if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${allImgs.length}`;
+    if (captionEl) captionEl.textContent = item.alt;
+  };
+
+  const openGallery = (startIndex = 0) => {
+    showPhoto(startIndex);
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeGallery = () => {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll('.trek-gallery-see-all-btn, .open-gallery-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const innerImg = trigger.querySelector('img');
+      const idx = innerImg ? allImgs.findIndex((i) => i.src === innerImg.getAttribute('src')) : 0;
+      openGallery(idx >= 0 ? idx : 0);
+    });
+  });
+
+  collageImgs.forEach((img) => {
+    img.addEventListener('click', (e) => {
+      e.preventDefault();
+      const idx = allImgs.findIndex((i) => i.src === img.getAttribute('src'));
+      openGallery(idx >= 0 ? idx : 0);
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeGallery);
+  if (prevBtn) prevBtn.addEventListener('click', () => showPhoto(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => showPhoto(currentIndex + 1));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeGallery();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('active')) return;
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+    if (e.key === 'ArrowRight') showPhoto(currentIndex + 1);
+  });
+}
+
 // Initialise everything on page load
 function initTrekDetails() {
   const detailsWrapper = document.querySelector('[data-trek-details-wrapper]');
@@ -1122,6 +1251,8 @@ function initTrekDetails() {
     }
   };
 
+  safeRun(() => setupIntroExpand(), 'setupIntroExpand');
+  safeRun(() => setupPhotoGalleryLightbox(), 'setupPhotoGalleryLightbox');
   safeRun(() => setupSubNavScrollSpy(), 'setupSubNavScrollSpy');
   safeRun(() => setupAccordions(), 'setupAccordions');
   safeRun(() => setupGearChecklist(trekKey), 'setupGearChecklist');

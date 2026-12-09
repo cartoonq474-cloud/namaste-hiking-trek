@@ -1,0 +1,320 @@
+{
+  "count": 39,
+  "skippedRedirects": [
+    "everest-three-passes-trek"
+  ],
+  "treks": [
+    {
+      "slug": "annapurna-base-camp-luxury-trek",
+      "title": "Annapurna Base Camp Luxury Trek",
+      "region": "Annapurna Region • Luxury Lodge & Sanctuary Trek",
+      "regionShort": "Annapurna Region",
+      "coverImg": "../../images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg",
+      "price": "$1,700"
+    },
+    {
+      "slug": "annapurna-base-camp-trek",
+      "title": "Annapurna Base Camp Trek (12 Days via Poon Hill)",
+      "region": "Annapurna Region • Classic Himalayan Sanctuary",
+      "regionShort": "Annapurna Region",
+      "coverImg": "../../images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg",
+      "price": "$765"
+    },
+    {
+      "slug": "annapurna-circuit-trek",
+      "title": "Annapurna Circuit Trek",
+      "region": "Annapurna Region • Classic Himalayan Circuit",
+      "regionShort": "Annapurna Region",
+      "coverImg": "../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-11.jpg",
+      "price": "$1,160"
+    },
+    {
+      "slug": "annapurna-circuit-trek-with-tilicho-lake",
+      "title": "Annapurna Circuit Trek with Tilicho Lake (16 Days)",
+      "region": "Annapurna Region • Tilicho Lake & Circuit",
+      "regionShort": "Annapurna Region",
+      "coverImg": "../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-tilicho-lake-14.jpg",
+      "price": "$1,175"
+    },
+    {
+      "slug": "annapurna-sanctuary-trek",
+      "title": "Annapurna Sanctuary Trek",
+      "region": "Annapurna Region • Classic Himalayan Trek",
+      "regionShort": "Annapurna Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$765"
+    },
+    {
+      "slug": "dhaulagiri-circuit-trek",
+      "title": "Dhaulagiri Circuit Trek",
+      "region": "Dhaulagiri Region • Western Nepal",
+      "regionShort": "Dhaulagiri Region",
+      "coverImg": "../../images/hero-himalayas.jpg",
+      "price": "$1,950"
+    },
+    {
+      "slug": "everest-base-camp-luxury-trek",
+      "title": "Everest Base Camp Luxury Trek",
+      "region": "Everest Region • Luxury Lodge & Helicopter Trek",
+      "regionShort": "Everest Region",
+      "coverImg": "../../images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg",
+      "price": "$2,975"
+    },
+    {
+      "slug": "everest-base-camp-trek",
+      "title": "Everest Base Camp Trek",
+      "region": "Everest Region • Classic Himalayan Expedition",
+      "regionShort": "Everest Region",
+      "coverImg": "../../images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg",
+      "price": "$1,345"
+    },
+    {
+      "slug": "everest-base-camp-via-gokyo-lakes",
+      "title": "Everest Base Camp via Gokyo Lakes Trek",
+      "region": "Everest Region • Classic Himalayan Trek",
+      "regionShort": "Everest Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,535"
+    },
+    {
+      "slug": "everest-base-camp-with-cho-la-pass-trek",
+      "title": "Everest Base Camp with Cho La Pass Trek",
+      "region": "Everest Region • 19-Day High Pass & Multi-Valley Expedition",
+      "regionShort": "Everest Region",
+      "coverImg": "../../images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg",
+      "price": "$1,535"
+    },
+    {
+      "slug": "everest-three-high-passes-trek",
+      "title": "Everest Three High Passes Trek",
+      "region": "Everest Region • Classic Himalayan Expedition",
+      "regionShort": "Everest Region",
+      "coverImg": "../../images/treks/everest-cho-la-pass/everest-cho-la-pass-trekking-group-high-pass-14.jpg",
+      "price": "$2,075"
+    },
+    {
+      "slug": "everest-view-trek",
+      "title": "Everest View Trek",
+      "region": "Everest Region • Classic Himalayan Expedition",
+      "regionShort": "Everest Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$970"
+    },
+    {
+      "slug": "ghorepani-poon-hill-trek",
+      "title": "Ghorepani Poon Hill Trek",
+      "region": "Annapurna Region • Classic Himalayan Trek",
+      "regionShort": "Annapurna Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$415"
+    },
+    {
+      "slug": "gokyo-lakes-and-cho-la-pass",
+      "title": "Gokyo Lakes & Cho La Pass Trek",
+      "region": "Everest Region • Classic Himalayan Trek",
+      "regionShort": "Everest Region",
+      "coverImg": "../../images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg",
+      "price": "$1,535"
+    },
+    {
+      "slug": "gokyo-lakes-trek",
+      "title": "Gokyo Lake Trek",
+      "region": "Everest Region • Classic Himalayan Expedition",
+      "regionShort": "Everest Region",
+      "coverImg": "../../images/treks/gokyo-lakes/gokyo-trek-turquoise-lake-panorama-13.jpg",
+      "price": "$1,210"
+    },
+    {
+      "slug": "gosaikunda-lake-trek",
+      "title": "Gosaikunda Lake Trek",
+      "region": "Langtang Region • Classic Himalayan Trek",
+      "regionShort": "Langtang Region",
+      "coverImg": "../../images/treks/gosaikunda-lake/gosaikunda-lake-trek-mountain-panorama-prayer-flags-09.jpg",
+      "price": "$705"
+    },
+    {
+      "slug": "helambu-trek",
+      "title": "Helambu Trek",
+      "region": "Langtang / Helambu Region • Classic Himalayan Trek",
+      "regionShort": "Langtang / Helambu Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$715"
+    },
+    {
+      "slug": "kanchenjunga-base-camp-trek",
+      "title": "Kanchenjunga Circuit Trek",
+      "region": "Kanchenjunga Region • Eastern Nepal Wilderness Circuit",
+      "regionShort": "Kanchenjunga Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,970"
+    },
+    {
+      "slug": "khopra-ridge-trek",
+      "title": "Khopra Ridge Trek",
+      "region": "Annapurna Region • Community Lodge & Alpine Ridge Trek",
+      "regionShort": "Annapurna Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,200"
+    },
+    {
+      "slug": "langtang-gosaikunda-trek",
+      "title": "Langtang Gosaikunda Trek - 15 Days",
+      "region": "Langtang Region &bull; Glaciers, Holy Lakes &amp; High Passes",
+      "regionShort": "Langtang Region &bull; Glaciers, Holy Lakes &amp; High Passes",
+      "coverImg": "../../images/treks/langtang-valley/langtang-trek-trekkers-mountain-view-01.jpg",
+      "price": "$890"
+    },
+    {
+      "slug": "langtang-valley-trek",
+      "title": "Langtang Valley Trek",
+      "region": "Everest Region • Classic Himalayan Expedition",
+      "regionShort": "Everest Region",
+      "coverImg": "../../images/treks/langtang-valley/langtang-trek-snowy-mountain-landscape-05.jpg",
+      "price": "$590"
+    },
+    {
+      "slug": "lower-mustang-trek",
+      "title": "Lower Mustang Trek",
+      "region": "Mustang Region • Classic Himalayan Trek",
+      "regionShort": "Mustang Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,300"
+    },
+    {
+      "slug": "makalu-base-camp-trek",
+      "title": "Makalu Base Camp Trek",
+      "region": "Makalu Region • Classic Himalayan Trek",
+      "regionShort": "Makalu Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,890"
+    },
+    {
+      "slug": "manaslu-circuit-trek",
+      "title": "Manaslu Circuit Trek",
+      "region": "Manaslu Region, Gorkha • High-Altitude Himalayan Circuit",
+      "regionShort": "Manaslu Region, Gorkha",
+      "coverImg": "../../images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg",
+      "price": "$1,130"
+    },
+    {
+      "slug": "manaslu-tsum-valley-trek",
+      "title": "Manaslu Tsum Valley Trek",
+      "region": "Manaslu Region • Classic Himalayan Trek",
+      "regionShort": "Manaslu Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,865"
+    },
+    {
+      "slug": "mardi-himal-trek",
+      "title": "Mardi Himal Trek",
+      "region": "Nepal Himalaya • Guided Trekking Expedition",
+      "regionShort": "Nepal Himalaya",
+      "coverImg": "../../images/treks/mardi-himal/mardi-himal-machhapuchhre-snowy-panorama-15.jpg",
+      "price": "$585"
+    },
+    {
+      "slug": "mera-peak-climbing",
+      "title": "Mera Peak Climbing",
+      "region": "Everest Region • Classic Himalayan Expedition",
+      "regionShort": "Everest Region",
+      "coverImg": "../../images/treks/mera-peak/mera-peak-climbers-summit-banner-05.jpg",
+      "price": "$2,280"
+    },
+    {
+      "slug": "mohare-danda-trek",
+      "title": "Mohare Danda Trek",
+      "region": "Annapurna Region • Classic Himalayan Trek",
+      "regionShort": "Annapurna Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$420"
+    },
+    {
+      "slug": "nar-phu-valley-trek",
+      "title": "Nar Phu Valley Trek",
+      "region": "Annapurna / Nar Phu Region • Classic Himalayan Trek",
+      "regionShort": "Annapurna / Nar Phu Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,390"
+    },
+    {
+      "slug": "panchase-trek",
+      "title": "Panchase Trek",
+      "region": "Annapurna Region • Classic Himalayan Trek",
+      "regionShort": "Annapurna Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$350"
+    },
+    {
+      "slug": "pikey-peak-trek",
+      "title": "Pikey Peak Trek",
+      "region": "Lower Everest • Solukhumbu Sherpa Heritage • Hillary's Favorite Viewpoint",
+      "regionShort": "Lower Everest",
+      "coverImg": "../../images/treks/pikey-peak/pikey-peak-himalayan-sunrise-01.jpg",
+      "price": "$700"
+    },
+    {
+      "slug": "poon-hill-abc-trek",
+      "title": "Poon Hill & ABC Trek",
+      "region": "Annapurna Region • Classic Himalayan Trek",
+      "regionShort": "Annapurna Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$590"
+    },
+    {
+      "slug": "rara-lake-trek",
+      "title": "Rara Lake Trek",
+      "region": "Far West / Karnali Region • Classic Himalayan Trek",
+      "regionShort": "Far West / Karnali Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,150"
+    },
+    {
+      "slug": "rolwaling-valley-trek",
+      "title": "Rolwaling Valley Trek",
+      "region": "Rolwaling & Everest Region • Classic Himalayan Trek",
+      "regionShort": "Rolwaling & Everest Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,680"
+    },
+    {
+      "slug": "ruby-valley-trek",
+      "title": "Ruby Valley Trek",
+      "region": "Ganesh Himal Region • Classic Himalayan Trek",
+      "regionShort": "Ganesh Himal Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$720"
+    },
+    {
+      "slug": "tamang-heritage-trail-trek",
+      "title": "Tamang Heritage Trail Trek",
+      "region": "Langtang Region • Classic Himalayan Trek",
+      "regionShort": "Langtang Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$875"
+    },
+    {
+      "slug": "tilicho-lake-trek",
+      "title": "Annapurna Circuit Trek with Tilicho Lake (16 Days)",
+      "region": "Annapurna Region • Tilicho Lake & Circuit",
+      "regionShort": "Annapurna Region",
+      "coverImg": "../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-tilicho-lake-14.jpg",
+      "price": "$1,555"
+    },
+    {
+      "slug": "tsum-valley-trek",
+      "title": "Tsum Valley Trek",
+      "region": "Manaslu Region • Classic Himalayan Trek",
+      "regionShort": "Manaslu Region",
+      "coverImg": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "price": "$1,050"
+    },
+    {
+      "slug": "upper-mustang-trek",
+      "title": "Upper Mustang Trek (17 Days)",
+      "region": "Mustang Region • The Ancient Walled Kingdom of Lo",
+      "regionShort": "Mustang Region",
+      "coverImg": "../../images/treks/upper-mustang/upper-mustang-lo-manthang-walled-city-01.jpg",
+      "price": "$1,650"
+    }
+  ]
+}

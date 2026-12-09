@@ -402,7 +402,15 @@
   }
   </script>
 
-  <link rel="stylesheet" href="../../index.css?v=35">
+  <!-- Brand Typography: Outfit (Display & Headings) & Inter (UI & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  </noscript>
+  <link rel="stylesheet" href="../../index.css?v=36">
   <style>
     .trek-sub-nav-btn.active {
       border-bottom-color: var(--color-copper-orange) !important;
@@ -766,7 +774,7 @@
         <!-- Top Row: Region Pill & Review Badges -->
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
           <span class="pill pill-copper" style="margin-bottom: 0;">Everest Region • Classic Himalayan Expedition</span>
-          
+
           <!-- TripAdvisor Review Badge -->
           <div style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 100px; padding: 4px 12px; font-size: 0.85rem; color: #475569; box-shadow: 0 1px 2px rgba(0,0,0,0.05); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
             <span style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: #00af87; border-radius: 50%;">
@@ -782,7 +790,7 @@
               <span style="width: 8px; height: 8px; background: #00af87; border-radius: 50%;"></span>
               <span style="width: 8px; height: 8px; background: #00af87; border-radius: 50%;"></span>
             </span>
-            <span>reviews on <strong style="font-weight: 600; color: #0f172a;">TripAdvisor</strong></span>
+            <span><strong style="font-weight: 600; color: #0f172a;">123</strong> reviews on <strong style="font-weight: 600; color: #0f172a;">TripAdvisor</strong></span>
           </div>
 
           <!-- Google Review Badge -->
@@ -798,33 +806,16 @@
             <span><strong style="font-weight: 600; color: #0f172a;">169</strong> reviews on Google</span>
           </div>
         </div>
-        <h1 style="font-size: 2.8rem; margin-top: 6px; margin-bottom: 8px; color: var(--color-primary-navy);">Gokyo Lake Trek</h1>
-        <p style="font-size: 1.15rem; color: var(--color-neutral-600); line-height: 1.7; margin-top: 12px; margin-bottom: 0;">
+        <h1 class="trek-hero-title" style="font-size: 2.8rem; margin-top: 6px; margin-bottom: 8px; color: var(--color-primary-navy);">Gokyo Lake Trek</h1>
+        <div class="trek-intro-text" style="font-size: 1.15rem; color: var(--color-neutral-600); line-height: 1.7; margin-top: 12px; margin-bottom: 0;">
           Walk from Lukla through Namche Bazaar, Dole and Machhermo to the Gokyo Valley, with glacial lakes, the Gokyo Ri viewpoint and the Ngozumpa Glacier landscape. This 15-day expedition includes acclimatization in Namche and Machhermo, a Gokyo Ri day and a return through Dole and Namche to Lukla.
-          <span id="ebc-more-text" style="display: none;">
+          <span data-intro-more style="display: none; ">
             Ascend past the sacred turquoise waters of Dudh Pokhari to the iconic summit of Gokyo Ri (5,357m), taking in an extraordinary 360-degree panorama of four 8,000-meter giants: Mount Everest, Lhotse, Makalu, and Cho Oyu. Experience tranquil Sherpa villages, ancient mani walls, and the vast terminal moraine of the Ngozumpa Glacier on one of Nepal's most visually rewarding high-altitude adventures.
           </span>
-          <button id="ebc-toggle-btn" style="background: none; border: none; color: #10b981; font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 0; margin-left: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; transition: opacity 0.2s ease;">
+          <button type="button" data-intro-toggle style="background: none; border: none; color: #047857; font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 0; margin-left: 6px; margin-top: 0; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; transition: opacity 0.2s ease;">
             Learn more <span style="font-size: 1.1rem; margin-left: 2px;">→</span>
           </button>
-        </p>
-        
-        <script>
-          document.addEventListener('DOMContentLoaded', () => {
-            const toggleBtn = document.getElementById('ebc-toggle-btn');
-            const moreText = document.getElementById('ebc-more-text');
-            
-            if (toggleBtn && moreText) {
-              toggleBtn.addEventListener('click', () => {
-                const isHidden = moreText.style.display === 'none';
-                moreText.style.display = isHidden ? 'inline' : 'none';
-                toggleBtn.innerHTML = isHidden 
-                  ? 'Learn less <span style="font-size: 1.1rem; margin-left: 2px;">↑</span>' 
-                  : 'Learn more <span style="font-size: 1.1rem; margin-left: 2px;">→</span>';
-              });
-            }
-          });
-        </script>
+        </div>
       </div>
     </section>
 
@@ -834,7 +825,6 @@
         <!-- Main Large Photo (Left) with Travelers' Choice badge -->
         <div class="trek-gallery-main">
           <img src="../../images/treks/gokyo-lakes/gokyo-trek-turquoise-lake-panorama-13.jpg" alt="Turquoise Third Gokyo Lake Dudh Pokhari with Cho Oyu Backdrop">
-          <!-- TripAdvisor Travelers' Choice Badge -->
           <div class="trek-gallery-badge">
             <div class="trek-gallery-badge-icon" style="background: #00af87; display: flex; align-items: center; justify-content: center;">
               <svg class="icon-svg icon-sm icon-svg-fill" style="stroke: none; fill: white;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
@@ -845,15 +835,14 @@
             </div>
           </div>
         </div>
-        
+
         <!-- Grid Items (Right 2x2 Columns) -->
         <div class="trek-gallery-sub">
           <img src="../../images/treks/gokyo-lakes/gokyo-trek-lakeside-village-04.jpg" alt="Gokyo Lakeside Village nestled beside the Glacial Waters">
         </div>
         <div class="trek-gallery-sub trek-gallery-sub-top-right">
           <img src="../../images/treks/gokyo-lakes/gokyo-trek-trekkers-selfie-lake-07.jpg" alt="Trekkers Celebrating beside the Turquoise Alpine Lake at Gokyo">
-          <!-- See all photos button -->
-          <button class="trek-gallery-see-all-btn">
+          <button type="button" class="trek-gallery-see-all-btn">
             <span><svg class="icon-svg icon-xs icon-margin-right" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>See all photos</span>
           </button>
         </div>
@@ -868,26 +857,10 @@
 
     <!-- Key Trip Facts Grid -->
     <div class="container" style="margin-bottom: 30px;">
-      <style>
-        .trip-fact-item {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-          transition: transform 0.2s ease-in-out;
-        }
-        .trip-fact-item:hover {
-          transform: translateY(-2px);
-        }
-      </style>
       <div style="background: #ffffff; border: 1px solid var(--color-neutral-100); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 24px 30px;">
-        <h2 style="font-size: 1.3rem; margin-bottom: 24px; color: var(--color-primary-navy); display: flex; align-items: center; gap: 8px; font-weight: 700;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-navy" style="color: var(--color-primary-navy);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
-          Key Trip Facts
-        </h2>
-        
+        <h2 style="font-size: 1.3rem; margin-bottom: 24px; color: var(--color-primary-navy); display: flex; align-items: center; gap: 8px; font-weight: 700;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-navy" style="color: var(--color-primary-navy);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg> Key Trip Facts</h2>
         <div class="trek-facts-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px 20px;">
-
-          <!-- Duration -->
+          
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -897,9 +870,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">15 calendar days (Kathmandu to departure)</span>
             </div>
           </div>
-  
 
-          <!-- Walking days -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4v16M7 8l6-4 6 4M7 16l6 4 6-4"/></svg>
@@ -909,9 +880,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">11 scheduled days (Days 3–13)</span>
             </div>
           </div>
-  
 
-          <!-- Acclimatization -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -921,9 +890,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Namche (Day 5) & Machhermo (Day 8)</span>
             </div>
           </div>
-  
 
-          <!-- Route beyond Namche -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -933,9 +900,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Dole → Machhermo → Gokyo</span>
             </div>
           </div>
-  
 
-          <!-- Highest viewpoint -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22L12 2l8 20H4z"/><path d="M9 22l3-7 3 7H9z" fill="#008060"/></svg>
@@ -945,9 +910,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Gokyo Ri, ~5,357 m (17,575 ft)</span>
             </div>
           </div>
-  
 
-          <!-- Main lake -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
@@ -957,9 +920,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Dudh Pokhari (3rd Lake), ~4,790 m</span>
             </div>
           </div>
-  
 
-          <!-- Main glacier -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
@@ -969,9 +930,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Ngozumpa Glacier (~20 km)</span>
             </div>
           </div>
-  
 
-          <!-- Highest sleep -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>
@@ -981,9 +940,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Gokyo village, ~4,790 m (15,715 ft)</span>
             </div>
           </div>
-  
 
-          <!-- Starting/Finishing -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -993,9 +950,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Lukla, ~2,850 m (9,350 ft)</span>
             </div>
           </div>
-  
 
-          <!-- Style -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1005,9 +960,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Guided teahouse mountain trek</span>
             </div>
           </div>
-  
 
-          <!-- Best seasons -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1017,9 +970,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Sep–Nov (Autumn) & Mar–May (Spring)</span>
             </div>
           </div>
-  
 
-          <!-- Trek grading -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
@@ -1029,9 +980,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Challenging altitude • Non-technical</span>
             </div>
           </div>
-  
 
-          <!-- Support team -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -1041,9 +990,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Licensed Sherpa guide & porters</span>
             </div>
           </div>
-  
 
-          <!-- Baggage limits -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
@@ -1053,9 +1000,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Duffel bag (porter) + personal daypack</span>
             </div>
           </div>
-  
 
-          <!-- Flight buffer -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 10"/></svg>
@@ -1065,9 +1010,7 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">Day 15 contingency / departure slot</span>
             </div>
           </div>
-  
 
-          <!-- Base route excludes -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
@@ -1077,15 +1020,13 @@
               <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">EBC, Cho La & Renjo La (unless booked)</span>
             </div>
           </div>
-  
         </div>
       </div>
     </div>
 
     <!-- Trust Badges Section -->
     <div class="container" style="margin-bottom: 30px;">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
-        
+      <div class="trek-trust-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
         <!-- Badge 1: Govt-registered local Nepal agency -->
         <div style="display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid var(--color-neutral-100); padding: 14px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
           <div style="width: 38px; height: 38px; background: #e6f7f0; color: #008060; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -1117,7 +1058,6 @@
           </div>
           <span style="font-size: 0.9rem; font-weight: 700; color: var(--color-primary-navy); line-height: 1.3;">Instant confirmation</span>
         </div>
-
       </div>
     </div>
 
@@ -1132,10 +1072,10 @@
             <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Itinerary
           </button>
           <button class="trek-sub-nav-btn" data-tab="includes">
-            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Includes & Excludes
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Includes &amp; Excludes
           </button>
           <button class="trek-sub-nav-btn" data-tab="dates">
-            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>Dates & Availability
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>Dates &amp; Availability
           </button>
           <button class="trek-sub-nav-btn" data-tab="packing">
             <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Packing List
@@ -1161,15 +1101,13 @@
 
     <!-- Main Content Layout with Sticky Booking Sidebar -->
     <section class="section-padding" style="padding-top: 10px;" data-trek-details-wrapper data-trek-key="gokyo">
-      <div class="container" style="display: grid; grid-template-columns: 2.2fr 1fr; gap: 40px;">
-        
+      <div class="container trek-detail-layout" style="display: grid; grid-template-columns: 2.2fr 1fr; gap: 40px;">
+
         <!-- Main Details Column (Sequential Sections) -->
         <div style="min-width: 0;">
-          
-          <!-- Section 1: Overview -->
+
           <!-- Section 1: Overview -->
           <section id="section-overview" class="trek-detail-section">
-
             <h2 class="trek-section-title">Gokyo Lake Trek: Overview & Valley Route</h2>
 
             <p style="color: var(--color-neutral-700); font-size: 1.05rem; margin-top: 16px; margin-bottom: 20px; line-height: 1.8;">
@@ -1483,7 +1421,6 @@
             </div>
           </section>
 
-          <!-- Section 2: Itinerary -->
           <!-- Section 2: Itinerary -->
           <section id="section-itinerary" class="trek-detail-section">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
@@ -2820,260 +2757,275 @@
             </div>
           </section>
 
+          <div class="custom-trip-cta-card">
+            <div class="custom-trip-cta-left">
+              <h3 class="custom-trip-cta-title">Not satisfied with this Itinerary?</h3>
+              <p class="custom-trip-cta-subtitle">Are you interested on planning custom trip? It only takes 2 minutes.</p>
+            </div>
+            <div class="custom-trip-cta-right">
+              <div class="cta-dotted-arc"></div>
+              <a href="#" class="btn-plan-trip-cyan open-inquiry-modal-btn" data-inquiry-type="Tailor-Made Custom Trip">Plan Your Trip</a>
+            </div>
+          </div>
+
           <!-- Section 3: Includes and Excludes -->
           <section id="section-includes" class="trek-detail-section">
-
-            <h2 class="trek-section-title">What's Included & Excluded: Gokyo Lake Trek</h2>
-            <p style="color: var(--color-neutral-700); font-size: 1.05rem; margin-top: 14px; margin-bottom: 24px; line-height: 1.7;">
-              At Namaste Hiking Trek, we maintain strict commercial clarity with transparent, written service schedules. Below is the verified breakdown of all package inclusions and personal exclusions for our 15-day Gokyo Lake expedition.
-            </p>
-
-            <div style="display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 30px;">
-              
-              <!-- Inclusions Column -->
-              <div>
-                <h3 style="font-size: 1.25rem; color: #008060; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  What's Included in the 15-Day Package
-                </h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Airport Transfers</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Private airport pick-up upon arrival and drop-off upon departure at Kathmandu Tribhuvan International Airport.</p>
-                </div>
+            
+            <div class="inc-exc-container">
+              <div class="inc-exc-section-title-wrapper">
+                <h2 class="inc-exc-section-title">What's Included in Gokyo Lake Trek?</h2>
+                <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
               </div>
-  
+              <div class="inc-exc-grid">
+                
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Airport Transfers Private airport pick-up upon arrival and drop-off upon departure at Kathmandu Tribhuvan International Airport.</div>
+                  </div>
+                </div>
 
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Kathmandu Hotel Accommodation 2 nights quality hotel accommodation in Kathmandu (pre and post-trek) with daily breakfast included.</div>
+                  </div>
                 </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Kathmandu Hotel Accommodation</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">2 nights quality hotel accommodation in Kathmandu (pre and post-trek) with daily breakfast included.</p>
-                </div>
-              </div>
-  
 
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Lukla Domestic Flights & Transfers Round-trip domestic flights (Kathmandu/Ramechhap to Lukla and Lukla to Kathmandu/Ramechhap), including any required private road transfers to/from Ramechhap.</div>
+                  </div>
                 </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Lukla Domestic Flights & Transfers</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Round-trip domestic flights (Kathmandu/Ramechhap to Lukla and Lukla to Kathmandu/Ramechhap), including any required private road transfers to/from Ramechhap.</p>
-                </div>
-              </div>
-  
 
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Mountain Teahouse Accommodation 12 nights accommodation in authentic mountain teahouses and trekking lodges along the Gokyo route (twin-share basis).</div>
+                  </div>
                 </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Mountain Teahouse Accommodation</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">12 nights accommodation in authentic mountain teahouses and trekking lodges along the Gokyo route (twin-share basis).</p>
-                </div>
-              </div>
-  
 
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Full Board Meals on Trek All meals during the trekking days: 13 breakfasts, 11 lunches, and 11 dinners with tea/coffee included at meal times.</div>
+                  </div>
                 </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Full Board Meals on Trek</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">All meals during the trekking days: 13 breakfasts, 11 lunches, and 11 dinners with tea/coffee included at meal times.</p>
-                </div>
-              </div>
-  
 
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Fresh Seasonal Fruit Fresh seasonal fruits served after dinner each evening during the trek for vital nutrition and morale.</div>
+                  </div>
                 </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Fresh Seasonal Fruit</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Fresh seasonal fruits served after dinner each evening during the trek for vital nutrition and morale.</p>
-                </div>
-              </div>
-  
 
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Licensed Sherpa Trekking Guide Government-licensed, English-speaking Sherpa guide certified in wilderness first aid and high-altitude mountain leadership.</div>
+                  </div>
                 </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Licensed Sherpa Trekking Guide</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Government-licensed, English-speaking Sherpa guide certified in wilderness first aid and high-altitude mountain leadership.</p>
-                </div>
-              </div>
-  
 
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Dedicated Porter Support Strong, reliable local Sherpa porters (1 porter for 2 trekkers, carrying up to 20–24 kg total / 10–12 kg per client) with fair wages and insurance.</div>
+                  </div>
                 </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Dedicated Porter Support</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Strong, reliable local Sherpa porters (1 porter for 2 trekkers, carrying up to 20–24 kg total / 10–12 kg per client) with fair wages and insurance.</p>
-                </div>
-              </div>
-  
 
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">All Permits & TIMS Registration Sagarmatha National Park entry permit, Khumbu Pasang Lhamu Rural Municipality entry permit, and TIMS card registration fees.</div>
+                  </div>
                 </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">All Permits & TIMS Registration</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Sagarmatha National Park entry permit, Khumbu Pasang Lhamu Rural Municipality entry permit, and TIMS card registration fees.</p>
-                </div>
-              </div>
-  
 
-              <div class="inc-exc-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #e6f7f0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #008060; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Gear & 24/7 Safety Tracking</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Namaste Hiking Trek waterproof duffle bag (yours to keep), free four-season sleeping bag and down jacket rental upon request, pulse oximeter monitoring, and 24/7 Kathmandu dispatch tracking.</p>
-                </div>
-              </div>
-  
-                </div>
-              </div>
-
-              <!-- Exclusions Column -->
-              <div>
-                <h3 style="font-size: 1.25rem; color: #dc2626; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                  What's Excluded from the Package Price
-                </h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-
-              <div class="inc-exc-card exclude-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #dc2626; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">International Airfare & Visa</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">International flights to and from Kathmandu and Nepal entry visa fees ($30 for 15 days, $50 for 30 days, payable upon arrival).</p>
-                </div>
-              </div>
-  
-
-              <div class="inc-exc-card exclude-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #dc2626; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Mandatory Travel Insurance</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Travel and medical insurance that explicitly covers high-altitude trekking and emergency helicopter rescue up to 6,000 meters.</p>
-                </div>
-              </div>
-  
-
-              <div class="inc-exc-card exclude-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #dc2626; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Kathmandu Lunches & Dinners</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Lunches and dinners in Kathmandu (allowing you freedom to explore the vibrant culinary scene in Thamel).</p>
-                </div>
-              </div>
-  
-
-              <div class="inc-exc-card exclude-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #dc2626; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Personal Trekking Equipment</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Personal hiking boots, thermal layers, daypack, trekking poles, and personal first-aid supplies.</p>
-                </div>
-              </div>
-  
-
-              <div class="inc-exc-card exclude-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #dc2626; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Teahouse Amenities & Personal Services</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Hot showers (approx. $3–$6), electronic device battery charging ($2–$5), Wi-Fi scratch cards, and laundry services.</p>
-                </div>
-              </div>
-  
-
-              <div class="inc-exc-card exclude-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #dc2626; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Beverages & Snacks</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Bottled mineral water, boiled drinking water, soft drinks, beer, spirits, specialty espresso coffees, and snacks along the trail.</p>
-                </div>
-              </div>
-  
-
-              <div class="inc-exc-card exclude-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #dc2626; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Crew Tipping & Gratuities</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Tips for your lead Sherpa guide, assistant guides, and porters (customarily $150–$200 total per trekker for a 15-day journey).</p>
-                </div>
-              </div>
-  
-
-              <div class="inc-exc-card exclude-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #dc2626; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Optional Route Extensions</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">High pass crossings (Cho La Pass, Renjo La Pass), private helicopter excursions, or separate upper-lake guide extensions.</p>
-                </div>
-              </div>
-  
-
-              <div class="inc-exc-card exclude-card" style="display: flex; gap: 14px; background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 18px; box-shadow: var(--shadow-sm);">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #dc2626; margin-top: 2px;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size: 1.05rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 4px;">Unforeseen Delays & Emergencies</h3>
-                  <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">Extra nights, replacement meals, or alternative transportation caused by mountain flight cancellations, weather, road closures, or personal illness.</p>
-                </div>
-              </div>
-  
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Gear & 24/7 Safety Tracking Namaste Hiking Trek waterproof duffle bag (yours to keep), free four-season sleeping bag and down jacket rental upon request, pulse oximeter monitoring, and 24/7 Kathmandu dispatch tracking.</div>
+                  </div>
                 </div>
               </div>
 
+              <div class="inc-exc-section-title-wrapper" style="margin-top: 10px;">
+                <h2 class="inc-exc-section-title">What's Excluded from Gokyo Lake Trek?</h2>
+                <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+              </div>
+              <div class="inc-exc-grid">
+                
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">International Airfare & Visa International flights to and from Kathmandu and Nepal entry visa fees ($30 for 15 days, $50 for 30 days, payable upon arrival).</div>
+                  </div>
+                </div>
+
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Mandatory Travel Insurance Travel and medical insurance that explicitly covers high-altitude trekking and emergency helicopter rescue up to 6,000 meters.</div>
+                  </div>
+                </div>
+
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Kathmandu Lunches & Dinners Lunches and dinners in Kathmandu (allowing you freedom to explore the vibrant culinary scene in Thamel).</div>
+                  </div>
+                </div>
+
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Personal Trekking Equipment Personal hiking boots, thermal layers, daypack, trekking poles, and personal first-aid supplies.</div>
+                  </div>
+                </div>
+
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Teahouse Amenities & Personal Services Hot showers (approx. $3–$6), electronic device battery charging ($2–$5), Wi-Fi scratch cards, and laundry services.</div>
+                  </div>
+                </div>
+
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Beverages & Snacks Bottled mineral water, boiled drinking water, soft drinks, beer, spirits, specialty espresso coffees, and snacks along the trail.</div>
+                  </div>
+                </div>
+
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Crew Tipping & Gratuities Tips for your lead Sherpa guide, assistant guides, and porters (customarily $150–$200 total per trekker for a 15-day journey).</div>
+                  </div>
+                </div>
+
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Optional Route Extensions High pass crossings (Cho La Pass, Renjo La Pass), private helicopter excursions, or separate upper-lake guide extensions.</div>
+                  </div>
+                </div>
+
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">Unforeseen Delays & Emergencies Extra nights, replacement meals, or alternative transportation caused by mountain flight cancellations, weather, road closures, or personal illness.</div>
+                  </div>
+                </div>
+              </div>
             </div>
-
-            <!-- Commercial Clarity Callout Box -->
-            <div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; border-radius: var(--radius-md); padding: 20px; margin-bottom: 30px;">
-              <h3 style="font-size: 1.1rem; color: #92400e; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                Commercial Clarity & Contingency Advisory
-              </h3>
-              <p style="font-size: 0.95rem; color: #78350f; line-height: 1.7; margin: 0;">
-                <strong>Scheduled Flights vs. Contingency Flights:</strong> Our package includes standard scheduled domestic mountain flights between Lukla and Kathmandu (or Ramechhap during seasonal operations). Flights in the Everest region are strictly visual (VFR) and subject to weather delays. Day 15 is built into this itinerary as a flexible buffer. If emergency helicopter evacuation is required due to acute altitude illness, costs are settled through your travel insurance provider, not the trek package price. Optional route extensions (such as crossing the Cho La Pass toward Everest Base Camp or the Renjo La Pass into Thame) must be requested in advance and confirmed in writing with an updated quotation.
-              </p>
-            </div>
-  
           </section>
 
+          <!-- Section: Booking Dates & Availability -->
           <section id="section-dates" class="trek-detail-section">
             <div class="dates-section-header">
               <h2 class="trek-section-title" style="margin-bottom: 0;">Booking Dates & Availability for Gokyo Lake Trek</h2>
@@ -3329,7 +3281,7 @@
 
                 <!-- Dual Month Interactive Calendar Widget Container -->
                 <div class="dual-calendar-card">
-                  <div id="dual-calendar-mount" class="dual-calendar-mount"></div>
+                  <div id="dual-calendar-mount" class="dual-calendar-mount" data-duration="15"></div>
                   <div class="calendar-footer-meta">
                     <div class="legend-item">
                       <span class="sold-out-dot"></span> Sold out dates
@@ -3343,533 +3295,353 @@
                 <!-- Bottom Action Row -->
                 <div class="private-dates-action-bar">
                   <span id="private-selected-date-text" class="private-selected-prompt">Select a start date from the calendar.</span>
-                  <button type="button" id="btn-select-private-date" class="btn-select-dates open-inquiry-btn" data-trek-title="Gokyo Lake Private Trek" disabled>Select dates ↗</button>
+                  <button type="button" id="btn-select-private-date" class="btn-select-dates open-inquiry-btn" data-trek-title="Gokyo Lake Private Trek" disabled data-base-title="Gokyo Lake Trek Private Trek">Select dates ↗</button>
                 </div>
               </div>
             </div>
           </section>
 
           <!-- Section 4: Packing List -->
-          <!-- Section 5: Packing List -->
           <section id="section-packing" class="trek-detail-section">
-
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
-              <h2 class="trek-section-title" style="margin: 0;">Packing List for Gokyo Lake Trek (70 Items)</h2>
-              <div style="font-size: 0.95rem; background: #e6f7f0; color: #008060; font-weight: 700; padding: 6px 14px; border-radius: 100px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; gap: 16px; flex-wrap: wrap;">
+              <div style="flex: 1; min-width: 260px;">
+                <h2 class="trek-section-title" style="margin-bottom: 8px;">Packing List for Gokyo Lake Trek (70 Items)</h2>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                  <span style="font-size: 0.95rem; color: var(--color-neutral-600); font-weight: 500;">
+                    Essential Info: Don&rsquo;t have it? Rent it with us &mdash; <strong>USD 1/day per item</strong>
+                  </span>
+                  <a href="#" onclick="window.print(); return false;" style="font-size: 0.9rem; color: #047857; text-decoration: underline; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Printable PDF
+                  </a>
+                </div>
+              </div>
+              <div class="itinerary-meta-pill" style="flex-shrink: 0; white-space: nowrap; font-size: 1rem; padding: 8px 18px; background: var(--color-glacier-bg); border-color: var(--color-alpine-blue); color: var(--color-primary-navy); border-radius: 12px; font-weight: 700; box-shadow: var(--shadow-sm);">
                 Packed: <strong><span class="gear-checked-count">0</span> / <span class="gear-total-count">70</span></strong>
               </div>
             </div>
 
-            <p style="color: var(--color-neutral-700); font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px;">
+            <p style="color: var(--color-neutral-600); font-size: 0.95rem; margin-bottom: 24px;">
               Trekking into the high Gokyo Valley requires a well-structured layering system and disciplined weight management. Your porter carries your main waterproof duffle bag (up to 10–12 kg), while you carry your daypack (5–7 kg) containing layers, water, medication, camera, and valuables. Below is our comprehensive 70-item interactive checklist adapted to Gokyo's alpine conditions.
             </p>
 
-            <!-- Packing Tabs Container -->
-            <div class="gear-tabs-container" style="background: #ffffff; border: 1px solid var(--color-neutral-200); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 30px;">
-              
-              <!-- Tab Navigation -->
-              <div class="gear-tabs-nav" style="display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid var(--color-neutral-100); padding-bottom: 14px; margin-bottom: 20px;">
-
-                <button class="gear-tab-btn active" data-gear-tab="gear">
-                  Hiking Gear (11)
-                </button>
-  
-
-                <button class="gear-tab-btn" data-gear-tab="garments">
-                  Garments & Layers (19)
-                </button>
-  
-
-                <button class="gear-tab-btn" data-gear-tab="sleeping">
-                  Sleeping System (5)
-                </button>
-  
-
-                <button class="gear-tab-btn" data-gear-tab="toiletries">
-                  Toiletries & Hygiene (16)
-                </button>
-  
-
-                <button class="gear-tab-btn" data-gear-tab="electronics">
-                  Electronics & Power (9)
-                </button>
-  
-
-                <button class="gear-tab-btn" data-gear-tab="misc">
-                  Documents & Cash (10)
-                </button>
-  
+            <div class="gear-section">
+              <h3 class="gear-section-title">Hiking Gear <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(11 items)</span></h3>
+              <div class="gear-grid">
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-1" class="gear-item-checkbox" aria-label="Ergonomic daypack (30–35L) with supportive hip belt" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-1" class="gear-item-label">Ergonomic daypack (30–35L) with supportive hip belt</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-2" class="gear-item-checkbox" aria-label="Heavy-duty waterproof duffel bag (80–100L, provided by Namaste Hiking Trek)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-2" class="gear-item-label">Heavy-duty waterproof duffel bag (80–100L, provided by Namaste Hiking Trek)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-3" class="gear-item-checkbox" aria-label="High-visibility daypack rain cover" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-3" class="gear-item-label">High-visibility daypack rain cover</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-4" class="gear-item-checkbox" aria-label="Waterproof roll-top dry bags or heavy internal plastic liners" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-4" class="gear-item-label">Waterproof roll-top dry bags or heavy internal plastic liners</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-5" class="gear-item-checkbox" aria-label="Sturdy, broken-in high-ankle trekking boots with Vibram soles" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-5" class="gear-item-label">Sturdy, broken-in high-ankle trekking boots with Vibram soles</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-6" class="gear-item-checkbox" aria-label="Comfortable lodge shoes (sandals, running shoes, or down booties)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-6" class="gear-item-label">Comfortable lodge shoes (sandals, running shoes, or down booties)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-7" class="gear-item-checkbox" aria-label="Adjustable lightweight trekking poles with carbide tips" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-7" class="gear-item-label">Adjustable lightweight trekking poles with carbide tips</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-8" class="gear-item-checkbox" aria-label="Bright LED headlamp (300+ lumens) with spare rechargeable batteries" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-8" class="gear-item-label">Bright LED headlamp (300+ lumens) with spare rechargeable batteries</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-9" class="gear-item-checkbox" aria-label="Category 3 or 4 UV-protective polarized sunglasses (essential for glacial glare)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-9" class="gear-item-label">Category 3 or 4 UV-protective polarized sunglasses (essential for glacial glare)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-10" class="gear-item-checkbox" aria-label="Two 1-liter reusable wide-mouth water bottles (Nalgene) or insulated flasks" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-10" class="gear-item-label">Two 1-liter reusable wide-mouth water bottles (Nalgene) or insulated flasks</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-11" class="gear-item-checkbox" aria-label="Lightweight microspikes or seasonal traction cleats (if advised by guide)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-11" class="gear-item-label">Lightweight microspikes or seasonal traction cleats (if advised by guide)</label>
+                </div>
               </div>
-
-              <!-- Tab Panels -->
-              <div class="gear-panels-wrap">
-
-              <!-- Tab Panel: Hiking Gear -->
-              <div class="gear-tab-panel" id="gear-panel-gear">
-                <ul style="list-style: none; padding: 0; margin: 0;">
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-1" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Ergonomic daypack (30–35L) with supportive hip belt">
-                    <label for="gear-gokyo-1" style="cursor: pointer; flex: 1;">Ergonomic daypack (30–35L) with supportive hip belt</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-2" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Heavy-duty waterproof duffel bag (80–100L, provided by Namaste Hiking Trek)">
-                    <label for="gear-gokyo-2" style="cursor: pointer; flex: 1;">Heavy-duty waterproof duffel bag (80–100L, provided by Namaste Hiking Trek)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-3" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="High-visibility daypack rain cover">
-                    <label for="gear-gokyo-3" style="cursor: pointer; flex: 1;">High-visibility daypack rain cover</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-4" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Waterproof roll-top dry bags or heavy internal plastic liners">
-                    <label for="gear-gokyo-4" style="cursor: pointer; flex: 1;">Waterproof roll-top dry bags or heavy internal plastic liners</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-5" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Sturdy, broken-in high-ankle trekking boots with Vibram soles">
-                    <label for="gear-gokyo-5" style="cursor: pointer; flex: 1;">Sturdy, broken-in high-ankle trekking boots with Vibram soles</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-6" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Comfortable lodge shoes (sandals, running shoes, or down booties)">
-                    <label for="gear-gokyo-6" style="cursor: pointer; flex: 1;">Comfortable lodge shoes (sandals, running shoes, or down booties)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-7" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Adjustable lightweight trekking poles with carbide tips">
-                    <label for="gear-gokyo-7" style="cursor: pointer; flex: 1;">Adjustable lightweight trekking poles with carbide tips</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-8" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Bright LED headlamp (300+ lumens) with spare rechargeable batteries">
-                    <label for="gear-gokyo-8" style="cursor: pointer; flex: 1;">Bright LED headlamp (300+ lumens) with spare rechargeable batteries</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-9" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Category 3 or 4 UV-protective polarized sunglasses (essential for glacial glare)">
-                    <label for="gear-gokyo-9" style="cursor: pointer; flex: 1;">Category 3 or 4 UV-protective polarized sunglasses (essential for glacial glare)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-10" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Two 1-liter reusable wide-mouth water bottles (Nalgene) or insulated flasks">
-                    <label for="gear-gokyo-10" style="cursor: pointer; flex: 1;">Two 1-liter reusable wide-mouth water bottles (Nalgene) or insulated flasks</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-11" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Lightweight microspikes or seasonal traction cleats (if advised by guide)">
-                    <label for="gear-gokyo-11" style="cursor: pointer; flex: 1;">Lightweight microspikes or seasonal traction cleats (if advised by guide)</label>
-                  </li>
-    
-                </ul>
-              </div>
-    
-
-              <!-- Tab Panel: Garments & Layers -->
-              <div class="gear-tab-panel" id="gear-panel-garments" style="display: none;">
-                <ul style="list-style: none; padding: 0; margin: 0;">
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-12" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="3–4 moisture-wicking short-sleeve synthetic trekking shirts">
-                    <label for="gear-gokyo-12" style="cursor: pointer; flex: 1;">3–4 moisture-wicking short-sleeve synthetic trekking shirts</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-13" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 lightweight long-sleeve base-layer trekking shirts (UPF 50+)">
-                    <label for="gear-gokyo-13" style="cursor: pointer; flex: 1;">2 lightweight long-sleeve base-layer trekking shirts (UPF 50+)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-14" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 pairs quick-drying technical trekking trousers">
-                    <label for="gear-gokyo-14" style="cursor: pointer; flex: 1;">2 pairs quick-drying technical trekking trousers</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-15" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 pair warm soft-shell hiking pants (wind- and water-resistant)">
-                    <label for="gear-gokyo-15" style="cursor: pointer; flex: 1;">1 pair warm soft-shell hiking pants (wind- and water-resistant)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-16" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 sets mid-weight merino wool thermal base-layer tops">
-                    <label for="gear-gokyo-16" style="cursor: pointer; flex: 1;">2 sets mid-weight merino wool thermal base-layer tops</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-17" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 sets mid-weight merino wool thermal base-layer bottoms">
-                    <label for="gear-gokyo-17" style="cursor: pointer; flex: 1;">2 sets mid-weight merino wool thermal base-layer bottoms</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-18" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 insulating fleece jacket or Polartec mid-layer">
-                    <label for="gear-gokyo-18" style="cursor: pointer; flex: 1;">1 insulating fleece jacket or Polartec mid-layer</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-19" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 expedition heavyweight down jacket with hood (-15°C to -20°C rated)">
-                    <label for="gear-gokyo-19" style="cursor: pointer; flex: 1;">1 expedition heavyweight down jacket with hood (-15°C to -20°C rated)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-20" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 breathable waterproof and windproof Gore-Tex shell jacket">
-                    <label for="gear-gokyo-20" style="cursor: pointer; flex: 1;">1 breathable waterproof and windproof Gore-Tex shell jacket</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-21" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 pair waterproof and windproof Gore-Tex rain trousers">
-                    <label for="gear-gokyo-21" style="cursor: pointer; flex: 1;">1 pair waterproof and windproof Gore-Tex rain trousers</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-22" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 ultralight packable windbreaker shell">
-                    <label for="gear-gokyo-22" style="cursor: pointer; flex: 1;">1 ultralight packable windbreaker shell</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-23" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="4–5 pairs moisture-wicking merino wool trekking socks">
-                    <label for="gear-gokyo-23" style="cursor: pointer; flex: 1;">4–5 pairs moisture-wicking merino wool trekking socks</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-24" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 pairs heavyweight thermal wool socks for cold teahouse nights and summit day">
-                    <label for="gear-gokyo-24" style="cursor: pointer; flex: 1;">2 pairs heavyweight thermal wool socks for cold teahouse nights and summit day</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-25" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 pair lightweight touchscreen liner gloves (merino wool or fleece)">
-                    <label for="gear-gokyo-25" style="cursor: pointer; flex: 1;">1 pair lightweight touchscreen liner gloves (merino wool or fleece)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-26" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 pair waterproof, windproof insulated mountaineering gloves or mitts">
-                    <label for="gear-gokyo-26" style="cursor: pointer; flex: 1;">1 pair waterproof, windproof insulated mountaineering gloves or mitts</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-27" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 warm thermal fleece beanie or wool hat covering ears">
-                    <label for="gear-gokyo-27" style="cursor: pointer; flex: 1;">1 warm thermal fleece beanie or wool hat covering ears</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-28" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="1 wide-brim sun hat or baseball cap for lower valley sun protection">
-                    <label for="gear-gokyo-28" style="cursor: pointer; flex: 1;">1 wide-brim sun hat or baseball cap for lower valley sun protection</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-29" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 UV-protective microfiber neck gaiters or buffs">
-                    <label for="gear-gokyo-29" style="cursor: pointer; flex: 1;">2 UV-protective microfiber neck gaiters or buffs</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-30" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="4–5 pairs moisture-wicking quick-dry underwear and sports bras">
-                    <label for="gear-gokyo-30" style="cursor: pointer; flex: 1;">4–5 pairs moisture-wicking quick-dry underwear and sports bras</label>
-                  </li>
-    
-                </ul>
-              </div>
-    
-
-              <!-- Tab Panel: Sleeping System -->
-              <div class="gear-tab-panel" id="gear-panel-sleeping" style="display: none;">
-                <ul style="list-style: none; padding: 0; margin: 0;">
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-31" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Four-season expedition sleeping bag (rated to -15°C to -20°C / available for rental)">
-                    <label for="gear-gokyo-31" style="cursor: pointer; flex: 1;">Four-season expedition sleeping bag (rated to -15°C to -20°C / available for rental)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-32" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Washable silk or thermal fleece sleeping bag liner (adds 3–5°C warmth & hygiene)">
-                    <label for="gear-gokyo-32" style="cursor: pointer; flex: 1;">Washable silk or thermal fleece sleeping bag liner (adds 3–5°C warmth & hygiene)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-33" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="High-grade noise-cancelling earplugs (essential for thin wooden teahouse walls)">
-                    <label for="gear-gokyo-33" style="cursor: pointer; flex: 1;">High-grade noise-cancelling earplugs (essential for thin wooden teahouse walls)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-34" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Lightweight sleep eye mask for bright mountain mornings">
-                    <label for="gear-gokyo-34" style="cursor: pointer; flex: 1;">Lightweight sleep eye mask for bright mountain mornings</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-35" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Compact inflatable travel pillow (optional comfort addition)">
-                    <label for="gear-gokyo-35" style="cursor: pointer; flex: 1;">Compact inflatable travel pillow (optional comfort addition)</label>
-                  </li>
-    
-                </ul>
-              </div>
-    
-
-              <!-- Tab Panel: Toiletries & Hygiene -->
-              <div class="gear-tab-panel" id="gear-panel-toiletries" style="display: none;">
-                <ul style="list-style: none; padding: 0; margin: 0;">
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-36" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Travel toothbrush and biodegradable toothpaste">
-                    <label for="gear-gokyo-36" style="cursor: pointer; flex: 1;">Travel toothbrush and biodegradable toothpaste</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-37" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Broad-spectrum high-SPF sunscreen (SPF 50+ water-resistant)">
-                    <label for="gear-gokyo-37" style="cursor: pointer; flex: 1;">Broad-spectrum high-SPF sunscreen (SPF 50+ water-resistant)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-38" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Moisturizing SPF 30+ lip balm (prevents painful dry cracked lips)">
-                    <label for="gear-gokyo-38" style="cursor: pointer; flex: 1;">Moisturizing SPF 30+ lip balm (prevents painful dry cracked lips)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-39" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 bottles alcohol-based antibacterial hand sanitizer (pocket-sized)">
-                    <label for="gear-gokyo-39" style="cursor: pointer; flex: 1;">2 bottles alcohol-based antibacterial hand sanitizer (pocket-sized)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-40" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 rolls of toilet paper stored in a waterproof zip-top pouch">
-                    <label for="gear-gokyo-40" style="cursor: pointer; flex: 1;">2 rolls of toilet paper stored in a waterproof zip-top pouch</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-41" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Pocket travel tissues and paper handkerchiefs">
-                    <label for="gear-gokyo-41" style="cursor: pointer; flex: 1;">Pocket travel tissues and paper handkerchiefs</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-42" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 packs biodegradable wet wipes (pack all used wipes out to Kathmandu)">
-                    <label for="gear-gokyo-42" style="cursor: pointer; flex: 1;">2 packs biodegradable wet wipes (pack all used wipes out to Kathmandu)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-43" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Quick-drying antibacterial microfiber camp towel">
-                    <label for="gear-gokyo-43" style="cursor: pointer; flex: 1;">Quick-drying antibacterial microfiber camp towel</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-44" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Small bar of biodegradable soap or multipurpose camping wash">
-                    <label for="gear-gokyo-44" style="cursor: pointer; flex: 1;">Small bar of biodegradable soap or multipurpose camping wash</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-45" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Feminine hygiene supplies and sanitary disposal bags (where required)">
-                    <label for="gear-gokyo-45" style="cursor: pointer; flex: 1;">Feminine hygiene supplies and sanitary disposal bags (where required)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-46" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Compact nail clippers and emery board">
-                    <label for="gear-gokyo-46" style="cursor: pointer; flex: 1;">Compact nail clippers and emery board</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-47" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Pocket comb or small detangling hairbrush">
-                    <label for="gear-gokyo-47" style="cursor: pointer; flex: 1;">Pocket comb or small detangling hairbrush</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-48" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Comprehensive blister care kit (Compeed patches, leukotape, sterile lancet)">
-                    <label for="gear-gokyo-48" style="cursor: pointer; flex: 1;">Comprehensive blister care kit (Compeed patches, leukotape, sterile lancet)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-49" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Personal first-aid kit (painkillers, antidiarrheals, rehydration salts, throat lozenges)">
-                    <label for="gear-gokyo-49" style="cursor: pointer; flex: 1;">Personal first-aid kit (painkillers, antidiarrheals, rehydration salts, throat lozenges)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-50" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Personal prescription medications with original doctor documentation">
-                    <label for="gear-gokyo-50" style="cursor: pointer; flex: 1;">Personal prescription medications with original doctor documentation</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-51" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Acetazolamide (Diamox) for altitude acclimatization support (consult doctor)">
-                    <label for="gear-gokyo-51" style="cursor: pointer; flex: 1;">Acetazolamide (Diamox) for altitude acclimatization support (consult doctor)</label>
-                  </li>
-    
-                </ul>
-              </div>
-    
-
-              <!-- Tab Panel: Electronics & Power -->
-              <div class="gear-tab-panel" id="gear-panel-electronics" style="display: none;">
-                <ul style="list-style: none; padding: 0; margin: 0;">
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-52" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Smartphone with offline navigation apps, camera, and torch">
-                    <label for="gear-gokyo-52" style="cursor: pointer; flex: 1;">Smartphone with offline navigation apps, camera, and torch</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-53" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="High-capacity portable power bank (20,000 mAh recommended; cold drains power)">
-                    <label for="gear-gokyo-53" style="cursor: pointer; flex: 1;">High-capacity portable power bank (20,000 mAh recommended; cold drains power)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-54" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Multi-device charging cables (USB-C, Lightning, Micro-USB)">
-                    <label for="gear-gokyo-54" style="cursor: pointer; flex: 1;">Multi-device charging cables (USB-C, Lightning, Micro-USB)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-55" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Universal travel wall plug adapter (types C, D, and M for Nepal)">
-                    <label for="gear-gokyo-55" style="cursor: pointer; flex: 1;">Universal travel wall plug adapter (types C, D, and M for Nepal)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-56" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Mirrorless or DSLR camera with wide-angle lens (optional for photography)">
-                    <label for="gear-gokyo-56" style="cursor: pointer; flex: 1;">Mirrorless or DSLR camera with wide-angle lens (optional for photography)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-57" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2–3 spare camera batteries (keep warm inside inner jacket pockets)">
-                    <label for="gear-gokyo-57" style="cursor: pointer; flex: 1;">2–3 spare camera batteries (keep warm inside inner jacket pockets)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-58" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="High-speed SD/microSD memory cards (minimum 64GB–128GB)">
-                    <label for="gear-gokyo-58" style="cursor: pointer; flex: 1;">High-speed SD/microSD memory cards (minimum 64GB–128GB)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-59" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="GPS altimeter watch or satellite communicator (Garmin inReach / optional)">
-                    <label for="gear-gokyo-59" style="cursor: pointer; flex: 1;">GPS altimeter watch or satellite communicator (Garmin inReach / optional)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-60" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Compact wired or wireless earphones (maintain awareness of yaks and trails)">
-                    <label for="gear-gokyo-60" style="cursor: pointer; flex: 1;">Compact wired or wireless earphones (maintain awareness of yaks and trails)</label>
-                  </li>
-    
-                </ul>
-              </div>
-    
-
-              <!-- Tab Panel: Documents & Cash -->
-              <div class="gear-tab-panel" id="gear-panel-misc" style="display: none;">
-                <ul style="list-style: none; padding: 0; margin: 0;">
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-61" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Valid passport with at least 6 months validity beyond travel date">
-                    <label for="gear-gokyo-61" style="cursor: pointer; flex: 1;">Valid passport with at least 6 months validity beyond travel date</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-62" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="2 passport-sized photographs (for emergency permit checks/SIM registration)">
-                    <label for="gear-gokyo-62" style="cursor: pointer; flex: 1;">2 passport-sized photographs (for emergency permit checks/SIM registration)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-63" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Printed copies of travel insurance policy showing 6,000m helicopter evacuation cover">
-                    <label for="gear-gokyo-63" style="cursor: pointer; flex: 1;">Printed copies of travel insurance policy showing 6,000m helicopter evacuation cover</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-64" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="24/7 international travel insurance emergency assistance phone numbers">
-                    <label for="gear-gokyo-64" style="cursor: pointer; flex: 1;">24/7 international travel insurance emergency assistance phone numbers</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-65" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Printed flight e-tickets and Namaste Hiking Trek booking voucher">
-                    <label for="gear-gokyo-65" style="cursor: pointer; flex: 1;">Printed flight e-tickets and Namaste Hiking Trek booking voucher</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-66" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Printed copies of Nepal visa or visa application confirmation">
-                    <label for="gear-gokyo-66" style="cursor: pointer; flex: 1;">Printed copies of Nepal visa or visa application confirmation</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-67" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Nepali rupee cash in small denominations (NPR 30,000–45,000 for personal lodge expenses)">
-                    <label for="gear-gokyo-67" style="cursor: pointer; flex: 1;">Nepali rupee cash in small denominations (NPR 30,000–45,000 for personal lodge expenses)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-68" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Emergency backup credit/debit card (Visa/Mastercard)">
-                    <label for="gear-gokyo-68" style="cursor: pointer; flex: 1;">Emergency backup credit/debit card (Visa/Mastercard)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-69" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="High-energy trail snacks (protein bars, dry nuts, electrolyte drink powder, chocolate)">
-                    <label for="gear-gokyo-69" style="cursor: pointer; flex: 1;">High-energy trail snacks (protein bars, dry nuts, electrolyte drink powder, chocolate)</label>
-                  </li>
-    
-
-                  <li class="gear-checklist-item" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-neutral-100); font-size: 0.95rem; color: var(--color-neutral-700);">
-                    <input id="gear-gokyo-70" type="checkbox" class="gear-item-checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #008060; cursor: pointer;" aria-label="Reusable waterproof document wallet or zip-top pouch for all paperwork">
-                    <label for="gear-gokyo-70" style="cursor: pointer; flex: 1;">Reusable waterproof document wallet or zip-top pouch for all paperwork</label>
-                  </li>
-    
-                </ul>
-              </div>
-    
-              </div>
-
             </div>
 
-            <!-- 6 Tactical Directives for Gokyo -->
+            <div class="gear-section">
+              <h3 class="gear-section-title">Garments & Layers <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(19 items)</span></h3>
+              <div class="gear-grid">
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-12" class="gear-item-checkbox" aria-label="3–4 moisture-wicking short-sleeve synthetic trekking shirts" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-12" class="gear-item-label">3–4 moisture-wicking short-sleeve synthetic trekking shirts</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-13" class="gear-item-checkbox" aria-label="2 lightweight long-sleeve base-layer trekking shirts (UPF 50+)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-13" class="gear-item-label">2 lightweight long-sleeve base-layer trekking shirts (UPF 50+)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-14" class="gear-item-checkbox" aria-label="2 pairs quick-drying technical trekking trousers" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-14" class="gear-item-label">2 pairs quick-drying technical trekking trousers</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-15" class="gear-item-checkbox" aria-label="1 pair warm soft-shell hiking pants (wind- and water-resistant)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-15" class="gear-item-label">1 pair warm soft-shell hiking pants (wind- and water-resistant)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-16" class="gear-item-checkbox" aria-label="2 sets mid-weight merino wool thermal base-layer tops" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-16" class="gear-item-label">2 sets mid-weight merino wool thermal base-layer tops</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-17" class="gear-item-checkbox" aria-label="2 sets mid-weight merino wool thermal base-layer bottoms" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-17" class="gear-item-label">2 sets mid-weight merino wool thermal base-layer bottoms</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-18" class="gear-item-checkbox" aria-label="1 insulating fleece jacket or Polartec mid-layer" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-18" class="gear-item-label">1 insulating fleece jacket or Polartec mid-layer</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-19" class="gear-item-checkbox" aria-label="1 expedition heavyweight down jacket with hood (-15°C to -20°C rated)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-19" class="gear-item-label">1 expedition heavyweight down jacket with hood (-15°C to -20°C rated)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-20" class="gear-item-checkbox" aria-label="1 breathable waterproof and windproof Gore-Tex shell jacket" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-20" class="gear-item-label">1 breathable waterproof and windproof Gore-Tex shell jacket</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-21" class="gear-item-checkbox" aria-label="1 pair waterproof and windproof Gore-Tex rain trousers" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-21" class="gear-item-label">1 pair waterproof and windproof Gore-Tex rain trousers</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-22" class="gear-item-checkbox" aria-label="1 ultralight packable windbreaker shell" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-22" class="gear-item-label">1 ultralight packable windbreaker shell</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-23" class="gear-item-checkbox" aria-label="4–5 pairs moisture-wicking merino wool trekking socks" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-23" class="gear-item-label">4–5 pairs moisture-wicking merino wool trekking socks</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-24" class="gear-item-checkbox" aria-label="2 pairs heavyweight thermal wool socks for cold teahouse nights and summit day" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-24" class="gear-item-label">2 pairs heavyweight thermal wool socks for cold teahouse nights and summit day</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-25" class="gear-item-checkbox" aria-label="1 pair lightweight touchscreen liner gloves (merino wool or fleece)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-25" class="gear-item-label">1 pair lightweight touchscreen liner gloves (merino wool or fleece)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-26" class="gear-item-checkbox" aria-label="1 pair waterproof, windproof insulated mountaineering gloves or mitts" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-26" class="gear-item-label">1 pair waterproof, windproof insulated mountaineering gloves or mitts</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-27" class="gear-item-checkbox" aria-label="1 warm thermal fleece beanie or wool hat covering ears" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-27" class="gear-item-label">1 warm thermal fleece beanie or wool hat covering ears</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-28" class="gear-item-checkbox" aria-label="1 wide-brim sun hat or baseball cap for lower valley sun protection" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-28" class="gear-item-label">1 wide-brim sun hat or baseball cap for lower valley sun protection</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-29" class="gear-item-checkbox" aria-label="2 UV-protective microfiber neck gaiters or buffs" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-29" class="gear-item-label">2 UV-protective microfiber neck gaiters or buffs</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-30" class="gear-item-checkbox" aria-label="4–5 pairs moisture-wicking quick-dry underwear and sports bras" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-30" class="gear-item-label">4–5 pairs moisture-wicking quick-dry underwear and sports bras</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="gear-section">
+              <h3 class="gear-section-title">Sleeping System <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(5 items)</span></h3>
+              <div class="gear-grid">
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-31" class="gear-item-checkbox" aria-label="Four-season expedition sleeping bag (rated to -15°C to -20°C / available for rental)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-31" class="gear-item-label">Four-season expedition sleeping bag (rated to -15°C to -20°C / available for rental)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-32" class="gear-item-checkbox" aria-label="Washable silk or thermal fleece sleeping bag liner (adds 3–5°C warmth &amp; hygiene)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-32" class="gear-item-label">Washable silk or thermal fleece sleeping bag liner (adds 3–5°C warmth & hygiene)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-33" class="gear-item-checkbox" aria-label="High-grade noise-cancelling earplugs (essential for thin wooden teahouse walls)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-33" class="gear-item-label">High-grade noise-cancelling earplugs (essential for thin wooden teahouse walls)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-34" class="gear-item-checkbox" aria-label="Lightweight sleep eye mask for bright mountain mornings" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-34" class="gear-item-label">Lightweight sleep eye mask for bright mountain mornings</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-35" class="gear-item-checkbox" aria-label="Compact inflatable travel pillow (optional comfort addition)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-35" class="gear-item-label">Compact inflatable travel pillow (optional comfort addition)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="gear-section">
+              <h3 class="gear-section-title">Toiletries & Hygiene <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(16 items)</span></h3>
+              <div class="gear-grid">
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-36" class="gear-item-checkbox" aria-label="Travel toothbrush and biodegradable toothpaste" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-36" class="gear-item-label">Travel toothbrush and biodegradable toothpaste</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-37" class="gear-item-checkbox" aria-label="Broad-spectrum high-SPF sunscreen (SPF 50+ water-resistant)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-37" class="gear-item-label">Broad-spectrum high-SPF sunscreen (SPF 50+ water-resistant)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-38" class="gear-item-checkbox" aria-label="Moisturizing SPF 30+ lip balm (prevents painful dry cracked lips)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-38" class="gear-item-label">Moisturizing SPF 30+ lip balm (prevents painful dry cracked lips)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-39" class="gear-item-checkbox" aria-label="2 bottles alcohol-based antibacterial hand sanitizer (pocket-sized)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-39" class="gear-item-label">2 bottles alcohol-based antibacterial hand sanitizer (pocket-sized)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-40" class="gear-item-checkbox" aria-label="2 rolls of toilet paper stored in a waterproof zip-top pouch" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-40" class="gear-item-label">2 rolls of toilet paper stored in a waterproof zip-top pouch</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-41" class="gear-item-checkbox" aria-label="Pocket travel tissues and paper handkerchiefs" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-41" class="gear-item-label">Pocket travel tissues and paper handkerchiefs</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-42" class="gear-item-checkbox" aria-label="2 packs biodegradable wet wipes (pack all used wipes out to Kathmandu)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-42" class="gear-item-label">2 packs biodegradable wet wipes (pack all used wipes out to Kathmandu)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-43" class="gear-item-checkbox" aria-label="Quick-drying antibacterial microfiber camp towel" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-43" class="gear-item-label">Quick-drying antibacterial microfiber camp towel</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-44" class="gear-item-checkbox" aria-label="Small bar of biodegradable soap or multipurpose camping wash" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-44" class="gear-item-label">Small bar of biodegradable soap or multipurpose camping wash</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-45" class="gear-item-checkbox" aria-label="Feminine hygiene supplies and sanitary disposal bags (where required)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-45" class="gear-item-label">Feminine hygiene supplies and sanitary disposal bags (where required)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-46" class="gear-item-checkbox" aria-label="Compact nail clippers and emery board" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-46" class="gear-item-label">Compact nail clippers and emery board</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-47" class="gear-item-checkbox" aria-label="Pocket comb or small detangling hairbrush" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-47" class="gear-item-label">Pocket comb or small detangling hairbrush</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-48" class="gear-item-checkbox" aria-label="Comprehensive blister care kit (Compeed patches, leukotape, sterile lancet)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-48" class="gear-item-label">Comprehensive blister care kit (Compeed patches, leukotape, sterile lancet)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-49" class="gear-item-checkbox" aria-label="Personal first-aid kit (painkillers, antidiarrheals, rehydration salts, throat lozenges)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-49" class="gear-item-label">Personal first-aid kit (painkillers, antidiarrheals, rehydration salts, throat lozenges)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-50" class="gear-item-checkbox" aria-label="Personal prescription medications with original doctor documentation" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-50" class="gear-item-label">Personal prescription medications with original doctor documentation</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-51" class="gear-item-checkbox" aria-label="Acetazolamide (Diamox) for altitude acclimatization support (consult doctor)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-51" class="gear-item-label">Acetazolamide (Diamox) for altitude acclimatization support (consult doctor)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="gear-section">
+              <h3 class="gear-section-title">Electronics & Power <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(9 items)</span></h3>
+              <div class="gear-grid">
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-52" class="gear-item-checkbox" aria-label="Smartphone with offline navigation apps, camera, and torch" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-52" class="gear-item-label">Smartphone with offline navigation apps, camera, and torch</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-53" class="gear-item-checkbox" aria-label="High-capacity portable power bank (20,000 mAh recommended; cold drains power)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-53" class="gear-item-label">High-capacity portable power bank (20,000 mAh recommended; cold drains power)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-54" class="gear-item-checkbox" aria-label="Multi-device charging cables (USB-C, Lightning, Micro-USB)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-54" class="gear-item-label">Multi-device charging cables (USB-C, Lightning, Micro-USB)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-55" class="gear-item-checkbox" aria-label="Universal travel wall plug adapter (types C, D, and M for Nepal)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-55" class="gear-item-label">Universal travel wall plug adapter (types C, D, and M for Nepal)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-56" class="gear-item-checkbox" aria-label="Mirrorless or DSLR camera with wide-angle lens (optional for photography)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-56" class="gear-item-label">Mirrorless or DSLR camera with wide-angle lens (optional for photography)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-57" class="gear-item-checkbox" aria-label="2–3 spare camera batteries (keep warm inside inner jacket pockets)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-57" class="gear-item-label">2–3 spare camera batteries (keep warm inside inner jacket pockets)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-58" class="gear-item-checkbox" aria-label="High-speed SD/microSD memory cards (minimum 64GB–128GB)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-58" class="gear-item-label">High-speed SD/microSD memory cards (minimum 64GB–128GB)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-59" class="gear-item-checkbox" aria-label="GPS altimeter watch or satellite communicator (Garmin inReach / optional)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-59" class="gear-item-label">GPS altimeter watch or satellite communicator (Garmin inReach / optional)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-60" class="gear-item-checkbox" aria-label="Compact wired or wireless earphones (maintain awareness of yaks and trails)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-60" class="gear-item-label">Compact wired or wireless earphones (maintain awareness of yaks and trails)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="gear-section">
+              <h3 class="gear-section-title">Documents & Cash <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(10 items)</span></h3>
+              <div class="gear-grid">
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-61" class="gear-item-checkbox" aria-label="Valid passport with at least 6 months validity beyond travel date" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-61" class="gear-item-label">Valid passport with at least 6 months validity beyond travel date</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-62" class="gear-item-checkbox" aria-label="2 passport-sized photographs (for emergency permit checks/SIM registration)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-62" class="gear-item-label">2 passport-sized photographs (for emergency permit checks/SIM registration)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-63" class="gear-item-checkbox" aria-label="Printed copies of travel insurance policy showing 6,000m helicopter evacuation cover" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-63" class="gear-item-label">Printed copies of travel insurance policy showing 6,000m helicopter evacuation cover</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-64" class="gear-item-checkbox" aria-label="24/7 international travel insurance emergency assistance phone numbers" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-64" class="gear-item-label">24/7 international travel insurance emergency assistance phone numbers</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-65" class="gear-item-checkbox" aria-label="Printed flight e-tickets and Namaste Hiking Trek booking voucher" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-65" class="gear-item-label">Printed flight e-tickets and Namaste Hiking Trek booking voucher</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-66" class="gear-item-checkbox" aria-label="Printed copies of Nepal visa or visa application confirmation" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-66" class="gear-item-label">Printed copies of Nepal visa or visa application confirmation</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-67" class="gear-item-checkbox" aria-label="Nepali rupee cash in small denominations (NPR 30,000–45,000 for personal lodge expenses)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-67" class="gear-item-label">Nepali rupee cash in small denominations (NPR 30,000–45,000 for personal lodge expenses)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-68" class="gear-item-checkbox" aria-label="Emergency backup credit/debit card (Visa/Mastercard)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-68" class="gear-item-label">Emergency backup credit/debit card (Visa/Mastercard)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-69" class="gear-item-checkbox" aria-label="High-energy trail snacks (protein bars, dry nuts, electrolyte drink powder, chocolate)" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-69" class="gear-item-label">High-energy trail snacks (protein bars, dry nuts, electrolyte drink powder, chocolate)</label>
+                </div>
+                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="gear-gokyo-70" class="gear-item-checkbox" aria-label="Reusable waterproof document wallet or zip-top pouch for all paperwork" onclick="event.stopPropagation();">
+                  <label for="gear-gokyo-70" class="gear-item-label">Reusable waterproof document wallet or zip-top pouch for all paperwork</label>
+                </div>
+              </div>
+            </div>
+
+<!-- 6 Tactical Directives for Gokyo -->
             <h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-top: 36px; margin-bottom: 16px; font-weight: 700;">
               6 Tactical Directives: High-Altitude Packing for Gokyo
             </h3>
@@ -3937,12 +3709,9 @@
               </div>
 
             </div>
-  
           </section>
 
-          
-          
-          <!-- Section 6: Read Before You Book: 16 In-Depth Gokyo Guides -->
+          <!-- Section 5: Read Before You Book -->
           <section id="section-details" class="trek-detail-section">
             <div class="details-title-wrapper" style="margin-bottom: 20px;">
               <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
@@ -5020,8 +4789,7 @@
             </div>
           </section>
 
-          <!-- Section 7: Altitude Profile -->
-          <!-- Section 7: Altitude Profile -->
+          <!-- Section 6: Altitude Profile -->
           <section id="section-altitude-profile" class="trek-detail-section">
             <div class="details-title-wrapper" style="margin-bottom: 24px;">
               <h2 class="details-main-title">Altitude Profile of Gokyo Lake Trek (15 Days)</h2>
@@ -5029,7 +4797,7 @@
             </div>
             <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
               <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin-bottom: 20px;">
-                Interactive elevation profile showing daily altitude progression, gradual acclimatization stops at Namche Bazaar (3,440 m) and Machhermo (4,470 m), high altitude lodge stay at Gokyo (4,790 m), and the panoramic summit of Gokyo Ri (5,357 m / 17,575 ft). Switch units below to convert between meters (m) and feet (ft).
+                Interactive elevation map showing daily gain and acclimatization stopping points. Switch units below to convert between meters (m) and feet (ft).
               </p>
               <div id="altitude-chart-wrapper" data-trek-key="gokyo"></div>
             </div>
@@ -5039,6 +4807,7 @@
             </p>
           </section>
 
+          <!-- Section 7: Weather & Temperatures -->
           <section id="section-weather" class="trek-detail-section">
             <div class="details-title-wrapper" style="margin-bottom: 24px;">
               <h2 class="details-main-title">Weather on the Gokyo Lakes Trek</h2>
@@ -5052,14 +4821,14 @@
             </div>
           </section>
 
-          <!-- Section 7.5: Gokyo Lakes Trek Map -->
+          <!-- Section 7.5: Route Map -->
           <section id="section-map" class="trek-detail-section">
             <div class="details-title-wrapper" style="margin-bottom: 24px;">
               <h2 class="details-main-title">Gokyo Lakes Trek Map</h2>
               <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
             </div>
             <div style="position: relative; background: white; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 35px;">
-              <img src="../../images/gokyo-route-map.jpg" alt="Gokyo Lakes Trek Route Map" style="display: block; width: 100%; height: auto; border-radius: var(--radius-md);">
+              <img src="../../images/gokyo-route-map.jpg" alt="Gokyo Lakes Trek Route Map" width="896" height="508" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: var(--radius-md);">
               <a href="../../images/gokyo-route-map.jpg" target="_blank" style="position: absolute; bottom: 20px; right: 20px; display: inline-flex; align-items: center; background: #ffffff; color: var(--color-neutral-900); font-weight: 700; font-size: 0.82rem; padding: 8px 18px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
                 View the map
@@ -5067,14 +4836,14 @@
             </div>
           </section>
 
-          <!-- Section 8: Booking Calculator Redirect Link -->
+          <!-- Section 8: Booking Information -->
           <section id="section-booking" class="trek-detail-section">
             <h2 class="trek-section-title">Book This Trek</h2>
             <p style="color: var(--color-neutral-700); font-size: 1.05rem; line-height: 1.7; margin-bottom: 16px;">
-              We offer standard group departures as well as custom private itineraries. Use the interactive <strong>Booking Calculator</strong> widget located in the sticky sidebar on the right side of this page to choose your group size and toggle options like the Helicopter return upgrade.
+              We offer guaranteed group joining departures as well as flexible private trips. Check the <strong>WE OFFER GROUP DISCOUNT</strong> tier table in the sticky booking card on the right (or pick your exact date in <a href="#section-dates" style="color: #047857; font-weight: 600; text-decoration: underline;">Dates &amp; Availability</a>) to see per-person pricing for your group size.
             </p>
             <p style="color: var(--color-neutral-700); font-size: 1.05rem; line-height: 1.7;">
-              Once you have calculated your estimated pricing, click the <strong>Book / Inquire Now</strong> button to submit an inquiry. Our lead Himalayan coordinators will get back to you within 4 hours with availability and booking steps!
+              When you are ready, click <strong>Book Now</strong> or <strong>Make an Enquiry</strong> in the booking card to send your preferred dates, group size, or optional custom requests. Our lead Himalayan coordinators respond within 4 hours with availability and booking steps.
             </p>
           </section>
 
@@ -5663,9 +5432,6 @@
           </section>
 
           <!-- Section 9: FAQs -->
-          <!-- Section 12: FAQs -->
-          <!-- Section 10: Frequently Asked Questions -->
-          <!-- Section 10: Frequently Asked Questions -->
           <section id="section-faqs" class="trek-detail-section">
             <div class="details-title-wrapper" style="margin-bottom: 24px;">
               <h2 class="details-main-title">Frequently Asked Questions: Gokyo Lake Trek</h2>
@@ -6081,16 +5847,14 @@
             </div>
           </section>
 
-        
-
         </div>
 
         <!-- Sticky Booking Sidebar Column -->
         <div>
-          <div class="sidebar-booking-card">
-              
-              <!-- Top Right Best Seller Ribbon Badge -->
-              <div style="position: absolute; top: 18px; right: 0; background: #B45309; color: #FFFFFF; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 4px 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 2px 6px rgba(180, 83, 9, 0.3);">
+          <div id="sidebar-booking-card" class="sidebar-booking-card">
+            
+              <!-- Top Right Ribbon Badge -->
+              <div style="position: absolute; top: 18px; right: 0; background: #B45309; color: #FFFFFF; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 4px 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);">
                 BEST SELLER
               </div>
 
@@ -6102,7 +5866,7 @@
                 <a href="#section-itinerary" style="font-size: 0.92rem; color: #475569; font-weight: 600; text-decoration: underline; margin-left: 4px;">15 days trip</a>
               </div>
 
-                            <!-- Group Discount Accordion Toggle -->
+              <!-- Group Discount Accordion Toggle -->
               <div class="group-discount-toggle" onclick="const table = this.nextElementSibling; const arrow = this.querySelector('.gd-arrow'); if (table.style.display === 'none') { table.style.display = 'block'; arrow.style.transform = 'rotate(180deg)'; } else { table.style.display = 'none'; arrow.style.transform = 'rotate(0deg)'; }" style="border-top: 1px dashed #CBD5E1; border-bottom: 1px dashed #CBD5E1; padding: 10px 0; margin-bottom: 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
                 <span style="font-size: 0.78rem; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.04em;">WE OFFER GROUP DISCOUNT</span>
                 <span class="gd-arrow" style="font-size: 0.85rem; color: #0F172A; transition: transform 0.2s ease;">▼</span>
@@ -6148,7 +5912,7 @@
                 </li>
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
-                  <span>Hassle-Free & Instant Booking</span>
+                  <span>Hassle-Free &amp; Instant Booking</span>
                 </li>
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
@@ -6156,11 +5920,11 @@
                 </li>
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
-                  <span>Reasonable Price & Best Service</span>
+                  <span>Reasonable Price &amp; Best Service</span>
                 </li>
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
-                  <span>No Hidden Cost & Secure Payment</span>
+                  <span>No Hidden Cost &amp; Secure Payment</span>
                 </li>
               </ul>
 
@@ -6171,16 +5935,12 @@
                   <strong style="font-size: 1.05rem; font-weight: 800; color: #0F172A;">Call or WhatsApp</strong>
                 </div>
 
-                <!-- Phone & WhatsApp Round Buttons -->
                 <div style="display: flex; align-items: center; gap: 10px;">
-                  <!-- Phone Call Button -->
                   <a href="tel:+9779849009919" aria-label="Call Us" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; transition: all 0.2s;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                     </svg>
                   </a>
-
-                  <!-- WhatsApp Button -->
                   <a href="https://wa.me/9779849009919" target="_blank" rel="noopener" aria-label="WhatsApp Us" style="width: 44px; height: 44px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); transition: all 0.2s;">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.76.459 3.474 1.333 4.988l-1.417 5.176 5.297-1.389c1.458.796 3.103 1.215 4.773 1.216h.004c5.505 0 9.988-4.478 9.989-9.985 0-2.669-1.039-5.176-2.926-7.063a9.923 9.923 0 0 0-7.063-2.927zm0 1.666c4.587 0 8.324 3.737 8.324 8.324 0 2.224-.866 4.314-2.441 5.889a8.272 8.272 0 0 1-5.888 2.438h-.003c-1.493 0-2.955-.399-4.232-1.156l-.304-.18-3.14.823.837-3.058-.198-.315a8.283 8.283 0 0 1-1.272-4.444c.001-4.587 3.739-8.324 8.326-8.324zm-3.626 4.321c-.227 0-.594.085-.905.424-.311.339-1.187 1.159-1.187 2.825 0 1.666 1.216 3.277 1.385 3.503.17.226 2.392 3.652 5.795 5.122.81.35 1.442.559 1.936.716.814.258 1.554.222 2.139.135.652-.097 2.007-.82 2.29-1.611.283-.791.283-1.469.198-1.611-.085-.141-.311-.226-.65-.396s-2.007-.99-2.318-1.103c-.311-.113-.538-.17-.764.17s-.877 1.103-1.075 1.329c-.198.226-.396.254-.735.085-.339-.17-1.433-.528-2.73-1.685-1.01-.901-1.691-2.013-1.89-2.352-.198-.339-.021-.522.148-.691.153-.153.339-.396.509-.594.17-.198.226-.339.339-.565.113-.226.057-.424-.028-.594-.085-.17-.764-1.838-1.047-2.516-.275-.661-.555-.572-.764-.582-.198-.01-.424-.012-.651-.012z"/>
@@ -6188,22 +5948,19 @@
                   </a>
                 </div>
               </div>
-
-            </div>
-            </div>
-
           </div>
         </div>
 
       </div>
     </section>
+    </article>
   </main>
 
   <!-- Inquiry Modal -->
   <div id="inquiry-modal" class="modal-overlay">
     <div class="modal-card">
       <button class="modal-close" id="modal-close-btn">&times;</button>
-      <h3 style="font-size: 1.5rem; margin-bottom: 6px;">Inquire About Gokyo Lakes Trek</h3>
+      <h3 style="font-size: 1.5rem; margin-bottom: 6px;">Inquire About Gokyo Lake Trek</h3>
       <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin-bottom: 20px;">
         Fill out this quick form and our lead Himalayan guide will respond within 4 hours.
       </p>
@@ -6219,8 +5976,8 @@
           </div>
         </div>
         <div class="form-group" style="margin-bottom: 20px;">
-          <label class="form-label" for="inq-notes">Preferred Start Date & Questions</label>
-          <textarea id="inq-notes" class="form-textarea" rows="3" placeholder="Tell us your target travel month, group size, or helicopter upgrade request..."></textarea>
+          <label class="form-label" for="inq-notes">Preferred Start Date &amp; Questions</label>
+          <textarea id="inq-notes" class="form-textarea" rows="3" placeholder="Tell us your target travel month, group size, or custom trek request..."></textarea>
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Submit Booking Inquiry</button>
       </form>
@@ -6312,11 +6069,7 @@
     </div>
   </section>
 
-    </article>
-  </main>
-
-  <!-- Luxury Cinematic Footer (Tourvia Inspired with All Pages) -->
-    <!-- Luxury Footer -->
+  <!-- Footer -->
   <!-- SITE_FOOTER_START -->
   <footer class="site-luxury-footer">
 
@@ -6768,29 +6521,17 @@
   <script type="module" src="../../js/weather-visualizer.js"></script>
   <script src="../../js/form-delivery.js"></script>
   <script type="module" src="../../js/inquiry-modal.js"></script>
-  <script defer src="../../js/trek-details.js?v=12"></script>
+  <script defer src="../../js/trek-details.js?v=13"></script>
   <script defer src="../../js/header-scroll.js"></script>
+  <!-- Mobile Floating Book CTA — hidden on desktop via CSS -->
+  <a href="#sidebar-booking-card" class="mobile-book-cta" aria-label="Book Gokyo Lake Trek">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+    </svg>
+    Book This Trek — From $1,210
+  </a>
+
   <script defer src="../../js/mega-menu.js"></script>
-
-  <!-- Mobile Floating Sticky Booking Bar -->
-  <aside class="mobile-sticky-bottom-bar" id="mobileStickyBar" aria-label="Mobile Quick Booking">
-    <div class="mobile-sticky-bar-inner">
-      <div class="mobile-sticky-price">
-        <span class="mobile-sticky-label">From</span>
-        <div class="mobile-sticky-price-row">
-          <span class="mobile-sticky-amount">$1,250</span>
-          <span class="mobile-sticky-unit">/ person</span>
-        </div>
-      </div>
-      <div class="mobile-sticky-actions">
-        <a href="#section-booking" class="mobile-sticky-btn-book">Book Now</a>
-        <a href="https://wa.me/9779851000000?text=Hello%20Namaste%20Hiking%20Trek,%20I%20am%20interested%20in%20the%20Gokyo%20Lake%20Trek%20(15%20Days)" class="mobile-sticky-btn-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </a>
-      </div>
-    </div>
-  </aside>
-
   <!-- Luxury Footer Interactions (Mobile Accordion & Newsletter Toast) -->
   <script defer src="../../js/footer-interactions.js"></script>
 </body>

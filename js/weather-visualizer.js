@@ -1058,10 +1058,10 @@ export function renderWeatherChart(containerId) {
   }
 
   // Dimensions
-  const width = isDaily ? 1000 : 800; // Scrollable if daily
+  const width = isDaily ? 1000 : 800; // Fits desktop column cleanly; scrollable on narrow viewports
   const height = 300;
-  const paddingLeft = isDaily ? 130 : 60;
-  const paddingRight = 40;
+  const paddingLeft = isDaily ? 120 : 60;
+  const paddingRight = 52;
   const paddingTop = 50;
   const paddingBottom = 60;
 
@@ -1148,7 +1148,7 @@ export function renderWeatherChart(containerId) {
 
     <!-- Scrollable Chart Container -->
     <div class="weather-scroll-container">
-      <svg viewBox="0 0 ${width} ${height}" style="width: 100%; max-width: 100%; min-width: ${isDaily ? '850px' : '650px'}; height: auto; display: block; overflow: visible;">
+      <svg viewBox="0 0 ${width} ${height}" style="width: 100%; max-width: 100%; min-width: ${isDaily ? '720px' : '580px'}; height: auto; display: block;">
         <defs>
           <linearGradient id="weatherGradient" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="${colorTheme}" stop-opacity="${fillOpacity}"/>

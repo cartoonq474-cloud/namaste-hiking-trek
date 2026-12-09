@@ -1,0 +1,314 @@
+[
+  {
+    "slug": "annapurna-base-camp-luxury-trek",
+    "factsCount": 16,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": false,
+    "ebcSuspiciousCount": 2
+  },
+  {
+    "slug": "annapurna-base-camp-trek",
+    "factsCount": 10,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": false,
+    "ebcSuspiciousCount": 2
+  },
+  {
+    "slug": "annapurna-circuit-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 2
+  },
+  {
+    "slug": "annapurna-circuit-trek-with-tilicho-lake",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": false,
+    "ebcSuspiciousCount": 5
+  },
+  {
+    "slug": "annapurna-sanctuary-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "dhaulagiri-circuit-trek",
+    "factsCount": 8,
+    "galleryCount": 5,
+    "gearCount": 24,
+    "hasYml": true,
+    "ebcSuspiciousCount": 9
+  },
+  {
+    "slug": "everest-base-camp-luxury-trek",
+    "factsCount": 16,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "everest-base-camp-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "everest-base-camp-via-gokyo-lakes",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "everest-base-camp-with-cho-la-pass-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "everest-three-high-passes-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "everest-view-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 64,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "ghorepani-poon-hill-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "gokyo-lakes-and-cho-la-pass",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "gokyo-lakes-trek",
+    "factsCount": 16,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "gosaikunda-lake-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "helambu-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "kanchenjunga-base-camp-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "khopra-ridge-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 1
+  },
+  {
+    "slug": "langtang-gosaikunda-trek",
+    "factsCount": 10,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": false,
+    "ebcSuspiciousCount": 2
+  },
+  {
+    "slug": "langtang-valley-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 2
+  },
+  {
+    "slug": "lower-mustang-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "makalu-base-camp-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "manaslu-circuit-trek",
+    "factsCount": 12,
+    "galleryCount": 5,
+    "gearCount": 28,
+    "hasYml": false,
+    "ebcSuspiciousCount": 2
+  },
+  {
+    "slug": "manaslu-tsum-valley-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "mardi-himal-trek",
+    "factsCount": 8,
+    "galleryCount": 5,
+    "gearCount": 56,
+    "hasYml": false,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "mera-peak-climbing",
+    "factsCount": 12,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "mohare-danda-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "nar-phu-valley-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "panchase-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "pikey-peak-trek",
+    "factsCount": 8,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "poon-hill-abc-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "rara-lake-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "rolwaling-valley-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "ruby-valley-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "tamang-heritage-trail-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "tilicho-lake-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": false,
+    "ebcSuspiciousCount": 5
+  },
+  {
+    "slug": "tsum-valley-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 70,
+    "hasYml": true,
+    "ebcSuspiciousCount": 0
+  },
+  {
+    "slug": "upper-mustang-trek",
+    "factsCount": 14,
+    "galleryCount": 5,
+    "gearCount": 28,
+    "hasYml": true,
+    "ebcSuspiciousCount": 5
+  }
+]

@@ -1,0 +1,1571 @@
+#!/usr/bin/env node
+/**
+ * Trek Template Extraction & Migration Script
+ *
+ * Extracts structured trek data from all treks/<slug>/index.html pages into
+ * data/treks/<slug>.json and renders/standardizes every trek HTML page from
+ * partials/trek-template.html (modeled on the fixed Everest Base Camp page).
+ *
+ * Usage:
+ *   node scripts/migrate-treks.mjs --extract   # Extract JSON data & audit report only
+ *   node scripts/migrate-treks.mjs --apply     # Render all trek pages from JSON + template
+ *   node scripts/migrate-treks.mjs --check     # Verify all trek pages match template + partials
+ *   node scripts/migrate-treks.mjs             # Run --extract followed by --apply
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+const TREKS_DIR = path.join(ROOT_DIR, 'treks');
+const DATA_TREKS_DIR = path.join(ROOT_DIR, 'data', 'treks');
+const TEMPLATE_PATH = path.join(ROOT_DIR, 'partials', 'trek-template.html');
+const HEADER_PATH = path.join(ROOT_DIR, 'partials', 'header.html');
+const FOOTER_PATH = path.join(ROOT_DIR, 'partials', 'footer.html');
+
+const VOID_TAGS = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
+  'meta', 'param', 'source', 'track', 'wbr', 'path', 'circle', 'rect',
+  'line', 'polyline', 'polygon', 'stop', 'use'
+]);
+
+/**
+ * Finds the end of an HTML opening tag starting at `<` while respecting quotes.
+ */
+function findOpenTagEnd(html, startIdx) {
+  let inSingle = false;
+  let inDouble = false;
+  for (let i = startIdx + 1; i < html.length; i++) {
+    const ch = html[i];
+    if (ch === "'" && !inDouble) inSingle = !inSingle;
+    else if (ch === '"' && !inSingle) inDouble = !inDouble;
+    else if (ch === '>' && !inSingle && !inDouble) return i;
+  }
+  return -1;
+}
+
+/**
+ * Given the start index of `<tag ...>`, returns balanced bounds `{ start, openEnd, closeStart, end, outerHtml, innerHtml }`.
+ */
+function findBalancedElement(html, startIdx) {
+  const openEnd = findOpenTagEnd(html, startIdx);
+  if (openEnd === -1) return null;
+
+  const openTag = html.slice(startIdx, openEnd + 1);
+  const tagNameMatch = openTag.match(/^<\s*([a-zA-Z0-9-]+)/);
+  if (!tagNameMatch) return null;
+  const tagName = tagNameMatch[1].toLowerCase();
+
+  if (openTag.endsWith('/>') || VOID_TAGS.has(tagName)) {
+    return {
+      start: startIdx,
+      openEnd,
+      closeStart: openEnd + 1,
+      end: openEnd + 1,
+      outerHtml: openTag,
+      innerHtml: ''
+    };
+  }
+
+  let depth = 1;
+  let pos = openEnd + 1;
+  while (pos < html.length) {
+    const lt = html.indexOf('<', pos);
+    if (lt === -1) break;
+
+    if (html.startsWith('<!--', lt)) {
+      const commentEnd = html.indexOf('-->', lt + 4);
+      pos = commentEnd === -1 ? html.length : commentEnd + 3;
+      continue;
+    }
+
+    const gt = findOpenTagEnd(html, lt);
+    if (gt === -1) break;
+    const tagStr = html.slice(lt, gt + 1);
+
+    if (tagStr.startsWith('</')) {
+      const closeNameM = tagStr.match(/^<\/\s*([a-zA-Z0-9-]+)/);
+      if (closeNameM && closeNameM[1].toLowerCase() === tagName) {
+        depth--;
+        if (depth === 0) {
+          return {
+            start: startIdx,
+            openEnd,
+            closeStart: lt,
+            end: gt + 1,
+            outerHtml: html.slice(startIdx, gt + 1),
+            innerHtml: html.slice(openEnd + 1, lt)
+          };
+        }
+      }
+      pos = gt + 1;
+      continue;
+    }
+
+    const innerNameM = tagStr.match(/^<\s*([a-zA-Z0-9-]+)/);
+    if (innerNameM) {
+      const innerName = innerNameM[1].toLowerCase();
+      if ((innerName === 'script' || innerName === 'style') && !tagStr.endsWith('/>')) {
+        const endRaw = html.toLowerCase().indexOf(`</${innerName}`, gt + 1);
+        if (endRaw !== -1) {
+          const endGt = html.indexOf('>', endRaw);
+          pos = endGt === -1 ? html.length : endGt + 1;
+          continue;
+        }
+      }
+      if (innerName === tagName && !tagStr.endsWith('/>') && !VOID_TAGS.has(innerName)) {
+        depth++;
+      }
+    }
+    pos = gt + 1;
+  }
+
+  return null;
+}
+
+/**
+ * Finds the first element matching a tag + attribute predicate.
+ */
+function findElementById(html, id) {
+  const re = new RegExp(`<([a-zA-Z0-9-]+)\\b[^>]*\\bid=["']${escapeRegExp(id)}["'][^>]*>`, 'i');
+  const m = re.exec(html);
+  if (!m) return null;
+  return findBalancedElement(html, m.index);
+}
+
+function findElementByClass(html, className) {
+  const re = new RegExp(
+    `<([a-zA-Z0-9-]+)\\b[^>]*\\bclass=["'][^"']*\\b${escapeRegExp(className)}\\b[^"']*["'][^>]*>`,
+    'i'
+  );
+  const m = re.exec(html);
+  if (!m) return null;
+  return findBalancedElement(html, m.index);
+}
+
+function findAllElementsByClass(html, className) {
+  const re = new RegExp(
+    `<([a-zA-Z0-9-]+)\\b[^>]*\\bclass=["'][^"']*\\b${escapeRegExp(className)}\\b[^"']*["'][^>]*>`,
+    'gi'
+  );
+  const results = [];
+  let m;
+  let minStart = 0;
+  while ((m = re.exec(html)) !== null) {
+    if (m.index < minStart) continue;
+    const el = findBalancedElement(html, m.index);
+    if (el) {
+      results.push(el);
+      minStart = el.end;
+    }
+  }
+  return results;
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function escapeHtmlAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function stripTags(str) {
+  return String(str || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function decodeHtmlEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&ndash;/g, '–')
+    .replace(/&mdash;/g, '—');
+}
+
+function getAttr(tagHtml, attrName) {
+  const m = tagHtml.match(new RegExp(`\\b${escapeRegExp(attrName)}=(["'])([\\s\\S]*?)\\1`, 'i'));
+  return m ? m[2] : '';
+}
+
+function stripRedundantStyles(html, { keepDetailsScoped = false } = {}) {
+  return html.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, (full, cssBody) => {
+    if (keepDetailsScoped && isScopedDetailsStyle(cssBody)) {
+      return full;
+    }
+    return '';
+  });
+}
+
+function isScopedDetailsStyle(cssBody) {
+  return (
+    cssBody.includes('.guide-search-input') ||
+    cssBody.includes('.detail-sub-grid') ||
+    cssBody.includes('.detail-callout') ||
+    cssBody.includes('.detail-info-grid')
+  );
+}
+
+/**
+ * Balances <div>...</div> tags inside an HTML fragment by removing any stray closing
+ * </div> tags (when depth would drop below 0) and closing any unclosed <div> tags at the end.
+ */
+function balanceDivs(html) {
+  if (!html) return html;
+  let out = '';
+  let depth = 0;
+  let pos = 0;
+
+  while (pos < html.length) {
+    const lt = html.indexOf('<', pos);
+    if (lt === -1) {
+      out += html.slice(pos);
+      break;
+    }
+    out += html.slice(pos, lt);
+
+    if (html.startsWith('<!--', lt)) {
+      const commentEnd = html.indexOf('-->', lt + 4);
+      const end = commentEnd === -1 ? html.length : commentEnd + 3;
+      out += html.slice(lt, end);
+      pos = end;
+      continue;
+    }
+
+    const gt = findOpenTagEnd(html, lt);
+    if (gt === -1) {
+      out += html.slice(lt);
+      break;
+    }
+    const tagStr = html.slice(lt, gt + 1);
+    const nameMatch = tagStr.match(/^<\s*(\/?)\s*([a-zA-Z0-9-]+)/);
+
+    if (nameMatch) {
+      const isClose = nameMatch[1] === '/';
+      const tagName = nameMatch[2].toLowerCase();
+
+      if ((tagName === 'script' || tagName === 'style' || tagName === 'svg') && !isClose && !tagStr.endsWith('/>')) {
+        const endRaw = html.toLowerCase().indexOf(`</${tagName}`, gt + 1);
+        if (endRaw !== -1) {
+          const endGt = html.indexOf('>', endRaw);
+          const end = endGt === -1 ? html.length : endGt + 1;
+          out += html.slice(lt, end);
+          pos = end;
+          continue;
+        }
+      }
+
+      if (tagName === 'div') {
+        if (isClose) {
+          if (depth > 0) {
+            depth--;
+            out += tagStr;
+          }
+          // Skip stray </div> when depth === 0
+        } else if (!tagStr.endsWith('/>')) {
+          depth++;
+          out += tagStr;
+        } else {
+          out += tagStr;
+        }
+        pos = gt + 1;
+        continue;
+      }
+
+      // Never allow stray <section> or </section> tags inside inner section HTML
+      if (tagName === 'section') {
+        pos = gt + 1;
+        continue;
+      }
+    }
+
+    out += tagStr;
+    pos = gt + 1;
+  }
+
+  while (depth > 0) {
+    out += '</div>';
+    depth--;
+  }
+  return out;
+}
+
+/**
+ * Extracts <head> SEO fields and JSON-LD block.
+ */
+function extractSeo(html, slug) {
+  const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+  const head = headMatch ? headMatch[1] : '';
+
+  const getMeta = (attr, key) => {
+    const re1 = new RegExp(`<meta\\b[^>]*\\b${attr}=["']${escapeRegExp(key)}["'][^>]*\\bcontent=(["'])([\\s\\S]*?)\\1`, 'i');
+    const re2 = new RegExp(`<meta\\b[^>]*\\bcontent=(["'])([\\s\\S]*?)\\1[^>]*\\b${attr}=["']${escapeRegExp(key)}["']`, 'i');
+    const m = head.match(re1) || head.match(re2);
+    return m ? (m[2] || '').trim() : '';
+  };
+
+  const titleMatch = head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+  const canonicalMatch = head.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["']/i);
+  const jsonLdMatch = head.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i);
+
+  const defaultCanonical = `https://namastehikingtrek.com/treks/${slug}/`;
+  const title = titleMatch ? titleMatch[1].trim() : slug;
+  const description = getMeta('name', 'description');
+
+  return {
+    title,
+    description,
+    canonical: canonicalMatch ? canonicalMatch[1].trim() : defaultCanonical,
+    ogType: getMeta('property', 'og:type') || 'article',
+    ogUrl: getMeta('property', 'og:url') || (canonicalMatch ? canonicalMatch[1].trim() : defaultCanonical),
+    ogTitle: getMeta('property', 'og:title') || title,
+    ogDescription: getMeta('property', 'og:description') || description,
+    ogImage: getMeta('property', 'og:image'),
+    twitterTitle: getMeta('name', 'twitter:title') || title,
+    twitterDescription: getMeta('name', 'twitter:description') || description,
+    twitterImage: getMeta('name', 'twitter:image') || getMeta('property', 'og:image'),
+    jsonLdScript: jsonLdMatch ? jsonLdMatch[0].trim() : ''
+  };
+}
+
+/**
+ * Extracts Hero fields + 5 collage photos from inside <main>.
+ */
+function extractHero(mainHtml, seo) {
+  const factsMarker = mainHtml.search(/Key Trip Facts/i);
+  const subNavMarker = mainHtml.search(/class=["'][^"']*trek-sub-nav/i);
+  const cut = factsMarker !== -1 ? factsMarker : (subNavMarker !== -1 ? subNavMarker : mainHtml.length);
+  const heroSlice = mainHtml.slice(0, cut);
+
+  const h1Match = heroSlice.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  const title = h1Match ? stripTags(h1Match[1]) : seo.title.split('—')[0].trim();
+
+  // Region pill: match .pill or .badge inside hero before <h1>
+  const beforeH1 = h1Match ? heroSlice.slice(0, h1Match.index) : heroSlice;
+  const pillMatch = beforeH1.match(/<span\b[^>]*class=["'][^"']*(?:pill|badge)[^"']*["'][^>]*>([\s\S]*?)<\/span>/i);
+  const regionPill = pillMatch ? stripTags(pillMatch[1]) : 'Nepal Himalaya • Guided Trekking Expedition';
+
+  // Intro paragraph (or .trek-intro-text wrapper) after <h1>
+  const afterH1 = h1Match ? heroSlice.slice(h1Match.index + h1Match[0].length) : heroSlice;
+  const introDivEl = findElementByClass(afterH1, 'trek-intro-text');
+  const pMatch = afterH1.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
+  const introHtml = introDivEl ? introDivEl.innerHtml.trim() : (pMatch ? pMatch[1].trim() : '');
+
+  // Clean out legacy inline toggle button & normalize any *-more-text block to data-intro-more
+  let introLeadHtml = introHtml;
+  let introMoreHtml = '';
+  let introMoreBlock = false;
+  const moreSpanM = introHtml.match(/<(span|div)\b[^>]*(?:\bid=["'][^"']*more-text["']|\bdata-intro-more)[^>]*>([\s\S]*?)<\/\1>/i);
+  if (moreSpanM) {
+    introMoreBlock = moreSpanM[1].toLowerCase() === 'div';
+    introMoreHtml = moreSpanM[2].trim();
+    introLeadHtml = introHtml
+      .replace(moreSpanM[0], '')
+      .replace(/<button\b[\s\S]*?<\/button>/gi, '')
+      .trim();
+  } else {
+    introLeadHtml = introHtml.replace(/<button\b[\s\S]*?<\/button>/gi, '').trim();
+  }
+
+  // Extract gallery images (5 photos)
+  const collageEl = findElementByClass(heroSlice, 'trek-gallery-collage') || findElementByClass(heroSlice, 'gallery-grid');
+  const imgSearchScope = collageEl ? collageEl.innerHtml : heroSlice;
+  const gallery = [];
+  for (const im of imgSearchScope.matchAll(/<img\b[^>]*>/gi)) {
+    let src = getAttr(im[0], 'src');
+    const alt = getAttr(im[0], 'alt') || `${title} view`;
+    if (src && !src.includes('logo.png')) {
+      if (src.startsWith('/images/')) src = `../..${src}`;
+      if (src.endsWith('/hero-home.jpg') && !fs.existsSync(path.join(ROOT_DIR, 'images', 'hero-home.jpg'))) {
+        src = '../../images/gallery-bridge.jpg';
+      }
+      gallery.push({ src, alt });
+    }
+  }
+  while (gallery.length < 5 && gallery.length > 0) {
+    gallery.push({ ...gallery[gallery.length - 1] });
+  }
+
+  const badgeTitleMatch = heroSlice.match(/class=["']trek-gallery-badge-text["'][^>]*>\s*<span[^>]*>([\s\S]*?)<\/span>\s*<span[^>]*>([\s\S]*?)<\/span>/i);
+  const badgeTitle = badgeTitleMatch ? stripTags(badgeTitleMatch[1]) : "Travelers' Choice";
+  const badgeSubtitle = badgeTitleMatch ? stripTags(badgeTitleMatch[2]) : 'Best of the Best 2026';
+
+  return {
+    regionPill,
+    title,
+    introLeadHtml,
+    introMoreHtml,
+    introMoreBlock,
+    badgeTitle,
+    badgeSubtitle,
+    gallery: gallery.slice(0, 5)
+  };
+}
+
+/**
+ * Extracts Key Trip Facts items cleanly.
+ */
+function extractTripFacts(mainHtml) {
+  const factsIdx = mainHtml.search(/Key Trip Facts/i);
+  if (factsIdx === -1) return [];
+  const trustIdx = mainHtml.search(/class=["'][^"']*trek-trust-grid/i);
+  const subNavIdx = mainHtml.search(/class=["'][^"']*trek-sub-nav/i);
+  let endIdx = mainHtml.length;
+  if (trustIdx > factsIdx) endIdx = Math.min(endIdx, trustIdx);
+  if (subNavIdx > factsIdx) endIdx = Math.min(endIdx, subNavIdx);
+  const chunk = mainHtml.slice(factsIdx, endIdx);
+
+  const facts = [];
+  const factEls = findAllElementsByClass(chunk, 'trip-fact-item');
+  for (const el of factEls) {
+    const svgM = el.innerHtml.match(/<svg\b[\s\S]*?<\/svg>/i);
+    const spans = [...el.innerHtml.matchAll(/<span\b[^>]*>([\s\S]*?)<\/span>/gi)];
+    // Use the last two spans or find label/value spans (some values contain inner <span data-altitude-m=...>)
+    const textColM = el.innerHtml.match(/<div[^>]*flex-direction:\s*column[^>]*>([\s\S]*?)<\/div>\s*$/i)
+      || el.innerHtml.match(/<div[^>]*style=["'][^"']*flex-direction:\s*column[^"']*["'][^>]*>([\s\S]*)/i);
+    let label = '';
+    let valueHtml = '';
+    if (textColM) {
+      const colInner = textColM[1];
+      const firstSpan = colInner.match(/<span\b[^>]*>([\s\S]*?)<\/span>/i);
+      if (firstSpan) {
+        label = stripTags(firstSpan[1]);
+        const rest = colInner.slice(firstSpan.index + firstSpan[0].length);
+        const valSpan = findBalancedElement(rest, rest.indexOf('<span'));
+        valueHtml = valSpan ? valSpan.innerHtml.trim() : stripTags(rest);
+      }
+    } else if (spans.length >= 2) {
+      label = stripTags(spans[0][1]);
+      valueHtml = spans[1][1].trim();
+    }
+    if (label && valueHtml) {
+      facts.push({
+        iconSvg: svgM ? svgM[0].trim() : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        label,
+        valueHtml
+      });
+    }
+  }
+  return facts;
+}
+
+/**
+ * Normalizes langtang-gosaikunda-trek's .itinerary-day-card into EBC's .itinerary-card structure.
+ */
+function normalizeItineraryHtml(innerHtml) {
+  let out = stripRedundantStyles(innerHtml).trim();
+  if (!out.includes('itinerary-day-card')) {
+    return out;
+  }
+
+  const dayCards = findAllElementsByClass(out, 'itinerary-day-card');
+  if (!dayCards.length) return out;
+
+  // Preserve intro above .itinerary-accordion-wrapper
+  const wrapIdx = out.indexOf('<div class="itinerary-accordion-wrapper');
+  const headerPart = wrapIdx !== -1 ? out.slice(0, wrapIdx).trim() : '';
+
+  const convertedCards = dayCards.map((card, idx) => {
+    const isActive = idx === 0;
+    const dayLabelM = card.innerHtml.match(/<span[^>]*>\s*(Day\s*\d+)\s*<\/span>/i);
+    const dayLabel = dayLabelM ? dayLabelM[1].trim() : `Day ${idx + 1}`;
+
+    const subtitleM = card.innerHtml.match(/<span[^>]*>\s*(Day\s*\d+)\s*<\/span>\s*<span[^>]*>([\s\S]*?)<\/span>/i);
+    const subtitleHtml = subtitleM ? subtitleM[2].trim() : '';
+
+    const titleM = card.innerHtml.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i);
+    const dayTitle = titleM ? stripTags(titleM[1]) : '';
+
+    const contentEl = findElementByClass(card.outerHtml, 'itinerary-day-content');
+    const contentInner = contentEl ? contentEl.innerHtml.trim() : '';
+
+    return `
+              <!-- ${dayLabel} -->
+              <div class="itinerary-card${isActive ? ' active' : ''}">
+                <div class="itinerary-header">
+                  <div class="itinerary-header-left">
+                    <h4 class="itinerary-day-title-new">
+                      <span class="day-label">${dayLabel}:</span> ${dayTitle}
+                    </h4>
+                    <p class="itinerary-day-subtitle-new">
+                      ${subtitleHtml}
+                    </p>
+                  </div>
+                  <div class="itinerary-header-right">
+                    <div class="itinerary-toggle-btn-new">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="itinerary-content">
+                  <div class="itinerary-content-inner">
+                    ${contentInner}
+                  </div>
+                </div>
+              </div>`;
+  });
+
+  // Clean header button id="toggle-all-days-btn" -> id="toggle-all-itinerary" without inline onclick
+  const cleanHeader = headerPart
+    .replace(/\s*onclick="[^"]*"/gi, '')
+    .replace(/id=["']toggle-all-days-btn["']/gi, 'id="toggle-all-itinerary"');
+
+  return `${cleanHeader}\n\n            <div class="itinerary-timeline">\n${convertedCards.join('\n')}\n            </div>`;
+}
+
+/**
+ * Normalizes Includes & Excludes into EBC's .inc-exc-container structure.
+ */
+function normalizeIncludesHtml(innerHtml, title) {
+  let out = stripRedundantStyles(innerHtml).trim();
+  if (out.includes('inc-exc-container') && out.includes('inc-exc-grid')) {
+    return out;
+  }
+
+  const cards = findAllElementsByClass(out, 'inc-exc-card');
+  if (!cards.length) return out;
+
+  const includesCards = [];
+  const excludesCards = [];
+  for (const c of cards) {
+    const isExclude = /exclude-card/i.test(c.outerHtml) || /#ef4444/i.test(c.outerHtml);
+    const textEl = c.innerHtml.replace(/<div[^>]*inc-exc-icon-box[\s\S]*?<\/div>/i, '').trim();
+    const cardTitleM = c.innerHtml.match(/class=["']inc-exc-card-title["'][^>]*>([\s\S]*?)<\/div>/i);
+    const titleHtml = cardTitleM ? cardTitleM[1].trim() : stripTags(textEl);
+
+    if (isExclude) {
+      excludesCards.push(`
+                <div class="inc-exc-card exclude-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">${titleHtml}</div>
+                  </div>
+                </div>`);
+    } else {
+      includesCards.push(`
+                <div class="inc-exc-card">
+                  <div class="inc-exc-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-copper-orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="16 10 11 15 8 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="inc-exc-card-content">
+                    <div class="inc-exc-card-title">${titleHtml}</div>
+                  </div>
+                </div>`);
+    }
+  }
+
+  return `
+            <div class="inc-exc-container">
+              <div class="inc-exc-section-title-wrapper">
+                <h2 class="inc-exc-section-title">What's Included in ${title}?</h2>
+                <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+              </div>
+              <div class="inc-exc-grid">
+                ${includesCards.join('\n')}
+              </div>
+
+              <div class="inc-exc-section-title-wrapper" style="margin-top: 10px;">
+                <h2 class="inc-exc-section-title">What's Excluded from ${title}?</h2>
+                <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+              </div>
+              <div class="inc-exc-grid">
+                ${excludesCards.join('\n')}
+              </div>
+            </div>`;
+}
+
+/**
+ * Generates or normalizes #section-dates into EBC's exact Group + Private calendar widget.
+ */
+function buildStandardDatesHtml(title, price, durationDays) {
+  const days = durationDays || 14;
+  const slots = [
+    { month: 'AUG', day: '05', title: `Aug 5, 2026 (${days} Days)`, extra: false },
+    { month: 'AUG', day: '12', title: `Aug 12, 2026 (${days} Days)`, extra: false },
+    { month: 'AUG', day: '19', title: `Aug 19, 2026 (${days} Days)`, extra: false },
+    { month: 'AUG', day: '26', title: `Aug 26, 2026 (${days} Days)`, extra: true },
+    { month: 'SEP', day: '04', title: `Sep 4, 2026 (${days} Days)`, extra: false },
+    { month: 'SEP', day: '15', title: `Sep 15, 2026 (${days} Days)`, extra: false },
+    { month: 'OCT', day: '03', title: `Oct 3, 2026 (${days} Days)`, extra: false },
+    { month: 'OCT', day: '16', title: `Oct 16, 2026 (${days} Days)`, extra: false },
+    { month: 'NOV', day: '04', title: `Nov 4, 2026 (${days} Days)`, extra: false },
+    { month: 'DEC', day: '02', title: `Dec 2, 2026 (${days} Days)`, extra: false }
+  ];
+
+  const rowsHtml = slots.map(s => `
+                  <div class="departure-item-row${s.extra ? ' extra-date' : ''}" data-month="${s.month}"${s.month !== 'AUG' || s.extra ? ' style="display: none;"' : ''}>
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">${s.day}</div>
+                      <div class="calendar-month-txt">${s.month}</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">${s.title}</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">${price}</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="${escapeHtmlAttr(title)} (${s.title})">Book Now</button>
+                    </div>
+                  </div>`).join('\n');
+
+  return `
+            <div class="dates-section-header">
+              <h2 class="trek-section-title" style="margin-bottom: 0;">Booking Dates &amp; Availability for ${title}</h2>
+              <div class="dates-mode-toggle">
+                <button type="button" class="dates-mode-btn active" data-mode="group">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  Group Joining
+                </button>
+                <button type="button" class="dates-mode-btn" data-mode="private">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  Private Date
+                </button>
+              </div>
+            </div>
+
+            <div class="dates-card-container">
+              <div id="dates-group-view" class="dates-view-pane active">
+                <div class="dates-group-topbar">
+                  <span class="dates-year-badge">2026</span>
+                  <div class="dates-month-tabs">
+                    <button type="button" class="dates-month-tab active" data-month="AUG">AUG</button>
+                    <button type="button" class="dates-month-tab" data-month="SEP">SEP</button>
+                    <button type="button" class="dates-month-tab" data-month="OCT">OCT</button>
+                    <button type="button" class="dates-month-tab" data-month="NOV">NOV</button>
+                    <button type="button" class="dates-month-tab" data-month="DEC">DEC</button>
+                  </div>
+                </div>
+
+                <div class="dates-departure-list">
+                  ${rowsHtml}
+                </div>
+
+                <div class="dates-load-more-wrapper">
+                  <button type="button" id="btn-load-more-dates" class="btn-load-more-dates">Load more dates</button>
+                </div>
+              </div>
+
+              <div id="dates-private-view" class="dates-view-pane" style="display: none;">
+                <div class="private-dates-header">
+                  <div class="private-dates-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="private-dates-title">Choose Your Departure Date</h3>
+                    <p class="private-dates-desc">
+                      Plan your ${title}: Select your preferred departure date for this ${days} days journey, and our Kathmandu team will arrange your private departure.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="dual-calendar-card">
+                  <div id="dual-calendar-mount" class="dual-calendar-mount" data-duration="${days}"></div>
+                  <div class="calendar-footer-meta">
+                    <div class="legend-item">
+                      <span class="sold-out-dot"></span> Sold out dates
+                    </div>
+                    <div class="discount-note">
+                      Group-size discounts will be applied in the next step.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="private-dates-action-bar">
+                  <span id="private-selected-date-text" class="private-selected-prompt">Select a start date from the calendar.</span>
+                  <button type="button" id="btn-select-private-date" class="btn-select-dates open-inquiry-btn" data-base-title="${escapeHtmlAttr(title)} Private Trek" data-trek-title="${escapeHtmlAttr(title)} Private Trek" disabled>Select dates ↗</button>
+                </div>
+              </div>
+            </div>`;
+}
+
+function normalizeDatesHtml(datesEl, title, price, durationDays) {
+  if (!datesEl) {
+    return buildStandardDatesHtml(title, price, durationDays);
+  }
+  const inner = stripRedundantStyles(datesEl.innerHtml).trim();
+  if (!inner.includes('dates-group-view') || !inner.includes('dual-calendar-mount')) {
+    return buildStandardDatesHtml(title, price, durationDays);
+  }
+  let out = inner;
+  // Ensure #dual-calendar-mount carries data-duration
+  out = out.replace(/<div\b([^>]*\bid=["']dual-calendar-mount["'][^>]*)>/i, (full, attrs) => {
+    const clean = attrs.replace(/\s*data-duration=["'][^"']*["']/i, '');
+    return `<div${clean} data-duration="${durationDays}">`;
+  });
+  // Ensure #btn-select-private-date carries data-base-title matching this trek
+  out = out.replace(/<button\b([^>]*\bid=["']btn-select-private-date["'][^>]*)>/i, (full, attrs) => {
+    const clean = attrs.replace(/\s*data-base-title=["'][^"']*["']/i, '');
+    return `<button${clean} data-base-title="${escapeHtmlAttr(title)} Private Trek">`;
+  });
+  return out;
+}
+
+/**
+ * Normalizes FAQs: converts legacy .faq-split-layout to EBC's .faq-layout-container.
+ */
+function normalizeFaqsHtml(faqEl, title) {
+  if (!faqEl) return '';
+  let out = stripRedundantStyles(faqEl.innerHtml).trim();
+
+  if (out.includes('faq-split-layout')) {
+    out = out
+      .replace(/class=["']faq-split-layout["']/gi, 'class="faq-layout-container"')
+      .replace(/<div\b[^>]*class=["']faq-sidebar-tabs["'][^>]*>\s*<div\b[^>]*class=["']faq-tabs-scroll-wrap["'][^>]*>/gi, '<div class="faq-sidebar-card">\n                <div class="faq-category-nav">')
+      .replace(/class=["']faq-sidebar-tabs["']/gi, 'class="faq-sidebar-card"')
+      .replace(/class=["']faq-tabs-scroll-wrap["']/gi, 'class="faq-category-nav"')
+      .replace(/<span class="faq-tab-arrow">[\s\S]*?<\/span>/gi, '');
+
+    // Convert <div class="faq-item-question"><span>Question</span> into <h3 class="faq-question-title">Question</h3>
+    out = out.replace(
+      /<div class="faq-item-question">\s*<span>([\s\S]*?)<\/span>\s*<span class="faq-toggle-circle">([\s\S]*?)<\/span>\s*<\/div>/gi,
+      '<div class="faq-item-question">\n                      <h3 class="faq-question-title">$1</h3>\n                      <span class="faq-toggle-circle">$2</span>\n                    </div>'
+    );
+  }
+
+  // Ensure heading uses .faq-section-accent-title with accent bar
+  if (out.includes('faq-section-accent-title') && !out.includes('faq-accent-bar')) {
+    out = out.replace(
+      /<h2 class="faq-section-accent-title">\s*([\s\S]*?)\s*<\/h2>/i,
+      '<h2 class="faq-section-accent-title">\n              <span class="faq-accent-bar"></span>\n              $1\n            </h2>'
+    );
+  }
+
+  return out;
+}
+
+function buildGearHeaderHtml(sectionTitle, totalCount, subtitleHtml, helperText) {
+  return `<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; gap: 16px; flex-wrap: wrap;">
+              <div style="flex: 1; min-width: 260px;">
+                <h2 class="trek-section-title" style="margin-bottom: 8px;">${sectionTitle}</h2>
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                  <span style="font-size: 0.95rem; color: var(--color-neutral-600); font-weight: 500;">
+                    ${subtitleHtml}
+                  </span>
+                  <a href="#" onclick="window.print(); return false;" style="font-size: 0.9rem; color: #047857; text-decoration: underline; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Printable PDF
+                  </a>
+                </div>
+              </div>
+              <div class="itinerary-meta-pill" style="flex-shrink: 0; white-space: nowrap; font-size: 1rem; padding: 8px 18px; background: var(--color-glacier-bg); border-color: var(--color-alpine-blue); color: var(--color-primary-navy); border-radius: 12px; font-weight: 700; box-shadow: var(--shadow-sm);">
+                Packed: <strong><span class="gear-checked-count">0</span> / <span class="gear-total-count">${totalCount}</span></strong>
+              </div>
+            </div>
+
+            <p style="color: var(--color-neutral-600); font-size: 0.95rem; margin-bottom: 24px;">
+              ${helperText}
+            </p>`;
+}
+
+function buildGearSectionHtml(secTitle, items) {
+  const rows = items.map(item => `                <div class="gear-item-row" onclick="if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();">
+                  <input type="checkbox" id="${escapeHtmlAttr(item.id)}" class="gear-item-checkbox" aria-label="${escapeHtmlAttr(stripTags(item.labelHtml))}" onclick="event.stopPropagation();">
+                  <label for="${escapeHtmlAttr(item.id)}" class="gear-item-label">${item.labelHtml}</label>
+                </div>`).join('\n');
+
+  return `            <div class="gear-section">
+              <h3 class="gear-section-title">${secTitle} <span style="font-size: 0.85rem; font-weight: normal; color: var(--color-neutral-500); margin-left: 6px;">(${items.length} items)</span></h3>
+              <div class="gear-grid">
+${rows}
+              </div>
+            </div>`;
+}
+
+function extractChecklistItems(htmlChunk) {
+  const itemEls = findAllElementsByClass(htmlChunk, 'gear-checklist-item');
+  const items = [];
+  for (const el of itemEls) {
+    const inputM = el.innerHtml.match(/<input\b[^>]*>/i);
+    const labelM = el.innerHtml.match(/<label\b[^>]*>([\s\S]*?)<\/label>/i);
+    if (!inputM || !labelM) continue;
+    const id = getAttr(inputM[0], 'id') || `gear-item-${items.length + 1}`;
+    const cat = getAttr(el.outerHtml, 'data-gear-cat') || 'general';
+    items.push({ id, cat, labelHtml: labelM[1].trim() });
+  }
+  return items;
+}
+
+/**
+ * Normalizes #section-packing across all treks so all 39 use EBC's
+ * .gear-section + .gear-grid + .gear-item-row + .gear-item-label layout
+ * and safe click-to-toggle handlers without double-toggling labels.
+ */
+function normalizePackingHtml(packingEl, title) {
+  if (!packingEl) return '';
+  let out = stripRedundantStyles(packingEl.innerHtml).trim();
+  const h2M = out.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
+  const sectionTitle = h2M ? stripTags(h2M[1]) : `Packing List for ${title}`;
+
+  if (out.includes('gear-tabs-container')) {
+    const tabNames = {};
+    for (const btnM of out.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
+      const tabKey = getAttr(btnM[1], 'data-gear-tab');
+      if (tabKey) {
+        tabNames[tabKey] = stripTags(btnM[2]).replace(/\s*\(\d+\)\s*$/, '').trim();
+      }
+    }
+    const tabsEl = findElementByClass(out, 'gear-tabs-container');
+    const tail = tabsEl ? out.slice(tabsEl.end).trim() : '';
+    const introM = tabsEl ? out.slice(0, tabsEl.start).match(/<p\b[^>]*>([\s\S]*?)<\/p>/i) : null;
+    const helperText = introM
+      ? introM[1].trim()
+      : 'Check off items as you pack them. Your packing state is saved automatically in your browser!';
+
+    const sections = [];
+    let totalCount = 0;
+    const panelEls = tabsEl ? findAllElementsByClass(tabsEl.innerHtml, 'gear-tab-panel') : [];
+    for (const panel of panelEls) {
+      const panelId = getAttr(panel.outerHtml, 'id');
+      const tabKey = panelId.replace(/^gear-panel-/i, '');
+      const items = extractChecklistItems(panel.innerHtml);
+      if (items.length === 0) continue;
+      totalCount += items.length;
+      sections.push(buildGearSectionHtml(tabNames[tabKey] || 'Gear Checklist', items));
+    }
+
+    const subtitleHtml = 'Essential Info: Don&rsquo;t have it? Rent it with us &mdash; <strong>USD 1/day per item</strong>';
+    out = `${buildGearHeaderHtml(sectionTitle, totalCount, subtitleHtml, helperText)}\n\n${sections.join('\n\n')}${tail ? `\n\n${tail}` : ''}`;
+  } else if (!out.includes('gear-grid') && out.includes('gear-checklist-item')) {
+    const catTitles = {
+      clothing: 'Clothing Layers',
+      footwear: 'Footwear',
+      alpine: 'Alpine &amp; Pass Gear',
+      bags: 'Bags &amp; Sleeping',
+      hydration: 'Hydration &amp; Electronics',
+      medical: 'Medical &amp; Personal Hygiene',
+      general: 'Trekking Gear'
+    };
+    const items = extractChecklistItems(out);
+    const grouped = new Map();
+    for (const item of items) {
+      if (!grouped.has(item.cat)) grouped.set(item.cat, []);
+      grouped.get(item.cat).push(item);
+    }
+    const sections = [...grouped.entries()].map(([cat, catItems]) =>
+      buildGearSectionHtml(catTitles[cat] || cat, catItems)
+    );
+    const subtitleM = out.match(/(Essential Info:[\s\S]*?)<\/span>/i);
+    const subtitleHtml = subtitleM
+      ? stripTags(subtitleM[1])
+      : 'Essential Info: Don&rsquo;t have it? Rent it with us &mdash; <strong>USD 1/day per item</strong>';
+    const helperText = 'Check off items as you pack them. Your packing state is saved automatically in your browser!';
+    out = `${buildGearHeaderHtml(sectionTitle, items.length, subtitleHtml, helperText)}\n\n${sections.join('\n\n')}`;
+  }
+
+  // Standardize .gear-item-row label class & prevent <label> double-toggle clicks
+  out = out
+    .replace(/class=["']gear-item-name["']/gi, 'class="gear-item-label"')
+    .replace(/(<div\b[^>]*class=["'][^"']*\bgear-item-row\b[^"']*["'][^>]*\bonclick=["'])this\.querySelector\('input'\)\.click\(\);\s*event\.stopPropagation\(\);(["'])/gi, "$1if(!event.target.closest('label'))this.querySelector('input').click(); event.stopPropagation();$2")
+    .replace(/(<div\b[^>]*class=["'][^"']*\bgear-item-row\b[^"']*["'](?:(?!<\/div>)[\s\S])*?<label\b)([^>]*>)/gi, (full, prefix, attrsEnd) => {
+      if (/\bclass=/i.test(attrsEnd)) return full;
+      return `${prefix} class="gear-item-label"${attrsEnd}`;
+    });
+
+  const gearCount = (out.match(/class=["'][^"']*gear-item-checkbox/gi) || []).length;
+  if (gearCount > 0) {
+    out = out.replace(
+      /(<span[^>]*class=["']gear-total-count["'][^>]*>)[\s\S]*?(<\/span>)/gi,
+      `$1${gearCount}$2`
+    );
+  }
+  return out;
+}
+
+/**
+ * Extracts Sidebar card fields and renders standardized EBC #sidebar-booking-card inner HTML.
+ */
+function extractSidebar(mainHtml, title, durationDays) {
+  const sbEl = findElementByClass(mainHtml, 'sidebar-booking-card');
+  const sbHtml = sbEl ? sbEl.innerHtml : '';
+
+  const ribbonM = sbHtml.match(/<div[^>]*style=["'][^"']*position:\s*absolute;\s*top:\s*18px;\s*right:\s*0[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+  const ribbonText = ribbonM ? stripTags(ribbonM[1]) : 'BEST SELLER';
+  const ribbonBgM = ribbonM ? ribbonM[0].match(/background:\s*(#[0-9a-fA-F]{3,8})/i) : null;
+  const ribbonBg = ribbonBgM ? ribbonBgM[1] : '#B45309';
+
+  const priceM = sbHtml.match(/(\$[\d,]+)/);
+  const price = priceM ? priceM[1] : '$1,299';
+
+  const durM = sbHtml.match(/<a\b[^>]*>([\s\S]*?days?\s*trip[\s\S]*?)<\/a>/i)
+    || sbHtml.match(/(\d+\s*days?\s*trip)/i);
+  const durationLabel = durM ? stripTags(durM[1]) : `${durationDays} days trip`;
+
+  const tiers = [];
+  const gdEl = findElementByClass(sbHtml, 'group-discount-content');
+  const tierScope = gdEl ? gdEl.innerHtml : sbHtml;
+  for (const tm of tierScope.matchAll(/<div[^>]*>\s*<span[^>]*>([\s\S]*?)<\/span>\s*<strong[^>]*>([\s\S]*?)<\/strong>\s*<\/div>/gi)) {
+    tiers.push({
+      label: stripTags(tm[1]),
+      priceText: stripTags(tm[2]),
+      isBest: /best|lowest|#047857|#008060/i.test(tm[0])
+    });
+  }
+
+  const ctaBtnM = sbHtml.match(/<button\b[^>]*class=["'][^"']*open-inquiry-btn[^"']*["'][^>]*>/i);
+  const ctaTitle = ctaBtnM ? (getAttr(ctaBtnM[0], 'data-trek-title') || title) : title;
+
+  return {
+    ribbonText: ribbonText || 'BEST SELLER',
+    ribbonBg,
+    price,
+    durationLabel,
+    tiers,
+    ctaTitle
+  };
+}
+
+function renderSidebarInnerHtml(sidebar) {
+  const tiersRows = sidebar.tiers.length
+    ? sidebar.tiers.map((t, i) => {
+        const border = i < sidebar.tiers.length - 1 ? ' border-bottom: 1px solid #E2E8F0;' : '';
+        const color = t.isBest || i === sidebar.tiers.length - 1 ? '#047857' : '#0F172A';
+        return `                <div style="display: flex; justify-content: space-between; padding: 4px 0;${border}">
+                  <span style="color: #64748B;">${t.label}</span>
+                  <strong style="color: ${color};">${t.priceText}</strong>
+                </div>`;
+      }).join('\n')
+    : `                <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+                  <span style="color: #64748B;">Standard / Group Rate</span>
+                  <strong style="color: #047857;">${sidebar.price} / person</strong>
+                </div>`;
+
+  return `
+              <!-- Top Right Ribbon Badge -->
+              <div style="position: absolute; top: 18px; right: 0; background: ${sidebar.ribbonBg}; color: #FFFFFF; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 4px 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);">
+                ${sidebar.ribbonText}
+              </div>
+
+              <!-- Pricing Header -->
+              <span style="font-size: 0.75rem; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px;">FROM</span>
+              <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;">
+                <span style="font-size: 2.5rem; font-weight: 800; color: #0F172A; line-height: 1;">${sidebar.price}</span>
+                <span style="font-size: 0.92rem; color: #64748B; font-weight: 500;">/ person</span>
+                <a href="#section-itinerary" style="font-size: 0.92rem; color: #475569; font-weight: 600; text-decoration: underline; margin-left: 4px;">${sidebar.durationLabel}</a>
+              </div>
+
+              <!-- Group Discount Accordion Toggle -->
+              <div class="group-discount-toggle" onclick="const table = this.nextElementSibling; const arrow = this.querySelector('.gd-arrow'); if (table.style.display === 'none') { table.style.display = 'block'; arrow.style.transform = 'rotate(180deg)'; } else { table.style.display = 'none'; arrow.style.transform = 'rotate(0deg)'; }" style="border-top: 1px dashed #CBD5E1; border-bottom: 1px dashed #CBD5E1; padding: 10px 0; margin-bottom: 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
+                <span style="font-size: 0.78rem; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.04em;">WE OFFER GROUP DISCOUNT</span>
+                <span class="gd-arrow" style="font-size: 0.85rem; color: #0F172A; transition: transform 0.2s ease;">▼</span>
+              </div>
+
+              <!-- Group Discount Table (Hidden by default, expandable) -->
+              <div class="group-discount-content" style="display: none; margin-bottom: 18px; background: #F8FAFC; border-radius: 10px; padding: 12px; font-size: 0.85rem; border: 1px solid #E2E8F0;">
+${tiersRows}
+              </div>
+
+              <!-- Action Buttons -->
+              <button class="btn open-inquiry-btn" data-trek-title="${escapeHtmlAttr(sidebar.ctaTitle)}" style="width: 100%; padding: 14px; background: #008060; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0, 128, 96, 0.25); transition: background 0.2s;">
+                Book Now
+              </button>
+              <button class="btn open-inquiry-btn" data-trek-title="${escapeHtmlAttr(sidebar.ctaTitle)}" style="width: 100%; padding: 12px; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">
+                Make an Enquiry
+              </button>
+
+              <!-- 5 Bullet Features with Emerald Sparkles -->
+              <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 11px;">
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>Trek Leading by well trained Team</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>Hassle-Free &amp; Instant Booking</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>100% Customers Satisfaction</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>Reasonable Price &amp; Best Service</span>
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
+                  <span>No Hidden Cost &amp; Secure Payment</span>
+                </li>
+              </ul>
+
+              <!-- Bottom Instant Help Footer Section -->
+              <div style="border-top: 1px dashed #CBD5E1; padding-top: 18px; display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                  <span style="font-size: 0.72rem; font-weight: 800; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px;">INSTANT HELP</span>
+                  <strong style="font-size: 1.05rem; font-weight: 800; color: #0F172A;">Call or WhatsApp</strong>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <a href="tel:+9779849009919" aria-label="Call Us" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; transition: all 0.2s;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </a>
+                  <a href="https://wa.me/9779849009919" target="_blank" rel="noopener" aria-label="WhatsApp Us" style="width: 44px; height: 44px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; color: #FFFFFF; text-decoration: none; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); transition: all 0.2s;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.76.459 3.474 1.333 4.988l-1.417 5.176 5.297-1.389c1.458.796 3.103 1.215 4.773 1.216h.004c5.505 0 9.988-4.478 9.989-9.985 0-2.669-1.039-5.176-2.926-7.063a9.923 9.923 0 0 0-7.063-2.927zm0 1.666c4.587 0 8.324 3.737 8.324 8.324 0 2.224-.866 4.314-2.441 5.889a8.272 8.272 0 0 1-5.888 2.438h-.003c-1.493 0-2.955-.399-4.232-1.156l-.304-.18-3.14.823.837-3.058-.198-.315a8.283 8.283 0 0 1-1.272-4.444c.001-4.587 3.739-8.324 8.326-8.324zm-3.626 4.321c-.227 0-.594.085-.905.424-.311.339-1.187 1.159-1.187 2.825 0 1.666 1.216 3.277 1.385 3.503.17.226 2.392 3.652 5.795 5.122.81.35 1.442.559 1.936.716.814.258 1.554.222 2.139.135.652-.097 2.007-.82 2.29-1.611.283-.791.283-1.469.198-1.611-.085-.141-.311-.226-.65-.396s-2.007-.99-2.318-1.103c-.311-.113-.538-.17-.764.17s-.877 1.103-1.075 1.329c-.198.226-.396.254-.735.085-.339-.17-1.433-.528-2.73-1.685-1.01-.901-1.691-2.013-1.89-2.352-.198-.339-.021-.522.148-.691.153-.153.339-.396.509-.594.17-.198.226-.339.339-.565.113-.226.057-.424-.028-.594-.085-.17-.764-1.838-1.047-2.516-.275-.661-.555-.572-.764-.582-.198-.01-.424-.012-.651-.012z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>`;
+}
+
+/**
+ * Generates regional You Might Also Like HTML when a trek is missing .you-might-like-section.
+ */
+function buildFallbackYmlHtml(currentSlug, regionLabel, allMeta) {
+  const regionTag = regionLabel.split('•')[0].trim() || 'Nepal Himalayas';
+  const regionLower = regionTag.toLowerCase();
+
+  let candidates = allMeta.filter(m => m.slug !== currentSlug && m.region.toLowerCase().includes(regionLower.split(' ')[0]));
+  if (candidates.length < 3) {
+    const others = allMeta.filter(m => m.slug !== currentSlug && !candidates.some(c => c.slug === m.slug));
+    candidates = [...candidates, ...others];
+  }
+  const picks = candidates.slice(0, 3);
+
+  const cards = picks.map(p => {
+    const numericPrice = p.price.replace(/^\$/, '');
+    return `
+        <a href="../../treks/${p.slug}/" class="yml-card">
+          <div class="yml-card-image">
+            <img src="${escapeHtmlAttr(p.coverImg)}" alt="${escapeHtmlAttr(p.title)}" loading="lazy">
+            <div class="yml-card-overlay"></div>
+            <span class="yml-card-badge">${escapeHtmlAttr(p.regionShort)}</span>
+          </div>
+          <div class="yml-card-body">
+            <h3 class="yml-card-title">${p.title}</h3>
+            <div class="yml-card-rating">
+              <span class="yml-stars"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span class="yml-rating-text">5.0 · Verified</span>
+            </div>
+            <div class="yml-card-footer">
+              <div class="yml-card-price">
+                <span class="yml-price-label">Starting from</span>
+                <span class="yml-price-value">USD <strong>${numericPrice}</strong></span>
+              </div>
+              <span class="yml-view-trip-btn">View Trip →</span>
+            </div>
+          </div>
+        </a>`;
+  }).join('\n');
+
+  return `
+    <div class="container">
+      <div class="yml-header">
+        <span class="yml-pill-tag">MORE ADVENTURES</span>
+        <div class="yml-title-row">
+          <span class="yml-accent-bar"></span>
+          <h2 class="yml-title">You might also like</h2>
+        </div>
+        <p class="yml-subtitle">Handpicked trips in the same region and style — a natural next step from this one.</p>
+      </div>
+      <div class="yml-cards-grid">
+${cards}
+      </div>
+    </div>`;
+}
+
+/**
+ * Extracts route info blocks that appear after the #altitude-chart-wrapper card
+ * inside #section-altitude-profile without slicing across div boundaries.
+ */
+function extractAltitudeRouteInfoHtml(altSecEl) {
+  if (!altSecEl) return '';
+  const inner = altSecEl.innerHtml;
+  const chartIdx = inner.search(/id=["']altitude-chart-wrapper["']/i);
+  if (chartIdx === -1) {
+    const h3Idx = inner.search(/<h3\b/i);
+    return h3Idx !== -1 ? balanceDivs(inner.slice(h3Idx).trim()) : '';
+  }
+
+  // Walk top-level elements in `inner` to find the element containing chartIdx
+  let pos = 0;
+  let afterChartStart = -1;
+  while (pos < inner.length) {
+    const lt = inner.indexOf('<', pos);
+    if (lt === -1) break;
+    if (inner.startsWith('<!--', lt)) {
+      const ce = inner.indexOf('-->', lt + 4);
+      pos = ce === -1 ? inner.length : ce + 3;
+      continue;
+    }
+    const el = findBalancedElement(inner, lt);
+    if (!el) break;
+    if (chartIdx >= el.start && chartIdx < el.end) {
+      afterChartStart = el.end;
+      break;
+    }
+    pos = el.end;
+  }
+
+  if (afterChartStart === -1) return '';
+  let tail = inner.slice(afterChartStart).trim();
+  // Remove any accidental duplicate chart wrapper if present
+  tail = tail.replace(/<div\b[^>]*id=["']altitude-chart-wrapper["'][^>]*>[\s\S]*?<\/div>/gi, '');
+  return balanceDivs(stripRedundantStyles(tail).trim());
+}
+
+/**
+ * Extracts structured JSON data for a single trek HTML file.
+ */
+function extractTrekData(slug, html) {
+  const seo = extractSeo(html, slug);
+  const mainStart = html.search(/<main\b/i);
+  const mainEnd = html.search(/<\/main>/i);
+  const mainHtml = mainStart !== -1 && mainEnd !== -1 ? html.slice(mainStart, mainEnd + 7) : html;
+
+  const hero = extractHero(mainHtml, seo);
+  const tripFacts = extractTripFacts(mainHtml);
+
+  // Determine numeric duration
+  const durFact = tripFacts.find(f => /duration/i.test(f.label));
+  const durNumM = (durFact ? stripTags(durFact.valueHtml) : '').match(/(\d+)/) || hero.title.match(/(\d+)\s*days?/i);
+  const durationDays = durNumM ? parseInt(durNumM[1], 10) : 14;
+
+  // Keys
+  const wrapperKeyM = mainHtml.match(/data-trek-details-wrapper[^>]*data-trek-key=["']([^"']+)["']/i);
+  const altWrapEl = findElementById(mainHtml, 'altitude-chart-wrapper');
+  const wthWrapEl = findElementById(mainHtml, 'weather-chart-wrapper');
+  const trekKey = wrapperKeyM ? wrapperKeyM[1] : (altWrapEl ? getAttr(altWrapEl.outerHtml, 'data-trek-key') : slug);
+  const altitudeKey = altWrapEl ? (getAttr(altWrapEl.outerHtml, 'data-trek-key') || trekKey) : trekKey;
+  const weatherKey = wthWrapEl ? (getAttr(wthWrapEl.outerHtml, 'data-trek-key') || trekKey) : trekKey;
+
+  const overviewEl = findElementById(mainHtml, 'section-overview');
+  let overviewHtml = overviewEl ? stripRedundantStyles(overviewEl.innerHtml).trim() : '';
+  overviewHtml = overviewHtml.replace(/^(\s*<h2\b)(?![^>]*class=)/i, '$1 class="trek-section-title"');
+  overviewHtml = balanceDivs(overviewHtml);
+
+  const itineraryEl = findElementById(mainHtml, 'section-itinerary');
+  const itineraryHtml = balanceDivs(itineraryEl ? normalizeItineraryHtml(itineraryEl.innerHtml) : '');
+
+  const customCtaEl = findElementByClass(mainHtml, 'custom-trip-cta-card');
+  const customTripCtaHtml = balanceDivs(customCtaEl
+    ? customCtaEl.outerHtml
+    : `<div class="custom-trip-cta-card">
+            <div class="custom-trip-cta-left">
+              <h3 class="custom-trip-cta-title">Not satisfied with this Itinerary?</h3>
+              <p class="custom-trip-cta-subtitle">Are you interested on planning custom trip? It only takes 2 minutes.</p>
+            </div>
+            <div class="custom-trip-cta-right">
+              <div class="cta-dotted-arc"></div>
+              <a href="#" class="btn-plan-trip-cyan open-inquiry-modal-btn" data-inquiry-type="Tailor-Made Custom Trip">Plan Your Trip</a>
+            </div>
+          </div>`);
+
+  const includesEl = findElementById(mainHtml, 'section-includes');
+  const includesHtml = balanceDivs(includesEl ? normalizeIncludesHtml(includesEl.innerHtml, hero.title) : '');
+
+  const sidebar = extractSidebar(mainHtml, hero.title, durationDays);
+
+  const datesEl = findElementById(mainHtml, 'section-dates');
+  const datesHtml = balanceDivs(normalizeDatesHtml(datesEl, hero.title, sidebar.price, durationDays));
+
+  const packingEl = findElementById(mainHtml, 'section-packing');
+  const packingHtml = balanceDivs(normalizePackingHtml(packingEl, hero.title));
+  const gearCount = (packingHtml.match(/class=["'][^"']*gear-item-checkbox/gi) || []).length;
+
+  const detailsEl = findElementById(mainHtml, 'section-details');
+  const detailsHtml = balanceDivs(detailsEl ? stripRedundantStyles(detailsEl.innerHtml, { keepDetailsScoped: true }).trim() : '');
+
+  const altSecEl = findElementById(mainHtml, 'section-altitude-profile');
+  const altTitleM = altSecEl ? altSecEl.innerHtml.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i) : null;
+  const altitudeTitle = altTitleM ? stripTags(altTitleM[1]) : `Altitude Profile of ${hero.title}`;
+  const altitudeRouteInfoHtml = extractAltitudeRouteInfoHtml(altSecEl);
+
+  const wthSecEl = findElementById(mainHtml, 'section-weather');
+  const wthTitleM = wthSecEl ? wthSecEl.innerHtml.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i) : null;
+  const weatherTitle = wthTitleM ? stripTags(wthTitleM[1]) : `Weather on the ${hero.title}`;
+
+  const mapSecEl = findElementById(mainHtml, 'section-map');
+  const mapTitleM = mapSecEl ? mapSecEl.innerHtml.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i) : null;
+  const mapTitle = mapTitleM ? stripTags(mapTitleM[1]) : `${hero.title} Map`;
+  const mapImgM = mapSecEl ? mapSecEl.innerHtml.match(/<img\b[^>]*>/i) : null;
+  let mapImageSrc = mapImgM ? getAttr(mapImgM[0], 'src') : '../../images/ebc-map.png';
+  if (mapImageSrc.startsWith('/images/')) mapImageSrc = `../..${mapImageSrc}`;
+  const mapImageAlt = mapImgM ? (getAttr(mapImgM[0], 'alt') || `${hero.title} Route Map`) : `${hero.title} Route Map`;
+
+  const reviewsEl = findElementById(mainHtml, 'section-reviews');
+  let reviewsHtml = reviewsEl ? stripRedundantStyles(reviewsEl.innerHtml).trim() : '';
+  if (!reviewsHtml.includes('video-review-modal')) {
+    const vidModalEl = findElementById(html, 'video-review-modal');
+    if (vidModalEl) {
+      reviewsHtml = `${reviewsHtml}\n\n            <!-- Video Player Lightbox Modal -->\n            ${vidModalEl.outerHtml}`;
+    }
+  }
+  reviewsHtml = balanceDivs(reviewsHtml);
+
+  const faqsEl = findElementById(mainHtml, 'section-faqs');
+  const faqsHtml = balanceDivs(normalizeFaqsHtml(faqsEl, hero.title));
+
+  const ymlEl = findElementByClass(html, 'you-might-like-section');
+  const ymlHtml = ymlEl ? balanceDivs(ymlEl.innerHtml.trim()) : null;
+
+  // Detect potential copy-paste EBC leaks in non-Everest treks for audit
+  const isEverestOrKhumbu = /everest|gokyo|mera|pikey|rolwaling/i.test(slug);
+  const ebcSuspiciousCount = isEverestOrKhumbu
+    ? 0
+    : (mainHtml.match(/\bEverest Base Camp\b|\bEBC\b|\bKala Patthar\b|\bLukla\b|\bNamche\b/g) || []).length;
+
+  return {
+    slug,
+    trekKey,
+    altitudeKey,
+    weatherKey,
+    durationDays,
+    seo,
+    hero,
+    tripFacts,
+    sections: {
+      overviewHtml,
+      itineraryHtml,
+      customTripCtaHtml,
+      includesHtml,
+      datesHtml,
+      packingHtml,
+      detailsHtml,
+      altitudeTitle,
+      altitudeRouteInfoHtml,
+      weatherTitle,
+      mapTitle,
+      mapImageSrc,
+      mapImageAlt,
+      reviewsHtml,
+      faqsHtml
+    },
+    sidebar,
+    ymlHtml,
+    audit: {
+      factsCount: tripFacts.length,
+      galleryCount: hero.gallery.length,
+      gearCount,
+      hasYml: Boolean(ymlHtml),
+      ebcSuspiciousCount
+    }
+  };
+}
+
+function renderHeroIntroHtml(hero) {
+  if (hero.introMoreHtml) {
+    const tag = hero.introMoreBlock ? 'div' : 'span';
+    const extraStyle = hero.introMoreBlock ? 'margin-top: 10px;' : '';
+    return `${hero.introLeadHtml}
+          <${tag} data-intro-more style="display: none; ${extraStyle}">
+            ${hero.introMoreHtml}
+          </${tag}>
+          <button type="button" data-intro-toggle style="background: none; border: none; color: #047857; font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 0; margin-left: ${hero.introMoreBlock ? '0' : '6px'}; margin-top: ${hero.introMoreBlock ? '6px' : '0'}; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; transition: opacity 0.2s ease;">
+            Learn more <span style="font-size: 1.1rem; margin-left: 2px;">→</span>
+          </button>`;
+  }
+  return hero.introLeadHtml;
+}
+
+function renderHeroGalleryHtml(hero) {
+  const g = hero.gallery;
+  if (!g.length) return '';
+  const img = (idx) => g[idx] || g[0];
+  return `<div class="trek-gallery-collage">
+        <!-- Main Large Photo (Left) with Travelers' Choice badge -->
+        <div class="trek-gallery-main">
+          <img src="${escapeHtmlAttr(img(0).src)}" alt="${escapeHtmlAttr(img(0).alt)}">
+          <div class="trek-gallery-badge">
+            <div class="trek-gallery-badge-icon" style="background: #00af87; display: flex; align-items: center; justify-content: center;">
+              <svg class="icon-svg icon-sm icon-svg-fill" style="stroke: none; fill: white;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <div class="trek-gallery-badge-text">
+              <span>${hero.badgeTitle}</span>
+              <span>${hero.badgeSubtitle}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Items (Right 2x2 Columns) -->
+        <div class="trek-gallery-sub">
+          <img src="${escapeHtmlAttr(img(1).src)}" alt="${escapeHtmlAttr(img(1).alt)}">
+        </div>
+        <div class="trek-gallery-sub trek-gallery-sub-top-right">
+          <img src="${escapeHtmlAttr(img(2).src)}" alt="${escapeHtmlAttr(img(2).alt)}">
+          <button type="button" class="trek-gallery-see-all-btn">
+            <span><svg class="icon-svg icon-xs icon-margin-right" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>See all photos</span>
+          </button>
+        </div>
+        <div class="trek-gallery-sub">
+          <img src="${escapeHtmlAttr(img(3).src)}" alt="${escapeHtmlAttr(img(3).alt)}">
+        </div>
+        <div class="trek-gallery-sub trek-gallery-sub-bottom-right">
+          <img src="${escapeHtmlAttr(img(4).src)}" alt="${escapeHtmlAttr(img(4).alt)}">
+        </div>
+      </div>`;
+}
+
+function renderTripFactsHtml(facts) {
+  return facts.map(f => `
+          <div class="trip-fact-item">
+            <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              ${f.iconSvg}
+            </div>
+            <div style="display: flex; flex-direction: column;">
+              <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-neutral-500); font-weight: 700;">${f.label}</span>
+              <span style="font-size: 1.05rem; color: var(--color-neutral-800); font-weight: 600;">${f.valueHtml}</span>
+            </div>
+          </div>`).join('\n');
+}
+
+function renderTrekPage(trek, templateHtml, headerHtml, footerHtml) {
+  const replacements = {
+    '{{SEO_TITLE}}': escapeHtmlAttr(trek.seo.title),
+    '{{SEO_DESCRIPTION}}': escapeHtmlAttr(trek.seo.description),
+    '{{CANONICAL_URL}}': escapeHtmlAttr(trek.seo.canonical),
+    '{{OG_TYPE}}': escapeHtmlAttr(trek.seo.ogType),
+    '{{OG_URL}}': escapeHtmlAttr(trek.seo.ogUrl),
+    '{{OG_TITLE}}': escapeHtmlAttr(trek.seo.ogTitle),
+    '{{OG_DESCRIPTION}}': escapeHtmlAttr(trek.seo.ogDescription),
+    '{{OG_IMAGE}}': escapeHtmlAttr(trek.seo.ogImage),
+    '{{TWITTER_TITLE}}': escapeHtmlAttr(trek.seo.twitterTitle),
+    '{{TWITTER_DESCRIPTION}}': escapeHtmlAttr(trek.seo.twitterDescription),
+    '{{TWITTER_IMAGE}}': escapeHtmlAttr(trek.seo.twitterImage),
+    '{{JSON_LD}}': trek.seo.jsonLdScript || '',
+    '{{SITE_HEADER}}': `<!-- SITE_HEADER_START -->\n${headerHtml.trimEnd()}\n  <!-- SITE_HEADER_END -->`,
+    '{{HERO_REGION_PILL}}': trek.hero.regionPill,
+    '{{HERO_TITLE}}': trek.hero.title,
+    '{{HERO_INTRO_HTML}}': renderHeroIntroHtml(trek.hero),
+    '{{HERO_GALLERY_HTML}}': renderHeroGalleryHtml(trek.hero),
+    '{{TRIP_FACTS_HTML}}': renderTripFactsHtml(trek.tripFacts),
+    '{{TREK_KEY}}': escapeHtmlAttr(trek.trekKey),
+    '{{OVERVIEW_SECTION_HTML}}': trek.sections.overviewHtml,
+    '{{ITINERARY_SECTION_HTML}}': trek.sections.itineraryHtml,
+    '{{CUSTOM_TRIP_CTA_HTML}}': trek.sections.customTripCtaHtml,
+    '{{INCLUDES_SECTION_HTML}}': trek.sections.includesHtml,
+    '{{DATES_SECTION_HTML}}': trek.sections.datesHtml,
+    '{{PACKING_SECTION_HTML}}': trek.sections.packingHtml,
+    '{{DETAILS_SECTION_HTML}}': trek.sections.detailsHtml,
+    '{{ALTITUDE_KEY}}': escapeHtmlAttr(trek.altitudeKey),
+    '{{ALTITUDE_TITLE}}': trek.sections.altitudeTitle,
+    '{{ALTITUDE_ROUTE_INFO_HTML}}': trek.sections.altitudeRouteInfoHtml,
+    '{{WEATHER_KEY}}': escapeHtmlAttr(trek.weatherKey),
+    '{{WEATHER_TITLE}}': trek.sections.weatherTitle,
+    '{{MAP_TITLE}}': trek.sections.mapTitle,
+    '{{MAP_IMAGE_SRC}}': escapeHtmlAttr(trek.sections.mapImageSrc),
+    '{{MAP_IMAGE_ALT}}': escapeHtmlAttr(trek.sections.mapImageAlt),
+    '{{REVIEWS_SECTION_HTML}}': trek.sections.reviewsHtml,
+    '{{FAQS_SECTION_HTML}}': trek.sections.faqsHtml,
+    '{{SIDEBAR_CARD_HTML}}': renderSidebarInnerHtml(trek.sidebar),
+    '{{INQUIRY_TITLE}}': trek.hero.title,
+    '{{YML_SECTION_HTML}}': trek.ymlHtml || '',
+    '{{SITE_FOOTER}}': `<!-- SITE_FOOTER_START -->\n${footerHtml.trimEnd()}\n  <!-- SITE_FOOTER_END -->`,
+    '{{MOBILE_CTA_ARIA}}': escapeHtmlAttr(`Book ${trek.hero.title}`),
+    '{{MOBILE_CTA_PRICE}}': trek.sidebar.price
+  };
+
+  let out = templateHtml;
+  for (const [token, val] of Object.entries(replacements)) {
+    out = out.replaceAll(token, () => val);
+  }
+  const leftover = out.match(/\{\{[A-Z0-9_]+\}\}/g);
+  if (leftover) {
+    throw new Error(`Unresolved template token(s) in ${trek.slug}: ${leftover.join(', ')}`);
+  }
+  return out;
+}
+
+function getTrekSlugs() {
+  return fs
+    .readdirSync(TREKS_DIR, { withFileTypes: true })
+    .filter(d => d.isDirectory())
+    .map(d => d.name)
+    .sort();
+}
+
+function runExtract() {
+  fs.mkdirSync(DATA_TREKS_DIR, { recursive: true });
+  const slugs = getTrekSlugs();
+  const extracted = [];
+  const skippedRedirects = [];
+
+  for (const slug of slugs) {
+    const filePath = path.join(TREKS_DIR, slug, 'index.html');
+    if (!fs.existsSync(filePath)) continue;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    if (/http-equiv=["']refresh["']/i.test(raw)) {
+      skippedRedirects.push(slug);
+      continue;
+    }
+    const trekData = extractTrekData(slug, raw);
+    extracted.push(trekData);
+  }
+
+  // Build metadata lookup for regional YML fallbacks
+  const allMeta = extracted.map(t => ({
+    slug: t.slug,
+    title: t.hero.title,
+    region: t.hero.regionPill,
+    regionShort: (t.hero.regionPill.split('•')[0] || 'Himalayan Region').trim(),
+    coverImg: t.hero.gallery[0] ? t.hero.gallery[0].src : '../../images/hero-himalayas.jpg',
+    price: t.sidebar.price
+  }));
+
+  for (const trek of extracted) {
+    if (!trek.ymlHtml) {
+      trek.ymlHtml = buildFallbackYmlHtml(trek.slug, trek.hero.regionPill, allMeta);
+    }
+    fs.writeFileSync(
+      path.join(DATA_TREKS_DIR, `${trek.slug}.json`),
+      JSON.stringify(trek, null, 2),
+      'utf8'
+    );
+  }
+
+  fs.writeFileSync(
+    path.join(DATA_TREKS_DIR, '_index.json'),
+    JSON.stringify({ count: extracted.length, skippedRedirects, treks: allMeta }, null, 2),
+    'utf8'
+  );
+
+  const auditSummary = extracted.map(t => ({ slug: t.slug, ...t.audit }));
+  fs.writeFileSync(
+    path.join(DATA_TREKS_DIR, '_audit.json'),
+    JSON.stringify(auditSummary, null, 2),
+    'utf8'
+  );
+
+  console.log(`Extracted ${extracted.length} treks to data/treks/ (${skippedRedirects.length} redirect stub(s) skipped: ${skippedRedirects.join(', ')}).`);
+}
+
+function validateRenderedStructure(slug, html) {
+  const issues = [];
+  const altCount = (html.match(/id=["']altitude-chart-wrapper["']/gi) || []).length;
+  const wthCount = (html.match(/id=["']weather-chart-wrapper["']/gi) || []).length;
+  if (altCount !== 1 || wthCount !== 1) {
+    issues.push(`treks/${slug}/index.html: expected 1 altitude/weather chart wrapper, found alt=${altCount}, wth=${wthCount}`);
+  }
+
+  for (const secMatch of html.matchAll(/<section\b[^>]*\bid=["'](section-[^"']+)["'][^>]*>([\s\S]*?)<\/section>/gi)) {
+    const secId = secMatch[1];
+    const cleaned = secMatch[2]
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+      .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '');
+
+    let divDepth = 0;
+    let minDepth = 0;
+    for (const m of cleaned.matchAll(/<(\/?)(div|section)\b[^>]*>/gi)) {
+      const isClose = m[1] === '/';
+      const tag = m[2].toLowerCase();
+      if (tag === 'div') {
+        divDepth += isClose ? -1 : 1;
+        if (divDepth < minDepth) minDepth = divDepth;
+      } else if (tag === 'section') {
+        issues.push(`treks/${slug}/index.html #${secId}: nested <section> tag detected`);
+      }
+    }
+    if (divDepth !== 0 || minDepth < 0) {
+      issues.push(`treks/${slug}/index.html #${secId}: unbalanced <div> tags (divEnd=${divDepth}, divMin=${minDepth})`);
+    }
+  }
+  return issues;
+}
+
+function runApplyOrCheck({ isCheck = false } = {}) {
+  const templateHtml = fs.readFileSync(TEMPLATE_PATH, 'utf8');
+  const headerHtml = fs.readFileSync(HEADER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../../');
+  const footerHtml = fs.readFileSync(FOOTER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../../');
+
+  const jsonFiles = fs
+    .readdirSync(DATA_TREKS_DIR)
+    .filter(f => f.endsWith('.json') && !f.startsWith('_'))
+    .sort();
+
+  let updatedCount = 0;
+  const outOfSync = [];
+  const structureIssues = [];
+
+  for (const file of jsonFiles) {
+    const trek = JSON.parse(fs.readFileSync(path.join(DATA_TREKS_DIR, file), 'utf8'));
+    const targetPath = path.join(TREKS_DIR, trek.slug, 'index.html');
+    const existingRaw = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf8') : '';
+    const usesCRLF = existingRaw.includes('\r\n');
+
+    let rendered = renderTrekPage(trek, templateHtml, headerHtml, footerHtml);
+    rendered = usesCRLF ? rendered.replace(/\n/g, '\r\n') : rendered;
+
+    if (rendered !== existingRaw) {
+      if (isCheck) {
+        outOfSync.push(`treks/${trek.slug}/index.html`);
+      } else {
+        fs.writeFileSync(targetPath, rendered, 'utf8');
+        updatedCount++;
+      }
+    }
+
+    if (isCheck) {
+      structureIssues.push(...validateRenderedStructure(trek.slug, existingRaw || rendered));
+    }
+  }
+
+  if (isCheck) {
+    if (outOfSync.length > 0 || structureIssues.length > 0) {
+      if (outOfSync.length > 0) {
+        console.error(`${outOfSync.length} trek page(s) out of sync with template:`);
+        for (const f of outOfSync) console.error(`  - ${f}`);
+      }
+      if (structureIssues.length > 0) {
+        console.error(`${structureIssues.length} structural DOM issue(s):`);
+        for (const issue of structureIssues) console.error(`  - ${issue}`);
+      }
+      process.exit(1);
+    }
+    console.log(`OK: All ${jsonFiles.length} trek pages match partials/trek-template.html with balanced DOM sections.`);
+    return;
+  }
+
+  console.log(`Migrated ${updatedCount} of ${jsonFiles.length} trek page(s) using partials/trek-template.html.`);
+}
+
+const args = new Set(process.argv.slice(2));
+const doExtract = args.has('--extract');
+const doApply = args.has('--apply');
+const doCheck = args.has('--check');
+
+if (doCheck) {
+  runApplyOrCheck({ isCheck: true });
+} else if (doExtract && !doApply) {
+  runExtract();
+} else if (doApply && !doExtract) {
+  runApplyOrCheck({ isCheck: false });
+} else {
+  runExtract();
+  runApplyOrCheck({ isCheck: false });
+}

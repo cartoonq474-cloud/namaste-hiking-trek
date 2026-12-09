@@ -21,16 +21,16 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://namastehikingtrek.com/treks/annapurna-circuit-trek-with-tilicho-lake/">
   <meta property="og:title" content="Annapurna Circuit Trek with Tilicho Lake (16 Days) — Namaste Hiking Trek">
-  <meta property="og:description" content="Embark on an epic 16-day Himalayan journey combining the turquoise alpine spectacle of Tilicho Lake (4,919m) and the iconic crossing of Thorong La Pass (5,416m). Features Manang, Khangsar, Muktinath, Kali Gandaki, and flights to Pokhara & Kathmandu.">
+  <meta property="og:description" content="Embark on an epic 16-day Himalayan journey combining the turquoise alpine spectacle of Tilicho Lake (4,919m) and the iconic crossing of Thorong La Pass (5,416m). Features Manang, Khangsar, Muktinath, Kali Gandaki, and flights to Pokhara &amp; Kathmandu.">
   <meta property="og:image" content="https://namastehikingtrek.com/images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-tilicho-lake-14.jpg">
 
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Annapurna Circuit Trek with Tilicho Lake (16 Days) — Namaste Hiking Trek">
-  <meta name="twitter:description" content="Embark on an epic 16-day Himalayan journey combining the turquoise alpine spectacle of Tilicho Lake (4,919m) and the iconic crossing of Thorong La Pass (5,416m). Features Manang, Khangsar, Muktinath, Kali Gandaki, and flights to Pokhara & Kathmandu.">
+  <meta name="twitter:description" content="Embark on an epic 16-day Himalayan journey combining the turquoise alpine spectacle of Tilicho Lake (4,919m) and the iconic crossing of Thorong La Pass (5,416m). Features Manang, Khangsar, Muktinath, Kali Gandaki, and flights to Pokhara &amp; Kathmandu.">
   <meta name="twitter:image" content="https://namastehikingtrek.com/images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-tilicho-lake-14.jpg">
 
-  <!-- Static JSON-LD Structured Data -->
+  <!-- Static JSON-LD Structured Data (Centerpiece Annotation — No JS Required) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -168,7 +168,15 @@
   }
   </script>
 
-  <link rel="stylesheet" href="../../index.css?v=35">
+  <!-- Brand Typography: Outfit (Display & Headings) & Inter (UI & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  </noscript>
+  <link rel="stylesheet" href="../../index.css?v=36">
   <style>
     .trek-sub-nav-btn.active {
       border-bottom-color: var(--color-copper-orange) !important;
@@ -176,147 +184,18 @@
     .gear-section-title {
       border-left-color: var(--color-copper-orange) !important;
     }
-    .trip-fact-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-    }
-    .trip-fact-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: #e6f5ef;
-      color: #008060;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-    .itinerary-day-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      background: #ffffff;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-      transition: all 0.25s ease;
-    }
-    .itinerary-day-card:hover {
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      border-color: #cbd5e1;
-    }
-    .itinerary-day-card.active {
-      border-color: #008060;
-      box-shadow: 0 4px 14px rgba(0,128,96,0.12);
-    }
-    .itinerary-card-header {
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      cursor: pointer;
-      user-select: none;
-      background: #ffffff;
-    }
-    .itinerary-day-badge {
-      background: #008060;
-      color: #ffffff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 20px;
-      letter-spacing: 0.5px;
-      flex-shrink: 0;
-    }
-    .itinerary-day-card.active .itinerary-day-badge {
-      background: #e07a5f;
-    }
-    .itinerary-header-info {
-      flex: 1;
-    }
-    .itinerary-day-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0 0 6px 0;
-    }
-    .itinerary-meta-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .meta-pill {
-      font-size: 0.78rem;
-      color: #64748b;
-      background: #f1f5f9;
-      padding: 3px 8px;
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .meta-pill i, .meta-pill svg {
-      color: #008060;
-    }
-    .itinerary-toggle-icon {
-      font-size: 1rem;
-      color: #94a3b8;
-      transition: transform 0.25s ease;
-    }
-    .itinerary-day-card.active .itinerary-toggle-icon {
-      transform: rotate(180deg);
-      color: #008060;
-    }
-    .itinerary-card-body {
-      padding: 20px;
-      border-top: 1px solid #f1f5f9;
-      background: #fafbfc;
-    }
-    .itinerary-body-grid {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 24px;
-    }
-    @media (max-width: 868px) {
-      .itinerary-body-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .itinerary-day-img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-    .itinerary-photo-caption {
-      font-size: 0.78rem;
-      color: #64748b;
-      margin-top: 6px;
-      font-style: italic;
-      text-align: center;
-    }
-    .itinerary-content-col {
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: #334155;
-    }
-    .itinerary-content-col p {
-      margin-bottom: 12px;
-    }
-    .itinerary-content-col strong {
-      color: #1e293b;
-    }
   </style>
 </head>
 <body>
 
-  <!-- Main Navigation Header -->
+  <!-- Noscript Fallback Notice -->
+  <noscript>
+    <div style="background:#FEF3C7;color:#92400E;padding:12px 20px;text-align:center;font-size:0.9rem;">
+      Interactive features (currency converter, elevation chart) require JavaScript. All trek details, itinerary, packing lists, and pricing are fully accessible without it.
+    </div>
+  </noscript>
+
+  <!-- Header Navigation -->
   <!-- SITE_HEADER_START -->
   <header class="main-header">
     <div class="container flex-between">
@@ -655,15 +534,14 @@
 
   <main>
     <article itemscope itemtype="https://schema.org/TouristTrip">
-
     <!-- Page Title Section -->
     <section style="padding: 30px 0 10px 0; background: var(--color-neutral-50);">
       <div class="container">
         <!-- Top Row: Region Pill & Review Badges -->
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
           <span class="pill pill-copper" style="margin-bottom: 0;">Annapurna Region • Tilicho Lake & Circuit</span>
-          
-          <!-- TripAdvisor Review Badge (Authentic EBC Green Dots & Emblem) -->
+
+          <!-- TripAdvisor Review Badge -->
           <div style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 100px; padding: 4px 12px; font-size: 0.85rem; color: #475569; box-shadow: 0 1px 2px rgba(0,0,0,0.05); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
             <span style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: #00af87; border-radius: 50%;">
               <svg viewBox="0 0 24 24" fill="#000000" width="10" height="10">
@@ -678,10 +556,10 @@
               <span style="width: 8px; height: 8px; background: #00af87; border-radius: 50%;"></span>
               <span style="width: 8px; height: 8px; background: #00af87; border-radius: 50%;"></span>
             </span>
-            <span>reviews on <strong style="font-weight: 600; color: #0f172a;">TripAdvisor</strong></span>
+            <span><strong style="font-weight: 600; color: #0f172a;">123</strong> reviews on <strong style="font-weight: 600; color: #0f172a;">TripAdvisor</strong></span>
           </div>
 
-          <!-- Google Review Badge (Authentic 4-color G logo + 5 Stars) -->
+          <!-- Google Review Badge -->
           <div style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 100px; padding: 4px 12px; font-size: 0.85rem; color: #475569; box-shadow: 0 1px 2px rgba(0,0,0,0.05); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
             <svg width="14" height="14" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -690,111 +568,65 @@
               <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
             </svg>
             <span style="font-weight: 700; color: #0f172a;">5.0</span>
-            <span style="color: #FBBF24; display: inline-flex; gap: 1px; font-size: 0.9rem;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </span>
-            <span><strong style="font-weight: 600; color: #0f172a;">240+</strong> reviews on Google</span>
+            <span style="color: #FBBF24; display: inline-flex; gap: 1px; font-size: 0.9rem;"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+            <span><strong style="font-weight: 600; color: #0f172a;">169</strong> reviews on Google</span>
           </div>
-
-          <!-- Guaranteed Departures Badge -->
-          <span style="font-size: 0.85rem; background: #e6f7f0; color: #008060; padding: 4px 12px; border-radius: 100px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: -1px;"><polyline points="20 6 9 17 4 12"/></svg>
-            100% Guaranteed Departures
-          </span>
         </div>
-
         <h1 class="trek-hero-title" style="font-size: 2.8rem; margin-top: 6px; margin-bottom: 8px; color: var(--color-primary-navy);">Annapurna Circuit Trek with Tilicho Lake (16 Days)</h1>
-        
-        <p style="font-size: 1.15rem; color: var(--color-neutral-600); line-height: 1.7; margin-top: 12px; margin-bottom: 0;">
+        <div class="trek-intro-text" style="font-size: 1.15rem; color: var(--color-neutral-600); line-height: 1.7; margin-top: 12px; margin-bottom: 0;">
           Embark on a legendary 16-day Himalayan odyssey combining the complete Annapurna Circuit with an extraordinary excursion to turquoise Tilicho Lake (<span data-altitude-m="4919">4,919m</span>)—one of the highest accessible alpine lakes on Earth. Trek from lush subtropical valleys through ancient Gurung and Tibetan-heritage settlements, ascend into the dramatic Khangsar sanctuary beneath the Annapurna Great Barrier, and conquer the crowning Thorong La Pass at <span data-altitude-m="5416">5,416m</span> before descending into sacred Muktinath and enjoying two scenic domestic flights.
-          <span id="ebc-more-text" style="display: none;">
+          <span data-intro-more style="display: none; ">
             Unlike standard itineraries with grueling 10-hour overland bus returns on bumpy roads, this 16-day program includes panoramic domestic flights from Jomsom to Pokhara through the Kali Gandaki gorge, plus Pokhara to Kathmandu. This ensures maximum trail exploration, superior altitude acclimatization with two nights above 4,000m, and smooth air returns. Guided by our government-licensed wilderness first responder team, you will safely navigate the high-altitude terrain beneath soaring 8,000-meter giants like Annapurna I and Dhaulagiri.
           </span>
-          <button id="ebc-toggle-btn" style="background: none; border: none; color: #10b981; font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 0; margin-left: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; transition: opacity 0.2s ease;">
+          <button type="button" data-intro-toggle style="background: none; border: none; color: #047857; font-weight: 700; font-size: 1.05rem; cursor: pointer; padding: 0; margin-left: 6px; margin-top: 0; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; transition: opacity 0.2s ease;">
             Learn more <span style="font-size: 1.1rem; margin-left: 2px;">→</span>
           </button>
-        </p>
-
-        <script>
-          document.addEventListener('DOMContentLoaded', () => {
-            const toggleBtn = document.getElementById('ebc-toggle-btn');
-            const moreText = document.getElementById('ebc-more-text');
-            
-            if (toggleBtn && moreText) {
-              toggleBtn.addEventListener('click', () => {
-                const isHidden = moreText.style.display === 'none';
-                moreText.style.display = isHidden ? 'inline' : 'none';
-                toggleBtn.innerHTML = isHidden 
-                  ? 'Learn less <span style="font-size: 1.1rem; margin-left: 2px;">↑</span>' 
-                  : 'Learn more <span style="font-size: 1.1rem; margin-left: 2px;">→</span>';
-              });
-            }
-          });
-        </script>
+        </div>
       </div>
     </section>
 
     <!-- Multi-Image Collage Gallery -->
     <div class="container" style="margin-bottom: 24px;">
       <div class="trek-gallery-collage">
+        <!-- Main Large Photo (Left) with Travelers' Choice badge -->
         <div class="trek-gallery-main">
-          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-tilicho-lake-14.jpg" alt="Trekkers standing before turquoise Tilicho Lake at 4,919 meters" loading="eager">
+          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-tilicho-lake-14.jpg" alt="Trekkers standing before turquoise Tilicho Lake at 4,919 meters">
           <div class="trek-gallery-badge">
-            <div class="trek-gallery-badge-icon" style="background: #00af87; display: flex; align-items: center; justify-content: center; border-radius: 50%; width: 28px; height: 28px;">
-              <svg viewBox="0 0 24 24" fill="#ffffff" width="16" height="16">
-                <path d="M12 3.2c-4.8 0-8.8 4-8.8 8.8 0 4.8 4 8.8 8.8 8.8 4.8 0 8.8-4 8.8-8.8 0-4.8-4-8.8-8.8-8.8zm-3.3 12.1c-1.8 0-3.3-1.5-3.3-3.3 0-1.8 1.5-3.3 3.3-3.3 1.8 0 3.3 1.5 3.3 3.3.1 1.8-1.4 3.3-3.3 3.3zm6.6 0c-1.8 0-3.3-1.5-3.3-3.3 0-1.8 1.5-3.3 3.3-3.3 1.8 0 3.3 1.5 3.3 3.3 0 1.8-1.5 3.3-3.3 3.3zm-6.6-4.9c-.9 0-1.6.7-1.6 1.6 0 .9.7 1.6 1.6 1.6.9 0 1.6-.7 1.6-1.6 0-.9-.7-1.6-1.6-1.6zm6.6 0c-.9 0-1.6.7-1.6 1.6 0 .9.7 1.6 1.6 1.6.9 0 1.6-.7 1.6-1.6 0-.9-.7-1.6-1.6-1.6zM12 11.5c-.3 0-.5.2-.5.5s.2.5.5.5.5-.2.5-.5-.2-.5-.5-.5z"/>
-              </svg>
+            <div class="trek-gallery-badge-icon" style="background: #00af87; display: flex; align-items: center; justify-content: center;">
+              <svg class="icon-svg icon-sm icon-svg-fill" style="stroke: none; fill: white;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
             </div>
             <div class="trek-gallery-badge-text">
-              <span class="trek-gallery-badge-title">Annapurna Tilicho Lake Trek</span>
-              <span class="trek-gallery-badge-subtitle">Ranked #1 Adventure in Nepal (2026)</span>
+              <span>Annapurna Tilicho Lake Trek</span>
+              <span>Ranked #1 Adventure in Nepal (2026)</span>
             </div>
           </div>
         </div>
+
+        <!-- Grid Items (Right 2x2 Columns) -->
         <div class="trek-gallery-sub">
-          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-cliffside-trail-01.jpg" alt="Trekkers navigating the dramatic cliffside trail toward Tilicho Base Camp" loading="lazy">
+          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-cliffside-trail-01.jpg" alt="Trekkers navigating the dramatic cliffside trail toward Tilicho Base Camp">
         </div>
         <div class="trek-gallery-sub trek-gallery-sub-top-right">
-          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-manang-gate-15.jpg" alt="Traditional stone gate welcoming trekkers to Manang village" loading="lazy">
-          <button class="trek-gallery-see-all-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-            See All 19 Photos
+          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-manang-gate-15.jpg" alt="Traditional stone gate welcoming trekkers to Manang village">
+          <button type="button" class="trek-gallery-see-all-btn">
+            <span><svg class="icon-svg icon-xs icon-margin-right" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>See all photos</span>
           </button>
         </div>
         <div class="trek-gallery-sub">
-          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-18.jpg" alt="Turquoise alpine waters of Tilicho Lake framed by Himalayan snow peaks" loading="lazy">
+          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-18.jpg" alt="Turquoise alpine waters of Tilicho Lake framed by Himalayan snow peaks">
         </div>
         <div class="trek-gallery-sub trek-gallery-sub-bottom-right">
-          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-valley-19.jpg" alt="Glacial alpine valley trail leading toward Tilicho Lake" loading="lazy">
+          <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-valley-19.jpg" alt="Glacial alpine valley trail leading toward Tilicho Lake">
         </div>
       </div>
     </div>
 
-    <!-- Key Trip Facts Grid (Elevated Card Matching EBC Gold Standard) -->
+    <!-- Key Trip Facts Grid -->
     <div class="container" style="margin-bottom: 30px;">
-      <style>
-        .trip-fact-item {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-          transition: transform 0.2s ease-in-out;
-        }
-        .trip-fact-item:hover {
-          transform: translateY(-2px);
-        }
-      </style>
       <div style="background: #ffffff; border: 1px solid var(--color-neutral-100); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 24px 30px;">
-        <h2 style="font-size: 1.3rem; margin-bottom: 24px; color: var(--color-primary-navy); display: flex; align-items: center; gap: 8px; font-weight: 700;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-navy" style="color: var(--color-primary-navy);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
-          Key Trip Facts
-        </h2>
-        
+        <h2 style="font-size: 1.3rem; margin-bottom: 24px; color: var(--color-primary-navy); display: flex; align-items: center; gap: 8px; font-weight: 700;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-navy" style="color: var(--color-primary-navy);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg> Key Trip Facts</h2>
         <div class="trek-facts-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px 20px;">
-          <!-- 1. Duration -->
+          
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -805,7 +637,6 @@
             </div>
           </div>
 
-          <!-- 2. Highest Point -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="m8 3 4 8 5-5 5 11H2L8 3z"/></svg>
@@ -816,7 +647,6 @@
             </div>
           </div>
 
-          <!-- 3. Tilicho Lake -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
@@ -827,7 +657,6 @@
             </div>
           </div>
 
-          <!-- 4. Difficulty -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -838,7 +667,6 @@
             </div>
           </div>
 
-          <!-- 5. Activity -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -849,7 +677,6 @@
             </div>
           </div>
 
-          <!-- 6. Accommodation -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -860,7 +687,6 @@
             </div>
           </div>
 
-          <!-- 7. Transport -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/></svg>
@@ -871,7 +697,6 @@
             </div>
           </div>
 
-          <!-- 8. Meals -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
@@ -882,7 +707,6 @@
             </div>
           </div>
 
-          <!-- 9. Best Season -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -893,7 +717,6 @@
             </div>
           </div>
 
-          <!-- 10. Trek Starts -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 7 17 12 12 17 12 7"/></svg>
@@ -904,7 +727,6 @@
             </div>
           </div>
 
-          <!-- 11. Trek Ends -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
@@ -915,7 +737,6 @@
             </div>
           </div>
 
-          <!-- 12. Trek Region -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -926,7 +747,6 @@
             </div>
           </div>
 
-          <!-- 13. Group Size -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -937,7 +757,6 @@
             </div>
           </div>
 
-          <!-- 14. Permits -->
           <div class="trip-fact-item">
             <div style="width: 42px; height: 42px; background: #e6f7f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
@@ -951,10 +770,9 @@
       </div>
     </div>
 
-    <!-- Trust Badges Section (Matching EBC Flagship Standard) -->
+    <!-- Trust Badges Section -->
     <div class="container" style="margin-bottom: 30px;">
       <div class="trek-trust-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
-        
         <!-- Badge 1: Govt-registered local Nepal agency -->
         <div style="display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid var(--color-neutral-100); padding: 14px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
           <div style="width: 38px; height: 38px; background: #e6f7f0; color: #008060; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -986,53 +804,42 @@
           </div>
           <span style="font-size: 0.9rem; font-weight: 700; color: var(--color-primary-navy); line-height: 1.3;">Instant confirmation</span>
         </div>
-
       </div>
     </div>
 
-    <!-- Sticky In-Page Sub Navigation (Scroll-Spy & Smooth Navigation) -->
+    <!-- Sticky Scroll-Spy Sub-Navigation Bar -->
     <div class="trek-sub-nav">
       <div class="container">
         <div class="trek-sub-nav-list">
           <button class="trek-sub-nav-btn active" data-tab="overview">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            Overview
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Overview
           </button>
           <button class="trek-sub-nav-btn" data-tab="itinerary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Itinerary (16 Days)
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Itinerary
           </button>
           <button class="trek-sub-nav-btn" data-tab="includes">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Includes & Excludes
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Includes &amp; Excludes
           </button>
           <button class="trek-sub-nav-btn" data-tab="dates">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Dates & Prices
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>Dates &amp; Availability
           </button>
           <button class="trek-sub-nav-btn" data-tab="packing">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            Packing List
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Packing List
           </button>
           <button class="trek-sub-nav-btn" data-tab="details">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            Route Guides
-          </button>
-          <button class="trek-sub-nav-btn" data-tab="altitude-profile">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-            Altitude Chart
-          </button>
-          <button class="trek-sub-nav-btn" data-tab="weather">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-            Weather
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Trip Details
           </button>
           <button class="trek-sub-nav-btn" data-tab="map">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-            Map
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>Map
+          </button>
+          <button class="trek-sub-nav-btn" data-tab="booking">
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Booking
+          </button>
+          <button class="trek-sub-nav-btn" data-tab="reviews">
+            <svg class="icon-svg icon-sm icon-margin-right icon-svg-fill" style="fill: currentColor; stroke: none;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Reviews
           </button>
           <button class="trek-sub-nav-btn" data-tab="faqs">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            FAQs
+            <svg class="icon-svg icon-sm icon-margin-right" viewBox="0 0 24 24"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>FAQs
           </button>
         </div>
       </div>
@@ -1041,10 +848,10 @@
     <!-- Main Content Layout with Sticky Booking Sidebar -->
     <section class="section-padding" style="padding-top: 10px;" data-trek-details-wrapper data-trek-key="annapurna_circuit_tilicho">
       <div class="container trek-detail-layout" style="display: grid; grid-template-columns: 2.2fr 1fr; gap: 40px;">
-        
-        <!-- Main Details Column (12 Canonical Sections) -->
+
+        <!-- Main Details Column (Sequential Sections) -->
         <div style="min-width: 0;">
-          
+
           <!-- Section 1: Overview -->
           <section id="section-overview" class="trek-detail-section">
             <h2 class="trek-section-title">Annapurna Circuit with Tilicho Lake Trek Overview</h2>
@@ -1204,7 +1011,6 @@
             </div>
           </section>
 
-          
           <!-- Section 2: Itinerary -->
           <section id="section-itinerary" class="trek-detail-section">
             <h2 class="trek-section-title">Annapurna Circuit Trek with Tilicho Lake 16 Days Itinerary</h2>
@@ -2386,77 +2192,19 @@
             </div>
           </section>
 
-          
-          <!-- Section 3: Includes & Excludes -->
+          <div class="custom-trip-cta-card">
+            <div class="custom-trip-cta-left">
+              <h3 class="custom-trip-cta-title">Not satisfied with this Itinerary?</h3>
+              <p class="custom-trip-cta-subtitle">Are you interested on planning custom trip? It only takes 2 minutes.</p>
+            </div>
+            <div class="custom-trip-cta-right">
+              <div class="cta-dotted-arc"></div>
+              <a href="#" class="btn-plan-trip-cyan open-inquiry-modal-btn" data-inquiry-type="Tailor-Made Custom Trip">Plan Your Trip</a>
+            </div>
+          </div>
+
+          <!-- Section 3: Includes and Excludes -->
           <section id="section-includes" class="trek-detail-section">
-            <style>
-              .inc-exc-container {
-                margin-top: 10px;
-              }
-              .inc-exc-section-title-wrapper {
-                border-left: 4px solid var(--color-copper-orange);
-                padding-left: 14px;
-                margin-bottom: 24px;
-                margin-top: 30px;
-              }
-              .inc-exc-section-title {
-                font-size: 1.8rem;
-                margin: 0;
-                color: var(--color-primary-navy);
-                font-weight: 700;
-              }
-              .inc-exc-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-                margin-bottom: 40px;
-              }
-              .inc-exc-card {
-                background: var(--color-white);
-                border: 1px solid #e2e8f0;
-                border-radius: 16px;
-                padding: 20px;
-                display: flex;
-                gap: 14px;
-                transition: all var(--transition-fast);
-              }
-              .inc-exc-card:hover {
-                border-color: var(--color-copper-orange);
-                box-shadow: 0 8px 20px rgba(16, 185, 129, 0.05);
-                transform: translateY(-1px);
-              }
-              .inc-exc-card.exclude-card:hover {
-                border-color: #ef4444;
-                box-shadow: 0 8px 20px rgba(239, 68, 68, 0.05);
-              }
-              .inc-exc-icon-box {
-                flex-shrink: 0;
-                margin-top: 2px;
-              }
-              .inc-exc-card-content {
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-                justify-content: center;
-              }
-              .inc-exc-card-title {
-                font-size: 0.98rem;
-                font-weight: 600;
-                color: var(--color-primary-navy);
-                line-height: 1.45;
-              }
-              .inc-exc-card-text {
-                font-size: 0.9rem;
-                line-height: 1.5;
-                color: var(--color-neutral-600);
-              }
-              @media (max-width: 800px) {
-                .inc-exc-grid {
-                  grid-template-columns: 1fr;
-                  gap: 16px;
-                }
-              }
-            </style>
             <div class="inc-exc-container">
               <div class="inc-exc-section-title-wrapper">
                 <h2 class="inc-exc-section-title">What is Included in Annapurna Circuit & Tilicho Lake Trek?</h2>
@@ -2585,156 +2333,256 @@
                     <div class="inc-exc-card-title"></span><span><strong>Guide & Porter Tipping:</strong> Customary gratuity pool for mountain crew (recommended ~$120 to $150 USD per trekker).</div>
                   </div>
                 </div>
-              </div>
               
-            </div>
-          </section>
-
-          <section id="section-dates" class="trek-detail-section">
-            <h2 class="trek-section-title">Annapurna Circuit with Tilicho Lake: Departure Dates & Availability</h2>
-            <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px; margin-bottom: 20px;"></div>
+              
             
-            <p style="font-size: 1.05rem; color: var(--color-neutral-700); line-height: 1.7; margin-bottom: 24px;">
-              Join one of our guaranteed small-group departures (maximum 10 to 12 trekkers per group) or choose custom private dates tailored to your schedule. All departures include full ground transport, licensed mountain guides, porter service, permits, and teahouse accommodation.
-            </p>
-
-            <!-- Dual-Mode Tab Switcher -->
-            <div class="dates-mode-tabs" style="display: flex; gap: 12px; margin-bottom: 24px;">
-              <button class="dates-tab-btn active" data-date-tab="group" style="padding: 10px 22px; border-radius: 8px; border: 1px solid #008060; background: #008060; color: #ffffff; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                Group Joining Dates (2026/2027)
-              </button>
-              <button class="dates-tab-btn" data-date-tab="private" style="padding: 10px 22px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: var(--color-primary-navy); font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Private Tailor-Made Departure
-              </button>
-            </div>
-
-            <!-- Group Dates Table Container -->
-            <div id="group-dates-container" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 24px;">
-              <div style="overflow-x: auto;">
-                <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
-                  <thead>
-                    <tr style="background: #f8fafc; color: var(--color-primary-navy); text-align: left; border-bottom: 2px solid #cbd5e1;">
-                      <th style="padding: 12px; font-weight: 700;">Start Date</th>
-                      <th style="padding: 12px; font-weight: 700;">End Date</th>
-                      <th style="padding: 12px; font-weight: 700;">Season / Weather</th>
-                      <th style="padding: 12px; font-weight: 700;">Price</th>
-                      <th style="padding: 12px; font-weight: 700;">Status</th>
-                      <th style="padding: 12px; font-weight: 700; text-align: right;">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <!-- Spring Departures -->
-                    <tr style="border-bottom: 1px solid #e2e8f0;">
-                      <td style="padding: 12px; font-weight: 600; color: var(--color-primary-navy);">15 Mar 2026</td>
-                      <td style="padding: 12px;">28 Mar 2026</td>
-                      <td style="padding: 12px; color: var(--color-neutral-600);">Spring Rhododendron Bloom</td>
-                      <td style="padding: 12px; font-weight: 700; color: #008060;">$1,249</td>
-                      <td style="padding: 12px;"><span style="background: #dcfce7; color: #15803d; font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 100px;">Guaranteed</span></td>
-                      <td style="padding: 12px; text-align: right;"><button class="btn btn-sm btn-primary open-inquiry-btn" style="padding: 6px 14px; font-size: 0.85rem;">Book Now</button></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                      <td style="padding: 12px; font-weight: 600; color: var(--color-primary-navy);">05 Apr 2026</td>
-                      <td style="padding: 12px;">18 Apr 2026</td>
-                      <td style="padding: 12px; color: var(--color-neutral-600);">Spring Peak Climbing Season</td>
-                      <td style="padding: 12px; font-weight: 700; color: #008060;">$1,249</td>
-                      <td style="padding: 12px;"><span style="background: #dcfce7; color: #15803d; font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 100px;">Guaranteed</span></td>
-                      <td style="padding: 12px; text-align: right;"><button class="btn btn-sm btn-primary open-inquiry-btn" style="padding: 6px 14px; font-size: 0.85rem;">Book Now</button></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid #e2e8f0;">
-                      <td style="padding: 12px; font-weight: 600; color: var(--color-primary-navy);">25 Apr 2026</td>
-                      <td style="padding: 12px;">08 May 2026</td>
-                      <td style="padding: 12px; color: var(--color-neutral-600);">Late Spring Clear Skies</td>
-                      <td style="padding: 12px; font-weight: 700; color: #008060;">$1,249</td>
-                      <td style="padding: 12px;"><span style="background: #e0f2fe; color: #0369a1; font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 100px;">Available</span></td>
-                      <td style="padding: 12px; text-align: right;"><button class="btn btn-sm btn-primary open-inquiry-btn" style="padding: 6px 14px; font-size: 0.85rem;">Book Now</button></td>
-                    </tr>
-                    <!-- Autumn Departures -->
-                    <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                      <td style="padding: 12px; font-weight: 600; color: var(--color-primary-navy);">18 Sep 2026</td>
-                      <td style="padding: 12px;">01 Oct 2026</td>
-                      <td style="padding: 12px; color: var(--color-neutral-600);">Early Autumn Crystal Clarity</td>
-                      <td style="padding: 12px; font-weight: 700; color: #008060;">$1,249</td>
-                      <td style="padding: 12px;"><span style="background: #dcfce7; color: #15803d; font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 100px;">Guaranteed</span></td>
-                      <td style="padding: 12px; text-align: right;"><button class="btn btn-sm btn-primary open-inquiry-btn" style="padding: 6px 14px; font-size: 0.85rem;">Book Now</button></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid #e2e8f0;">
-                      <td style="padding: 12px; font-weight: 600; color: var(--color-primary-navy);">08 Oct 2026</td>
-                      <td style="padding: 12px;">21 Oct 2026</td>
-                      <td style="padding: 12px; color: var(--color-neutral-600);">Peak Autumn Dashain Festival</td>
-                      <td style="padding: 12px; font-weight: 700; color: #008060;">$1,249</td>
-                      <td style="padding: 12px;"><span style="background: #fef3c7; color: #b45309; font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 100px;">Filling Fast</span></td>
-                      <td style="padding: 12px; text-align: right;"><button class="btn btn-sm btn-primary open-inquiry-btn" style="padding: 6px 14px; font-size: 0.85rem;">Book Now</button></td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                      <td style="padding: 12px; font-weight: 600; color: var(--color-primary-navy);">28 Oct 2026</td>
-                      <td style="padding: 12px;">10 Nov 2026</td>
-                      <td style="padding: 12px; color: var(--color-neutral-600);">Peak Autumn Panorama</td>
-                      <td style="padding: 12px; font-weight: 700; color: #008060;">$1,249</td>
-                      <td style="padding: 12px;"><span style="background: #dcfce7; color: #15803d; font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 100px;">Guaranteed</span></td>
-                      <td style="padding: 12px; text-align: right;"><button class="btn btn-sm btn-primary open-inquiry-btn" style="padding: 6px 14px; font-size: 0.85rem;">Book Now</button></td>
-                    </tr>
-                    <tr>
-                      <td style="padding: 12px; font-weight: 600; color: var(--color-primary-navy);">14 Nov 2026</td>
-                      <td style="padding: 12px;">27 Nov 2026</td>
-                      <td style="padding: 12px; color: var(--color-neutral-600);">Late Autumn Crisp Skies</td>
-                      <td style="padding: 12px; font-weight: 700; color: #008060;">$1,249</td>
-                      <td style="padding: 12px;"><span style="background: #e0f2fe; color: #0369a1; font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 100px;">Available</span></td>
-                      <td style="padding: 12px; text-align: right;"><button class="btn btn-sm btn-primary open-inquiry-btn" style="padding: 6px 14px; font-size: 0.85rem;">Book Now</button></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Private Departure Card (Hidden by default, shown when Private tab clicked) -->
-            <div id="private-dates-container" style="display: none; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 24px;">
-              <h3 style="font-size: 1.3rem; color: var(--color-primary-navy); margin-bottom: 12px; font-weight: 700;">Design Your Custom Annapurna Circuit Schedule</h3>
-              <p style="font-size: 1rem; color: var(--color-neutral-700); line-height: 1.7; margin-bottom: 20px;">
-                Traveling with family, a private group of friends, or prefer your own pace? We offer daily private departures from Kathmandu on any date between September and May. Customize your walking stages, add side trips to Tilicho Lake (~4,919 m), upgrade your hotel in Pokhara, or request a helicopter flight back.
-              </p>
-              <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                <a href="../../custom-plan.html" class="btn btn-primary" style="padding: 10px 24px;">Customize My Dates</a>
-                <a href="https://wa.me/9779849009919?text=Hi%2C%20I%20would%20like%20to%20inquire%20about%20a%20private%2016-Day%20Annapurna%20Circuit%20departure." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 10px 24px; display: inline-flex; align-items: center; gap: 8px;">
-                  <span>Chat on WhatsApp</span>
-                </a>
-              </div>
-            </div>
-
-            <script>
-              document.addEventListener('DOMContentLoaded', () => {
-                const groupBtn = document.querySelector('[data-date-tab="group"]');
-                const privateBtn = document.querySelector('[data-date-tab="private"]');
-                const groupContainer = document.getElementById('group-dates-container');
-                const privateContainer = document.getElementById('private-dates-container');
-
-                if (groupBtn && privateBtn && groupContainer && privateContainer) {
-                  groupBtn.addEventListener('click', () => {
-                    groupBtn.style.background = '#008060';
-                    groupBtn.style.color = '#ffffff';
-                    groupBtn.style.borderColor = '#008060';
-                    privateBtn.style.background = '#ffffff';
-                    privateBtn.style.color = 'var(--color-primary-navy)';
-                    privateBtn.style.borderColor = '#cbd5e1';
-                    groupContainer.style.display = 'block';
-                    privateContainer.style.display = 'none';
-                  });
-
-                  privateBtn.addEventListener('click', () => {
-                    privateBtn.style.background = '#008060';
-                    privateBtn.style.color = '#ffffff';
-                    privateBtn.style.borderColor = '#008060';
-                    groupBtn.style.background = '#ffffff';
-                    groupBtn.style.color = 'var(--color-primary-navy)';
-                    groupBtn.style.borderColor = '#cbd5e1';
-                    privateContainer.style.display = 'block';
-                    groupContainer.style.display = 'none';
-                  });
-                }
-              });
-            </script>
           </section>
+
+          <!-- Section: Booking Dates & Availability -->
+          <section id="section-dates" class="trek-detail-section">
+            
+            <div class="dates-section-header">
+              <h2 class="trek-section-title" style="margin-bottom: 0;">Booking Dates &amp; Availability for Annapurna Circuit Trek with Tilicho Lake (16 Days)</h2>
+              <div class="dates-mode-toggle">
+                <button type="button" class="dates-mode-btn active" data-mode="group">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  Group Joining
+                </button>
+                <button type="button" class="dates-mode-btn" data-mode="private">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  Private Date
+                </button>
+              </div>
+            </div>
+
+            <div class="dates-card-container">
+              <div id="dates-group-view" class="dates-view-pane active">
+                <div class="dates-group-topbar">
+                  <span class="dates-year-badge">2026</span>
+                  <div class="dates-month-tabs">
+                    <button type="button" class="dates-month-tab active" data-month="AUG">AUG</button>
+                    <button type="button" class="dates-month-tab" data-month="SEP">SEP</button>
+                    <button type="button" class="dates-month-tab" data-month="OCT">OCT</button>
+                    <button type="button" class="dates-month-tab" data-month="NOV">NOV</button>
+                    <button type="button" class="dates-month-tab" data-month="DEC">DEC</button>
+                  </div>
+                </div>
+
+                <div class="dates-departure-list">
+                  
+                  <div class="departure-item-row" data-month="AUG">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">05</div>
+                      <div class="calendar-month-txt">AUG</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Aug 5, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Aug 5, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+
+                  <div class="departure-item-row" data-month="AUG">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">12</div>
+                      <div class="calendar-month-txt">AUG</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Aug 12, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Aug 12, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+
+                  <div class="departure-item-row" data-month="AUG">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">19</div>
+                      <div class="calendar-month-txt">AUG</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Aug 19, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Aug 19, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+
+                  <div class="departure-item-row extra-date" data-month="AUG" style="display: none;">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">26</div>
+                      <div class="calendar-month-txt">AUG</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Aug 26, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Aug 26, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+
+                  <div class="departure-item-row" data-month="SEP" style="display: none;">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">04</div>
+                      <div class="calendar-month-txt">SEP</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Sep 4, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Sep 4, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+
+                  <div class="departure-item-row" data-month="SEP" style="display: none;">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">15</div>
+                      <div class="calendar-month-txt">SEP</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Sep 15, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Sep 15, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+
+                  <div class="departure-item-row" data-month="OCT" style="display: none;">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">03</div>
+                      <div class="calendar-month-txt">OCT</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Oct 3, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Oct 3, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+
+                  <div class="departure-item-row" data-month="OCT" style="display: none;">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">16</div>
+                      <div class="calendar-month-txt">OCT</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Oct 16, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Oct 16, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+
+                  <div class="departure-item-row" data-month="NOV" style="display: none;">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">04</div>
+                      <div class="calendar-month-txt">NOV</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Nov 4, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Nov 4, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+
+                  <div class="departure-item-row" data-month="DEC" style="display: none;">
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">02</div>
+                      <div class="calendar-month-txt">DEC</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">Dec 2, 2026 (16 Days)</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">$1,555</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) (Dec 2, 2026 (16 Days))">Book Now</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dates-load-more-wrapper">
+                  <button type="button" id="btn-load-more-dates" class="btn-load-more-dates">Load more dates</button>
+                </div>
+              </div>
+
+              <div id="dates-private-view" class="dates-view-pane" style="display: none;">
+                <div class="private-dates-header">
+                  <div class="private-dates-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="private-dates-title">Choose Your Departure Date</h3>
+                    <p class="private-dates-desc">
+                      Plan your Annapurna Circuit Trek with Tilicho Lake (16 Days): Select your preferred departure date for this 16 days journey, and our Kathmandu team will arrange your private departure.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="dual-calendar-card">
+                  <div id="dual-calendar-mount" class="dual-calendar-mount" data-duration="16"></div>
+                  <div class="calendar-footer-meta">
+                    <div class="legend-item">
+                      <span class="sold-out-dot"></span> Sold out dates
+                    </div>
+                    <div class="discount-note">
+                      Group-size discounts will be applied in the next step.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="private-dates-action-bar">
+                  <span id="private-selected-date-text" class="private-selected-prompt">Select a start date from the calendar.</span>
+                  <button type="button" id="btn-select-private-date" class="btn-select-dates open-inquiry-btn" data-base-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) Private Trek" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days) Private Trek" disabled>Select dates ↗</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Packing List -->
           <section id="section-packing" class="trek-detail-section">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; gap: 16px; flex-wrap: wrap;">
               <div>
@@ -3153,6 +3001,8 @@
             <p style="font-size: 0.95rem; color: var(--color-neutral-600); line-height: 1.6; margin-top: 30px; padding: 16px; background: #e6f7f0; border-left: 4px solid var(--color-copper-orange); border-radius: 0 12px 12px 0;">
               This packing list prepares you for alpine conditions around Tilicho Lake (4,919 m) and Thorong La Pass (5,416 m). On briefing day in Kathmandu we check your kit — loaner 80L duffel bag, -15°C down sleeping bag, and down jacket are available, and missing items can be rented for USD 1/day per item.</p>
           </section>
+
+          <!-- Section 5: Read Before You Book -->
           <section id="section-details" class="trek-detail-section">
             <div class="details-section-container">
               <!-- Heading -->
@@ -3655,20 +3505,19 @@
               </div>
             </div>
           </section>
-          
-          <!-- Section 7: Altitude Profile -->
-          <section id="section-altitude-profile" class="trek-detail-section">
-            <h2 class="trek-section-title">Altitude Profile of Annapurna Circuit with Tilicho Lake Trek</h2>
-            <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px; margin-bottom: 20px;"></div>
-            
-            <p style="font-size: 1.05rem; color: var(--color-neutral-700); line-height: 1.7; margin-bottom: 24px;">
-              The Annapurna Circuit with Tilicho Lake Trek features two distinct high-altitude climaxes: <strong>Tilicho Lake at 4,919 m (16,138 ft)</strong> and <strong>Thorong La Pass at 5,416 m (17,769 ft)</strong>. By spending nights at Manang (3,500m), Tilicho Base Camp (4,150m), and Siri Kharka (4,060m), your body achieves superior physiological red-blood-cell adaptation before undertaking the 5,416m pass crossing.
-            </p>
 
-            <div class="altitude-visualizer-container" style="margin-bottom: 30px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+          <!-- Section 6: Altitude Profile -->
+          <section id="section-altitude-profile" class="trek-detail-section">
+            <div class="details-title-wrapper" style="margin-bottom: 24px;">
+              <h2 class="details-main-title">Altitude Profile of Annapurna Circuit with Tilicho Lake Trek</h2>
+              <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+            </div>
+            <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
+              <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin-bottom: 20px;">
+                Interactive elevation map showing daily gain and acclimatization stopping points. Switch units below to convert between meters (m) and feet (ft).
+              </p>
               <div id="altitude-chart-wrapper" data-trek-key="annapurna_circuit_tilicho"></div>
             </div>
-
             <!-- Acclimatization Safety Table -->
             <div class="table-responsive" style="overflow-x: auto; margin-bottom: 30px;">
               <table style="width: 100%; border-collapse: collapse; text-align: left; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); font-size: 0.93rem;">
@@ -3696,43 +3545,47 @@
             </div>
           </section>
 
-          
-          <!-- Section 8: Weather -->
+          <!-- Section 7: Weather & Temperatures -->
           <section id="section-weather" class="trek-detail-section">
-            <h2 class="trek-section-title">Weather on the Annapurna Circuit with Tilicho Lake Trek</h2>
-            <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px; margin-bottom: 20px;"></div>
-            
-            <p style="font-size: 1.05rem; color: var(--color-neutral-700); line-height: 1.7; margin-bottom: 24px;">
-              Because this 16-day trek crosses diverse micro-climates—from warm subtropical valleys to arctic glacial conditions above 5,000m—proper seasonal timing is essential. Autumn (September–November) and Spring (March–May) provide optimal trail stability, clear sky visibility, and accessible pass crossings.
+            <div class="details-title-wrapper" style="margin-bottom: 24px;">
+              <h2 class="details-main-title">Weather on the Annapurna Circuit with Tilicho Lake Trek</h2>
+              <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--color-neutral-700); line-height: 1.6; margin-bottom: 24px;">
+              Find out the temperature ranges you will experience along the trail. Toggle between daily variation and monthly averages, and switch units below to convert between Celsius (°C) and Fahrenheit (°F).
             </p>
-
-            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 30px;">
+            <div style="background: white; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
               <div id="weather-chart-wrapper" data-trek-key="tilicho_circuit"></div>
             </div>
           </section>
 
+          <!-- Section 7.5: Route Map -->
           <section id="section-map" class="trek-detail-section">
             <div class="details-title-wrapper" style="margin-bottom: 24px;">
               <h2 class="details-main-title">Annapurna Circuit with Tilicho Lake Trek Map</h2>
               <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
             </div>
             <div style="position: relative; background: white; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 35px;">
-              <img src="../../images/annapurna-circuit-trek-map.jpg" alt="Illustrated Annapurna Circuit with Tilicho Lake Route Map (16 Days) (16 Days)" style="display: block; width: 100%; height: auto; border-radius: var(--radius-md);">
+              <img src="../../images/annapurna-circuit-trek-map.jpg" alt="Illustrated Annapurna Circuit with Tilicho Lake Route Map (16 Days) (16 Days)" width="896" height="508" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: var(--radius-md);">
               <a href="../../images/annapurna-circuit-trek-map.jpg" target="_blank" style="position: absolute; bottom: 20px; right: 20px; display: inline-flex; align-items: center; background: #ffffff; color: var(--color-neutral-900); font-weight: 700; font-size: 0.82rem; padding: 8px 18px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
                 View the map
               </a>
             </div>
           </section>
+
+          <!-- Section 8: Booking Information -->
           <section id="section-booking" class="trek-detail-section">
             <h2 class="trek-section-title">Book This Trek</h2>
             <p style="color: var(--color-neutral-700); font-size: 1.05rem; line-height: 1.7; margin-bottom: 16px;">
-              We offer standard group departures as well as custom private itineraries. Use the interactive <strong>Booking Calculator</strong> widget located in the sticky sidebar on the right side of this page to choose your group size and toggle options like the Helicopter return upgrade.
+              We offer guaranteed group joining departures as well as flexible private trips. Check the <strong>WE OFFER GROUP DISCOUNT</strong> tier table in the sticky booking card on the right (or pick your exact date in <a href="#section-dates" style="color: #047857; font-weight: 600; text-decoration: underline;">Dates &amp; Availability</a>) to see per-person pricing for your group size.
             </p>
             <p style="color: var(--color-neutral-700); font-size: 1.05rem; line-height: 1.7;">
-              Once you have calculated your estimated pricing, click the <strong>Book / Inquire Now</strong> button to submit an inquiry. Our lead Himalayan coordinators will get back to you within 4 hours with availability and booking steps!
+              When you are ready, click <strong>Book Now</strong> or <strong>Make an Enquiry</strong> in the booking card to send your preferred dates, group size, or optional custom requests. Our lead Himalayan coordinators respond within 4 hours with availability and booking steps.
             </p>
           </section>
+
+          <!-- Section 8: Reviews -->
           <section id="section-reviews" class="trek-detail-section">
             <h2 class="trek-section-title" style="font-size: 2.2rem; margin-bottom: 8px; text-align: left;">Best Himalayan Trekking Reviews</h2>
             <p style="color: var(--color-neutral-600); font-size: 1.05rem; margin-bottom: 28px; text-align: left; max-width: 100%; margin-left: 0; margin-right: 0;">
@@ -4315,6 +4168,8 @@
               </div>
             </div>
           </section>
+
+          <!-- Section 9: FAQs -->
           <section id="section-faqs" class="trek-detail-section">
             <h2 class="faq-section-accent-title">
               <span class="faq-accent-bar"></span>
@@ -4636,29 +4491,27 @@
               </div>
             </div>
           </section>
+
         </div>
 
-        
         <!-- Sticky Booking Sidebar Column -->
         <div>
-          <div class="sidebar-booking-card" style="position: sticky; top: 125px; align-self: start; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden;">
-              
-              <!-- Top Right Flagship Expedition Ribbon Badge -->
-              <div style="position: absolute; top: 18px; right: 0; background: #D97706; color: #FFFFFF; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 4px 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);">
+          <div id="sidebar-booking-card" class="sidebar-booking-card">
+            
+              <!-- Top Right Ribbon Badge -->
+              <div style="position: absolute; top: 18px; right: 0; background: #D97706; color: #FFFFFF; font-size: 0.72rem; font-weight: 800; padding: 5px 14px; border-radius: 4px 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);">
                 FLAGSHIP EXPEDITION
               </div>
 
               <!-- Pricing Header -->
               <span style="font-size: 0.75rem; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px;">FROM</span>
               <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;">
-                <span style="font-size: 2.5rem; font-weight: 800; color: #0F172A; line-height: 1;"><span style="font-size: 0.75rem; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px;">FROM</span>
-              <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;">
-                <span style="font-size: 2.5rem; font-weight: 800; color: #0F172A; line-height: 1;">,175</span>
+                <span style="font-size: 2.5rem; font-weight: 800; color: #0F172A; line-height: 1;">$1,555</span>
                 <span style="font-size: 0.92rem; color: #64748B; font-weight: 500;">/ person</span>
                 <a href="#section-itinerary" style="font-size: 0.92rem; color: #475569; font-weight: 600; text-decoration: underline; margin-left: 4px;">16 days trip</a>
               </div>
 
-                            <!-- Group Discount Accordion Toggle -->
+              <!-- Group Discount Accordion Toggle -->
               <div class="group-discount-toggle" onclick="const table = this.nextElementSibling; const arrow = this.querySelector('.gd-arrow'); if (table.style.display === 'none') { table.style.display = 'block'; arrow.style.transform = 'rotate(180deg)'; } else { table.style.display = 'none'; arrow.style.transform = 'rotate(0deg)'; }" style="border-top: 1px dashed #CBD5E1; border-bottom: 1px dashed #CBD5E1; padding: 10px 0; margin-bottom: 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
                 <span style="font-size: 0.78rem; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.04em;">WE OFFER GROUP DISCOUNT</span>
                 <span class="gd-arrow" style="font-size: 0.85rem; color: #0F172A; transition: transform 0.2s ease;">▼</span>
@@ -4690,7 +4543,7 @@
 
               <!-- Action Buttons -->
               <button class="btn open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days)" style="width: 100%; padding: 14px; background: #008060; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0, 128, 96, 0.25); transition: background 0.2s;">
-                Book This Trek Now
+                Book Now
               </button>
               <button class="btn open-inquiry-btn" data-trek-title="Annapurna Circuit Trek with Tilicho Lake (16 Days)" style="width: 100%; padding: 12px; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">
                 Make an Enquiry
@@ -4700,23 +4553,23 @@
               <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 11px;">
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
-                  <span>Tilicho Lake (4,919m) + Thorong La (5,416m)</span>
+                  <span>Trek Leading by well trained Team</span>
                 </li>
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
-                  <span>Two Scenic Domestic Flights Included</span>
+                  <span>Hassle-Free &amp; Instant Booking</span>
                 </li>
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
-                  <span>Dedicated Acclimatization Day in Manang</span>
+                  <span>100% Customers Satisfaction</span>
                 </li>
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
-                  <span>Expert Wilderness First Responder Guides</span>
+                  <span>Reasonable Price &amp; Best Service</span>
                 </li>
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
-                  <span>100% Guaranteed Departures & No Hidden Fees</span>
+                  <span>No Hidden Cost &amp; Secure Payment</span>
                 </li>
               </ul>
 
@@ -4727,7 +4580,6 @@
                   <strong style="font-size: 1.05rem; font-weight: 800; color: #0F172A;">Call or WhatsApp</strong>
                 </div>
 
-                <!-- Phone & WhatsApp Round Buttons -->
                 <div style="display: flex; align-items: center; gap: 10px;">
                   <a href="tel:+9779849009919" aria-label="Call Us" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #CBD5E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; transition: all 0.2s;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -4741,16 +4593,127 @@
                   </a>
                 </div>
               </div>
-
           </div>
         </div>
-
 
       </div>
     </section>
     </article>
   </main>
-<!-- SITE_FOOTER_START -->
+
+  <!-- Inquiry Modal -->
+  <div id="inquiry-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <h3 style="font-size: 1.5rem; margin-bottom: 6px;">Inquire About Annapurna Circuit Trek with Tilicho Lake (16 Days)</h3>
+      <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin-bottom: 20px;">
+        Fill out this quick form and our lead Himalayan guide will respond within 4 hours.
+      </p>
+      <form id="inquiry-form">
+        <div class="filter-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="inq-name">Full Name *</label>
+            <input type="text" id="inq-name" class="form-input" required placeholder="e.g. Sarah Jenkins">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inq-email">Email Address *</label>
+            <input type="email" id="inq-email" class="form-input" required placeholder="e.g. sarah@example.com">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label" for="inq-notes">Preferred Start Date &amp; Questions</label>
+          <textarea id="inq-notes" class="form-textarea" rows="3" placeholder="Tell us your target travel month, group size, or custom trek request..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Submit Booking Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- You Might Also Like — Full-Width Recommendation Section -->
+  <section class="you-might-like-section">
+    
+    <div class="container">
+      <div class="yml-header">
+        <span class="yml-pill-tag">MORE ADVENTURES</span>
+        <div class="yml-title-row">
+          <span class="yml-accent-bar"></span>
+          <h2 class="yml-title">You might also like</h2>
+        </div>
+        <p class="yml-subtitle">Handpicked trips in the same region and style — a natural next step from this one.</p>
+      </div>
+      <div class="yml-cards-grid">
+
+        <a href="../../treks/annapurna-base-camp-luxury-trek/" class="yml-card">
+          <div class="yml-card-image">
+            <img src="../../images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg" alt="Annapurna Base Camp Luxury Trek" loading="lazy">
+            <div class="yml-card-overlay"></div>
+            <span class="yml-card-badge">Annapurna Region</span>
+          </div>
+          <div class="yml-card-body">
+            <h3 class="yml-card-title">Annapurna Base Camp Luxury Trek</h3>
+            <div class="yml-card-rating">
+              <span class="yml-stars"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span class="yml-rating-text">5.0 · Verified</span>
+            </div>
+            <div class="yml-card-footer">
+              <div class="yml-card-price">
+                <span class="yml-price-label">Starting from</span>
+                <span class="yml-price-value">USD <strong>1,700</strong></span>
+              </div>
+              <span class="yml-view-trip-btn">View Trip →</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../../treks/annapurna-base-camp-trek/" class="yml-card">
+          <div class="yml-card-image">
+            <img src="../../images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg" alt="Annapurna Base Camp Trek (12 Days via Poon Hill)" loading="lazy">
+            <div class="yml-card-overlay"></div>
+            <span class="yml-card-badge">Annapurna Region</span>
+          </div>
+          <div class="yml-card-body">
+            <h3 class="yml-card-title">Annapurna Base Camp Trek (12 Days via Poon Hill)</h3>
+            <div class="yml-card-rating">
+              <span class="yml-stars"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span class="yml-rating-text">5.0 · Verified</span>
+            </div>
+            <div class="yml-card-footer">
+              <div class="yml-card-price">
+                <span class="yml-price-label">Starting from</span>
+                <span class="yml-price-value">USD <strong>765</strong></span>
+              </div>
+              <span class="yml-view-trip-btn">View Trip →</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../../treks/annapurna-circuit-trek/" class="yml-card">
+          <div class="yml-card-image">
+            <img src="../../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-11.jpg" alt="Annapurna Circuit Trek" loading="lazy">
+            <div class="yml-card-overlay"></div>
+            <span class="yml-card-badge">Annapurna Region</span>
+          </div>
+          <div class="yml-card-body">
+            <h3 class="yml-card-title">Annapurna Circuit Trek</h3>
+            <div class="yml-card-rating">
+              <span class="yml-stars"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span class="yml-rating-text">5.0 · Verified</span>
+            </div>
+            <div class="yml-card-footer">
+              <div class="yml-card-price">
+                <span class="yml-price-label">Starting from</span>
+                <span class="yml-price-value">USD <strong>1,160</strong></span>
+              </div>
+              <span class="yml-view-trip-btn">View Trip →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- SITE_FOOTER_START -->
   <footer class="site-luxury-footer">
 
     <!-- Layer 0 / Pre-Footer: Associations Bar (Authentic Industry & Regulatory Accreditations) -->
@@ -5201,8 +5164,16 @@
   <script type="module" src="../../js/weather-visualizer.js"></script>
   <script src="../../js/form-delivery.js"></script>
   <script type="module" src="../../js/inquiry-modal.js"></script>
-  <script defer src="../../js/trek-details.js?v=12"></script>
+  <script defer src="../../js/trek-details.js?v=13"></script>
   <script defer src="../../js/header-scroll.js"></script>
+  <!-- Mobile Floating Book CTA — hidden on desktop via CSS -->
+  <a href="#sidebar-booking-card" class="mobile-book-cta" aria-label="Book Annapurna Circuit Trek with Tilicho Lake (16 Days)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+    </svg>
+    Book This Trek — From $1,555
+  </a>
+
   <script defer src="../../js/mega-menu.js"></script>
   <!-- Luxury Footer Interactions (Mobile Accordion & Newsletter Toast) -->
   <script defer src="../../js/footer-interactions.js"></script>

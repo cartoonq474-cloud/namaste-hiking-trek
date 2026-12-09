@@ -1358,17 +1358,19 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
 
   const width = 800;
   const height = 280;
-  const paddingLeft = 50;
+  const paddingLeft = 68;
   const paddingRight = 40;
   const paddingTop = 40;
   const paddingBottom = 60;
+  const plotLeft = paddingLeft + 28;
+  const plotRight = width - paddingRight - 14;
 
   const maxPoint = Math.max(...convertedPoints.map(p => p.displayAlt));
   const minPoint = Math.min(...convertedPoints.map(p => p.displayAlt));
   const maxAlt = maxPoint + (isFeet ? 1500 : 500);
   const minAlt = Math.max(0, minPoint - (isFeet ? 1500 : 500));
 
-  const getX = (index) => paddingLeft + (index / (convertedPoints.length - 1)) * (width - paddingLeft - paddingRight);
+  const getX = (index) => plotLeft + (index / Math.max(1, convertedPoints.length - 1)) * (plotRight - plotLeft);
   const getY = (alt) => height - paddingBottom - ((alt - minAlt) / (maxAlt - minAlt)) * (height - paddingTop - paddingBottom);
 
   const coords = convertedPoints.map((p, i) => ({ x: getX(i), y: getY(p.displayAlt) }));
