@@ -2427,7 +2427,7 @@ ${tiersRows}
               <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 11px;">
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
-                  <span>Trek Leading by well trained Team</span>
+                  <span>${sidebar.featureLeadText || 'Trek Leading by well trained Team'}</span>
                 </li>
                 <li style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155;">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#008060" style="flex-shrink: 0;"><path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4z"/></svg>
@@ -3169,18 +3169,64 @@ function runApplyOrCheck({ isCheck = false } = {}) {
   console.log(`Migrated ${updatedCount} of ${jsonFiles.length} trek page(s) using partials/trek-template.html.`);
 }
 
-const args = new Set(process.argv.slice(2));
-const doExtract = args.has('--extract');
-const doApply = args.has('--apply');
-const doCheck = args.has('--check');
+export {
+  ROOT_DIR,
+  HEADER_PATH,
+  FOOTER_PATH,
+  CANONICAL_TRIP_FACT_DEFS,
+  findOpenTagEnd,
+  findBalancedElement,
+  findElementById,
+  findElementByClass,
+  findAllElementsByClass,
+  escapeRegExp,
+  escapeHtmlAttr,
+  stripTags,
+  decodeHtmlEntities,
+  getAttr,
+  stripRedundantStyles,
+  balanceDivs,
+  extractSeo,
+  extractHero,
+  extractTripFacts,
+  extractSidebar,
+  getTopLevelElements,
+  normalizeItineraryHtml,
+  normalizeIncludesHtml,
+  buildStandardDatesHtml,
+  normalizeDatesHtml,
+  buildFaqMainPanelHtml,
+  classifyFaqTopic,
+  normalizeFaqItemMarkup,
+  buildGearHeaderHtml,
+  buildGearSectionHtml,
+  normalizeHighlightIconSvg,
+  parseHighlightCardParts,
+  buildEbcHighlightsSectionHtml,
+  buildEbcGlanceBoxHtml,
+  renderHeroIntroHtml,
+  renderHeroGalleryHtml,
+  renderTripFactsHtml,
+  renderSidebarInnerHtml,
+  renderTrekPage,
+  writeFileSafe
+};
 
-if (doCheck) {
-  runApplyOrCheck({ isCheck: true });
-} else if (doExtract && !doApply) {
-  runExtract();
-} else if (doApply && !doExtract) {
-  runApplyOrCheck({ isCheck: false });
-} else {
-  runExtract();
-  runApplyOrCheck({ isCheck: false });
+const isDirectCli = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+if (isDirectCli) {
+  const args = new Set(process.argv.slice(2));
+  const doExtract = args.has('--extract');
+  const doApply = args.has('--apply');
+  const doCheck = args.has('--check');
+
+  if (doCheck) {
+    runApplyOrCheck({ isCheck: true });
+  } else if (doExtract && !doApply) {
+    runExtract();
+  } else if (doApply && !doExtract) {
+    runApplyOrCheck({ isCheck: false });
+  } else {
+    runExtract();
+    runApplyOrCheck({ isCheck: false });
+  }
 }

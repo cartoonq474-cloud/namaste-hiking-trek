@@ -1292,6 +1292,89 @@ const trekAltitudeProfiles = {
       { day: "Day 9", spot: "Kathmandu", altitudeM: 1400 },
       { day: "Day 10", spot: "Departure", altitudeM: 1400 }
     ]
+  },
+  "chitwan": {
+    name: "Chitwan National Park Safari (3 Days)",
+    points: [
+      { day: "Day 1 AM", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 1 Mid", spot: "Mugling Gorge", altitudeM: 310 },
+      { day: "Day 1 Eve", spot: "Sauraha (Chitwan)", altitudeM: 150 },
+      { day: "Day 2 AM", spot: "Rapti River", altitudeM: 150 },
+      { day: "Day 2 PM", spot: "Core Forest Safari", altitudeM: 165 },
+      { day: "Day 3 AM", spot: "Chitwan Wetlands", altitudeM: 155 },
+      { day: "Day 3 PM", spot: "Kathmandu Return", altitudeM: 1400 }
+    ]
+  },
+  "ktm-heritage": {
+    name: "Kathmandu Heritage Tour (4 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu Arrival", altitudeM: 1355 },
+      { day: "Day 2 AM", spot: "Swayambhunath Hill", altitudeM: 1420 },
+      { day: "Day 2 PM", spot: "Pashupatinath", altitudeM: 1325 },
+      { day: "Day 3 AM", spot: "Boudhanath Stupa", altitudeM: 1360 },
+      { day: "Day 3 Mid", spot: "Patan Durbar Sq.", altitudeM: 1350 },
+      { day: "Day 3 PM", spot: "Bhaktapur City", altitudeM: 1401 },
+      { day: "Day 4", spot: "Kathmandu Departure", altitudeM: 1355 }
+    ]
+  },
+  "golden-triangle": {
+    name: "Nepal Golden Triangle Tour (8 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Valley UNESCO Sites", altitudeM: 1401 },
+      { day: "Day 3", spot: "Chitwan Sauraha", altitudeM: 150 },
+      { day: "Day 4", spot: "Chitwan Jungle Safari", altitudeM: 165 },
+      { day: "Day 5", spot: "Pokhara Lakeside", altitudeM: 822 },
+      { day: "Day 6", spot: "Sarangkot Sunrise", altitudeM: 1600 },
+      { day: "Day 7", spot: "Kathmandu Return", altitudeM: 1400 },
+      { day: "Day 8", spot: "Kathmandu Departure", altitudeM: 1400 }
+    ]
+  },
+  "nagarkot": {
+    name: "Nagarkot & Bhaktapur Tour (3 Days)",
+    points: [
+      { day: "Day 1 AM", spot: "Kathmandu", altitudeM: 1355 },
+      { day: "Day 1 Mid", spot: "Bhaktapur City", altitudeM: 1401 },
+      { day: "Day 1 Eve", spot: "Nagarkot Ridge", altitudeM: 2175 },
+      { day: "Day 2 AM", spot: "Nagarkot Tower", altitudeM: 2195 },
+      { day: "Day 2 PM", spot: "Changu Narayan", altitudeM: 1541 },
+      { day: "Day 3", spot: "Kathmandu Return", altitudeM: 1355 }
+    ]
+  },
+  "heli-tour": {
+    name: "Nepal Luxury Helicopter Tour (5 Days)",
+    points: [
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2 AM", spot: "Lukla Refuel", altitudeM: 2860 },
+      { day: "Day 2 Peak", spot: "Kala Patthar", altitudeM: 5545 },
+      { day: "Day 2 Brunch", spot: "Hotel Everest View", altitudeM: 3880 },
+      { day: "Day 3 AM", spot: "Pokhara Lakeside", altitudeM: 822 },
+      { day: "Day 3 Peak", spot: "Annapurna Base Camp", altitudeM: 4130 },
+      { day: "Day 4", spot: "Phewa Lake Resort", altitudeM: 822 },
+      { day: "Day 5", spot: "Kathmandu VIP", altitudeM: 1400 }
+    ]
+  },
+  "pokhara": {
+    name: "Pokhara Valley Nature Tour (4 Days)",
+    points: [
+      { day: "Day 1 AM", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 1 PM", spot: "Pokhara Lakeside", altitudeM: 822 },
+      { day: "Day 2 AM", spot: "Sarangkot Viewpoint", altitudeM: 1600 },
+      { day: "Day 2 PM", spot: "Phewa Lake & Caves", altitudeM: 822 },
+      { day: "Day 3", spot: "World Peace Pagoda", altitudeM: 1113 },
+      { day: "Day 4", spot: "Kathmandu Return", altitudeM: 1400 }
+    ]
+  },
+  "lumbini": {
+    name: "Lumbini Buddhist Tour (4 Days)",
+    points: [
+      { day: "Day 1 AM", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 1 PM", spot: "Lumbini Sacred Garden", altitudeM: 150 },
+      { day: "Day 2 AM", spot: "Maya Devi Temple", altitudeM: 150 },
+      { day: "Day 2 PM", spot: "Monastic Enclave", altitudeM: 150 },
+      { day: "Day 3", spot: "Tilaurakot Kapilvastu", altitudeM: 165 },
+      { day: "Day 4", spot: "Kathmandu Return", altitudeM: 1400 }
+    ]
   }
 };
 
@@ -1367,18 +1450,24 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
 
   const maxPoint = Math.max(...convertedPoints.map(p => p.displayAlt));
   const minPoint = Math.min(...convertedPoints.map(p => p.displayAlt));
-  const maxAlt = maxPoint + (isFeet ? 1800 : 600);
-  const minAlt = Math.max(0, minPoint - (isFeet ? 1200 : 400));
+  const isLowBand = maxPoint < (isFeet ? 7500 : 2300);
+  const maxAlt = maxPoint + (isLowBand ? (isFeet ? 900 : 300) : (isFeet ? 1800 : 600));
+  const minAlt = Math.max(0, minPoint - (isLowBand ? (isFeet ? 450 : 150) : (isFeet ? 1200 : 400)));
 
   const getX = (index) => plotLeft + (index / Math.max(1, convertedPoints.length - 1)) * (plotRight - plotLeft);
-  const getY = (alt) => height - paddingBottom - ((alt - minAlt) / (maxAlt - minAlt)) * (height - paddingTop - paddingBottom);
+  const getY = (alt) => height - paddingBottom - ((alt - minAlt) / Math.max(1, maxAlt - minAlt)) * (height - paddingTop - paddingBottom);
 
   const coords = convertedPoints.map((p, i) => ({ x: getX(i), y: getY(p.displayAlt) }));
   const pathCoords = getSplinePath(coords, true);
   const areaCoords = `${pathCoords} L ${getX(convertedPoints.length - 1)},${height - paddingBottom} L ${getX(0)},${height - paddingBottom} Z`;
 
-  const gridLine1Val = isFeet ? 6000 : 2000;
-  const gridLine2Val = isFeet ? 12000 : 4000;
+  const gridStep = isLowBand ? (isFeet ? 500 : 200) : (isFeet ? 1000 : 500);
+  const gridLine1Val = isLowBand
+    ? Math.max(gridStep, Math.round((minAlt + (maxAlt - minAlt) * 0.35) / gridStep) * gridStep)
+    : (isFeet ? 6000 : 2000);
+  const gridLine2Val = isLowBand
+    ? Math.max(gridLine1Val + gridStep, Math.round((minAlt + (maxAlt - minAlt) * 0.72) / gridStep) * gridStep)
+    : (isFeet ? 12000 : 4000);
 
   const chartHTML = `
     <!-- Card Header Row -->
@@ -1424,6 +1513,13 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
           <option value="makalu" ${trekKey === 'makalu' ? 'selected' : ''}>Makalu Base Camp</option>
           <option value="rolwaling" ${trekKey === 'rolwaling' ? 'selected' : ''}>Rolwaling & Tashi Lapcha</option>
           <option value="rara_lake" ${trekKey === 'rara_lake' ? 'selected' : ''}>Rara Lake Trek</option>
+          <option value="chitwan" ${trekKey === 'chitwan' ? 'selected' : ''}>Chitwan National Park Safari (3 Days)</option>
+          <option value="ktm-heritage" ${trekKey === 'ktm-heritage' ? 'selected' : ''}>Kathmandu Heritage Tour (4 Days)</option>
+          <option value="golden-triangle" ${trekKey === 'golden-triangle' ? 'selected' : ''}>Nepal Golden Triangle Tour (8 Days)</option>
+          <option value="nagarkot" ${trekKey === 'nagarkot' ? 'selected' : ''}>Nagarkot &amp; Bhaktapur Tour (3 Days)</option>
+          <option value="heli-tour" ${trekKey === 'heli-tour' ? 'selected' : ''}>Nepal Luxury Helicopter Tour (5 Days)</option>
+          <option value="pokhara" ${trekKey === 'pokhara' ? 'selected' : ''}>Pokhara Valley Nature Tour (4 Days)</option>
+          <option value="lumbini" ${trekKey === 'lumbini' ? 'selected' : ''}>Lumbini Buddhist Tour (4 Days)</option>
         </select>
 
         <!-- Inline Unit Selector Toggle -->

@@ -60,6 +60,36 @@ const transHimalayanMonthData = [
   { name: "December", min: -13, max: 9 }
 ];
 
+const valleyMonthData = [
+  { name: "January", min: 2, max: 18 },
+  { name: "February", min: 4, max: 21 },
+  { name: "March", min: 8, max: 25 },
+  { name: "April", min: 11, max: 28 },
+  { name: "May", min: 15, max: 29 },
+  { name: "June", min: 19, max: 29 },
+  { name: "July", min: 20, max: 28 },
+  { name: "August", min: 20, max: 28 },
+  { name: "September", min: 18, max: 27 },
+  { name: "October", min: 13, max: 26 },
+  { name: "November", min: 7, max: 22 },
+  { name: "December", min: 3, max: 19 }
+];
+
+const teraiMonthData = [
+  { name: "January", min: 8, max: 23 },
+  { name: "February", min: 10, max: 26 },
+  { name: "March", min: 14, max: 31 },
+  { name: "April", min: 19, max: 36 },
+  { name: "May", min: 22, max: 36 },
+  { name: "June", min: 24, max: 35 },
+  { name: "July", min: 25, max: 33 },
+  { name: "August", min: 25, max: 33 },
+  { name: "September", min: 23, max: 33 },
+  { name: "October", min: 19, max: 31 },
+  { name: "November", min: 13, max: 27 },
+  { name: "December", min: 9, max: 24 }
+];
+
 const trekMonthlyWeather = {
   "abc": abcMonthData,
   "abc_luxury": abcMonthData,
@@ -101,7 +131,14 @@ const trekMonthlyWeather = {
   "mera-peak": monthData,
   "rolwaling": monthData,
   "kanchenjunga": monthData,
-  "makalu": monthData
+  "makalu": monthData,
+  "chitwan": teraiMonthData,
+  "lumbini": teraiMonthData,
+  "ktm-heritage": valleyMonthData,
+  "nagarkot": valleyMonthData,
+  "pokhara": valleyMonthData,
+  "golden-triangle": teraiMonthData,
+  "heli-tour": valleyMonthData
 };
 
 const trekAverageTitles = {
@@ -145,7 +182,14 @@ const trekAverageTitles = {
   "ruby_valley": "Ruby Valley Averages",
   "kanchenjunga": "Kanchenjunga Circuit Averages",
   "makalu": "Makalu Base Camp Averages",
-  "rara_lake": "Rara Lake Averages"
+  "rara_lake": "Rara Lake Averages",
+  "chitwan": "Chitwan Terai Averages",
+  "ktm-heritage": "Kathmandu Valley Averages",
+  "golden-triangle": "Golden Triangle Averages",
+  "nagarkot": "Nagarkot & Bhaktapur Averages",
+  "heli-tour": "Himalayan Heli Tour Averages",
+  "pokhara": "Pokhara Valley Averages",
+  "lumbini": "Lumbini Plains Averages"
 };
 
 const baseDailyData = [
@@ -963,6 +1007,63 @@ const trekDailyWeather = {
     { label: "Day 7 (Chuchemara 4039 m)", min: -9, max: 6 },
     { label: "Day 8 (Talcha 2735 m)", min: 0, max: 14 },
     { label: "Day 10 (Kathmandu 1400 m)", min: 5, max: 19 }
+  ],
+  "chitwan": [
+    { label: "Day 1 AM (Kathmandu 1400 m)", min: 13, max: 25 },
+    { label: "Day 1 PM (Sauraha 150 m)", min: 19, max: 31 },
+    { label: "Day 2 AM (Rapti River 150 m)", min: 19, max: 32 },
+    { label: "Day 2 PM (Core Safari 165 m)", min: 20, max: 32 },
+    { label: "Day 3 AM (Bird Walk 155 m)", min: 18, max: 31 },
+    { label: "Day 3 PM (Kathmandu 1400 m)", min: 13, max: 25 }
+  ],
+  "ktm-heritage": [
+    { label: "Day 1 (Kathmandu 1355 m)", min: 13, max: 25 },
+    { label: "Day 2 AM (Swayambhu 1420 m)", min: 12, max: 25 },
+    { label: "Day 2 PM (Pashupati 1325 m)", min: 13, max: 26 },
+    { label: "Day 3 AM (Patan 1350 m)", min: 13, max: 26 },
+    { label: "Day 3 PM (Bhaktapur 1401 m)", min: 12, max: 25 },
+    { label: "Day 4 (Departure 1355 m)", min: 13, max: 25 }
+  ],
+  "golden-triangle": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 13, max: 25 },
+    { label: "Day 2 (Valley Heritage 1401 m)", min: 13, max: 25 },
+    { label: "Day 3 (Chitwan 150 m)", min: 19, max: 31 },
+    { label: "Day 4 (Jungle Safari 165 m)", min: 19, max: 32 },
+    { label: "Day 5 (Pokhara 822 m)", min: 16, max: 28 },
+    { label: "Day 6 (Sarangkot 1600 m)", min: 11, max: 24 },
+    { label: "Day 7 (Kathmandu 1400 m)", min: 13, max: 25 },
+    { label: "Day 8 (Departure 1400 m)", min: 13, max: 25 }
+  ],
+  "nagarkot": [
+    { label: "Day 1 AM (Bhaktapur 1401 m)", min: 12, max: 25 },
+    { label: "Day 1 Eve (Nagarkot 2175 m)", min: 8, max: 19 },
+    { label: "Day 2 AM (Sunrise Tower 2195 m)", min: 7, max: 18 },
+    { label: "Day 2 PM (Changu Narayan 1541 m)", min: 11, max: 23 },
+    { label: "Day 3 (Kathmandu 1355 m)", min: 13, max: 25 }
+  ],
+  "heli-tour": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 13, max: 25 },
+    { label: "Day 2 AM (Kala Patthar 5545 m)", min: -12, max: 1 },
+    { label: "Day 2 Brunch (Everest View 3880 m)", min: 0, max: 12 },
+    { label: "Day 3 AM (Annapurna BC 4130 m)", min: -2, max: 10 },
+    { label: "Day 4 (Pokhara Spa 822 m)", min: 16, max: 28 },
+    { label: "Day 5 (Kathmandu 1400 m)", min: 13, max: 25 }
+  ],
+  "pokhara": [
+    { label: "Day 1 AM (Kathmandu 1400 m)", min: 13, max: 25 },
+    { label: "Day 1 PM (Pokhara 822 m)", min: 16, max: 28 },
+    { label: "Day 2 AM (Sarangkot 1600 m)", min: 11, max: 23 },
+    { label: "Day 2 PM (Phewa Lake 822 m)", min: 16, max: 28 },
+    { label: "Day 3 (Peace Pagoda 1113 m)", min: 14, max: 26 },
+    { label: "Day 4 (Kathmandu 1400 m)", min: 13, max: 25 }
+  ],
+  "lumbini": [
+    { label: "Day 1 AM (Kathmandu 1400 m)", min: 13, max: 25 },
+    { label: "Day 1 PM (Lumbini 150 m)", min: 19, max: 32 },
+    { label: "Day 2 AM (Maya Devi 150 m)", min: 19, max: 32 },
+    { label: "Day 2 PM (Monastic Zone 150 m)", min: 19, max: 32 },
+    { label: "Day 3 (Tilaurakot 165 m)", min: 18, max: 31 },
+    { label: "Day 4 (Kathmandu 1400 m)", min: 13, max: 25 }
   ]
 };
 
