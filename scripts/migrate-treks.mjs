@@ -905,6 +905,275 @@ function normalizePackingHtml(packingEl, title) {
   return out;
 }
 
+const KNOWN_IMAGE_FIXES = [
+  ['annapurna-base-camp-suspension-bridge-crossing-river-04.jpg', 'annapurna-base-camp-mountain-sunrise-04.jpg'],
+  ['annapurna-base-camp-teahouse-dining-hall-hot-tea-06.jpg', 'annapurna-base-camp-snowy-mountain-valley-06.jpg'],
+  ['annapurna-base-camp-jhinu-danda-natural-hot-springs-10.jpg', 'annapurna-base-camp-snow-covered-mountain-valley-10.jpg'],
+  ['mardi-himal-11.webp', 'mardi-himal-trekkers-machhapuchhre-sunrise-11.jpg'],
+  ['mardi-himal-12.webp', 'mardi-himal-trekking-backpacks-mountain-view-12.jpg'],
+  ['mardi-himal-13.webp', 'mardi-himal-trekking-backpacks-13.jpg'],
+  ['mardi-himal-14.webp', 'mardi-himal-annapurna-range-sunrise-14.jpg'],
+  ['annapurna-circuit/annapurna-circuit-thorong-la-pass-landscape-1.jpg', 'annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-cliffside-trail-01.jpg'],
+  ['manaslu-circuit/manaslu-circuit-larkya-la-pass-mountain-panorama-1.jpg', 'manaslu-circuit/manaslu-circuit-trekker-mountain-village-01.jpg'],
+  ['video-thumb-liam.png', 'video-thumb-david.png'],
+  ['langtang-gosaikunda/langtang-gosaikunda-sacred-alpine-lake-panoramic-view-01.jpg', 'gosaikunda-lake/gosaikunda-lake-trek-mountain-panorama-prayer-flags-09.jpg']
+];
+
+function fixKnownMissingImages(str) {
+  if (!str) return str;
+  let out = str;
+  for (const [broken, fixed] of KNOWN_IMAGE_FIXES) {
+    out = out.replaceAll(broken, fixed);
+  }
+  return out;
+}
+
+function buildStandardWhyBookHtml(title, regionPill) {
+  const regionName = (regionPill || 'Himalayan').split('•')[0].replace(/\s*Region\s*/i, '').trim() || 'Himalayan';
+  const isKhumbu = /khumbu|everest|gokyo|pikey|rolwaling/i.test(regionName) || /everest|gokyo/i.test(title);
+  const card1Title = isKhumbu
+    ? `Guides who've worked the ${regionName} for 6 to 7 years with us`
+    : `Guides who've led ${regionName} treks for 6 to 7 years with us`;
+  const card1Text = isKhumbu
+    ? `not seasons, years. Sujan, Sharad, Bishal, Sandip, Biraj, Prem — these names appear over and over in our reviews because they’re the same faces returning every season. They know local teahouse hosts, high-altitude pacing, and which trekkers need slowing down before anyone says it out loud. Make sure you read our reviews before booking the trek.`
+    : `not seasons, years. Sujan, Sharad, Bishal, Sandip, Biraj, Prem — these names appear over and over in our reviews because they’re the same faces returning every season. They know the local ${regionName} teahouse hosts, mountain microclimates and acclimatization rhythms, and which trekkers need slowing down before anyone says it out loud. Make sure you read our reviews before booking the trek.`;
+
+  return `<div class="why-book-container">
+              <div class="why-book-title-wrapper">
+                <h2 class="why-book-title">Why Book the ${title} with Namaste Hiking Trek?</h2>
+              </div>
+
+              <p style="color: var(--color-neutral-600); font-size: 1.05rem; margin-bottom: 24px; line-height: 1.6; max-width: 850px;">
+                Most operators in Kathmandu can get you along the trail. The difference is in what happens around the trek — before you arrive, during the harder days, and when something doesn’t go to plan. These are the things our guests from across the world keep writing about in their <a href="https://www.tripadvisor.com" target="_blank" style="color: #047857; text-decoration: underline; font-weight: 600;">TripAdvisor reviews</a> as what actually mattered to them. We’re currently ranked #2 out of more than 2,900 trekking agencies in Nepal on TripAdvisor — a position we don’t take lightly, and one that comes from genuinely hard work on every single trip rather than marketing.
+              </p>
+
+              <div class="why-book-grid">
+                <!-- Card 1: Guides -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">${card1Title}</div>
+                    <p class="why-book-card-text">${card1Text}</p>
+                  </div>
+                </div>
+
+                <!-- Card 2: 100% Guaranteed departures -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">100% guaranteed departures</div>
+                    <p class="why-book-card-text">Every date on our calendar runs, with no minimum group size required. If you book a solo private trek, it still runs as a solo private trek. We don’t cancel you off a date because the numbers didn’t work out.</p>
+                  </div>
+                </div>
+
+                <!-- Card 3: You see your group -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">You see your group before you arrive</div>
+                    <p class="why-book-card-text">Through our client portal you can check who else is on your departure — names, ages, countries — so there’s no awkward first meeting in the office. Most of our group trekkers message each other on WhatsApp before they fly out.</p>
+                  </div>
+                </div>
+
+                <!-- Card 4: Pre-trek briefing -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">A real pre-trek briefing at the office</div>
+                    <p class="why-book-card-text">You sit down at our office in NayaBazar with your guide and walk through the route, altitude protocol, packing check, weather forecast, and anything else on your mind. It’s usually 60 to 90 minutes. Most clients tell us this is where the trip stops feeling abstract.</p>
+                  </div>
+                </div>
+
+                <!-- Card 5: 24/7 replies -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">24/7 replies from real people you'll meet</div>
+                    <p class="why-book-card-text">Lal, Kamal and Hemlal handle pre-trek messages personally — not a chatbot, not a shift worker. On WhatsApp during Nepal hours we usually reply within minutes; overnight, within a few hours. Once you’re on the trail, your guide carries a working SIM and we can be reached through them.</p>
+                  </div>
+                </div>
+
+                <!-- Card 6: Private airport pickup -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path>
+                      <circle cx="7" cy="17" r="2"></circle>
+                      <circle cx="15" cy="17" r="2"></circle>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">Private airport pickup and drop-off, included</div>
+                    <p class="why-book-card-text">A driver with a name card of Namaste Hiking Trek meets you at Tribhuvan International, takes you to your hotel, and the same arrangement gets you back at the end. No queueing for a prepaid taxi after a 14-hour flight.</p>
+                  </div>
+                </div>
+
+                <!-- Card 7: Gear Rentals -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.38 3.46L16 2.14a1 1 0 0 0-1 0L3.62 9.24a1 1 0 0 0-.5.85v8.5a1 1 0 0 0 1 1h16.76a1 1 0 0 0 1-1v-14a1 1 0 0 0-.5-.85zM6.5 12h11M6.5 16h11"></path>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">Sleeping bag and down jacket rentals at the office</div>
+                    <p class="why-book-card-text">USD 15 each for the trip. Trekking poles, crampons, and other gear available to buy at reasonable prices. If you arrive with nothing but boots, we can have you fully kitted out the morning before departure.</p>
+                  </div>
+                </div>
+
+                <!-- Card 8: Duffle bag -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line>
+                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                      <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                      <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">Complimentary Namaste Hiking Trek-branded waterproof duffle bag</div>
+                    <p class="why-book-card-text">when you book with a porter (returned after the trek). It’s sized to fit the 20 kg porter weight limit so you don’t have to think about packing geometry.</p>
+                  </div>
+                </div>
+
+                <!-- Card 9: Booking System -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+                      <line x1="2" y1="10" x2="22" y2="10"></line>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">A booking system that doesn't bury you in emails</div>
+                    <p class="why-book-card-text">Book and pay by card, upload your passport scan, insurance PDF, and flight details directly through app.namastehikingtrek.com. Update your inbound flight up to the day before — you don’t have to email us each time something changes. We built it ourselves around how we actually run trips, and it’s the piece of our operation we’re most quietly proud of.</p>
+                  </div>
+                </div>
+
+                <!-- Card 10: 24/7 Emergency Support -->
+                <div class="why-book-card">
+                  <div class="why-book-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line>
+                      <line x1="19.07" y1="4.93" x2="14.83" y2="9.17"></line>
+                      <line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line>
+                      <line x1="9.17" y1="14.83" x2="4.93" y2="19.07"></line>
+                    </svg>
+                  </div>
+                  <div class="why-book-card-content">
+                    <div class="why-book-card-title">24/7 emergency support from a local team that picks up</div>
+                    <p class="why-book-card-text">When something goes wrong on the trail — a sudden altitude issue, a teahouse mix-up, a flight cancellation back home you need to work around — you don’t wait. Message us on WhatsApp and someone in our Kathmandu office picks it up immediately, day or night. Because we’re local, we can act on it the same hour: re-route, re-book, send a horse, arrange a helicopter — whatever the situation actually needs.</p>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+}
+
+/**
+ * Normalizes #section-overview's Why Book section so all 39 treks match EBC's
+ * 10-card .why-book-container template (leaving treks that already have all 10 cards untouched).
+ */
+function normalizeWhyBookHtml(overviewHtml, title, regionPill) {
+  let out = balanceDivs(overviewHtml);
+  const exactCardRe = /class=["'](?:[^"']*\s)?why-book-card(?:\s[^"']*)?["']/gi;
+  const existingContainer = findElementByClass(out, 'why-book-container');
+  const existingCardsCount = (out.match(exactCardRe) || []).length;
+  if (existingContainer && existingCardsCount === 10) {
+    return out;
+  }
+
+  const standardBlock = buildStandardWhyBookHtml(title, regionPill);
+
+  if (existingContainer) {
+    return `${out.slice(0, existingContainer.start)}${standardBlock}${out.slice(existingContainer.end)}`;
+  }
+
+  const khopraWrap = findElementByClass(out, 'why-book-with-us-grid');
+  if (khopraWrap) {
+    return `${out.slice(0, khopraWrap.start)}${standardBlock}${out.slice(khopraWrap.end)}`;
+  }
+
+  const legacyHeadingRe = /<h([23])\b[^>]*>(?:(?!<\/h\1\b|<h[23]\b)[\s\S])*?Why\s+Book(?:(?!<\/h\1\b)[\s\S])*?<\/h\1>/i;
+  const legacyM = out.match(legacyHeadingRe);
+  if (legacyM) {
+    let pos = 0;
+    const elements = [];
+    while (pos < out.length) {
+      const lt = out.indexOf('<', pos);
+      if (lt === -1) break;
+      if (out.startsWith('<!--', lt)) {
+        const ce = out.indexOf('-->', lt + 4);
+        pos = ce === -1 ? out.length : ce + 3;
+        continue;
+      }
+      if (out.startsWith('</', lt)) {
+        const gt = out.indexOf('>', lt + 2);
+        pos = gt === -1 ? out.length : gt + 1;
+        continue;
+      }
+      const el = findBalancedElement(out, lt);
+      if (!el) {
+        pos = lt + 1;
+        continue;
+      }
+      elements.push(el);
+      pos = el.end;
+    }
+
+    const holderIdx = elements.findIndex(el => legacyM.index >= el.start && legacyM.index < el.end);
+    if (holderIdx !== -1) {
+      const holder = elements[holderIdx];
+      if (/^<h[23]/i.test(holder.outerHtml)) {
+        let endIdx = holder.end;
+        let scan = holderIdx + 1;
+        if (elements[scan] && /^<p\b/i.test(elements[scan].outerHtml)) {
+          endIdx = elements[scan].end;
+          scan++;
+        }
+        if (elements[scan] && /^<div\b/i.test(elements[scan].outerHtml)) {
+          endIdx = elements[scan].end;
+        }
+        return `${out.slice(0, holder.start)}${standardBlock}${out.slice(endIdx)}`;
+      }
+      if (!/<table\b|highlights/i.test(out.slice(holder.start, legacyM.index))) {
+        return `${out.slice(0, holder.start)}${standardBlock}${out.slice(holder.end)}`;
+      }
+    }
+  }
+
+  return `${out}\n\n            ${standardBlock}`;
+}
+
 /**
  * Extracts Sidebar card fields and renders standardized EBC #sidebar-booking-card inner HTML.
  */
@@ -1148,6 +1417,7 @@ function extractTrekData(slug, html) {
   const mainHtml = mainStart !== -1 && mainEnd !== -1 ? html.slice(mainStart, mainEnd + 7) : html;
 
   const hero = extractHero(mainHtml, seo);
+  hero.gallery = hero.gallery.map(item => ({ ...item, src: fixKnownMissingImages(item.src) }));
   const tripFacts = extractTripFacts(mainHtml);
 
   // Determine numeric duration
@@ -1166,10 +1436,10 @@ function extractTrekData(slug, html) {
   const overviewEl = findElementById(mainHtml, 'section-overview');
   let overviewHtml = overviewEl ? stripRedundantStyles(overviewEl.innerHtml).trim() : '';
   overviewHtml = overviewHtml.replace(/^(\s*<h2\b)(?![^>]*class=)/i, '$1 class="trek-section-title"');
-  overviewHtml = balanceDivs(overviewHtml);
+  overviewHtml = balanceDivs(fixKnownMissingImages(normalizeWhyBookHtml(overviewHtml, hero.title, hero.regionPill)));
 
   const itineraryEl = findElementById(mainHtml, 'section-itinerary');
-  const itineraryHtml = balanceDivs(itineraryEl ? normalizeItineraryHtml(itineraryEl.innerHtml) : '');
+  const itineraryHtml = balanceDivs(fixKnownMissingImages(itineraryEl ? normalizeItineraryHtml(itineraryEl.innerHtml) : ''));
 
   const customCtaEl = findElementByClass(mainHtml, 'custom-trip-cta-card');
   const customTripCtaHtml = balanceDivs(customCtaEl
@@ -1215,6 +1485,7 @@ function extractTrekData(slug, html) {
   const mapImgM = mapSecEl ? mapSecEl.innerHtml.match(/<img\b[^>]*>/i) : null;
   let mapImageSrc = mapImgM ? getAttr(mapImgM[0], 'src') : '../../images/ebc-map.png';
   if (mapImageSrc.startsWith('/images/')) mapImageSrc = `../..${mapImageSrc}`;
+  mapImageSrc = fixKnownMissingImages(mapImageSrc);
   const mapImageAlt = mapImgM ? (getAttr(mapImgM[0], 'alt') || `${hero.title} Route Map`) : `${hero.title} Route Map`;
 
   const reviewsEl = findElementById(mainHtml, 'section-reviews');
@@ -1225,13 +1496,13 @@ function extractTrekData(slug, html) {
       reviewsHtml = `${reviewsHtml}\n\n            <!-- Video Player Lightbox Modal -->\n            ${vidModalEl.outerHtml}`;
     }
   }
-  reviewsHtml = balanceDivs(reviewsHtml);
+  reviewsHtml = balanceDivs(fixKnownMissingImages(reviewsHtml));
 
   const faqsEl = findElementById(mainHtml, 'section-faqs');
   const faqsHtml = balanceDivs(normalizeFaqsHtml(faqsEl, hero.title));
 
   const ymlEl = findElementByClass(html, 'you-might-like-section');
-  const ymlHtml = ymlEl ? balanceDivs(ymlEl.innerHtml.trim()) : null;
+  const ymlHtml = ymlEl ? balanceDivs(fixKnownMissingImages(ymlEl.innerHtml.trim())) : null;
 
   // Detect potential copy-paste EBC leaks in non-Everest treks for audit
   const isEverestOrKhumbu = /everest|gokyo|mera|pikey|rolwaling/i.test(slug);
@@ -1469,6 +1740,11 @@ function validateRenderedStructure(slug, html) {
   const wthCount = (html.match(/id=["']weather-chart-wrapper["']/gi) || []).length;
   if (altCount !== 1 || wthCount !== 1) {
     issues.push(`treks/${slug}/index.html: expected 1 altitude/weather chart wrapper, found alt=${altCount}, wth=${wthCount}`);
+  }
+  const whyBookContainers = (html.match(/class=["'](?:[^"']*\s)?why-book-container(?:\s[^"']*)?["']/gi) || []).length;
+  const whyBookCards = (html.match(/class=["'](?:[^"']*\s)?why-book-card(?:\s[^"']*)?["']/gi) || []).length;
+  if (whyBookContainers !== 1 || whyBookCards !== 10) {
+    issues.push(`treks/${slug}/index.html: expected 1 .why-book-container with 10 .why-book-card items, found containers=${whyBookContainers}, cards=${whyBookCards}`);
   }
 
   for (const secMatch of html.matchAll(/<section\b[^>]*\bid=["'](section-[^"']+)["'][^>]*>([\s\S]*?)<\/section>/gi)) {

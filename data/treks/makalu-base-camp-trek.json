@@ -28,23 +28,23 @@
     "badgeSubtitle": "Best of the Best 2026",
     "gallery": [
       {
-        "src": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+        "src": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80",
         "alt": "Makalu Base Camp Trek View"
       },
       {
-        "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=80",
+        "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&amp;fit=crop&amp;w=600&amp;q=80",
         "alt": "Himalayan Valley"
       },
       {
-        "src": "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=600&q=80",
+        "src": "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&amp;fit=crop&amp;w=600&amp;q=80",
         "alt": "Trekkers walking in snow"
       },
       {
-        "src": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=600&q=80",
+        "src": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=600&amp;q=80",
         "alt": "Himalayan Peak"
       },
       {
-        "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+        "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=600&amp;q=80",
         "alt": "Himalayan Range"
       }
     ]

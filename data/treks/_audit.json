@@ -4,15 +4,15 @@
     "factsCount": 16,
     "galleryCount": 5,
     "gearCount": 70,
-    "hasYml": false,
-    "ebcSuspiciousCount": 2
+    "hasYml": true,
+    "ebcSuspiciousCount": 1
   },
   {
     "slug": "annapurna-base-camp-trek",
     "factsCount": 10,
     "galleryCount": 5,
     "gearCount": 70,
-    "hasYml": false,
+    "hasYml": true,
     "ebcSuspiciousCount": 2
   },
   {
@@ -28,8 +28,8 @@
     "factsCount": 14,
     "galleryCount": 5,
     "gearCount": 70,
-    "hasYml": false,
-    "ebcSuspiciousCount": 5
+    "hasYml": true,
+    "ebcSuspiciousCount": 2
   },
   {
     "slug": "annapurna-sanctuary-trek",
@@ -45,7 +45,7 @@
     "galleryCount": 5,
     "gearCount": 24,
     "hasYml": true,
-    "ebcSuspiciousCount": 9
+    "ebcSuspiciousCount": 6
   },
   {
     "slug": "everest-base-camp-luxury-trek",
@@ -156,7 +156,7 @@
     "factsCount": 10,
     "galleryCount": 5,
     "gearCount": 70,
-    "hasYml": false,
+    "hasYml": true,
     "ebcSuspiciousCount": 2
   },
   {
@@ -188,7 +188,7 @@
     "factsCount": 12,
     "galleryCount": 5,
     "gearCount": 28,
-    "hasYml": false,
+    "hasYml": true,
     "ebcSuspiciousCount": 2
   },
   {
@@ -204,7 +204,7 @@
     "factsCount": 8,
     "galleryCount": 5,
     "gearCount": 56,
-    "hasYml": false,
+    "hasYml": true,
     "ebcSuspiciousCount": 0
   },
   {
@@ -292,8 +292,8 @@
     "factsCount": 14,
     "galleryCount": 5,
     "gearCount": 70,
-    "hasYml": false,
-    "ebcSuspiciousCount": 5
+    "hasYml": true,
+    "ebcSuspiciousCount": 2
   },
   {
     "slug": "tsum-valley-trek",

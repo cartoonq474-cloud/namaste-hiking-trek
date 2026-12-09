@@ -6,15 +6,15 @@
   "durationDays": 10,
   "seo": {
     "title": "Ruby Valley Trek (10 Days) — Namaste Hiking Trek",
-    "description": "Trek off the tourist grid in the Ganesh Himal region, meeting Tamang & Gurung communities and passing ancient mineral mines.",
+    "description": "Trek off the tourist grid in the Ganesh Himal region, meeting Tamang &amp; Gurung communities and passing ancient mineral mines.",
     "canonical": "https://namastehikingtrek.com/treks/ruby-valley-trek/",
     "ogType": "article",
     "ogUrl": "https://namastehikingtrek.com/treks/ruby-valley-trek/",
     "ogTitle": "Ruby Valley Trek (10 Days) — Namaste Hiking Trek",
-    "ogDescription": "Trek off the tourist grid in the Ganesh Himal region, meeting Tamang & Gurung communities and passing ancient mineral mines.",
+    "ogDescription": "Trek off the tourist grid in the Ganesh Himal region, meeting Tamang &amp; Gurung communities and passing ancient mineral mines.",
     "ogImage": "https://namastehikingtrek.com/images/hero-himalayas.jpg",
     "twitterTitle": "Ruby Valley Trek (10 Days) — Namaste Hiking Trek",
-    "twitterDescription": "Trek off the tourist grid in the Ganesh Himal region, meeting Tamang & Gurung communities and passing ancient mineral mines.",
+    "twitterDescription": "Trek off the tourist grid in the Ganesh Himal region, meeting Tamang &amp; Gurung communities and passing ancient mineral mines.",
     "twitterImage": "https://namastehikingtrek.com/images/hero-himalayas.jpg",
     "jsonLdScript": "<script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@graph\": [\n      {\n        \"@type\": \"TouristTrip\",\n        \"@id\": \"https://namastehikingtrek.com/treks/ruby-valley-trek/#trip\",\n        \"name\": \"Ruby Valley Trek\",\n        \"description\": \"Trek off the tourist grid in the Ganesh Himal region, meeting Tamang & Gurung communities and passing ancient mineral mines.\",\n        \"touristType\": [\n          \"Hikers\",\n          \"Trekking Enthusiasts\"\n        ],\n        \"subTrip\": [\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Arrival in Kathmandu & Briefing\"\n                  },\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Drive Kathmandu to Syabrubesi\"\n                  },\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Trek Syabrubesi to Gatlang\"\n                  },\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Trek Gatlang to Somdang\"\n                  },\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Cross Pangsang Pass (3,842 m) & Descend to Tipling\"\n                  },\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Trek Tipling to Sertung / Chalish Village\"\n                  },\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Trek Chalish to Borlang\"\n                  },\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Trek Borlang to Darkha Phedi\"\n                  },\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Drive Darkha to Kathmandu via Dhading Besi\"\n                  },\n                  {\n                            \"@type\": \"TouristTrip\",\n                            \"name\": \"Final Departure from Kathmandu\"\n                  }\n        ],\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"720\",\n          \"priceCurrency\": \"USD\",\n          \"availability\": \"https://schema.org/InStock\",\n          \"url\": \"https://namastehikingtrek.com/treks/ruby-valley-trek/\"\n        },\n        \"provider\": {\n          \"@type\": \"TravelAgency\",\n          \"@id\": \"https://namastehikingtrek.com/#agency\",\n          \"name\": \"Namaste Hiking Trek\",\n          \"url\": \"https://namastehikingtrek.com\",\n          \"email\": \"info@namastehikingtrek.com\"\n        }\n      },\n      {\n        \"@type\": \"BreadcrumbList\",\n        \"@id\": \"https://namastehikingtrek.com/treks/ruby-valley-trek/#breadcrumb\",\n        \"itemListElement\": [\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 1,\n            \"name\": \"Home\",\n            \"item\": \"https://namastehikingtrek.com/\"\n          },\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 2,\n            \"name\": \"All Treks\",\n            \"item\": \"https://namastehikingtrek.com/nepal-trekking-packages/\"\n          },\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 3,\n            \"name\": \"Ruby Valley Trek\",\n            \"item\": \"https://namastehikingtrek.com/treks/ruby-valley-trek/\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"FAQPage\",\n        \"@id\": \"https://namastehikingtrek.com/treks/ruby-valley-trek/#faq\",\n        \"mainEntity\": [\n                  {\n                            \"@type\": \"Question\",\n                            \"name\": \"Why is it called Ruby Valley?\",\n                            \"acceptedAnswer\": {\n                                      \"@type\": \"Answer\",\n                                      \"text\": \"The Ganesh Himal foothills around Somdang and Tipling are known locally for ruby deposits and rich Tamang/Gurung heritage.\"\n                            }\n                  },\n                  {\n                            \"@type\": \"Question\",\n                            \"name\": \"Are there teahouses/homestays in Ruby Valley?\",\n                            \"acceptedAnswer\": {\n                                      \"@type\": \"Answer\",\n                                      \"text\": \"Yes, simple family-run homestays and lodges operate cleanly throughout the valley.\"\n                            }\n                  }\n        ]\n      }\n    ]\n  }\n  </script>"
   },
@@ -28,23 +28,23 @@
     "badgeSubtitle": "Best of the Best 2026",
     "gallery": [
       {
-        "src": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+        "src": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80",
         "alt": "Ruby Valley Trek View"
       },
       {
-        "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=80",
+        "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&amp;fit=crop&amp;w=600&amp;q=80",
         "alt": "Himalayan Valley"
       },
       {
-        "src": "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=600&q=80",
+        "src": "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&amp;fit=crop&amp;w=600&amp;q=80",
         "alt": "Trekkers walking in snow"
       },
       {
-        "src": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=600&q=80",
+        "src": "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=600&amp;q=80",
         "alt": "Himalayan Peak"
       },
       {
-        "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
+        "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=600&amp;q=80",
         "alt": "Himalayan Range"
       }
     ]
