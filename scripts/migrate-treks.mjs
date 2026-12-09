@@ -547,6 +547,19 @@ function normalizeItineraryHtml(innerHtml) {
  */
 function normalizeIncludesHtml(innerHtml, title) {
   let out = stripRedundantStyles(innerHtml).trim();
+  // Clean corrupted Exclude cards where a card title merged with a truncated SVG <line>,
+  // an inner "What is/What's Excluded" <h3>, and a <ul><li> list (which also prematurely
+  // closed .inc-exc-grid).
+  out = out.replace(
+    /<div class="inc-exc-card-title">\s*(?:<\/?line\b[\s\S]*?<\/svg>)\s*<\/div>\s*<h3\b[^>]*>[\s\S]*?<\/h3>\s*<\/div>\s*<ul\b[^>]*>\s*<li\b[^>]*>(?:\s*<span\b[^>]*>\s*<\/span>)?\s*<span>([\s\S]*?)<\/span>\s*<\/div>\s*<\/div>\s*<\/div>/gi,
+    (_, itemHtml) =>
+      `<div class="inc-exc-card-title">${itemHtml.trim()}</div>\n                  </div>\n                </div>`
+  );
+  // Strip stray leading </span> or unclosed wrapper <span> left inside .inc-exc-card-title
+  out = out.replace(
+    /<div class="inc-exc-card-title">\s*(?:<\/span>\s*)?<span>((?:(?!<div\b)[\s\S])*?)(?:<\/span>)?\s*<\/div>/gi,
+    (_, itemHtml) => `<div class="inc-exc-card-title">${itemHtml.trim()}</div>`
+  );
   if (out.includes('inc-exc-container') && out.includes('inc-exc-grid')) {
     return out;
   }
@@ -1962,6 +1975,31 @@ function validateRenderedStructure(slug, html) {
     }
     if (divDepth !== 0 || minDepth < 0) {
       issues.push(`treks/${slug}/index.html #${secId}: unbalanced <div> tags (divEnd=${divDepth}, divMin=${minDepth})`);
+    }
+
+    if (secId === 'section-includes') {
+      if (/<ul\b|<li\b/i.test(cleaned)) {
+        issues.push(`treks/${slug}/index.html #section-includes: unnormalized <ul>/<li> markup detected`);
+      }
+      if (/<\/?line\b/i.test(cleaned)) {
+        issues.push(`treks/${slug}/index.html #section-includes: stray SVG <line> fragment detected`);
+      }
+      for (const gridEl of findAllElementsByClass(cleaned, 'inc-exc-grid')) {
+        if (/<h3\b/i.test(gridEl.html)) {
+          issues.push(`treks/${slug}/index.html #section-includes: unexpected <h3> inside .inc-exc-grid`);
+        }
+      }
+      for (const titleEl of findAllElementsByClass(cleaned, 'inc-exc-card-title')) {
+        const spanOpens = (titleEl.innerHtml.match(/<span\b/gi) || []).length;
+        const spanCloses = (titleEl.innerHtml.match(/<\/span>/gi) || []).length;
+        if (
+          /<\/?svg\b|<\/?line\b|<\/?ul\b|<\/?li\b|<h[1-6]\b|^\s*<\/span>/i.test(titleEl.innerHtml) ||
+          spanOpens !== spanCloses
+        ) {
+          issues.push(`treks/${slug}/index.html #section-includes: malformed .inc-exc-card-title markup detected`);
+          break;
+        }
+      }
     }
   }
   return issues;
