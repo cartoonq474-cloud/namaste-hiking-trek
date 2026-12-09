@@ -1276,7 +1276,17 @@
 
           <!-- Section 2: Itinerary -->
           <section id="section-itinerary" class="trek-detail-section">
-            <h2 class="trek-section-title">Langtang Valley Trek Itinerary: Day by Day Details</h2>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+              <div>
+                <h2 class="trek-section-title">Langtang Valley Trek Itinerary: Day by Day Details</h2>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button type="button" id="toggle-all-itinerary" class="guides-bulk-toggle-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  <span>Expand All</span>
+                </button>
+              </div>
+            </div>
             <p style="font-size: 1.05rem; color: var(--color-neutral-600); line-height: 1.6; margin-bottom: 24px; max-width: 800px;">
               Our comprehensive 14-day itinerary is paced to maximize safety, acclimatization, and cultural discovery. Explore the daily hiking hours, elevation profiles, meals, and overnight stops along the Langtang Khola valley below.
             </p>
@@ -2908,7 +2918,7 @@
                   <div>
                     <h3 class="private-dates-title">Choose Your Departure Date</h3>
                     <p class="private-dates-desc">
-                      Plan your Langtang Valley Trek: Leave Your Footprint at the World's Tallest Base Camp at your convenience. Select your preferred departure date for this 14 days journey, and we'll take care of the rest.
+                      Plan your Langtang Valley Trek: Select your preferred departure date for this 14 days journey, and our Kathmandu team will arrange your private departure.
                     </p>
                   </div>
                 </div>
@@ -3386,7 +3396,20 @@
               </div>
 
               <!-- Accordion List (21 Items) -->
-              <div class="detail-accordion-list">
+              <div class="guides-controls-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px;">
+                <div class="guides-search-row" style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                  <div style="position: relative; flex-grow: 1; max-width: 480px;">
+                    <input type="text" id="guideSearchInput" placeholder="Search Langtang Valley Trek guides (e.g. altitude, permits, packing, food)..." aria-label="Search trip detail guides" style="width: 100%; padding: 10px 36px 10px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; outline: none;">
+                    <button type="button" id="guideSearchClearBtn" aria-label="Clear search" style="display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1rem; color: #94a3b8; cursor: pointer;">&#10005;</button>
+                  </div>
+                  <button type="button" id="guidesToggleAllBtn" class="guides-bulk-toggle-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span>Expand All</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="detail-accordion-list" id="detailsAccordionWrapper">
                 <!-- Item 1: Accommodation -->
                 <div class="detail-accordion-card" data-detail-id="accommodation">
                   <div class="detail-accordion-header">
@@ -4818,7 +4841,7 @@
                 <div class="faq-category-content active" id="faq-cat-general">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>When is the best time to trek the Langtang Valley?</span>
+                      <h3 class="faq-question-title">When is the best time to trek the Langtang Valley?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4828,7 +4851,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How long does the Langtang Valley Trek take?</span>
+                      <h3 class="faq-question-title">How long does the Langtang Valley Trek take?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4838,7 +4861,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How does the Langtang Valley Trek compare to Everest or Annapurna?</span>
+                      <h3 class="faq-question-title">How does the Langtang Valley Trek compare to Everest or Annapurna?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4848,7 +4871,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Is the Langtang Valley Trek suitable for beginners?</span>
+                      <h3 class="faq-question-title">Is the Langtang Valley Trek suitable for beginners?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4858,7 +4881,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What is the daily walking time and distance on the Langtang trek?</span>
+                      <h3 class="faq-question-title">What is the daily walking time and distance on the Langtang trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4868,7 +4891,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Can I trek the Langtang Valley solo?</span>
+                      <h3 class="faq-question-title">Can I trek the Langtang Valley solo?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4878,7 +4901,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What are the top highlights of the Langtang Valley Trek?</span>
+                      <h3 class="faq-question-title">What are the top highlights of the Langtang Valley Trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4891,7 +4914,7 @@
                 <div class="faq-category-content" id="faq-cat-permits">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What permits are required for the Langtang Valley Trek?</span>
+                      <h3 class="faq-question-title">What permits are required for the Langtang Valley Trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4901,7 +4924,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How do we get to the trailhead at Syabrubesi?</span>
+                      <h3 class="faq-question-title">How do we get to the trailhead at Syabrubesi?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4911,7 +4934,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What is the luggage allowance for porters on the Langtang trek?</span>
+                      <h3 class="faq-question-title">What is the luggage allowance for porters on the Langtang trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4921,7 +4944,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Can I leave extra luggage in Kathmandu?</span>
+                      <h3 class="faq-question-title">Can I leave extra luggage in Kathmandu?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4934,7 +4957,7 @@
                 <div class="faq-category-content" id="faq-cat-accommodation">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What is teahouse accommodation like in the Langtang Valley?</span>
+                      <h3 class="faq-question-title">What is teahouse accommodation like in the Langtang Valley?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4944,7 +4967,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Are hot showers and electricity charging available on the trail?</span>
+                      <h3 class="faq-question-title">Are hot showers and electricity charging available on the trail?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4954,7 +4977,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What kind of food is served on the trek?</span>
+                      <h3 class="faq-question-title">What kind of food is served on the trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4964,7 +4987,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Is drinking water safe along the trail?</span>
+                      <h3 class="faq-question-title">Is drinking water safe along the trail?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4974,7 +4997,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Can I buy fresh yak cheese in Kyanjin Gompa?</span>
+                      <h3 class="faq-question-title">Can I buy fresh yak cheese in Kyanjin Gompa?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4987,7 +5010,7 @@
                 <div class="faq-category-content" id="faq-cat-health">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Is Altitude Mountain Sickness (AMS) a risk on the Langtang trek?</span>
+                      <h3 class="faq-question-title">Is Altitude Mountain Sickness (AMS) a risk on the Langtang trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4997,7 +5020,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How does Namaste Hiking Trek monitor trekker health?</span>
+                      <h3 class="faq-question-title">How does Namaste Hiking Trek monitor trekker health?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5007,7 +5030,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What happens if someone develops severe altitude sickness?</span>
+                      <h3 class="faq-question-title">What happens if someone develops severe altitude sickness?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5017,7 +5040,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Do I need travel insurance for the Langtang trek?</span>
+                      <h3 class="faq-question-title">Do I need travel insurance for the Langtang trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5030,7 +5053,7 @@
                 <div class="faq-category-content" id="faq-cat-payments">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Are there ATMs along the Langtang Valley trek?</span>
+                      <h3 class="faq-question-title">Are there ATMs along the Langtang Valley trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5040,7 +5063,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How much personal spending money should I bring?</span>
+                      <h3 class="faq-question-title">How much personal spending money should I bring?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5050,7 +5073,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What is the tipping custom for guides and porters in Nepal?</span>
+                      <h3 class="faq-question-title">What is the tipping custom for guides and porters in Nepal?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5063,7 +5086,7 @@
                 <div class="faq-category-content" id="faq-cat-cultural">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Who are the local people living in the Langtang Valley?</span>
+                      <h3 class="faq-question-title">Who are the local people living in the Langtang Valley?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5073,7 +5096,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What cultural customs should I observe on the trail?</span>
+                      <h3 class="faq-question-title">What cultural customs should I observe on the trail?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5132,10 +5155,10 @@
               </div>
 
               <!-- Action Buttons -->
-              <button class="btn open-inquiry-btn" data-trek-title="Langtang Valley Trek (Aug 5 - Aug 18, 2026)" style="width: 100%; padding: 14px; background: #008060; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0, 128, 96, 0.25); transition: background 0.2s;">
+              <button class="btn open-inquiry-btn" data-trek-title="Langtang Valley Trek" style="width: 100%; padding: 14px; background: #008060; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0, 128, 96, 0.25); transition: background 0.2s;">
                 Book Now
               </button>
-              <button class="btn open-inquiry-btn" data-trek-title="Langtang Valley Trek (Aug 5 - Aug 18, 2026)" style="width: 100%; padding: 12px; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">
+              <button class="btn open-inquiry-btn" data-trek-title="Langtang Valley Trek" style="width: 100%; padding: 12px; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">
                 Make an Enquiry
               </button>
 

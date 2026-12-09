@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gokyo Lakes &amp;amp; Cho La Pass Trek (19 Days) — Namaste Hiking Trek</title>
+  <title>Gokyo Lakes &amp;amp;amp;amp;amp; Cho La Pass Trek (19 Days) — Namaste Hiking Trek</title>
   <meta name="description" content="Traverse Cho La Pass (5,420m) connecting the pristine turquoise Gokyo Lakes and Gokyo Ri with Everest Base Camp and Kala Patthar.">
   <!-- Canonical URL -->
   <link rel="canonical" href="https://namastehikingtrek.com/treks/gokyo-lakes-and-cho-la-pass/" />
@@ -20,13 +20,13 @@
   <!-- Open Graph / Social Media Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://namastehikingtrek.com/treks/gokyo-lakes-and-cho-la-pass/">
-  <meta property="og:title" content="Gokyo Lakes &amp;amp; Cho La Pass Trek (19 Days) — Namaste Hiking Trek">
+  <meta property="og:title" content="Gokyo Lakes &amp;amp;amp;amp;amp; Cho La Pass Trek (19 Days) — Namaste Hiking Trek">
   <meta property="og:description" content="Traverse Cho La Pass (5,420m) connecting the pristine turquoise Gokyo Lakes and Gokyo Ri with Everest Base Camp and Kala Patthar.">
   <meta property="og:image" content="https://namastehikingtrek.com/images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg">
 
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gokyo Lakes &amp;amp; Cho La Pass Trek (19 Days) — Namaste Hiking Trek">
+  <meta name="twitter:title" content="Gokyo Lakes &amp;amp;amp;amp;amp; Cho La Pass Trek (19 Days) — Namaste Hiking Trek">
   <meta name="twitter:description" content="Traverse Cho La Pass (5,420m) connecting the pristine turquoise Gokyo Lakes and Gokyo Ri with Everest Base Camp and Kala Patthar.">
   <meta name="twitter:image" content="https://namastehikingtrek.com/images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg">
 
@@ -1107,7 +1107,17 @@
 
           <!-- Section 2: Itinerary -->
           <section id="section-itinerary" class="trek-detail-section">
-            <h2 class="trek-section-title">Gokyo Lakes & Cho La Pass Trek Itinerary: Day by Day Details</h2>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+              <div>
+                <h2 class="trek-section-title">Gokyo Lakes & Cho La Pass Trek Itinerary: Day by Day Details</h2>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button type="button" id="toggle-all-itinerary" class="guides-bulk-toggle-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  <span>Expand All</span>
+                </button>
+              </div>
+            </div>
             <p style="font-size: 1.05rem; color: var(--color-neutral-600); line-height: 1.6; margin-bottom: 24px; max-width: 800px;">
               Our detailed 19-day itinerary is paced for steady acclimatization and safe passage across the Everest trails up to 5,545 m. Review the daily hiking hours, elevation profiles, meals, and overnight stops below.
             </p>
@@ -2685,7 +2695,7 @@
                   <div>
                     <h3 class="private-dates-title">Choose Your Departure Date</h3>
                     <p class="private-dates-desc">
-                      Plan your Gokyo Lakes & Cho La Pass Trek: Leave Your Footprint at the World's Tallest Base Camp at your convenience. Select your preferred departure date for this 14 days journey, and we'll take care of the rest.
+                      Plan your Gokyo Lakes & Cho La Pass Trek: Select your preferred departure date for this 19 days journey, and our Kathmandu team will arrange your private departure.
                     </p>
                   </div>
                 </div>
@@ -3163,7 +3173,20 @@
               </div>
 
               <!-- Accordion List (21 Items) -->
-              <div class="detail-accordion-list">
+              <div class="guides-controls-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px;">
+                <div class="guides-search-row" style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                  <div style="position: relative; flex-grow: 1; max-width: 480px;">
+                    <input type="text" id="guideSearchInput" placeholder="Search Gokyo Lakes &amp; Cho La Pass Trek guides (e.g. altitude, permits, packing, food)..." aria-label="Search trip detail guides" style="width: 100%; padding: 10px 36px 10px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; outline: none;">
+                    <button type="button" id="guideSearchClearBtn" aria-label="Clear search" style="display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1rem; color: #94a3b8; cursor: pointer;">&#10005;</button>
+                  </div>
+                  <button type="button" id="guidesToggleAllBtn" class="guides-bulk-toggle-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span>Expand All</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="detail-accordion-list" id="detailsAccordionWrapper">
                 <!-- Item 1: Accommodation -->
                 <div class="detail-accordion-card" data-detail-id="accommodation">
                   <div class="detail-accordion-header">
@@ -3910,7 +3933,7 @@
               <div style="width: 48px; height: 4px; background: var(--color-copper-orange); border-radius: 2px; margin-top: 8px;"></div>
             </div>
             <div style="position: relative; background: white; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-100); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 35px;">
-              <img src="../../images/gokyo-route-map.jpg" alt="Gokyo Lakes &amp;amp; Cho La Pass Trek Route Map" width="896" height="508" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: var(--radius-md);">
+              <img src="../../images/gokyo-route-map.jpg" alt="Gokyo Lakes &amp;amp;amp;amp;amp; Cho La Pass Trek Route Map" width="896" height="508" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: var(--radius-md);">
               <a href="../../images/gokyo-route-map.jpg" target="_blank" style="position: absolute; bottom: 20px; right: 20px; display: inline-flex; align-items: center; background: #ffffff; color: var(--color-neutral-900); font-weight: 700; font-size: 0.82rem; padding: 8px 18px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
                 View the map
@@ -4646,10 +4669,10 @@
               </div>
 
               <!-- Action Buttons -->
-              <button class="btn open-inquiry-btn" data-trek-title="Gokyo Lakes &amp;amp; Cho La Pass Trek (Aug 5 - Aug 18, 2026)" style="width: 100%; padding: 14px; background: #008060; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0, 128, 96, 0.25); transition: background 0.2s;">
+              <button class="btn open-inquiry-btn" data-trek-title="Gokyo Lakes &amp;amp;amp; Cho La Pass Trek" style="width: 100%; padding: 14px; background: #008060; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0, 128, 96, 0.25); transition: background 0.2s;">
                 Book Now
               </button>
-              <button class="btn open-inquiry-btn" data-trek-title="Gokyo Lakes &amp;amp; Cho La Pass Trek (Aug 5 - Aug 18, 2026)" style="width: 100%; padding: 12px; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">
+              <button class="btn open-inquiry-btn" data-trek-title="Gokyo Lakes &amp;amp;amp; Cho La Pass Trek" style="width: 100%; padding: 12px; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">
                 Make an Enquiry
               </button>
 

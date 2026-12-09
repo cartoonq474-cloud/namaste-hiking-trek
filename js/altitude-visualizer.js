@@ -1357,18 +1357,18 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
   }));
 
   const width = 800;
-  const height = 280;
-  const paddingLeft = 68;
+  const height = 340;
+  const paddingLeft = 74;
   const paddingRight = 40;
-  const paddingTop = 40;
-  const paddingBottom = 60;
+  const paddingTop = 48;
+  const paddingBottom = 112;
   const plotLeft = paddingLeft + 28;
   const plotRight = width - paddingRight - 14;
 
   const maxPoint = Math.max(...convertedPoints.map(p => p.displayAlt));
   const minPoint = Math.min(...convertedPoints.map(p => p.displayAlt));
-  const maxAlt = maxPoint + (isFeet ? 1500 : 500);
-  const minAlt = Math.max(0, minPoint - (isFeet ? 1500 : 500));
+  const maxAlt = maxPoint + (isFeet ? 1800 : 600);
+  const minAlt = Math.max(0, minPoint - (isFeet ? 1200 : 400));
 
   const getX = (index) => plotLeft + (index / Math.max(1, convertedPoints.length - 1)) * (plotRight - plotLeft);
   const getY = (alt) => height - paddingBottom - ((alt - minAlt) / (maxAlt - minAlt)) * (height - paddingTop - paddingBottom);
@@ -1481,10 +1481,10 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
           <circle cx="${getX(i)}" cy="${getY(p.displayAlt)}" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"/>
           
           <!-- Altitude values above nodes -->
-          <text x="${getX(i)}" y="${getY(p.displayAlt) - 12}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">${p.displayAlt.toLocaleString()}${unitLabel}</text>
+          <text x="${getX(i)}" y="${getY(p.displayAlt) - 14}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">${p.displayAlt.toLocaleString()}${unitLabel}</text>
           
           <!-- Slanted Spot Names on X-axis -->
-          <g transform="translate(${getX(i)}, ${height - paddingBottom + 20})">
+          <g transform="translate(${getX(i)}, ${height - paddingBottom + 18})">
             <text transform="rotate(-25)" font-size="9.5" font-weight="600" text-anchor="end" fill="#64748B">${p.spot}</text>
           </g>
         `).join('')}

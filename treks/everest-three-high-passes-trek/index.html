@@ -1563,7 +1563,17 @@
 
           <!-- Section 2: Itinerary -->
           <section id="section-itinerary" class="trek-detail-section">
-            <h2 class="trek-section-title">Everest Three High Passes Trek Itinerary: 21-Day Circuit Details</h2>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+              <div>
+                <h2 class="trek-section-title">Everest Three High Passes Trek Itinerary: 21-Day Circuit Details</h2>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button type="button" id="toggle-all-itinerary" class="guides-bulk-toggle-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  <span>Expand All</span>
+                </button>
+              </div>
+            </div>
             <p style="font-size: 1.05rem; color: var(--color-neutral-600); line-height: 1.6; margin-bottom: 24px; max-width: 800px;">
               Our comprehensive 21-day expedition itinerary is meticulously structured to maximize safety, proper acclimatization, and high pass success. Crossing Kongma La first, reaching Everest Base Camp and Kala Patthar, crossing Cho La to Gokyo, and concluding over Renjo La to Lungden, this circuit provides a complete journey through four Khumbu valleys.
             </p>
@@ -3337,16 +3347,6 @@
             </div>
 
             <!-- Custom Trip CTA Banner Card -->
-            <div class="custom-trip-cta-card" style="margin-top: 36px;">
-              <div class="custom-trip-cta-left">
-                <h3 class="custom-trip-cta-title">Want a Tailor-Made Three Passes Itinerary?</h3>
-                <p class="custom-trip-cta-subtitle">Need extra acclimatization days, a reverse Renjo La-first route, or a private departure? Talk with our Khumbu trekking experts.</p>
-              </div>
-              <div class="custom-trip-cta-right">
-                <div class="cta-dotted-arc"></div>
-                <a href="#" class="btn-plan-trip-cyan open-inquiry-modal-btn" data-inquiry-type="Tailor-Made Custom Trip">Plan Your Custom Trip</a>
-              </div>
-            </div>
           </section>
 
           <div class="custom-trip-cta-card" style="margin-top: 36px;">
@@ -3866,7 +3866,7 @@
                   <div>
                     <h3 class="private-dates-title">Choose Your Departure Date</h3>
                     <p class="private-dates-desc">
-                      Plan your Everest Three Passes Trek: Leave Your Footprint at the World's Tallest Base Camp at your convenience. Select your preferred departure date for this 14 days journey, and we'll take care of the rest.
+                      Plan your Everest Three High Passes Trek: Select your preferred departure date for this 21 days journey, and our Kathmandu team will arrange your private departure.
                     </p>
                   </div>
                 </div>
@@ -4121,7 +4121,20 @@
               </div>
 
               <!-- Accordion List (21 Items) -->
-              <div class="detail-accordion-list">
+              <div class="guides-controls-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px;">
+                <div class="guides-search-row" style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                  <div style="position: relative; flex-grow: 1; max-width: 480px;">
+                    <input type="text" id="guideSearchInput" placeholder="Search Everest Three High Passes Trek guides (e.g. altitude, permits, packing, food)..." aria-label="Search trip detail guides" style="width: 100%; padding: 10px 36px 10px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; outline: none;">
+                    <button type="button" id="guideSearchClearBtn" aria-label="Clear search" style="display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1rem; color: #94a3b8; cursor: pointer;">&#10005;</button>
+                  </div>
+                  <button type="button" id="guidesToggleAllBtn" class="guides-bulk-toggle-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span>Expand All</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="detail-accordion-list" id="detailsAccordionWrapper">
 
                 <!-- Item: accommodation -->
                 <div class="detail-accordion-card" data-detail-id="accommodation">
@@ -5539,7 +5552,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How long is this Three High Passes Trek?</span>
+                      <h3 class="faq-question-title">How long is this Three High Passes Trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5549,7 +5562,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Which passes are crossed, and in what order?</span>
+                      <h3 class="faq-question-title">Which passes are crossed, and in what order?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5559,7 +5572,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What is the highest point in this itinerary?</span>
+                      <h3 class="faq-question-title">What is the highest point in this itinerary?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5569,7 +5582,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How difficult is the Everest Three Passes Trek?</span>
+                      <h3 class="faq-question-title">How difficult is the Everest Three Passes Trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5579,7 +5592,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Can beginners do the Three Passes Trek?</span>
+                      <h3 class="faq-question-title">Can beginners do the Three Passes Trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5589,7 +5602,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Do you need previous high-altitude trekking experience?</span>
+                      <h3 class="faq-question-title">Do you need previous high-altitude trekking experience?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5599,7 +5612,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What is the best season for the Three Passes Trek?</span>
+                      <h3 class="faq-question-title">What is the best season for the Three Passes Trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5613,7 +5626,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Can one of the passes be skipped?</span>
+                      <h3 class="faq-question-title">Can one of the passes be skipped?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5623,7 +5636,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Can the Three Passes Trek be done in reverse?</span>
+                      <h3 class="faq-question-title">Can the Three Passes Trek be done in reverse?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5633,7 +5646,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Which trekking documents should be confirmed?</span>
+                      <h3 class="faq-question-title">Which trekking documents should be confirmed?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5643,7 +5656,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Does the itinerary need a restricted-area permit?</span>
+                      <h3 class="faq-question-title">Does the itinerary need a restricted-area permit?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5653,7 +5666,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What baggage allowance is included?</span>
+                      <h3 class="faq-question-title">What baggage allowance is included?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5663,7 +5676,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What happens if the Lukla flight is canceled?</span>
+                      <h3 class="faq-question-title">What happens if the Lukla flight is canceled?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5677,7 +5690,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How many hours do you walk each day?</span>
+                      <h3 class="faq-question-title">How many hours do you walk each day?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5687,7 +5700,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What type of accommodation is available?</span>
+                      <h3 class="faq-question-title">What type of accommodation is available?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5697,7 +5710,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What food is available?</span>
+                      <h3 class="faq-question-title">What food is available?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5707,7 +5720,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Can people with food allergies trek?</span>
+                      <h3 class="faq-question-title">Can people with food allergies trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5717,7 +5730,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Is Wi-Fi available?</span>
+                      <h3 class="faq-question-title">Is Wi-Fi available?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5731,7 +5744,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Which acclimatization days are included?</span>
+                      <h3 class="faq-question-title">Which acclimatization days are included?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5741,7 +5754,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What should I do if altitude symptoms develop?</span>
+                      <h3 class="faq-question-title">What should I do if altitude symptoms develop?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5751,7 +5764,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Can you add extra acclimatization days?</span>
+                      <h3 class="faq-question-title">Can you add extra acclimatization days?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5761,7 +5774,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Are the Three Passes technical climbs?</span>
+                      <h3 class="faq-question-title">Are the Three Passes technical climbs?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5771,7 +5784,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Do I need crampons or other traction equipment?</span>
+                      <h3 class="faq-question-title">Do I need crampons or other traction equipment?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5781,7 +5794,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Is helicopter evacuation available?</span>
+                      <h3 class="faq-question-title">Is helicopter evacuation available?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5791,7 +5804,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Does the trekking package include helicopter evacuation?</span>
+                      <h3 class="faq-question-title">Does the trekking package include helicopter evacuation?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5801,7 +5814,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What travel-insurance cover should I check?</span>
+                      <h3 class="faq-question-title">What travel-insurance cover should I check?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5815,7 +5828,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How much cash should I prepare?</span>
+                      <h3 class="faq-question-title">How much cash should I prepare?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5825,7 +5838,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What does the Three Passes Trek cost?</span>
+                      <h3 class="faq-question-title">What does the Three Passes Trek cost?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5835,7 +5848,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What should I confirm before paying?</span>
+                      <h3 class="faq-question-title">What should I confirm before paying?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -5849,7 +5862,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What guide arrangements should be confirmed?</span>
+                      <h3 class="faq-question-title">What guide arrangements should be confirmed?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">

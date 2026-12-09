@@ -1058,7 +1058,7 @@ export function renderWeatherChart(containerId) {
   }
 
   // Dimensions
-  const width = isDaily ? 1000 : 800; // Fits desktop column cleanly; scrollable on narrow viewports
+  const width = isDaily ? 1140 : 800; // Fits desktop column cleanly; scrollable on narrow viewports
   const height = 300;
   const paddingLeft = isDaily ? 120 : 60;
   const paddingRight = 52;

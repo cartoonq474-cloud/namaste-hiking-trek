@@ -581,7 +581,7 @@
       <div class="trek-gallery-collage">
         <!-- Main Large Photo (Left) with Travelers' Choice badge -->
         <div class="trek-gallery-main">
-          <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&amp;amp;fit=crop&amp;amp;w=1200&amp;amp;q=80" alt="Everest View Trek View">
+          <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&amp;amp;amp;amp;amp;fit=crop&amp;amp;amp;amp;amp;w=1200&amp;amp;amp;amp;amp;q=80" alt="Everest View Trek View">
           <div class="trek-gallery-badge">
             <div class="trek-gallery-badge-icon" style="background: #00af87; display: flex; align-items: center; justify-content: center;">
               <svg class="icon-svg icon-sm icon-svg-fill" style="stroke: none; fill: white;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
@@ -595,19 +595,19 @@
 
         <!-- Grid Items (Right 2x2 Columns) -->
         <div class="trek-gallery-sub">
-          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&amp;amp;fit=crop&amp;amp;w=600&amp;amp;q=80" alt="Himalayan Valley">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&amp;amp;amp;amp;amp;fit=crop&amp;amp;amp;amp;amp;w=600&amp;amp;amp;amp;amp;q=80" alt="Himalayan Valley">
         </div>
         <div class="trek-gallery-sub trek-gallery-sub-top-right">
-          <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&amp;amp;fit=crop&amp;amp;w=600&amp;amp;q=80" alt="Trekkers walking in snow">
+          <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&amp;amp;amp;amp;amp;fit=crop&amp;amp;amp;amp;amp;w=600&amp;amp;amp;amp;amp;q=80" alt="Trekkers walking in snow">
           <button type="button" class="trek-gallery-see-all-btn">
             <span><svg class="icon-svg icon-xs icon-margin-right" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>See all photos</span>
           </button>
         </div>
         <div class="trek-gallery-sub">
-          <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;amp;fit=crop&amp;amp;w=600&amp;amp;q=80" alt="Himalayan Peak">
+          <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;amp;amp;amp;amp;fit=crop&amp;amp;amp;amp;amp;w=600&amp;amp;amp;amp;amp;q=80" alt="Himalayan Peak">
         </div>
         <div class="trek-gallery-sub trek-gallery-sub-bottom-right">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;amp;fit=crop&amp;amp;w=600&amp;amp;q=80" alt="Himalayan Range">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;amp;amp;amp;amp;fit=crop&amp;amp;amp;amp;amp;w=600&amp;amp;amp;amp;amp;q=80" alt="Himalayan Range">
         </div>
       </div>
     </div>
@@ -2908,7 +2908,20 @@
             </div>
 
             <!-- Accordion List (21 Items) -->
-            <div class="detail-accordion-list">
+            <div class="guides-controls-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px;">
+                <div class="guides-search-row" style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                  <div style="position: relative; flex-grow: 1; max-width: 480px;">
+                    <input type="text" id="guideSearchInput" placeholder="Search Everest View Trek guides (e.g. altitude, permits, packing, food)..." aria-label="Search trip detail guides" style="width: 100%; padding: 10px 36px 10px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; outline: none;">
+                    <button type="button" id="guideSearchClearBtn" aria-label="Clear search" style="display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1rem; color: #94a3b8; cursor: pointer;">&#10005;</button>
+                  </div>
+                  <button type="button" id="guidesToggleAllBtn" class="guides-bulk-toggle-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span>Expand All</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="detail-accordion-list" id="detailsAccordionWrapper">
               <!-- Item 1: Accommodation for the Everest View Trek -->
               <div class="detail-accordion-card" data-detail-id="accommodation">
                 <div class="detail-accordion-header">
@@ -4627,7 +4640,7 @@
                 <div class="faq-category-content active" id="faq-cat-general">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Can I actually see Mount Everest clearly on this 7-day trek?</span>
+                      <h3 class="faq-question-title">Can I actually see Mount Everest clearly on this 7-day trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4637,7 +4650,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How difficult is the Everest View Trek compared to Everest Base Camp?</span>
+                      <h3 class="faq-question-title">How difficult is the Everest View Trek compared to Everest Base Camp?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4647,7 +4660,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Do I need prior mountaineering or climbing experience?</span>
+                      <h3 class="faq-question-title">Do I need prior mountaineering or climbing experience?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4657,7 +4670,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What happens if my Lukla flight is delayed due to weather?</span>
+                      <h3 class="faq-question-title">What happens if my Lukla flight is delayed due to weather?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4667,7 +4680,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Are flights operated from Kathmandu or Ramechhap?</span>
+                      <h3 class="faq-question-title">Are flights operated from Kathmandu or Ramechhap?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4677,7 +4690,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What is the accommodation like in Phakding and Namche Bazaar?</span>
+                      <h3 class="faq-question-title">What is the accommodation like in Phakding and Namche Bazaar?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4687,7 +4700,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Is travel insurance mandatory for the Everest View Trek?</span>
+                      <h3 class="faq-question-title">Is travel insurance mandatory for the Everest View Trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4697,7 +4710,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What permits are required for the Everest View Trek?</span>
+                      <h3 class="faq-question-title">What permits are required for the Everest View Trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4709,7 +4722,7 @@
                 <div class="faq-category-content" id="faq-cat-permits">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What permits are required for Everest View Trek?</span>
+                      <h3 class="faq-question-title">What permits are required for Everest View Trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4719,7 +4732,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What is the luggage weight limit for Lukla flights?</span>
+                      <h3 class="faq-question-title">What is the luggage weight limit for Lukla flights?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4729,7 +4742,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What happens if the flight to or from Lukla is delayed?</span>
+                      <h3 class="faq-question-title">What happens if the flight to or from Lukla is delayed?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4742,7 +4755,7 @@
                 <div class="faq-category-content" id="faq-cat-accommodation">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What kind of accommodation is available along the route?</span>
+                      <h3 class="faq-question-title">What kind of accommodation is available along the route?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4752,7 +4765,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What food is served during the trek?</span>
+                      <h3 class="faq-question-title">What food is served during the trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4762,7 +4775,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Is drinking water safe on the Everest Base Camp trek?</span>
+                      <h3 class="faq-question-title">Is drinking water safe on the Everest Base Camp trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4775,7 +4788,7 @@
                 <div class="faq-category-content" id="faq-cat-health">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How do you manage Altitude Sickness (AMS)?</span>
+                      <h3 class="faq-question-title">How do you manage Altitude Sickness (AMS)?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4785,7 +4798,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>Is travel insurance mandatory for EBC trek?</span>
+                      <h3 class="faq-question-title">Is travel insurance mandatory for EBC trek?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4798,7 +4811,7 @@
                 <div class="faq-category-content" id="faq-cat-payments">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What extra personal expenses should I budget for?</span>
+                      <h3 class="faq-question-title">What extra personal expenses should I budget for?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4808,7 +4821,7 @@
 
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>How much deposit is required to confirm booking?</span>
+                      <h3 class="faq-question-title">How much deposit is required to confirm booking?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4821,7 +4834,7 @@
                 <div class="faq-category-content" id="faq-cat-cultural">
                   <div class="faq-item">
                     <div class="faq-item-question">
-                      <span>What cultural customs should I observe in the Khumbu region?</span>
+                      <h3 class="faq-question-title">What cultural customs should I observe in the Khumbu region?</h3>
                       <span class="faq-toggle-circle">∨</span>
                     </div>
                     <div class="faq-item-answer">
@@ -4884,10 +4897,10 @@
               </div>
 
               <!-- Action Buttons -->
-              <button class="btn open-inquiry-btn" data-trek-title="Everest View Trek (Aug 5 - Aug 18, 2026)" style="width: 100%; padding: 14px; background: #008060; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0, 128, 96, 0.25); transition: background 0.2s;">
+              <button class="btn open-inquiry-btn" data-trek-title="Everest View Trek" style="width: 100%; padding: 14px; background: #008060; color: #FFFFFF; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(0, 128, 96, 0.25); transition: background 0.2s;">
                 Book Now
               </button>
-              <button class="btn open-inquiry-btn" data-trek-title="Everest View Trek (Aug 5 - Aug 18, 2026)" style="width: 100%; padding: 12px; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">
+              <button class="btn open-inquiry-btn" data-trek-title="Everest View Trek" style="width: 100%; padding: 12px; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 50px; font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-bottom: 22px;">
                 Make an Enquiry
               </button>
 

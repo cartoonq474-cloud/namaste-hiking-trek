@@ -6,7 +6,7 @@
   "durationDays": 12,
   "seo": {
     "title": "Annapurna Base Camp Trek (12 Days via Poon Hill) — Namaste Hiking Trek",
-    "description": "Join our 12-day Annapurna Base Camp Trek from Pokhara through Ulleri, Ghorepani, and Poon Hill into the high Annapurna Sanctuary (4,130 m). Daily itinerary, permits, packing list &amp; booking.",
+    "description": "Join our 12-day Annapurna Base Camp Trek from Pokhara through Ulleri, Ghorepani, and Poon Hill into the high Annapurna Sanctuary (4,130 m). Daily itinerary, permits, packing list &amp;amp;amp;amp; booking.",
     "canonical": "https://namastehikingtrek.com/treks/annapurna-base-camp-trek/",
     "ogType": "article",
     "ogUrl": "https://namastehikingtrek.com/treks/annapurna-base-camp-trek/",
@@ -22,8 +22,8 @@
     "regionPill": "Annapurna Region • Classic Himalayan Sanctuary",
     "title": "Annapurna Base Camp Trek (12 Days via Poon Hill)",
     "introLeadHtml": "Walk from the Pokhara foothills through Ulleri, Ghorepani and Poon Hill before following the Modi Khola valley into the Annapurna Sanctuary. This 12-day Kathmandu-to-Kathmandu itinerary reaches Annapurna Base Camp at approximately 4,130 m, sleeps there on Day 8, descends through Bamboo and Jhinu Danda, and returns by road through Pokhara.",
-    "introMoreHtml": "",
-    "introMoreBlock": false,
+    "introMoreHtml": "Leading deep into a natural mountain amphitheater beneath Machhapuchhre, Hiunchuli, Annapurna South and Annapurna I (8,091 m), the route winds through traditional villages, stone staircases at Ulleri and Chhomrong, rhododendron forests, and the Modi Khola valley.",
+    "introMoreBlock": true,
     "badgeTitle": "Travelers' Choice",
     "badgeSubtitle": "Best of the Best 2026",
     "gallery": [
@@ -33,7 +33,7 @@
       },
       {
         "src": "../../images/treks/annapurna-base-camp/annapurna-base-camp-mountain-sunrise-04.jpg",
-        "alt": "Golden Sunrise over Poon Hill &amp; Annapurna South"
+        "alt": "Golden Sunrise over Poon Hill &amp;amp;amp;amp; Annapurna South"
       },
       {
         "src": "../../images/treks/annapurna-base-camp/annapurna-base-camp-trekkers-mountain-viewpoint-05.jpg",
