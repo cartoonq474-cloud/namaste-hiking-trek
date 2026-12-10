@@ -1038,14 +1038,14 @@ const trekAltitudeProfiles = {
   "mardi_himal": {
     name: "Mardi Himal Ridge Trek (8 Days)",
     points: [
-      { day: "Day 1", spot: "Pokhara", altitudeM: 820 },
-      { day: "Day 2", spot: "Forest Camp", altitudeM: 2550 },
-      { day: "Day 3", spot: "Low Camp", altitudeM: 3000 },
-      { day: "Day 4", spot: "High Camp", altitudeM: 3580 },
-      { day: "Day 5", spot: "Mardi Base Camp", altitudeM: 4500 },
-      { day: "Day 6", spot: "Siding Village", altitudeM: 1750 },
-      { day: "Day 7", spot: "Pokhara", altitudeM: 820 },
-      { day: "Day 8", spot: "Kathmandu", altitudeM: 1400 }
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1355 },
+      { day: "Day 2", spot: "Pitam Deurali", altitudeM: 2100 },
+      { day: "Day 3", spot: "Rest Camp", altitudeM: 2650 },
+      { day: "Day 4", spot: "High Camp", altitudeM: 3550 },
+      { day: "Day 5", spot: "Base Camp / Badal Danda", altitudeM: 4500 },
+      { day: "Day 6", spot: "Sidhing / Pokhara", altitudeM: 822 },
+      { day: "Day 7", spot: "Kathmandu", altitudeM: 1355 },
+      { day: "Day 8", spot: "Departure", altitudeM: 1355 }
     ]
   },
   "khopra": {

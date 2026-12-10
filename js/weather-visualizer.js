@@ -875,14 +875,14 @@ const trekDailyWeather = {
     { label: "Day 18 (Kathmandu 1400 m)", min: 5, max: 19 }
   ],
   "mardi_himal": [
-    { label: "Day 1 (Pokhara 820 m)", min: 9, max: 23 },
-    { label: "Day 2 (Forest Camp 2550 m)", min: 1, max: 14 },
-    { label: "Day 3 (Low Camp 3000 m)", min: -2, max: 11 },
-    { label: "Day 4 (High Camp 3580 m)", min: -7, max: 7 },
-    { label: "Day 5 (Mardi Viewpoint 4500 m)", min: -14, max: 2 },
-    { label: "Day 6 (Siding 1750 m)", min: 5, max: 18 },
-    { label: "Day 7 (Pokhara 820 m)", min: 9, max: 23 },
-    { label: "Day 8 (Kathmandu 1400 m)", min: 5, max: 19 }
+    { label: "Day 1 (Kathmandu 1355 m)", min: 5, max: 19 },
+    { label: "Day 2 (Pitam Deurali 2100 m)", min: 4, max: 16 },
+    { label: "Day 3 (Rest Camp 2650 m)", min: 1, max: 13 },
+    { label: "Day 4 (High Camp 3550 m)", min: -7, max: 7 },
+    { label: "Day 5 (Base Camp 4500 m / Badal Danda 3210 m)", min: -14, max: 2 },
+    { label: "Day 6 (Sidhing / Pokhara 822 m)", min: 9, max: 23 },
+    { label: "Day 7 (Kathmandu 1355 m)", min: 5, max: 19 },
+    { label: "Day 8 (Departure 1355 m)", min: 5, max: 19 }
   ],
   "khopra": [
     { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
