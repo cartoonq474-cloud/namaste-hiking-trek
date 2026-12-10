@@ -695,53 +695,6 @@
       justify-content: center;
     }
 
-    /* Verification Shields Strip */
-    .shields-section {
-      background: #F8FAFC;
-      border-top: 1px solid #E2E8F0;
-      border-bottom: 1px solid #E2E8F0;
-      padding: 50px 0;
-      margin-bottom: 80px;
-    }
-    .shields-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 36px;
-      flex-wrap: wrap;
-    }
-    .shield-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #475569;
-      transition: transform 0.2s;
-    }
-    .shield-item:hover {
-      transform: translateY(-2px);
-    }
-    .shield-img {
-      height: 52px;
-      width: auto;
-      object-fit: contain;
-      filter: grayscale(20%);
-      transition: filter 0.2s;
-    }
-    .shield-item:hover .shield-img {
-      filter: grayscale(0%);
-    }
-    .shield-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #64748B;
-      max-width: 110px;
-    }
-
     /* Traveler Involvement / Pack for a Purpose */
     .involvement-box {
       background: linear-gradient(135deg, #071D36 0%, #0C2B4E 100%);
@@ -1335,7 +1288,6 @@
           <li><a href="#trail-voices" class="csr-nav-link">Trail Voices</a></li>
           <li><a href="#primary-records" class="csr-nav-link">Official Records &amp; Proof</a></li>
           <li><a href="#porter-charter" class="csr-nav-link">Porter Welfare Standard</a></li>
-          <li><a href="#accreditations" class="csr-nav-link">Accreditations</a></li>
           <li><a href="#faq" class="csr-nav-link">FAQs</a></li>
         </ul>
       </div>
@@ -1844,7 +1796,7 @@
     </section>
 
     <!-- Section 8: The Practical Porter Welfare & Trail Dignity Standard -->
-    <section class="section" id="porter-charter" style="padding: 70px 0; background: #F8FAFC; border-top: 1px solid #E2E8F0;">
+    <section class="section" id="porter-charter" style="padding: 70px 0; background: #F8FAFC; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
       <div class="container">
         
         <div class="porter-charter-box" style="background: #ffffff; border-radius: 20px; padding: 44px; border: 1px solid #E2E8F0; box-shadow: 0 8px 24px rgba(12, 43, 78, 0.05);">
@@ -1925,44 +1877,8 @@
       </div>
     </section>
 
-    <!-- Section 9: Accreditations & Verified Institutional Shields -->
-    <section class="shields-section" id="accreditations">
-      <div class="container text-center">
-        <span style="font-size: 0.82rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B; display: block; margin-bottom: 24px;">
-          Officially Recognized, Licensed &amp; Audited By
-        </span>
-
-        <div class="shields-row">
-          <a href="legal-documents.html" class="shield-item" title="Government of Nepal Ministry of Tourism">
-            <img src="images/associations/logo-nepal-gov.svg" alt="Government of Nepal" class="shield-img">
-            <span class="shield-label">Govt. of Nepal Licensed</span>
-          </a>
-          <a href="legal-documents.html" class="shield-item" title="Trekking Agencies' Association of Nepal">
-            <img src="images/associations/logo-taan.png" alt="TAAN Corporate Member" class="shield-img">
-            <span class="shield-label">TAAN Member Agency</span>
-          </a>
-          <a href="legal-documents.html" class="shield-item" title="Nepal Mountaineering Association">
-            <img src="images/associations/logo-nma.png" alt="Nepal Mountaineering Association" class="shield-img">
-            <span class="shield-label">NMA Climbing Operator</span>
-          </a>
-          <a href="legal-documents.html" class="shield-item" title="Nepal Tourism Board">
-            <img src="images/associations/logo-ntb.svg" alt="Nepal Tourism Board" class="shield-img">
-            <span class="shield-label">Nepal Tourism Board</span>
-          </a>
-          <a href="legal-documents.html" class="shield-item" title="Kathmandu Environmental Education Project">
-            <img src="images/associations/logo-keep.svg" alt="KEEP Environmental Protection" class="shield-img">
-            <span class="shield-label">KEEP Eco-Partner</span>
-          </a>
-          <a href="legal-documents.html" class="shield-item" title="Himalayan Rescue Association">
-            <img src="images/associations/logo-hra.png" alt="Himalayan Rescue Association" class="shield-img">
-            <span class="shield-label">HRA Mountain Safety</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 10: FAQ Accordion (No robotic copy) -->
-    <section class="section" id="faq" style="padding: 10px 0 90px 0; background: #ffffff;">
+    <!-- Section 9: FAQ Accordion (No robotic copy) -->
+    <section class="section" id="faq" style="padding: 70px 0 90px 0; background: #ffffff;">
       <div class="container">
         <div class="section-header text-center" style="max-width: 800px; margin: 0 auto 40px auto;">
           <span class="pill pill-alpine" style="letter-spacing: 0.12em; font-weight: 800;">RADICAL TRANSPARENCY</span>
@@ -2538,7 +2454,7 @@
 
     // Update active jump link on scroll
     window.addEventListener('scroll', () => {
-      const sections = ['overview', 'impact-metrics', 'pillars', 'timeline', 'porter-charter', 'eco-stewardship', 'accreditations', 'get-involved', 'faq'];
+      const sections = ['overview', 'impact-metrics', 'pillars', 'timeline', 'porter-charter', 'eco-stewardship', 'get-involved', 'faq'];
       const scrollPos = window.pageYOffset + 160;
 
       sections.forEach(id => {
