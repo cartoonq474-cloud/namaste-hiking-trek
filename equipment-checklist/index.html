@@ -364,17 +364,6 @@
   
 
   <main>
-    <!-- Breadcrumb -->
-    <div style="background: #F1F5F9; padding: 12px 0; border-bottom: 1px solid #E2E8F0; font-size: 0.88rem;">
-      <div class="container">
-        <a href="../index.html" style="color: #10B981; text-decoration: none; font-weight: 600;">Home</a>
-        <span style="margin: 0 8px; color: #94A3B8;">/</span>
-        <a href="../nepal-travel-guide/" style="color: #10B981; text-decoration: none; font-weight: 600;">Travel Guide</a>
-        <span style="margin: 0 8px; color: #94A3B8;">/</span>
-        <span style="color: #475569; font-weight: 500;">Equipment Checklist</span>
-      </div>
-    </div>
-
     <!-- Hero Section -->
     <section class="guide-hero-section">
       <div class="container">
@@ -384,40 +373,83 @@
           Interactive packing checklist curated by veteran Himalayan Sherpa guides. Tick items off as you pack, with expert advice on buying vs renting gear in Kathmandu.
         </p>
         <div class="guide-hero-meta">
-          <span class="guide-meta-chip"><span>✅</span> Interactive Checklist</span>
-          <span class="guide-meta-chip"><span>🧥</span> 4-Layer System</span>
-          <span class="guide-meta-chip"><span>⚖️</span> 15kg Flight Compliant</span>
+          <span class="guide-meta-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Interactive Checklist
+          </span>
+          <span class="guide-meta-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            4-Layer System
+          </span>
+          <span class="guide-meta-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+            15kg Flight Compliant
+          </span>
+        </div>
+
+        <div class="guide-hero-actions">
+          <a href="#checklist-start" class="btn btn-primary">
+            <span>Start Packing Checklist</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          </a>
+          <a href="#rental-guide" class="guide-hero-secondary-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+            <span>Thamel Rental Rates</span>
+          </a>
+        </div>
+
+        <div class="guide-hero-stats">
+          <span class="guide-hero-stat">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span><strong>30</strong> Essential Gear Items</span>
+          </span>
+          <span class="guide-hero-stat">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span><strong>Free</strong> Expedition Duffle Included</span>
+          </span>
+          <span class="guide-hero-stat">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span><strong>Auto-Saved</strong> Browser Progress</span>
+          </span>
         </div>
       </div>
     </section>
 
     <!-- Main Content Layout -->
-    <section class="section-padding">
+    <section id="checklist-start" class="checklist-main-section">
       <div class="container">
-        
-        <!-- Interactive Progress Bar Tracker -->
-        <div class="checklist-progress-container">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <span style="font-size: 1.5rem;">🎒</span>
-            <div>
-              <h3 style="font-size: 1.1rem; color: #0F172A; margin: 0; font-weight: 800;">Your Packing Progress</h3>
-              <p style="font-size: 0.85rem; color: #64748B; margin: 2px 0 0 0;" id="checklist-counter">0 of 30 items packed (0%)</p>
-            </div>
-          </div>
-          <div class="checklist-bar-track">
-            <div class="checklist-bar-fill" id="checklist-bar"></div>
-          </div>
-          <button id="reset-checklist-btn" style="background: none; border: 1px solid #CBD5E1; color: #64748B; font-size: 0.82rem; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;">Reset All</button>
-        </div>
-
         <div class="guide-layout-split">
           
           <div class="guide-body-content">
 
+            <!-- Interactive Progress Bar Tracker -->
+            <div class="checklist-progress-container">
+              <div class="checklist-progress-header">
+                <div class="checklist-progress-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 style="font-size: 1.08rem; color: #0F172A; margin: 0; font-weight: 800;">Your Packing Progress</h2>
+                  <p style="font-size: 0.85rem; color: #64748B; margin: 2px 0 0 0;" id="checklist-counter">0 of 30 items packed (0%)</p>
+                </div>
+              </div>
+              <div class="checklist-bar-track">
+                <div class="checklist-bar-fill" id="checklist-bar"></div>
+              </div>
+              <button id="reset-checklist-btn" class="checklist-reset-btn">Reset All</button>
+            </div>
+
             <!-- Category 1: Upper & Lower Body Layering -->
             <div class="checklist-group" id="layering">
               <div class="checklist-group-header">
-                <h3 class="checklist-group-title"><span>🧥</span> 1. Clothing & 4-Layer System</h3>
+                <h2 class="checklist-group-title">
+                  <span class="checklist-group-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  </span>
+                  <span>1. Clothing &amp; 4-Layer System</span>
+                </h2>
                 <span class="badge-essential">Essential</span>
               </div>
               <p style="font-size: 0.92rem; color: #64748B; margin-bottom: 16px; line-height: 1.55;">
@@ -486,7 +518,12 @@
             <!-- Category 2: Footwear & Socks -->
             <div class="checklist-group" id="footwear">
               <div class="checklist-group-header">
-                <h3 class="checklist-group-title"><span>🥾</span> 2. Footwear & Socks</h3>
+                <h2 class="checklist-group-title">
+                  <span class="checklist-group-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg>
+                  </span>
+                  <span>2. Footwear &amp; Socks</span>
+                </h2>
                 <span class="badge-essential">Essential</span>
               </div>
               <p style="font-size: 0.92rem; color: #64748B; margin-bottom: 16px; line-height: 1.55;">
@@ -531,7 +568,12 @@
             <!-- Category 3: Backpacks & Sleeping Gear -->
             <div class="checklist-group" id="packs">
               <div class="checklist-group-header">
-                <h3 class="checklist-group-title"><span>⛺</span> 3. Packs & Sleeping Equipment</h3>
+                <h2 class="checklist-group-title">
+                  <span class="checklist-group-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg>
+                  </span>
+                  <span>3. Packs &amp; Sleeping Equipment</span>
+                </h2>
                 <span class="badge-essential">Essential</span>
               </div>
 
@@ -539,7 +581,7 @@
                 <label class="checklist-item">
                   <input type="checkbox" class="gear-check" data-id="gear-12">
                   <div class="checklist-item-content">
-                    <span class="checklist-item-title">Main Duffle Bag (60L–80L) <span class="badge-essential">Provided by Us!</span></span>
+                    <span class="checklist-item-title">Main Duffle Bag (60L–80L) <span class="badge-included">Provided by Us!</span></span>
                     <p class="checklist-item-desc"><strong>Namaste Hiking Trek provides a complimentary heavy-duty waterproof expedition duffle bag</strong> for our porter team to carry (weight limit 10–12kg).</p>
                   </div>
                 </label>
@@ -589,7 +631,12 @@
             <!-- Category 4: Head & Hand Protection -->
             <div class="checklist-group" id="protection">
               <div class="checklist-group-header">
-                <h3 class="checklist-group-title"><span>🕶️</span> 4. Headwear & Gloves</h3>
+                <h2 class="checklist-group-title">
+                  <span class="checklist-group-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                  </span>
+                  <span>4. Headwear &amp; Gloves</span>
+                </h2>
                 <span class="badge-essential">Essential</span>
               </div>
 
@@ -647,7 +694,12 @@
             <!-- Category 5: Electronics, Hardware & Accessories -->
             <div class="checklist-group" id="electronics">
               <div class="checklist-group-header">
-                <h3 class="checklist-group-title"><span>🔋</span> 5. Accessories & Electronics</h3>
+                <h2 class="checklist-group-title">
+                  <span class="checklist-group-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
+                  </span>
+                  <span>5. Accessories &amp; Electronics</span>
+                </h2>
                 <span class="badge-essential">Essential</span>
               </div>
 
@@ -711,16 +763,16 @@
             </div>
 
             <!-- Gear Rental in Kathmandu Section -->
-            <div id="rental-guide" style="margin-top: 48px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 30px;">
-              <h3 style="font-size: 1.6rem; color: #0F172A; font-weight: 800; margin-bottom: 12px;">
+            <div id="rental-guide" class="checklist-rental-card">
+              <h2 style="font-size: 1.45rem; color: #0F172A; font-weight: 800; margin-bottom: 10px;">
                 Buying vs Renting Gear in Thamel, Kathmandu
-              </h3>
-              <p style="color: #475569; font-size: 0.98rem; line-height: 1.65; margin-bottom: 20px;">
+              </h2>
+              <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 18px;">
                 You don't need to spend thousands on extreme expedition gear at home. Thamel, Kathmandu's tourist hub, is home to hundreds of gear shops where high-quality items can be rented or bought at a fraction of Western prices.
               </p>
 
               <div class="guide-data-table-wrap">
-                <table class="guide-data-table">
+                <table class="guide-data-table responsive-cards">
                   <thead>
                     <tr>
                       <th>Gear Item</th>
@@ -731,35 +783,42 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>4-Season Down Sleeping Bag (-20°C)</strong></td>
-                      <td><span style="color: #10B981; font-weight: 700;">Rent</span></td>
-                      <td>NPR 150 – 250 ($1.50 – $2.00)</td>
-                      <td>NPR 12,000 – 25,000 ($90 – $190)</td>
+                      <td data-label="Gear Item"><strong>4-Season Down Sleeping Bag (-20°C)</strong></td>
+                      <td data-label="Recommendation"><span style="color: #047857; font-weight: 700;">Rent</span></td>
+                      <td data-label="Rental / Day"><span style="text-align: right;"><span style="white-space: nowrap;">NPR 150 – 250</span> <span style="white-space: nowrap; color: #64748B;">($1.50 – $2.00)</span></span></td>
+                      <td data-label="Purchase Price"><span style="text-align: right;"><span style="white-space: nowrap;">NPR 12,000 – 25,000</span> <span style="white-space: nowrap; color: #64748B;">($90 – $190)</span></span></td>
                     </tr>
                     <tr>
-                      <td><strong>Expedition Down Jacket (800FP)</strong></td>
-                      <td><span style="color: #10B981; font-weight: 700;">Rent</span></td>
-                      <td>NPR 150 – 250 ($1.50 – $2.00)</td>
-                      <td>NPR 10,000 – 22,000 ($75 – $165)</td>
+                      <td data-label="Gear Item"><strong>Expedition Down Jacket (800FP)</strong></td>
+                      <td data-label="Recommendation"><span style="color: #047857; font-weight: 700;">Rent</span></td>
+                      <td data-label="Rental / Day"><span style="text-align: right;"><span style="white-space: nowrap;">NPR 150 – 250</span> <span style="white-space: nowrap; color: #64748B;">($1.50 – $2.00)</span></span></td>
+                      <td data-label="Purchase Price"><span style="text-align: right;"><span style="white-space: nowrap;">NPR 10,000 – 22,000</span> <span style="white-space: nowrap; color: #64748B;">($75 – $165)</span></span></td>
                     </tr>
                     <tr>
-                      <td><strong>Trekking Poles (Pair)</strong></td>
-                      <td><span style="color: #2C82C9; font-weight: 700;">Buy or Rent</span></td>
-                      <td>NPR 100 ($0.80)</td>
-                      <td>NPR 1,500 – 3,000 ($12 – $25)</td>
+                      <td data-label="Gear Item"><strong>Trekking Poles (Pair)</strong></td>
+                      <td data-label="Recommendation"><span style="color: #1D4ED8; font-weight: 700;">Buy or Rent</span></td>
+                      <td data-label="Rental / Day"><span style="text-align: right;"><span style="white-space: nowrap;">NPR 100</span> <span style="white-space: nowrap; color: #64748B;">($0.80)</span></span></td>
+                      <td data-label="Purchase Price"><span style="text-align: right;"><span style="white-space: nowrap;">NPR 1,500 – 3,000</span> <span style="white-space: nowrap; color: #64748B;">($12 – $25)</span></span></td>
                     </tr>
                     <tr>
-                      <td><strong>Hiking Boots</strong></td>
-                      <td><span style="color: #EF4444; font-weight: 700;">Buy at Home</span></td>
-                      <td>Not recommended</td>
-                      <td>Bring broken-in boots from home!</td>
+                      <td data-label="Gear Item"><strong>Hiking Boots</strong></td>
+                      <td data-label="Recommendation"><span style="color: #DC2626; font-weight: 700;">Buy at Home</span></td>
+                      <td data-label="Rental / Day">Not recommended</td>
+                      <td data-label="Purchase Price">Bring broken-in boots from home!</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p style="font-size: 0.9rem; color: #64748B; margin: 0;">
-                💡 <em>Our Namaste Hiking Trek guide will personally accompany you around trusted Thamel gear shops during your arrival briefing to inspect zippers, down loft, and fit before you pay any deposit.</em>
-              </p>
+              <div class="guide-callout guide-callout-info" style="margin: 20px 0 0 0;">
+                <div class="guide-callout-icon" style="display: flex; align-items: center; justify-content: center; color: #1E40AF;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                  <p style="font-size: 0.92rem; color: #1E3A8A; margin: 0; line-height: 1.55;">
+                    <strong>Local Guide Gear Inspection:</strong> Our Namaste Hiking Trek guide will personally accompany you around trusted Thamel gear shops during your arrival briefing to inspect zippers, down loft, and fit before you pay any deposit.
+                  </p>
+                </div>
+              </div>
             </div>
 
           </div>
@@ -767,20 +826,20 @@
           <!-- Sidebar -->
           <aside>
             <div class="guide-sidebar-nav">
-              <h3 class="guide-sidebar-title">Checklist Categories</h3>
+              <h2 class="guide-sidebar-title">Checklist Categories</h2>
               <ul class="guide-sidebar-links">
-                <li><a href="#layering">🧥 1. Layering System</a></li>
-                <li><a href="#footwear">🥾 2. Footwear & Socks</a></li>
-                <li><a href="#packs">⛺ 3. Packs & Sleeping</a></li>
-                <li><a href="#protection">🕶️ 4. Headwear & Gloves</a></li>
-                <li><a href="#electronics">🔋 5. Accessories & Tech</a></li>
-                <li><a href="#rental-guide">🏷️ Thamel Rental Rates</a></li>
+                <li><a href="#layering"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>1. Layering System</span></a></li>
+                <li><a href="#footwear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg><span>2. Footwear &amp; Socks</span></a></li>
+                <li><a href="#packs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg><span>3. Packs &amp; Sleeping</span></a></li>
+                <li><a href="#protection"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>4. Headwear &amp; Gloves</span></a></li>
+                <li><a href="#electronics"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" x2="22" y1="11" y2="13"/></svg><span>5. Accessories &amp; Tech</span></a></li>
+                <li><a href="#rental-guide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg><span>Thamel Rental Rates</span></a></li>
               </ul>
 
               <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #E2E8F0;">
-                <h4 style="font-size: 0.95rem; font-weight: 800; color: #0F172A; margin-bottom: 8px;">Related Guides</h4>
-                <a href="../recommended-medical-kit/" style="font-size: 0.88rem; color: #10B981; font-weight: 600; text-decoration: none; display: block; margin-bottom: 6px;">→ Recommended Medical Kit</a>
-                <a href="../travel-insurance/" style="font-size: 0.88rem; color: #10B981; font-weight: 600; text-decoration: none; display: block;">→ Travel & Heli Insurance</a>
+                <h3 style="font-size: 0.95rem; font-weight: 800; color: #0F172A; margin-bottom: 8px;">Related Guides</h3>
+                <a href="../recommended-medical-kit/" style="font-size: 0.88rem; color: #047857; font-weight: 600; text-decoration: none; display: block; margin-bottom: 6px;">→ Recommended Medical Kit</a>
+                <a href="../travel-insurance/" style="font-size: 0.88rem; color: #047857; font-weight: 600; text-decoration: none; display: block;">→ Travel &amp; Heli Insurance</a>
               </div>
             </div>
           </aside>
