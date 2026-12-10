@@ -832,19 +832,16 @@ const trekDailyWeather = {
   ],
   "langtang": [
     { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
-    { label: "Day 2 (Kathmandu Prep 1400 m)", min: 5, max: 19 },
+    { label: "Day 2 (Kathmandu Valley 1400 m)", min: 5, max: 19 },
     { label: "Day 3 (Syabrubesi 1450 m)", min: 6, max: 20 },
     { label: "Day 4 (Lama Hotel 2480 m)", min: 1, max: 15 },
     { label: "Day 5 (Langtang Village 3430 m)", min: -4, max: 10 },
-    { label: "Day 6 (Kyanjin Gompa 3870 m)", min: -8, max: 7 },
-    { label: "Day 7 (Kyanjin Acclim 3870 m)", min: -8, max: 7 },
-    { label: "Day 8 (Kyanjin Ri 4773 m)", min: -15, max: 2 },
-    { label: "Day 9 (Lama Hotel 2480 m)", min: 1, max: 15 },
-    { label: "Day 10 (Syabrubesi 1450 m)", min: 6, max: 20 },
-    { label: "Day 11 (Kathmandu 1400 m)", min: 5, max: 19 },
-    { label: "Day 12 (Kathmandu Rest 1400 m)", min: 5, max: 19 },
-    { label: "Day 13 (Kathmandu Culture 1400 m)", min: 5, max: 19 },
-    { label: "Day 14 (Departure 1400 m)", min: 5, max: 19 }
+    { label: "Day 6 (Kyanjin Gompa 3830 m)", min: -8, max: 7 },
+    { label: "Day 7 (Tserko Ri 4984 m)", min: -16, max: 0 },
+    { label: "Day 8 (Lama Hotel 2480 m)", min: 1, max: 15 },
+    { label: "Day 9 (Syabrubesi 1450 m)", min: 6, max: 20 },
+    { label: "Day 10 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 11 (Departure 1400 m)", min: 5, max: 19 }
   ],
   "three-passes": [
     { label: "Day 1 (Kathmandu 1355 m)", min: 5, max: 19 },
