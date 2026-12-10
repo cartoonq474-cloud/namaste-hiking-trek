@@ -71,14 +71,251 @@
   </script>
 
   <style>
+    /* ==========================================================================
+       About Us — Editorial Full-Screen Hero, Unified Brand Colors & Responsive Grids
+       ========================================================================== */
+    :root {
+      --about-navy: var(--color-primary-navy, #0C2B4E);
+      --about-navy-deep: var(--color-primary-dark, #071D36);
+      --about-alpine: var(--color-alpine-blue, #2C82C9);
+      --about-emerald: #10B981;
+      --about-emerald-dark: #059669;
+      --about-emerald-deep: #047857;
+      --about-amber: #F59E0B;
+      --about-slate: #475569;
+      --about-muted: #64748B;
+      --about-border: #E2E8F0;
+      --about-canvas: #F8FAFC;
+    }
+
+    /* Consistent Frosted-White Sticky Header (Matches Site Brand & Logo Contrast) */
+    body.about-editorial-page .main-header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(12, 43, 78, 0.08);
+      transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-bottom 0.3s ease, box-shadow 0.3s ease;
+    }
+    body.about-editorial-page .main-header.header-scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 4px 24px rgba(7, 29, 54, 0.08);
+    }
+
+    /* Full-Viewport Human-First 50/50 Split Hero (Fills Screen Below Header) */
+    .about-hero-fullscreen {
+      position: relative;
+      min-height: calc(100vh - var(--header-height, 80px));
+      min-height: calc(100svh - var(--header-height, 80px));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 0 40px 0;
+      background-color: #071526;
+      background-image:
+        linear-gradient(100deg, rgba(7, 21, 38, 0.94) 0%, rgba(12, 43, 78, 0.84) 55%, rgba(7, 21, 38, 0.88) 100%),
+        url('images/himalayan-bg.jpg');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .about-hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .about-hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.15rem, 3.9vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 0 0 18px 0;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    .about-hero-lead {
+      font-size: clamp(1rem, 1.15vw, 1.12rem);
+      line-height: 1.7;
+      color: #E2E8F0;
+      margin: 0 0 28px 0;
+      max-width: 580px;
+    }
+    .about-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 13px 26px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-hero-primary:hover {
+      background: linear-gradient(135deg, #059669, #047857);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.45);
+      color: #FFFFFF;
+    }
+    .btn-hero-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-hero-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.48);
+      transform: translateY(-2px);
+      color: #FFFFFF;
+    }
+    .about-hero-trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 600px;
+    }
+    .about-hero-trust-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .about-hero-trust-val {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #34D399;
+      line-height: 1.25;
+    }
+    .about-hero-trust-lbl {
+      font-size: 0.76rem;
+      color: #CBD5E1;
+      line-height: 1.3;
+    }
+
+    /* Right Column: Human-First Guide Portrait Frame */
+    .about-hero-portrait-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 28px 64px rgba(4, 12, 24, 0.55);
+      background: #0C2B4E;
+      aspect-ratio: 4 / 4.4;
+      max-height: 520px;
+      width: 100%;
+    }
+    .about-hero-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+    .about-hero-portrait-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 48px 24px 22px 24px;
+      background: linear-gradient(to top, rgba(7, 21, 38, 0.94) 0%, rgba(7, 21, 38, 0.65) 55%, rgba(7, 21, 38, 0) 100%);
+      color: #FFFFFF;
+    }
+    .about-hero-portrait-name {
+      font-family: var(--font-heading);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .about-hero-portrait-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+    .about-hero-portrait-role {
+      font-size: 0.84rem;
+      color: #E2E8F0;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1024px) {
+      .about-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .about-hero-fullscreen {
+        padding: 32px 0 40px 0;
+      }
+      .about-hero-portrait-frame {
+        max-height: 440px;
+        aspect-ratio: 16 / 11;
+      }
+    }
+    @media (max-width: 540px) {
+      .about-hero-trust-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .about-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .about-hero-portrait-frame {
+        aspect-ratio: 4 / 3.8;
+      }
+    }
+
     /* In-Page Jump Menu */
     .about-jump-nav {
       position: sticky;
-      top: 80px;
+      top: var(--header-height, 80px);
       z-index: 95;
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--about-border);
+      box-shadow: 0 4px 12px rgba(12, 43, 78, 0.04);
       padding: 0;
       transition: top 0.3s ease;
     }
@@ -98,17 +335,67 @@
     .about-jump-link {
       font-size: 0.84rem;
       font-weight: 600;
-      color: #475569;
+      color: var(--about-slate);
       text-decoration: none;
       padding: 6px 14px;
       border-radius: 9999px;
-      background: #f1f5f9;
+      background: #F1F5F9;
       transition: all 0.2s ease;
       display: inline-block;
     }
     .about-jump-link:hover, .about-jump-link.active {
-      background: var(--color-primary-navy, #0f172a);
-      color: #ffffff;
+      background: var(--about-navy);
+      color: #FFFFFF;
+    }
+
+    /* Responsive Section Layouts */
+    .about-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-split-grid-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .about-three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .about-form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1024px) {
+      .about-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-split-grid,
+      .about-split-grid-top {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .about-three-col-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .about-steps-grid,
+      .about-three-col-grid,
+      .about-form-row-2 {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Founder Spotlight Layout */
@@ -117,11 +404,11 @@
       grid-template-columns: 1fr 1.35fr;
       gap: 40px;
       align-items: center;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: #FFFFFF;
+      border: 1px solid var(--about-border);
       border-radius: 24px;
       padding: 36px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      box-shadow: 0 10px 30px rgba(12, 43, 78, 0.04);
     }
     @media (max-width: 900px) {
       .founder-card-wrapper {
@@ -134,7 +421,7 @@
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+      box-shadow: 0 12px 28px rgba(12, 43, 78, 0.12);
     }
     .founder-img-col img {
       width: 100%;
@@ -147,7 +434,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+      background: linear-gradient(to top, rgba(12, 43, 78, 0.95), transparent);
       padding: 24px 20px 16px 20px;
     }
 
@@ -165,23 +452,23 @@
       .proof-grid { grid-template-columns: 1fr; gap: 16px; }
     }
     .proof-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: #FFFFFF;
+      border: 1px solid var(--about-border);
       border-radius: 16px;
       padding: 24px;
       text-align: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+      box-shadow: 0 4px 16px rgba(12, 43, 78, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .proof-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      box-shadow: 0 12px 28px rgba(12, 43, 78, 0.08);
     }
     .proof-icon-box {
       width: 52px;
       height: 52px;
-      background: #f1f5f9;
-      color: #0f172a;
+      background: #F1F5F9;
+      color: var(--about-navy);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -195,9 +482,9 @@
       width: 100%;
       border-radius: 20px;
       padding: 32px;
-      background: #ffffff;
-      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
-      border: 1px solid #e2e8f0;
+      background: #FFFFFF;
+      box-shadow: 0 25px 50px -12px rgba(7, 29, 54, 0.28);
+      border: 1px solid var(--about-border);
       position: relative;
       max-height: 90vh;
       overflow-y: auto;
@@ -214,33 +501,37 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #059669;
-      background: #ecfdf5;
+      color: var(--about-emerald-dark);
+      background: #ECFDF5;
       padding: 4px 10px;
       border-radius: 9999px;
-      border: 1px solid #a7f3d0;
+      border: 1px solid #A7F3D0;
     }
     .credential-status-tag {
       font-size: 0.74rem;
       font-weight: 600;
-      color: #059669; background: #ecfdf5; padding: 4px 10px; border-radius: 9999px; border: 1px solid #a7f3d0;
+      color: var(--about-emerald-dark);
+      background: #ECFDF5;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid #A7F3D0;
     }
     .credential-modal-title {
       font-size: 1.35rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--about-navy);
       margin-bottom: 6px;
       line-height: 1.3;
     }
     .credential-modal-subtitle {
       font-size: 0.86rem;
-      color: #64748b;
+      color: var(--about-muted);
       line-height: 1.5;
       margin-bottom: 18px;
     }
     .credential-meta-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--about-canvas);
+      border: 1px solid var(--about-border);
       border-radius: 14px;
       padding: 16px 20px;
       margin-bottom: 18px;
@@ -255,7 +546,7 @@
       align-items: flex-start;
       gap: 16px;
       font-size: 0.84rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #F1F5F9;
       padding-bottom: 8px;
     }
     .credential-meta-row:last-child {
@@ -263,32 +554,32 @@
       padding-bottom: 0;
     }
     .credential-meta-label {
-      color: #64748b;
+      color: var(--about-muted);
       font-weight: 600;
       min-width: 140px;
       flex-shrink: 0;
     }
     .credential-meta-val {
-      color: #0f172a;
+      color: var(--about-navy);
       font-weight: 500;
       text-align: right;
     }
     .credential-id-highlight {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: #059669;
+      color: var(--about-emerald-dark);
       font-weight: 700;
-      background: #f0fdf4;
+      background: #F0FDF4;
       padding: 2px 8px;
       border-radius: 6px;
-      border: 1px solid #bbf7d0;
+      border: 1px solid #BBF7D0;
     }
     .credential-status-val {
-      color: #059669;
+      color: var(--about-emerald-dark);
       font-weight: 700;
     }
     .credential-certificate-frame {
-      background: #ffffff;
-      border: 2px dashed #cbd5e1;
+      background: #FFFFFF;
+      border: 2px dashed #CBD5E1;
       border-radius: 14px;
       padding: 18px 20px;
       text-align: center;
@@ -303,7 +594,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(7, 29, 54, 0.75);
       backdrop-filter: blur(4px);
       z-index: 9999;
       align-items: center;
@@ -314,56 +605,57 @@
       position: absolute;
       top: 18px;
       right: 18px;
-      background: #f1f5f9;
+      background: #F1F5F9;
       border: none;
       width: 36px;
       height: 36px;
       border-radius: 50%;
       cursor: pointer;
       font-size: 1.3rem;
-      color: #475569;
+      color: var(--about-slate);
       display: flex;
       align-items: center;
       justify-content: center;
       transition: background 0.2s ease;
     }
     .modal-close:hover {
-      background: #e2e8f0;
-      color: #0f172a;
+      background: #E2E8F0;
+      color: var(--about-navy);
     }
 
     /* Quick Facts Grid */
     .quick-facts-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
       margin-top: 24px;
     }
-    @media (max-width: 860px) {
+    @media (max-width: 1024px) {
       .quick-facts-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 540px) {
       .quick-facts-grid { grid-template-columns: 1fr; }
     }
     .quick-fact-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: #FFFFFF;
+      border: 1px solid var(--about-border);
       border-radius: 14px;
       padding: 18px 20px;
       display: flex;
       align-items: flex-start;
       gap: 14px;
+      box-shadow: 0 2px 10px rgba(12, 43, 78, 0.03);
     }
     .quick-fact-icon {
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #10b981;
+      color: var(--about-emerald-dark);
       flex-shrink: 0;
     }
 
@@ -378,11 +670,11 @@
       .suitability-grid { grid-template-columns: 1fr; }
     }
     .suitability-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: #FFFFFF;
+      border: 1px solid var(--about-border);
       border-radius: 18px;
       padding: 28px 24px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      box-shadow: 0 4px 16px rgba(12, 43, 78, 0.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -402,25 +694,25 @@
       top: 40px;
       bottom: 0;
       width: 2px;
-      background: #e2e8f0;
+      background: var(--about-border);
     }
     .timeline-bullet {
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid #059669;
+      background: #FFFFFF;
+      border: 2px solid var(--about-emerald-dark);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
       font-size: 0.85rem;
-      color: #0f172a;
+      color: var(--about-navy);
       flex-shrink: 0;
       z-index: 2;
     }
 
-    /* Reviews Section Styling (Screenshot Exact Match) */
+    /* Reviews Section Styling */
     .reviews-top-summary-bar {
       display: flex;
       align-items: center;
@@ -451,11 +743,11 @@
     .platform-score-num {
       font-size: 1.55rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--about-navy);
       line-height: 1;
     }
     .platform-stars-gold {
-      color: #f59e0b;
+      color: var(--about-amber);
       font-size: 1.15rem;
       letter-spacing: 2px;
       line-height: 1;
@@ -474,13 +766,13 @@
     }
     .platform-reviews-count {
       font-size: 0.85rem;
-      color: #64748b;
+      color: var(--about-muted);
       margin-top: 4px;
     }
     .platform-summary-divider {
       width: 1px;
       height: 38px;
-      background: #cbd5e1;
+      background: #CBD5E1;
     }
 
     /* Platform Tabs Switcher */
@@ -490,8 +782,8 @@
       margin-bottom: 32px;
     }
     .reviews-tabs-pill-box {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      background: #F1F5F9;
+      border: 1px solid var(--about-border);
       border-radius: 9999px;
       padding: 4px;
       display: inline-flex;
@@ -505,7 +797,7 @@
       padding: 8px 22px;
       font-size: 0.95rem;
       font-weight: 600;
-      color: #64748b;
+      color: var(--about-muted);
       background: transparent;
       display: inline-flex;
       align-items: center;
@@ -513,9 +805,9 @@
       transition: all 0.2s ease;
     }
     .about-tab-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      background: #FFFFFF;
+      color: var(--about-navy);
+      box-shadow: 0 2px 6px rgba(12, 43, 78, 0.08);
     }
 
     /* Cards Grid */
@@ -541,11 +833,11 @@
       }
     }
     .review-feature-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: #FFFFFF;
+      border: 1px solid var(--about-border);
       border-radius: 14px;
       padding: 24px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 1px 3px rgba(12, 43, 78, 0.03);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -553,7 +845,7 @@
     }
     .review-feature-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 6px 18px rgba(12, 43, 78, 0.06);
     }
     .review-card-head {
       display: flex;
@@ -570,8 +862,8 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: #2563eb;
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--about-navy), var(--about-alpine));
+      color: #FFFFFF;
       font-weight: 700;
       font-size: 1.05rem;
       display: flex;
@@ -582,13 +874,13 @@
     .review-user-name {
       font-size: 1rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--about-navy);
       margin: 0;
       line-height: 1.3;
     }
     .review-user-country {
       font-size: 0.82rem;
-      color: #64748b;
+      color: var(--about-muted);
       display: block;
     }
     .review-platform-icon {
@@ -603,13 +895,13 @@
       margin-bottom: 12px;
     }
     .review-stars-gold {
-      color: #f59e0b;
+      color: var(--about-amber);
       font-size: 1rem;
       letter-spacing: 2px;
     }
     .review-date-text {
       font-size: 0.82rem;
-      color: #64748b;
+      color: var(--about-muted);
     }
     .review-body-text {
       font-size: 0.92rem;
@@ -622,8 +914,8 @@
     }
     .review-tag-badge {
       display: inline-block;
-      background: #f1f5f9;
-      color: #475569;
+      background: #EEF6FC;
+      color: var(--about-navy);
       font-size: 0.78rem;
       font-weight: 600;
       padding: 4px 12px;
@@ -637,8 +929,8 @@
       margin-bottom: 32px;
     }
     .team-filter-pills {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      background: #F1F5F9;
+      border: 1px solid var(--about-border);
       border-radius: 9999px;
       padding: 4px;
       display: inline-flex;
@@ -654,14 +946,14 @@
       padding: 8px 20px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: #64748b;
+      color: var(--about-muted);
       background: transparent;
       transition: all 0.2s ease;
     }
     .team-filter-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      background: var(--about-navy);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(12, 43, 78, 0.14);
     }
     .team-cards-grid {
       display: grid;
@@ -687,11 +979,22 @@
     }
     .team-card-item:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 8px 22px rgba(12, 43, 78, 0.06);
+    }
+    .team-card-footer {
+      border-top: 1px solid #F1F5F9;
+      padding-top: 10px;
+      font-size: 0.78rem;
+      color: var(--about-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
-<body>
+<body class="about-editorial-page">
   <!-- SITE_HEADER_START -->
   <header class="main-header">
     <div class="container flex-between">
@@ -1029,34 +1332,66 @@
   <!-- SITE_HEADER_END -->
 
   <main>
-    <!-- Section 1: Hero Section -->
-    <section style="background: linear-gradient(rgba(7, 29, 54, 0.88), rgba(7, 29, 54, 0.94)), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; color: white; padding: 90px 0 80px 0; text-align: center;">
+    <!-- Section 1: Human-First 50/50 Split Hero Section -->
+    <section class="about-hero-fullscreen">
       <div class="container">
-        <h1 style="font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 800; line-height: 1.2; margin-bottom: 16px; color: #ffffff;">
-          About Namaste Hiking Trek — The Local Team Behind Your Journey
-        </h1>
-        <p style="font-size: clamp(1rem, 1.2vw, 1.15rem); max-width: 820px; margin: 0 auto 36px auto; color: #cbd5e1; line-height: 1.7;">
-          Locally owned trekking and adventure company based in Kathmandu, Nepal. Launched in 2026, building on experience gained through Nepal Intrepid Treks since 2016. Led by Lal Gurung, a mountain guide from Dhading.
-        </p>
+        <div class="about-hero-grid">
 
-        <!-- Metric Badges Row -->
-        <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 24px;">
-          <div style="background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.15); padding: 14px 24px; border-radius: 14px; text-align: center; min-width: 160px;">
-            <div style="font-size: 1.7rem; font-weight: 800; color: #38bdf8;">2026</div>
-            <div style="font-size: 0.82rem; color: #e2e8f0; font-weight: 600;">Namaste Launched</div>
+          <!-- Left Column: Story Headline, Branded Emerald CTA & Trust Strip -->
+          <div>
+            <h1 class="about-hero-title">
+              About Namaste Hiking Trek — The Local Team Behind Your Journey
+            </h1>
+
+            <p class="about-hero-lead">
+              Locally owned trekking and adventure company in Kathmandu, Nepal. Launched in 2026 on a decade of Himalayan experience since 2016, led by Dhading mountain guide Lal Gurung and managing director Kamal Gurung.
+            </p>
+
+            <div class="about-hero-actions">
+              <button type="button" class="btn-hero-primary open-inquiry-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <span>Plan With Our Team</span>
+              </button>
+              <a href="#our-team" class="btn-hero-glass">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Meet Our Mountain Guides</span>
+              </a>
+            </div>
+
+            <div class="about-hero-trust-strip">
+              <div class="about-hero-trust-item">
+                <span class="about-hero-trust-val">20+ Years</span>
+                <span class="about-hero-trust-lbl">Founder on Trail</span>
+              </div>
+              <div class="about-hero-trust-item">
+                <span class="about-hero-trust-val">Since 2016</span>
+                <span class="about-hero-trust-lbl">Himalayan Roots</span>
+              </div>
+              <div class="about-hero-trust-item">
+                <span class="about-hero-trust-val">DoT · TAAN</span>
+                <span class="about-hero-trust-lbl">Govt. Licensed</span>
+              </div>
+              <div class="about-hero-trust-item">
+                <span class="about-hero-trust-val">4.9★ / 5.0★</span>
+                <span class="about-hero-trust-lbl">Verified Reviews</span>
+              </div>
+            </div>
           </div>
-          <div style="background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.15); padding: 14px 24px; border-radius: 14px; text-align: center; min-width: 160px;">
-            <div style="font-size: 1.7rem; font-weight: 800; color: #34d399;">Since 2016</div>
-            <div style="font-size: 0.82rem; color: #e2e8f0; font-weight: 600;">Nepal Intrepid Roots</div>
+
+          <!-- Right Column: Human-First Guide Portrait Frame -->
+          <div class="about-hero-portrait-frame">
+            <img src="images/team/lal-gurung-3.jpeg" alt="Founder Lal Gurung on a high Himalayan ridge in climbing gear" loading="eager">
+            <div class="about-hero-portrait-caption">
+              <div class="about-hero-portrait-name">
+                <span class="about-hero-portrait-dot" aria-hidden="true"></span>
+                <span>Lal Gurung — Founder &amp; Head of Operations</span>
+              </div>
+              <div class="about-hero-portrait-role">
+                Dhading Native · NATHM Licensed Mountain Guide · 320+ Everest, Annapurna, Manaslu &amp; Mustang Expeditions
+              </div>
+            </div>
           </div>
-          <div style="background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.15); padding: 14px 24px; border-radius: 14px; text-align: center; min-width: 160px;">
-            <div style="font-size: 1.7rem; font-weight: 800; color: #fbbf24;">20+ Yrs</div>
-            <div style="font-size: 0.82rem; color: #e2e8f0; font-weight: 600;">Founder Guiding Experience</div>
-          </div>
-          <div style="background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.15); padding: 14px 24px; border-radius: 14px; text-align: center; min-width: 160px;">
-            <div style="font-size: 1.7rem; font-weight: 800; color: #f472b6;">Best of Best</div>
-            <div style="font-size: 0.82rem; color: #e2e8f0; font-weight: 600;">TripAdvisor 2024 &amp; 2025</div>
-          </div>
+
         </div>
       </div>
     </section>
@@ -1097,14 +1432,14 @@
           </p>
         </div>
 
-        <div class="quick-facts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 32px;">
+        <div class="quick-facts-grid" style="margin-bottom: 32px;">
           <div class="quick-fact-card">
             <div class="quick-fact-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
             <div>
               <div style="font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Company Name</div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Namaste Hiking Trek</div>
+              <div style="font-weight: 700; color: #0C2B4E; font-size: 0.95rem;">Namaste Hiking Trek</div>
               <div style="font-size: 0.8rem; color: #64748b;">Locally owned &amp; operated in Nepal</div>
             </div>
           </div>
@@ -1115,7 +1450,7 @@
             </div>
             <div>
               <div style="font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Launch Year &amp; Roots</div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Namaste Launched: 2026</div>
+              <div style="font-weight: 700; color: #0C2B4E; font-size: 0.95rem;">Namaste Launched: 2026</div>
               <div style="font-size: 0.8rem; color: #64748b;">Earlier Foundation: Nepal Intrepid Treks (since 2016)</div>
             </div>
           </div>
@@ -1126,7 +1461,7 @@
             </div>
             <div>
               <div style="font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Founder &amp; Guiding Background</div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Lal Gurung, from Dhading</div>
+              <div style="font-weight: 700; color: #0C2B4E; font-size: 0.95rem;">Lal Gurung, from Dhading</div>
               <div style="font-size: 0.8rem; color: #64748b;">More than 20 years on Himalayan trails</div>
             </div>
           </div>
@@ -1137,7 +1472,7 @@
             </div>
             <div>
               <div style="font-size: 0.76rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Headquarters Location</div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Ekata Basti Marg, Kathmandu</div>
+              <div style="font-weight: 700; color: #0C2B4E; font-size: 0.95rem;">Ekata Basti Marg, Kathmandu</div>
               <div style="font-size: 0.8rem; color: #64748b;">Bagmati Province 44600 – Nepal</div>
             </div>
           </div>
@@ -1150,11 +1485,11 @@
             <strong>Start planning with our Kathmandu team:</strong> Speak directly with Lal and Kamal Gurung about your Himalayan journey.
           </div>
           <div style="display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap;">
-            <a href="https://wa.me/9779849009919" target="_blank" rel="noopener" class="btn btn-outline" style="border-radius: 9999px; padding: 10px 22px; font-size: 0.88rem; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; color: #0f172a; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.2s ease;">
+            <a href="https://wa.me/9779849009919" target="_blank" rel="noopener" class="btn btn-outline" style="border-radius: 9999px; padding: 10px 22px; font-size: 0.88rem; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; color: #0C2B4E; background: #ffffff; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.2s ease;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true" style="flex-shrink: 0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               Message on WhatsApp
             </a>
-            <a href="mailto:info@namastehikingtrek.com" class="btn btn-primary" style="border-radius: 9999px; padding: 10px 22px; font-size: 0.88rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 6px rgba(0,170,108,0.25); transition: all 0.2s ease;">
+            <a href="mailto:info@namastehikingtrek.com" class="btn btn-primary" style="border-radius: 9999px; padding: 10px 22px; font-size: 0.88rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.28); transition: all 0.2s ease;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               Send Us an Email
             </a>
@@ -1180,7 +1515,7 @@
               <div style="width: 48px; height: 48px; border-radius: 12px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>
               </div>
-              <h3 style="font-size: 1.15rem; color: #0f172a; margin-bottom: 10px; font-weight: 700;">Direct Conversations with Local Planners</h3>
+              <h3 style="font-size: 1.15rem; color: #0C2B4E; margin-bottom: 10px; font-weight: 700;">Direct Conversations with Local Planners</h3>
               <p style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin: 0;">
                 Speak with the people organizing your trip. Lal and Kamal Gurung help you discuss routes, walking days, travel dates, and the practical details that shape your time in Nepal.
               </p>
@@ -1193,7 +1528,7 @@
               <div style="width: 48px; height: 48px; border-radius: 12px; background: #e0f2fe; color: #2c82c9; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2c82c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
               </div>
-              <h3 style="font-size: 1.15rem; color: #0f172a; margin-bottom: 10px; font-weight: 700;">A Route Chosen Around You</h3>
+              <h3 style="font-size: 1.15rem; color: #0C2B4E; margin-bottom: 10px; font-weight: 700;">A Route Chosen Around You</h3>
               <p style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin: 0;">
                 Your previous walking experience, preferred pace, interests, and fitness all matter. We talk through these details before recommending an itinerary and explain what the route involves.
               </p>
@@ -1206,7 +1541,7 @@
               <div style="width: 48px; height: 48px; border-radius: 12px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
               </div>
-              <h3 style="font-size: 1.15rem; color: #0f172a; margin-bottom: 10px; font-weight: 700;">Clear Information About Your Trip</h3>
+              <h3 style="font-size: 1.15rem; color: #0C2B4E; margin-bottom: 10px; font-weight: 700;">Clear Information About Your Trip</h3>
               <p style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin: 0;">
                 We explain the planned services, inclusions, exclusions, and possible additional expenses in writing. You can ask about accommodation, transport, equipment, and staffing before deciding to book.
               </p>
@@ -1219,7 +1554,7 @@
               <div style="width: 48px; height: 48px; border-radius: 12px; background: #e0f2fe; color: #2c82c9; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2c82c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
               </div>
-              <h3 style="font-size: 1.15rem; color: #0f172a; margin-bottom: 10px; font-weight: 700;">Care for Travelers and Mountain Crews</h3>
+              <h3 style="font-size: 1.15rem; color: #0C2B4E; margin-bottom: 10px; font-weight: 700;">Care for Travelers and Mountain Crews</h3>
               <p style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin: 0;">
                 Guiding is a responsibility to everyone on the journey. Our approach brings together traveler preparation, practical support on the trail, porter welfare, and respect for the communities welcoming us.
               </p>
@@ -1232,7 +1567,7 @@
     <!-- Section 4: From Dhading to Namaste Hiking Trek (#our-story) -->
     <section id="our-story" class="section-padding" style="background: #ffffff; border-bottom: 1px solid #e2e8f0;">
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div class="about-split-grid">
           <div>
             <h2 class="section-title" style="text-align: left; margin-bottom: 18px;">
               From Dhading to Namaste Hiking Trek
@@ -1254,8 +1589,8 @@
             </div>
           </div>
           <div>
-            <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; background: #071526;">
-              <img src="images/team/lal-gurung-2.jpeg" alt="Lal Gurung - Founder &amp; Head of Trekking Operations" style="width: 100%; height: auto; display: block;">
+            <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 16px 36px rgba(12, 43, 78, 0.12); border: 1px solid #e2e8f0; background: #071526;">
+              <img src="images/team/lal-gurung-4.jpeg" alt="Lal Gurung guiding trekkers at Everest Base Camp with Khumbu Icefall behind" style="width: 100%; height: auto; display: block;">
             </div>
           </div>
         </div>
@@ -1263,7 +1598,7 @@
         <!-- Company Milestones Timeline (2016 - 2025) -->
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 40px 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); margin-top: 48px;">
           <div style="text-align: center; margin-bottom: 32px;">
-            <h3 style="font-size: 1.5rem; color: #0f172a; margin: 0 0 8px 0; font-weight: 800;">Our Growth &amp; Track Record (2016 – 2025)</h3>
+            <h3 style="font-size: 1.5rem; color: #0C2B4E; margin: 0 0 8px 0; font-weight: 800;">Our Growth &amp; Track Record (2016 – 2025)</h3>
             <p style="color: #64748b; font-size: 0.92rem; max-width: 640px; margin: 0 auto; line-height: 1.6;">
               A steady, deliberate expansion built on safety, word-of-mouth traveler recommendations, and ethical staff welfare.
             </p>
@@ -1273,7 +1608,7 @@
             <div class="timeline-milestone">
               <div class="timeline-bullet">2016</div>
               <div>
-                <h4 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; font-weight: 700;">Company Establishment &amp; Technical Peak Launch</h4>
+                <h4 style="font-size: 1.05rem; color: #0C2B4E; margin-bottom: 4px; font-weight: 700;">Company Establishment &amp; Technical Peak Launch</h4>
                 <p style="color: #64748b; font-size: 0.88rem; line-height: 1.6; margin: 0;">
                   Officially registered as a licensed trekking and climbing operator under Nepal Department of Industry. Operated 30+ custom trips and successfully launched Island Peak, Mera Peak, and Lobuche East technical ascents.
                 </p>
@@ -1283,7 +1618,7 @@
             <div class="timeline-milestone">
               <div class="timeline-bullet">2017</div>
               <div>
-                <h4 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; font-weight: 700;">Regional Expansion &amp; First TripAdvisor Award</h4>
+                <h4 style="font-size: 1.05rem; color: #0C2B4E; margin-bottom: 4px; font-weight: 700;">Regional Expansion &amp; First TripAdvisor Award</h4>
                 <p style="color: #64748b; font-size: 0.88rem; line-height: 1.6; margin: 0;">
                   Expanded scheduled departures across the Everest and Annapurna ranges, guiding 150+ international travelers. Awarded first TripAdvisor Travelers' Choice Certificate of Excellence.
                 </p>
@@ -1293,7 +1628,7 @@
             <div class="timeline-milestone">
               <div class="timeline-bullet">2019</div>
               <div>
-                <h4 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; font-weight: 700;">Cross-Border Himalayan Expeditions</h4>
+                <h4 style="font-size: 1.05rem; color: #0C2B4E; margin-bottom: 4px; font-weight: 700;">Cross-Border Himalayan Expeditions</h4>
                 <p style="color: #64748b; font-size: 0.88rem; line-height: 1.6; margin: 0;">
                   Organized 100+ departures for 350+ adventurers, launching custom overland itineraries and sacred expeditions across Tibet, Bhutan, and Sikkim (India).
                 </p>
@@ -1303,7 +1638,7 @@
             <div class="timeline-milestone">
               <div class="timeline-bullet">2021</div>
               <div>
-                <h4 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; font-weight: 700;">Kailash Mansarovar &amp; Diverse Circuit Routes</h4>
+                <h4 style="font-size: 1.05rem; color: #0C2B4E; margin-bottom: 4px; font-weight: 700;">Kailash Mansarovar &amp; Diverse Circuit Routes</h4>
                 <p style="color: #64748b; font-size: 0.88rem; line-height: 1.6; margin: 0;">
                   Successfully operated 110+ departures including high-altitude Kailash Mansarovar tours, serving over 400 guests from 25+ countries with zero safety incidents.
                 </p>
@@ -1313,7 +1648,7 @@
             <div class="timeline-milestone">
               <div class="timeline-bullet">2024</div>
               <div>
-                <h4 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; font-weight: 700;">Catalog Expansion to 49 Treks &amp; 50 Tours</h4>
+                <h4 style="font-size: 1.05rem; color: #0C2B4E; margin-bottom: 4px; font-weight: 700;">Catalog Expansion to 49 Treks &amp; 50 Tours</h4>
                 <p style="color: #64748b; font-size: 0.88rem; line-height: 1.6; margin: 0;">
                   Expanded comprehensive route portfolio to 49 trekking itineraries and 50 cultural tour packages. Awarded TripAdvisor Travelers' Choice Best of the Best 2024.
                 </p>
@@ -1323,7 +1658,7 @@
             <div class="timeline-milestone" style="padding-bottom: 0;">
               <div class="timeline-bullet" style="background: #059669; border-color: #059669; color: white;">2025</div>
               <div>
-                <h4 style="font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; font-weight: 700;">TripAdvisor Best of the Best 2025</h4>
+                <h4 style="font-size: 1.05rem; color: #0C2B4E; margin-bottom: 4px; font-weight: 700;">TripAdvisor Best of the Best 2025</h4>
                 <p style="color: #64748b; font-size: 0.88rem; line-height: 1.6; margin: 0;">
                   Honored with TripAdvisor's highest international hospitality accolade—Travelers' Choice Best of the Best 2025—ranking in the top 1% of independent tour agencies worldwide.
                 </p>
@@ -1353,11 +1688,11 @@
 
           <div class="founder-content-col">
             <div class="founder-identity-bar" style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap;">
-              <span style="font-weight: 900; font-size: 1.4rem; color: #0f172a; font-family: var(--font-heading);">Lal Gurung</span>
+              <span style="font-weight: 900; font-size: 1.4rem; color: #0C2B4E; font-family: var(--font-heading);">Lal Gurung</span>
               <span style="background: #ecfdf5; color: #059669; font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 9999px; text-transform: uppercase; border: 1px solid #a7f3d0;">Founder &amp; Head of Trekking Operations · Dhading Native</span>
             </div>
 
-            <h3 style="font-size: 1.75rem; color: #0f172a; margin-top: 4px; margin-bottom: 14px; line-height: 1.3;">
+            <h3 style="font-size: 1.75rem; color: #0C2B4E; margin-top: 4px; margin-bottom: 14px; line-height: 1.3;">
               "Mountains Are Our Home. Safety, Respect &amp; Honest Care Are Our Promise."
             </h3>
 
@@ -1369,11 +1704,11 @@
             </p>
 
             <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 18px;">
-              <div style="font-size: 0.85rem; color: #0f172a;"><strong>Qualifications:</strong> NATHM Guide License, NMA Alpine Climbing, Wilderness First Aid</div>
-              <div style="font-size: 0.85rem; color: #0f172a;"><strong>Languages:</strong> English, Nepali, Hindi, Gurung</div>
+              <div style="font-size: 0.85rem; color: #0C2B4E;"><strong>Qualifications:</strong> NATHM Guide License, NMA Alpine Climbing, Wilderness First Aid</div>
+              <div style="font-size: 0.85rem; color: #0C2B4E;"><strong>Languages:</strong> English, Nepali, Hindi, Gurung</div>
             </div>
             <div>
-              <a href="team/lal-gurung.html" class="btn btn-outline" style="border-radius: 9999px; padding: 8px 20px; font-size: 0.85rem; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; color: #0f172a; display: inline-flex; align-items: center; gap: 6px;">
+              <a href="team/lal-gurung.html" class="btn btn-outline" style="border-radius: 9999px; padding: 8px 20px; font-size: 0.85rem; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; color: #0C2B4E; display: inline-flex; align-items: center; gap: 6px;">
                 View Lal's Full Profile →
               </a>
             </div>
@@ -1381,17 +1716,17 @@
         </div>
 
         <!-- Category Filter Bar (Pill Style) -->
-        <div class="team-filter-bar-wrap" style="display: flex; justify-content: center; margin-bottom: 32px;">
-          <div class="team-filter-pills" style="background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 9999px; padding: 4px; display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center;">
-            <button type="button" class="team-filter-btn active" data-filter="all">All Team (14)</button>
+        <div class="team-filter-bar-wrap">
+          <div class="team-filter-pills">
+            <button type="button" class="team-filter-btn active" data-filter="all">All Team (13)</button>
             <button type="button" class="team-filter-btn" data-filter="leadership">Expedition Leadership (3)</button>
-            <button type="button" class="team-filter-btn" data-filter="guide">Certified Mountain Guides (7)</button>
+            <button type="button" class="team-filter-btn" data-filter="guide">Certified Mountain Guides (6)</button>
             <button type="button" class="team-filter-btn" data-filter="logistics">Logistics &amp; Cultural Specialists (4)</button>
           </div>
         </div>
 
         <!-- Team Members Grid (13 Cards) -->
-        <div class="team-cards-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+        <div class="team-cards-grid">
 
           <!-- 1. Kamal Gurung (Leadership) -->
           <div class="team-card-item" data-category="leadership" style="padding: 24px; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between;">
@@ -1399,21 +1734,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/kamal-gurung.avif" alt="Kamal Gurung" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Kamal Gurung</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Kamal Gurung</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Managing Director &amp; Lead Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">12+ Years Experience · Dhading</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> Everest · Annapurna · Manaslu Specialist
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Kamal combines company governance, statutory registration oversight, and business administration with active lead trail guidance. He works on custom itineraries for Everest, Annapurna, and Manaslu, connecting planning with practical field logistics before departure.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/kamal-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/kamal-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1423,21 +1758,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/bhagawan-kumal.avif" alt="Bhagawan Kumal" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Bhagawan Kumal</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Bhagawan Kumal</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Senior Guide &amp; Team Leader</div>
                   <div style="font-size: 0.8rem; color: #64748b;">22 Years Experience · Bachelor's Degree</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> 150+ Everest · 200+ Annapurna · Kanchenjunga
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Bhagawan brings extensive experience in the Everest and Annapurna regions. His guiding combines steady pacing with cultural storytelling, ensuring travelers feel confident and cared for across high mountain passes.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi, Korean
-              <a href="team/bhagawan-kumal.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi, Korean</span>
+              <a href="team/bhagawan-kumal.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1447,21 +1782,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/bir-gurung.avif" alt="Bir Gurung" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Bir Gurung ("Prince")</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Bir Gurung ("Prince")</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Trek Leader &amp; Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">12+ Years Experience · Bachelor's Degree</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> 100+ Everest · 200+ Annapurna · 30+ Manaslu
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Bir’s experience includes Everest, Annapurna, and Manaslu. He brings familiarity with demanding walking days and high passes, helping travelers understand the route ahead and prepare for changing trail conditions.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/bir-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/bir-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1471,21 +1806,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/santa-bahadur-gurung.avif" alt="Bishal Timalsina" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Bishal Timalsina</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Bishal Timalsina</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Senior Trekking Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">10+ Years Experience · Dhading Native</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> Trail Navigation &amp; Mountain Flora / Fauna
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Bishal brings deep knowledge of trail navigation and the plants and wildlife of Nepal’s mountain regions. His guiding combines attention to the route with regular checks on how travelers are feeling along the way.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/santa-bahadur-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/santa-bahadur-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1495,21 +1830,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/david-gurung.avif" alt="David Gurung" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">David Gurung</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">David Gurung</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Adventure Trekking Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">7 Years Experience · Tourism Degree</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> First-Timers &amp; Solo Trekkers Specialist
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 David works with solo travelers and people visiting the Himalayas for the first time. His approach emphasizes patient pacing, local connections, and time to appreciate and photograph the journey.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/david-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/david-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1519,21 +1854,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/hemlal-gurung.avif" alt="Hemlal Gurung" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Hemlal Gurung</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Hemlal Gurung</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Adventure Mountain Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">9 Years Experience · +2 Business</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> Teahouse Logistics &amp; Weather Adaptability
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Hemlal brings a calm approach to trail logistics, teahouse arrangements, and the changes that mountain weather can bring. His work includes helping travelers through disrupted plans and keeping attention on their comfort during the trek.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/hemlal-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/hemlal-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1543,21 +1878,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/ganga-gurung.avif" alt="Ganga Gurung" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Ganga Gurung</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Ganga Gurung</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Adventure Mountain Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">8+ Years Experience · Dhading Native</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> 30+ Everest · 15+ Annapurna · 10+ Manaslu
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Renowned for friendly group guidance, warm hospitality, and mountain navigation. Highly praised for attentive pacing support that keeps trekkers feeling comfortable on long ascents.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/ganga-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/ganga-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1567,21 +1902,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/surya-bahadur-kumal.avif" alt="Surya Bahadur Kumal" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Surya Bahadur Kumal</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Surya Bahadur Kumal</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Adventure Mountain Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">10+ Years Experience · +2 Education</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> 20+ Everest · 15+ Annapurna · 10+ Mustang
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Specialist in cross-cultural communication and high-altitude trail safety. Fluent in Korean and English, bringing deep warmth and exceptional porter team coordination on every departure.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Korean, Nepali, Hindi
-              <a href="team/surya-bahadur-kumal.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Korean, Nepali, Hindi</span>
+              <a href="team/surya-bahadur-kumal.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1591,21 +1926,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/suman-gurung.avif" alt="Suman Gurung" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Suman Gurung</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Suman Gurung</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Adventure Trekking Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">7 Years Experience · High-Altitude Safety</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> Everest · Annapurna · Manaslu · Kanchenjunga
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Specialist in technical equipment handling and remote wilderness logistics. Brings meticulous attention to gear checks and trail pacing across remote pass crossings.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/suman-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/suman-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1615,21 +1950,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/ram-gurung.avif" alt="Ram Gurung" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Ram Gurung</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Ram Gurung</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Mountain Trekking Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">8+ Years Experience · Remote Routes</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> High-Pass Specialist &amp; Group Safety
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Expert on rugged high-altitude routes with exceptional trail instincts. Dedicated to ensuring group cohesion, fair porter distribution, and safe acclimatization.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/ram-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/ram-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1639,21 +1974,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/jiban-gurung.avif" alt="Jiban Gurung" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Jiban Gurung</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Jiban Gurung</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Guide Cum Porter / Trek Leader</div>
                   <div style="font-size: 0.8rem; color: #64748b;">8 Years Experience · Remote Logistics</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> 40+ Everest · 30+ Annapurna · Tibet Tours
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Trail leader bridging remote logistics with patient guest care. Known for seamless teahouse arrangements and attentive support on long walking days.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/jiban-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/jiban-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1663,21 +1998,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/kapil-jung-kunwar.avif" alt="Kapil Jung Kunwar" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Kapil Jung Kunwar</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Kapil Jung Kunwar</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Tour &amp; City Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">14 Years Experience · Heritage Expert</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> UNESCO Heritage · Cultural Storytelling
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Expert on Kathmandu Valley heritage sites, Newari architecture, and Buddhist iconography. Enriches traveler pre-trek briefings with captivating historical depth.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/kapil-jung-kunwar.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/kapil-jung-kunwar.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1687,21 +2022,21 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
                 <img src="images/team/nishan-gurung.avif" alt="Nishan Gurung" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0;">
                 <div>
-                  <h3 style="font-size: 1.1rem; color: #0f172a; margin: 0 0 2px 0;">Nishan Gurung</h3>
+                  <h3 style="font-size: 1.1rem; color: #0C2B4E; margin: 0 0 2px 0;">Nishan Gurung</h3>
                   <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">Adventure Mountain Guide</div>
                   <div style="font-size: 0.8rem; color: #64748b;">5 Years Experience · Trail Specialist</div>
                 </div>
               </div>
-              <div style="font-size: 0.82rem; color: #0f172a; font-weight: 600; margin-bottom: 8px;">
+              <div style="font-size: 0.82rem; color: #0C2B4E; font-weight: 600; margin-bottom: 8px;">
                 <span style="color: #10b981;">★</span> Annapurna &amp; Mustang Trail Support
               </div>
               <div style="font-size: 0.84rem; color: #475569; line-height: 1.6; margin-bottom: 12px;">
                 Dynamic youth guide bringing infectious enthusiasm, attentive trail pacing, and diligent support to groups exploring the Annapurna and Mustang valleys.
               </div>
             </div>
-            <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; font-size: 0.78rem; color: #64748b;">
-              <strong>Languages:</strong> English, Nepali, Hindi
-              <a href="team/nishan-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; float: right;">View Profile →</a>
+            <div class="team-card-footer">
+              <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+              <a href="team/nishan-gurung.html" style="color: #059669; font-weight: 700; text-decoration: none; font-size: 0.78rem; white-space: nowrap;">View Profile →</a>
             </div>
           </div>
 
@@ -1714,7 +2049,7 @@
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
             </div>
             <div style="flex: 1; min-width: 280px;">
-              <h3 style="font-size: 1.15rem; color: #0f172a; margin: 0 0 6px 0; font-weight: 700;">Professional Training &amp; Route Experience</h3>
+              <h3 style="font-size: 1.15rem; color: #0C2B4E; margin: 0 0 6px 0; font-weight: 700;">Professional Training &amp; Route Experience</h3>
               <p style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin: 0 0 6px 0;">
                 Our mountain team includes trekking and climbing professionals with training through <strong>NATHM</strong>, <strong>TAAN</strong>, and the <strong>Nepal Mountaineering Association</strong>. Areas of training include trekking skills, first aid, altitude awareness, responsible tourism, and rescue coordination, with qualifications varying by role.
               </p>
@@ -1744,7 +2079,7 @@
           <div class="suitability-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <div style="font-size: 0.76rem; font-weight: 700; color: #059669; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">Tier 1 · Moderate</div>
-              <h3 style="font-size: 1.25rem; color: #0f172a; margin-bottom: 8px; font-weight: 700;">Scenic Foothills &amp; Cultural Walks</h3>
+              <h3 style="font-size: 1.25rem; color: #0C2B4E; margin-bottom: 8px; font-weight: 700;">Scenic Foothills &amp; Cultural Walks</h3>
               <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 14px;">Max Elevation: 3,200m – 3,800m</div>
               <p style="color: #475569; font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
                 Designed for active walkers, families, and first-time Himalayan visitors wanting spectacular mountain vistas without extreme altitude risk.
@@ -1755,15 +2090,15 @@
                 <li>Ideal Routes: Ghorepani Poon Hill, Langtang Valley, Pikey Peak</li>
               </ul>
             </div>
-            <a href="nepal-trekking-packages/" class="btn" style="background: #0f172a; color: #ffffff; text-align: center; font-size: 0.88rem; font-weight: 700; padding: 12px 16px; border-radius: 10px; text-decoration: none; display: block; transition: all 0.2s ease;">View Scenic Treks</a>
+            <a href="nepal-trekking-packages/" class="btn" style="background: #0C2B4E; color: #ffffff; text-align: center; font-size: 0.88rem; font-weight: 700; padding: 12px 16px; border-radius: 10px; text-decoration: none; display: block; transition: all 0.2s ease;">View Scenic Treks</a>
           </div>
 
           <!-- Tier 2: Classic High-Altitude Treks -->
-          <div class="suitability-card" style="background: #ffffff; border: 2px solid #00aa6c; border-radius: 20px; padding: 32px 28px; box-shadow: 0 6px 20px rgba(0,170,108,0.08); display: flex; flex-direction: column; justify-content: space-between; position: relative;">
-            <div style="position: absolute; top: -12px; right: 24px; background: #00aa6c; color: #ffffff; font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.5px;">Most Popular</div>
+          <div class="suitability-card" style="background: #ffffff; border: 2px solid #10B981; border-radius: 20px; padding: 32px 28px; box-shadow: 0 10px 28px rgba(16, 185, 129, 0.10); display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+            <div style="position: absolute; top: -12px; right: 24px; background: #10B981; color: #ffffff; font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.5px;">Most Popular</div>
             <div>
-              <div style="font-size: 0.76rem; font-weight: 700; color: #d97706; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">Tier 2 · Challenging</div>
-              <h3 style="font-size: 1.25rem; color: #0f172a; margin-bottom: 8px; font-weight: 700;">Classic High-Altitude Routes</h3>
+              <div style="font-size: 0.76rem; font-weight: 700; color: #D97706; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">Tier 2 · Challenging</div>
+              <h3 style="font-size: 1.25rem; color: #0C2B4E; margin-bottom: 8px; font-weight: 700;">Classic High-Altitude Routes</h3>
               <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 14px;">Max Elevation: 5,160m – 5,416m</div>
               <p style="color: #475569; font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
                 For regular hikers with solid aerobic stamina. Includes built-in acclimatization rest days and gradual elevation pacing.
@@ -1774,14 +2109,14 @@
                 <li>Ideal Routes: Everest Base Camp, Annapurna Circuit, Manaslu Circuit</li>
               </ul>
             </div>
-            <a href="nepal-trekking-packages/" class="btn" style="background: #00aa6c; color: #ffffff; text-align: center; font-size: 0.88rem; font-weight: 700; padding: 12px 16px; border-radius: 10px; text-decoration: none; display: block; transition: all 0.2s ease;">Explore Classic Treks</a>
+            <a href="nepal-trekking-packages/" class="btn" style="background: #059669; color: #ffffff; text-align: center; font-size: 0.88rem; font-weight: 700; padding: 12px 16px; border-radius: 10px; text-decoration: none; display: block; transition: all 0.2s ease;">Explore Classic Treks</a>
           </div>
 
           <!-- Tier 3: High-Pass & Technical Peaks -->
-          <div class="suitability-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="suitability-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px 28px; box-shadow: 0 4px 16px rgba(12, 43, 78, 0.04); display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <div style="font-size: 0.76rem; font-weight: 700; color: #dc2626; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">Tier 3 · Strenuous</div>
-              <h3 style="font-size: 1.25rem; color: #0f172a; margin-bottom: 8px; font-weight: 700;">Wilderness High Passes &amp; Peaks</h3>
+              <div style="font-size: 0.76rem; font-weight: 700; color: #2C82C9; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">Tier 3 · Strenuous</div>
+              <h3 style="font-size: 1.25rem; color: #0C2B4E; margin-bottom: 8px; font-weight: 700;">Wilderness High Passes &amp; Peaks</h3>
               <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 14px;">Max Elevation: 5,500m – 6,476m</div>
               <p style="color: #475569; font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;">
                 Demanding high-altitude routes involving moraine crossings, scree slopes, fixed ropes, and technical mountaineering gear.
@@ -1792,38 +2127,38 @@
                 <li>Ideal Routes: Everest Three Passes, Dhaulagiri Circuit, Mera Peak, Island Peak</li>
               </ul>
             </div>
-            <a href="peak-climbing-nepal/" class="btn" style="background: #0f172a; color: #ffffff; text-align: center; font-size: 0.88rem; font-weight: 700; padding: 12px 16px; border-radius: 10px; text-decoration: none; display: block; transition: all 0.2s ease;">View Wilderness Treks</a>
+            <a href="peak-climbing-nepal/" class="btn" style="background: #0C2B4E; color: #ffffff; text-align: center; font-size: 0.88rem; font-weight: 700; padding: 12px 16px; border-radius: 10px; text-decoration: none; display: block; transition: all 0.2s ease;">View Wilderness Treks</a>
           </div>
         </div>
 
         <!-- 6 Regions Explorer Grid -->
         <div style="background: #f1f5f9; border-radius: 20px; padding: 32px 28px;">
-          <h3 style="font-size: 1.3rem; color: #0f172a; margin-top: 0; margin-bottom: 20px; text-align: center;">
+          <h3 style="font-size: 1.3rem; color: #0C2B4E; margin-top: 0; margin-bottom: 20px; text-align: center;">
             The Regions We Explore
           </h3>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
             <div style="background: #ffffff; padding: 18px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <strong style="color: #0f172a; font-size: 0.95rem;">Everest and Khumbu:</strong>
+              <strong style="color: #0C2B4E; font-size: 0.95rem;">Everest and Khumbu:</strong>
               <div style="color: #64748b; font-size: 0.88rem; margin-top: 4px;">Everest Base Camp, Gokyo Lakes, high passes, and peak climbing itineraries.</div>
             </div>
             <div style="background: #ffffff; padding: 18px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <strong style="color: #0f172a; font-size: 0.95rem;">Annapurna:</strong>
+              <strong style="color: #0C2B4E; font-size: 0.95rem;">Annapurna:</strong>
               <div style="color: #64748b; font-size: 0.88rem; margin-top: 4px;">Annapurna Base Camp, the Circuit, Mardi Himal, Ghorepani Poon Hill, and Tilicho Lake.</div>
             </div>
             <div style="background: #ffffff; padding: 18px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <strong style="color: #0f172a; font-size: 0.95rem;">Manaslu and Tsum Valley:</strong>
+              <strong style="color: #0C2B4E; font-size: 0.95rem;">Manaslu and Tsum Valley:</strong>
               <div style="color: #64748b; font-size: 0.88rem; margin-top: 4px;">Circuit routes, remote mountain villages, and sacred Tibetan Buddhist monastery visits.</div>
             </div>
             <div style="background: #ffffff; padding: 18px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <strong style="color: #0f172a; font-size: 0.95rem;">Langtang and Gosaikunda:</strong>
+              <strong style="color: #0C2B4E; font-size: 0.95rem;">Langtang and Gosaikunda:</strong>
               <div style="color: #64748b; font-size: 0.88rem; margin-top: 4px;">Valley trails, Tamang heritage, sacred alpine lakes, and panoramic border peaks.</div>
             </div>
             <div style="background: #ffffff; padding: 18px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <strong style="color: #0f172a; font-size: 0.95rem;">Upper Mustang:</strong>
+              <strong style="color: #0C2B4E; font-size: 0.95rem;">Upper Mustang:</strong>
               <div style="color: #64748b; font-size: 0.88rem; margin-top: 4px;">Lo Manthang walled city, historic settlements, cave dwellings, and distinctive arid landscapes.</div>
             </div>
             <div style="background: #ffffff; padding: 18px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
-              <strong style="color: #0f172a; font-size: 0.95rem;">Remote Nepal:</strong>
+              <strong style="color: #0C2B4E; font-size: 0.95rem;">Remote Nepal:</strong>
               <div style="color: #64748b; font-size: 0.88rem; margin-top: 4px;">Dhaulagiri, Kanchenjunga, Dolpo, and other journeys requiring more detailed preparation.</div>
             </div>
           </div>
@@ -1844,14 +2179,14 @@
           </p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;">
+        <div class="about-steps-grid">
           <!-- Step 1 -->
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0f172a; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0C2B4E; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
                 1
               </div>
-              <h3 style="font-size: 1rem; color: #0f172a; margin-bottom: 8px; font-weight: 700;">Talk Through Your Plans</h3>
+              <h3 style="font-size: 1rem; color: #0C2B4E; margin-bottom: 8px; font-weight: 700;">Talk Through Your Plans</h3>
               <p style="color: #64748b; font-size: 0.84rem; line-height: 1.6; margin: 0;">
                 Contact Lal or Kamal with your preferred dates, route ideas, group size, and walking experience. We discuss the journey you have in mind and help you compare suitable options.
               </p>
@@ -1861,10 +2196,10 @@
           <!-- Step 2 -->
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0f172a; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0C2B4E; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
                 2
               </div>
-              <h3 style="font-size: 1rem; color: #0f172a; margin-bottom: 8px; font-weight: 700;">Review Itinerary &amp; Quote</h3>
+              <h3 style="font-size: 1rem; color: #0C2B4E; margin-bottom: 8px; font-weight: 700;">Review Itinerary &amp; Quote</h3>
               <p style="color: #64748b; font-size: 0.84rem; line-height: 1.6; margin: 0;">
                 We set out the proposed route, daily arrangements, included services, and exclusions. Ask us about walking days, rest days, accommodation, permits, transport, baggage, and separate expenses.
               </p>
@@ -1874,10 +2209,10 @@
           <!-- Step 3 -->
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0f172a; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0C2B4E; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
                 3
               </div>
-              <h3 style="font-size: 1rem; color: #0f172a; margin-bottom: 8px; font-weight: 700;">Prepare Before Traveling</h3>
+              <h3 style="font-size: 1rem; color: #0C2B4E; margin-bottom: 8px; font-weight: 700;">Prepare Before Traveling</h3>
               <p style="color: #64748b; font-size: 0.84rem; line-height: 1.6; margin: 0;">
                 We help you work through packing and equipment questions. You can arrange a WhatsApp call with our team. Confirm your deposit, payment schedule, booking conditions, and insurance.
               </p>
@@ -1887,10 +2222,10 @@
           <!-- Step 4 -->
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0f172a; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0C2B4E; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
                 4
               </div>
-              <h3 style="font-size: 1rem; color: #0f172a; margin-bottom: 8px; font-weight: 700;">Meet Us in Kathmandu</h3>
+              <h3 style="font-size: 1rem; color: #0C2B4E; margin-bottom: 8px; font-weight: 700;">Meet Us in Kathmandu</h3>
               <p style="color: #64748b; font-size: 0.84rem; line-height: 1.6; margin: 0;">
                 Your pre-trek briefing reviews route, gear checks, and current arrangements face to face. Our office provides complimentary luggage storage and sturdy trekking duffel bags.
               </p>
@@ -1900,10 +2235,10 @@
           <!-- Step 5 -->
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 18px; text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0f172a; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #059669; color: #ffffff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
                 5
               </div>
-              <h3 style="font-size: 1rem; color: #0f172a; margin-bottom: 8px; font-weight: 700;">Stay Connected on Trail</h3>
+              <h3 style="font-size: 1rem; color: #0C2B4E; margin-bottom: 8px; font-weight: 700;">Stay Connected on Trail</h3>
               <p style="color: #64748b; font-size: 0.84rem; line-height: 1.6; margin: 0;">
                 Your guide leads walking days and coordinates with our Kathmandu office on trail conditions. If weather, access, or group health affects the itinerary, we discuss adjustments with you.
               </p>
@@ -1916,7 +2251,7 @@
     <!-- Section 8: Safety and Support in the Mountains (#safety-welfare) -->
     <section id="safety-welfare" class="section-padding" style="background: #ffffff; border-bottom: 1px solid #e2e8f0;">
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+        <div class="about-split-grid">
           <div>
             <h2 class="section-title" style="text-align: left; margin-bottom: 18px;">
               Safety and Support in the Mountains
@@ -1937,7 +2272,7 @@
 
           <!-- Section 9: Respect and Care for Our Mountain Crews (#crew-welfare) -->
           <div id="crew-welfare" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px 28px;">
-            <h3 style="font-size: 1.35rem; color: #0f172a; margin-top: 0; margin-bottom: 14px; font-weight: 700;">
+            <h3 style="font-size: 1.35rem; color: #0C2B4E; margin-top: 0; margin-bottom: 14px; font-weight: 700;">
               Respect and Care for Our Mountain Crews
             </h3>
             <p style="color: #475569; font-size: 0.94rem; line-height: 1.7; margin-bottom: 12px;">
@@ -1957,8 +2292,9 @@
       </div>
     </section>
 
-    <!-- Section 10: Responsible Travel in Daily Practice (#responsible-travel) -->
+    <!-- Section 10: Responsible Travel in Daily Practice (#responsible-travel / #sustainability) -->
     <section id="responsible-travel" class="section-padding" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+      <span id="sustainability" aria-hidden="true"></span>
       <div class="container">
         <div class="text-center" style="margin-bottom: 36px;">
           <h2 class="section-title">Responsible Travel in Daily Practice</h2>
@@ -1967,12 +2303,12 @@
           </p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+        <div class="about-three-col-grid">
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px;">
             <div style="width: 48px; height: 48px; border-radius: 12px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </div>
-            <h3 style="font-size: 1.15rem; color: #0f172a; margin-bottom: 10px; font-weight: 700;">Spend Locally</h3>
+            <h3 style="font-size: 1.15rem; color: #0C2B4E; margin-bottom: 10px; font-weight: 700;">Spend Locally</h3>
             <p style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin: 0;">
               We use family-run teahouses and mountain lodges and encourage meals made with locally grown ingredients. Accommodation, meals, guiding, and porter work connect your trip directly with the households and businesses along the route.
             </p>
@@ -1982,7 +2318,7 @@
             <div style="width: 48px; height: 48px; border-radius: 12px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
             </div>
-            <h3 style="font-size: 1.15rem; color: #0f172a; margin-bottom: 10px; font-weight: 700;">Reduce Waste</h3>
+            <h3 style="font-size: 1.15rem; color: #0C2B4E; margin-bottom: 10px; font-weight: 700;">Reduce Waste</h3>
             <p style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin: 0;">
               Our teams carry non-biodegradable packaging to appropriate disposal points and encourage water refills to reduce disposable plastic bottles. Ask your planner about water arrangements and what filtration to bring for your chosen trek.
             </p>
@@ -1992,7 +2328,7 @@
             <div style="width: 48px; height: 48px; border-radius: 12px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
             </div>
-            <h3 style="font-size: 1.15rem; color: #0f172a; margin-bottom: 10px; font-weight: 700;">Respect Local Life</h3>
+            <h3 style="font-size: 1.15rem; color: #0C2B4E; margin-bottom: 10px; font-weight: 700;">Respect Local Life</h3>
             <p style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin: 0;">
               Our guides explain customs around monasteries, sacred sites, village life, and photography. They help you understand the Sherpa, Tamang, Gurung, and other communities you encounter and approach visits with consideration for local expectations.
             </p>
@@ -2002,7 +2338,7 @@
     </section>
 
     <!-- Section 11: What Your Trekking Price Supports (#pricing-breakdown) -->
-    <section id="pricing-breakdown" class="section-padding" style="background: #ffffff; border-bottom: 1px solid #e2e8f0;">
+    <section id="pricing-breakdown" class="section-padding" style="background: #F8FAFC; border-bottom: 1px solid #e2e8f0;">
       <div class="container">
         <div style="max-width: 820px; margin: 0 auto; text-align: center;">
           <h2 class="section-title">What Your Trekking Price Supports</h2>
@@ -2012,7 +2348,7 @@
           <p style="color: #475569; font-size: 0.96rem; line-height: 1.8; margin-bottom: 24px;">
             Depending on your package, the price can include licensed guides and porters, accommodation and meals, relevant national park and conservation permits, domestic flights or overland transport, safety equipment, and 24/7 Kathmandu office coordination. Camping and climbing journeys involve different technical arrangements from teahouse treks.
           </p>
-          <div style="background: #f1f5f9; padding: 18px 24px; border-radius: 14px; font-size: 0.92rem; color: #334155; display: inline-block;">
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; padding: 18px 24px; border-radius: 14px; font-size: 0.92rem; color: #0C2B4E; display: inline-block; box-shadow: 0 2px 10px rgba(12, 43, 78, 0.04);">
             <strong>Comparing quotations?</strong> Ask us to explain the exact services behind the price so you can make an informed, confident decision.
           </div>
         </div>
@@ -2391,7 +2727,7 @@
     <!-- Case Study: Lukla Flight Contingency Protocol -->
     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px 32px; margin-top: 36px;">
       <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-        <h3 style="font-size: 1.25rem; color: #0f172a; margin: 0;">How We Handle Real Trail Crises: The Lukla Weather Protocol</h3>
+        <h3 style="font-size: 1.25rem; color: #0C2B4E; margin: 0;">How We Handle Real Trail Crises: The Lukla Weather Protocol</h3>
       </div>
       <p style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin-bottom: 12px;">
         During monsoon transition periods, Lukla mountain flights can be grounded for days by thick cloud cover. When flight cancellations hit the airport, foreign agencies often leave trekkers stranded in hotel lobbies.
@@ -2403,7 +2739,7 @@
   
     <!-- Read All Reviews Button -->
     <div style="text-align: center; margin-top: 36px;">
-      <a href="reviews.html" class="btn btn-outline" style="border-radius: 9999px; padding: 12px 28px; font-size: 0.92rem; font-weight: 700; text-decoration: none; border: 1.5px solid #cbd5e1; color: #0f172a; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;">
+      <a href="reviews.html" class="btn btn-outline" style="border-radius: 9999px; padding: 12px 28px; font-size: 0.92rem; font-weight: 700; text-decoration: none; border: 1.5px solid #cbd5e1; color: #0C2B4E; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;">
         Read All 140+ Traveler Reviews &rarr;
       </a>
     </div>
@@ -2507,10 +2843,10 @@
           <!-- Card 4: Nepal Rastra Bank (Central Bank) -->
           <div class="official-doc-card">
             <div class="doc-card-header">
-              <div class="doc-emblem-wrap" style="background: #eef2ff;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+              <div class="doc-emblem-wrap" style="background: #EEF6FC; border-color: #BAE6FD;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C82C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
               </div>
-              <span class="doc-status-badge" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe;">
+              <span class="doc-status-badge" style="background: #EEF6FC; color: #2C82C9; border-color: #BAE6FD;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 FX Authorized
               </span>
@@ -2532,8 +2868,8 @@
           <!-- Card 5: Kathmandu Metropolitan City -->
           <div class="official-doc-card">
             <div class="doc-card-header">
-              <div class="doc-emblem-wrap" style="background: #fdf2f8;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg>
+              <div class="doc-emblem-wrap" style="background: #F1F5F9; border-color: #CBD5E1;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0C2B4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg>
               </div>
               <span class="doc-status-badge">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -2637,7 +2973,7 @@
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
           <div class="guarantee-content">
-            <h3 style="font-size: 1.25rem; color: #0f172a; margin: 0 0 8px 0; font-weight: 800; font-family: var(--font-heading);">
+            <h3 style="font-size: 1.25rem; color: #0C2B4E; margin: 0 0 8px 0; font-weight: 800; font-family: var(--font-heading);">
               Why Government Registration Matters For Your Trek
             </h3>
             <p style="color: #475569; font-size: 0.94rem; line-height: 1.7; margin: 0 0 14px 0;">
@@ -2664,11 +3000,11 @@
             <div style="margin-top: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
               <a href="legal-documents.html" class="btn btn-primary" style="border-radius: 9999px; padding: 8px 20px; font-size: 0.84rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(16,185,129,0.25);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Explore Dedicated Legal Documents Page &rarr;</a>
               <span style="font-size: 0.88rem; color: #64748b; font-weight: 600;">Questions about our licenses or permits?</span>
-              <a href="https://wa.me/9779849009919" target="_blank" rel="noopener" class="btn btn-outline" style="border-radius: 9999px; padding: 8px 18px; font-size: 0.84rem; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; color: #0f172a; background: #ffffff; display: inline-flex; align-items: center; gap: 6px;">
+              <a href="https://wa.me/9779849009919" target="_blank" rel="noopener" class="btn btn-outline" style="border-radius: 9999px; padding: 8px 18px; font-size: 0.84rem; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; color: #0C2B4E; background: #ffffff; display: inline-flex; align-items: center; gap: 6px;">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 Verify via WhatsApp
               </a>
-              <a href="mailto:info@namastehikingtrek.com" class="btn btn-outline" style="border-radius: 9999px; padding: 8px 18px; font-size: 0.84rem; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; color: #0f172a; background: #ffffff; display: inline-flex; align-items: center; gap: 6px;">
+              <a href="mailto:info@namastehikingtrek.com" class="btn btn-outline" style="border-radius: 9999px; padding: 8px 18px; font-size: 0.84rem; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1; color: #0C2B4E; background: #ffffff; display: inline-flex; align-items: center; gap: 6px;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 Email Kathmandu Desk
               </a>
@@ -2799,7 +3135,7 @@
     <!-- Section 16: Meet Us in Kathmandu & Inquiry Form (#contact) -->
     <section id="contact" class="section-padding" style="background: #ffffff; border-bottom: 1px solid #e2e8f0;">
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;">
+        <div class="about-split-grid-top">
           <div>
             <h2 class="section-title" style="text-align: left; margin-bottom: 16px;">
               Meet Us in Kathmandu
@@ -2809,11 +3145,11 @@
             </p>
 
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-bottom: 24px;">
-              <strong style="color: #0f172a; font-size: 1.05rem; display: block; margin-bottom: 8px;">Namaste Hiking Trek</strong>
+              <strong style="color: #0C2B4E; font-size: 1.05rem; display: block; margin-bottom: 8px;">Namaste Hiking Trek</strong>
               <div style="color: #475569; font-size: 0.92rem; line-height: 1.7; margin-bottom: 14px;">
                 Ekata Basti Marg, Kathmandu, Bagmati Province 44600, Nepal
               </div>
-              <div style="color: #0f172a; font-size: 0.92rem; line-height: 1.8;">
+              <div style="color: #0C2B4E; font-size: 0.92rem; line-height: 1.8;">
                 <div><strong>Phone &amp; WhatsApp:</strong> <a href="https://wa.me/9779849009919" style="color: #059669; text-decoration: none; font-weight: 600;">+977 984-9009919</a></div>
                 <div><strong>Email:</strong> <a href="mailto:info@namastehikingtrek.com" style="color: #059669; text-decoration: none; font-weight: 600;">info@namastehikingtrek.com</a></div>
               </div>
@@ -2829,7 +3165,7 @@
 
           <!-- Direct Inquiry Form Matching User Fields -->
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 36px 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
-            <h3 style="font-size: 1.35rem; color: #0f172a; margin-top: 0; margin-bottom: 8px; font-weight: 700;">
+            <h3 style="font-size: 1.35rem; color: #0C2B4E; margin-top: 0; margin-bottom: 8px; font-weight: 700;">
               Tell Us About the Journey You Have in Mind
             </h3>
             <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 22px; line-height: 1.6;">
@@ -2847,7 +3183,7 @@
                 <input type="email" id="inq-email" class="form-input" placeholder="e.g. sarah@example.com" required style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.92rem;">
               </div>
 
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+              <div class="about-form-row-2">
                 <div>
                   <label for="inq-route" style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">Preferred Route / Region *</label>
                   <input type="text" id="inq-route" class="form-input" placeholder="e.g. Annapurna Circuit" required style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.92rem;">
@@ -3340,24 +3676,68 @@
   <script>
     // Lead inquiry form is routed to info@namastehikingtrek.com by js/form-delivery.js
 
-    // In-Page Jump Menu Smooth Scroll & Active Highlight
-    document.querySelectorAll('.about-jump-link').forEach(link => {
+    // In-Page Jump Menu & Hero Anchor Smooth Scroll + Scroll-Spy
+    function scrollToAboutSection(targetId) {
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+      const yOffset = -140;
+      const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.about-jump-link, .about-hero-scroll-link, .btn-hero-glass').forEach(link => {
       link.addEventListener('click', function(e) {
         const targetId = this.getAttribute('href');
         if (targetId && targetId.startsWith('#')) {
           const targetEl = document.querySelector(targetId);
           if (targetEl) {
             e.preventDefault();
-            const yOffset = -140;
-            const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
-            window.scrollTo({ top: y, behavior: 'smooth' });
+            scrollToAboutSection(targetId);
 
-            document.querySelectorAll('.about-jump-link').forEach(l => l.classList.remove('active'));
-            this.classList.add('active');
+            if (this.classList.contains('about-jump-link')) {
+              document.querySelectorAll('.about-jump-link').forEach(l => l.classList.remove('active'));
+              this.classList.add('active');
+            }
           }
         }
       });
     });
+
+    (function initAboutScrollSpy() {
+      const jumpLinks = Array.from(document.querySelectorAll('.about-jump-link'));
+      if (!jumpLinks.length) return;
+      const sections = jumpLinks
+        .map(link => {
+          const id = link.getAttribute('href');
+          const el = id && id.startsWith('#') ? document.querySelector(id) : null;
+          return el ? { link, el } : null;
+        })
+        .filter(Boolean);
+
+      let ticking = false;
+      function updateActiveLink() {
+        const scrollPos = window.scrollY + 180;
+        let current = sections[0];
+        for (const item of sections) {
+          if (item.el.offsetTop <= scrollPos) {
+            current = item;
+          }
+        }
+        if (current) {
+          jumpLinks.forEach(l => l.classList.remove('active'));
+          current.link.classList.add('active');
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          window.requestAnimationFrame(updateActiveLink);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateActiveLink();
+    })();
 
     // Team Filter Tabs
     document.querySelectorAll('.team-filter-btn').forEach(btn => {
