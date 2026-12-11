@@ -687,6 +687,32 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+          {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://namastehikingtrek.com/"
+          },
+          {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Nepal Travel Guide",
+                "item": "https://namastehikingtrek.com/nepal-travel-guide/"
+          },
+          {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Recommended Trekking Medical Kit",
+                "item": "https://namastehikingtrek.com/recommended-medical-kit/"
+          }
+    ]
+  }
+  </script>
 </head>
 
 <body>
@@ -1034,7 +1060,12 @@
     <section class="medkit-hero">
       <div class="container">
         <div class="medkit-hero-inner">
-          <h1 class="medkit-hero-title">Recommended Nepal Trekking Medical Kit</h1>
+          <nav aria-label="Breadcrumb" class="breadcrumb-nav breadcrumb-nav-dark" style="justify-content: flex-start;">
+          <a href="../">Home</a><span class="breadcrumb-sep">›</span>
+          <a href="../nepal-travel-guide/">Nepal Travel Guide</a><span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-current">Recommended Trekking Medical Kit</span>
+        </nav>
+        <h1 class="medkit-hero-title">Recommended Nepal Trekking Medical Kit</h1>
 
           <p class="medkit-hero-desc">
             Doctor-approved personal high-altitude first aid guide. Essential medications for altitude acclimatization, traveler's diarrhea, pain relief, blister care, and water sanitation.
@@ -1619,6 +1650,20 @@
         </div>
       </div>
     </section>
+  
+    <section style="background: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 36px 0;">
+      <div class="container">
+        <div class="region-strip-bar" aria-label="Related Nepal Travel Guides and Hubs" style="margin-top: 0;">
+          <a href="../" class="region-strip-pill">← Home</a>
+          <a href="../trekking-regions-nepal/" class="region-strip-pill region-strip-pill-primary">All Nepal Trekking Regions →</a>
+          <a href="../nepal-trekking-packages/" class="region-strip-pill">All Trek Packages</a>
+          <a href="../nepal-travel-guide/" class="region-strip-pill">Complete Nepal Travel Guide</a>
+          <a href="../nepal-visa/" class="region-strip-pill">Nepal Tourist Visa Guide</a>
+          <a href="../equipment-checklist/" class="region-strip-pill">Trekking Equipment Checklist</a>
+          <a href="../travel-insurance/" class="region-strip-pill">High-Altitude Travel Insurance</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   
@@ -1916,12 +1961,12 @@
           <span class="accordion-toggle-icon">+</span>
         </button>
         <ul class="footer-links-list">
-          <li><a href="../treks/everest-base-camp-trek/index.html">Everest Base Camp Trek</a></li>
-          <li><a href="../treks/annapurna-base-camp-trek/index.html">Annapurna Base Camp Trek</a></li>
-          <li><a href="../treks/annapurna-circuit-trek/index.html">Annapurna Circuit Trek</a></li>
-          <li><a href="../treks/manaslu-circuit-trek/index.html">Manaslu Circuit Trek</a></li>
-          <li><a href="../treks/langtang-valley-trek/index.html">Langtang Valley Trek</a></li>
-          <li><a href="../nepal-trekking-packages/index.html" class="footer-explore-all">View all trek packages →</a></li>
+          <li><a href="../treks/everest-base-camp-trek/">Everest Base Camp Trek</a></li>
+          <li><a href="../treks/annapurna-base-camp-trek/">Annapurna Base Camp Trek</a></li>
+          <li><a href="../treks/annapurna-circuit-trek/">Annapurna Circuit Trek</a></li>
+          <li><a href="../treks/manaslu-circuit-trek/">Manaslu Circuit Trek</a></li>
+          <li><a href="../treks/langtang-valley-trek/">Langtang Valley Trek</a></li>
+          <li><a href="../nepal-trekking-packages/" class="footer-explore-all">View all trek packages →</a></li>
         </ul>
       </div>
 
@@ -1933,12 +1978,14 @@
           <span class="accordion-toggle-icon">+</span>
         </button>
         <ul class="footer-links-list">
-          <li><a href="../trekking-regions-nepal/index.html#everest">Everest Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html#annapurna">Annapurna Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html#manaslu">Manaslu Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html#langtang">Langtang Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html#mustang">Mustang Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html" class="footer-explore-all">All destinations →</a></li>
+          <li><a href="../everest-region-treks/">Everest Region</a></li>
+          <li><a href="../annapurna-region-treks/">Annapurna Region</a></li>
+          <li><a href="../manaslu-region-treks/">Manaslu Region</a></li>
+          <li><a href="../langtang-region-treks/">Langtang Region</a></li>
+          <li><a href="../mustang-region-treks/">Mustang Region</a></li>
+          <li><a href="../peak-climbing-nepal/">Peak Climbing</a></li>
+          <li><a href="../nepal-tour-packages/">Nepal Tour Packages</a></li>
+          <li><a href="../trekking-regions-nepal/" class="footer-explore-all">All destinations →</a></li>
         </ul>
       </div>
 
@@ -1950,13 +1997,12 @@
           <span class="accordion-toggle-icon">+</span>
         </button>
         <ul class="footer-links-list">
-          <li><a href="../nepal-travel-guide/index.html">Nepal Travel Guide</a></li>
-          <li><a href="../nepal-travel-guide/index.html#seasons">Best Time to Trek</a></li>
-          <li><a href="../nepal-travel-guide/index.html#permits">Trekking Permits</a></li>
-          <li><a href="../nepal-travel-guide/index.html#packing">Trekking Packing List</a></li>
-          <li><a href="../nepal-travel-guide/index.html#altitude">Altitude &amp; Safety Guide</a></li>
-          <li><a href="../travel-insurance.html">Travel Insurance</a></li>
-          <li><a href="../nepal-travel-guide/index.html" class="footer-explore-all">Travel resources →</a></li>
+          <li><a href="../nepal-travel-guide/">Nepal Travel Guide</a></li>
+          <li><a href="../nepal-visa/">Nepal Visa Guide</a></li>
+          <li><a href="../equipment-checklist/">Trekking Packing List</a></li>
+          <li><a href="../recommended-medical-kit/">Medical Kit &amp; Altitude</a></li>
+          <li><a href="../travel-insurance/">Travel Insurance</a></li>
+          <li><a href="../nepal-travel-guide/" class="footer-explore-all">Travel resources →</a></li>
         </ul>
       </div>
 

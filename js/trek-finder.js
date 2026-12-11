@@ -170,32 +170,36 @@ export function initTrekFinder(containerId, treks = sampleTreks) {
       return;
     }
 
-    container.innerHTML = filtered.map(t => `
+    container.innerHTML = filtered.map(t => {
+      const trekUrl = `${linkPrefix}treks/${t.slug}/`;
+      return `
       <div class="exotic-trek-card" data-trek-id="${t.id}" data-region="${t.region}">
         
         <!-- Image Banner with Duration Badge & Glassmorphism Hover Info Overlay -->
         <div class="exotic-img-wrapper">
-          <img src="${getTrekImageSrc(t.image)}" alt="${t.title}" loading="lazy">
-          <span class="duration-badge-top">${t.durationDays} DAYS</span>
+          <a href="${trekUrl}" class="card-link-img" aria-label="${t.title}">
+            <img src="${getTrekImageSrc(t.image)}" alt="${t.title}" loading="lazy">
+            <span class="duration-badge-top">${t.durationDays} DAYS</span>
 
-          <!-- Glassmorphism Hover Overlay -->
-          <div class="exotic-img-hover-overlay">
-            <div class="exotic-hover-tags">
-              ${t.tags.map(tag => `<span class="exotic-hover-tag-pill">${tag}</span>`).join('')}
-            </div>
-            <div class="exotic-hover-meta">
-              <div class="exotic-hover-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>Max: <strong>${t.maxAltitudeM} m</strong></span>
+            <!-- Glassmorphism Hover Overlay -->
+            <div class="exotic-img-hover-overlay">
+              <div class="exotic-hover-tags">
+                ${t.tags.map(tag => `<span class="exotic-hover-tag-pill">${tag}</span>`).join('')}
               </div>
-              <div class="exotic-hover-meta-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                <span>${t.difficulty}</span>
+              <div class="exotic-hover-meta">
+                <div class="exotic-hover-meta-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Max: <strong>${t.maxAltitudeM} m</strong></span>
+                </div>
+                <div class="exotic-hover-meta-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span>${t.difficulty}</span>
+                </div>
               </div>
+              <p class="exotic-hover-summary">${t.summary || 'Unforgettable mountain journey through high Himalayan passes, Sherpa settlements, and sacred alpine lakes.'}</p>
+              <div class="exotic-hover-hint">View Itinerary →</div>
             </div>
-            <p class="exotic-hover-summary">${t.summary || 'Unforgettable mountain journey through high Himalayan passes, Sherpa settlements, and sacred alpine lakes.'}</p>
-            <div class="exotic-hover-hint">Hovered for details</div>
-          </div>
+          </a>
         </div>
 
         <!-- Clean Uncluttered Card Body -->
@@ -205,7 +209,7 @@ export function initTrekFinder(containerId, treks = sampleTreks) {
               <span class="stars-gold">★★★★★</span>
               <span class="rating-count-text">(${t.reviews} Reviews)</span>
             </div>
-            <h3 class="exotic-card-title">${t.title}</h3>
+            <h3 class="exotic-card-title"><a href="${trekUrl}" class="card-link-title">${t.title}</a></h3>
             <div class="exotic-card-subregion">${t.subregion || t.region.toUpperCase() + ' REGION'}</div>
           </div>
 
@@ -218,12 +222,12 @@ export function initTrekFinder(containerId, treks = sampleTreks) {
             <button class="btn-inquire-orange open-inquiry-btn" data-trek-title="${t.title}" onclick="document.getElementById('inquiry-modal').classList.add('active'); document.body.style.overflow='hidden';">
               Inquire Now
             </button>
-            ${isTreksPage && t.slug ? `<a href="${linkPrefix}treks/${t.slug}/" class="btn-inquire-orange" style="text-decoration:none; text-align:center;">View Itinerary</a>` : ''}
           </div>
 
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   };
 
   renderCards(treks);

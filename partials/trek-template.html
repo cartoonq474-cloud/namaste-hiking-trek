@@ -68,9 +68,10 @@
     <!-- Page Title Section -->
     <section style="padding: 30px 0 10px 0; background: var(--color-neutral-50);">
       <div class="container">
+        {{REGION_BREADCRUMB_HTML}}
         <!-- Top Row: Region Pill & Review Badges -->
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-          <span class="pill pill-copper" style="margin-bottom: 0;">{{HERO_REGION_PILL}}</span>
+          <a href="../../{{REGION_HUB_SLUG}}" class="pill pill-copper" style="margin-bottom: 0; text-decoration: none;">{{HERO_REGION_PILL}}</a>
 
           <!-- TripAdvisor Review Badge -->
           <div style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 100px; padding: 4px 12px; font-size: 0.85rem; color: #475569; box-shadow: 0 1px 2px rgba(0,0,0,0.05); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
@@ -313,6 +314,27 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- Region Return & Preparation Links Bar -->
+    <section style="padding: 0 0 42px 0;">
+      <div class="container">
+        <div class="trek-region-return-bar" style="margin-top: 0;">
+          <div>
+            <h3>Explore More in {{REGION_HUB_NAME}} &amp; Prepare for Nepal</h3>
+            <p>Compare regional itineraries, browse all 39 trek routes, or review essential gear, insurance &amp; medical guides.</p>
+          </div>
+          <div class="trek-region-return-actions">
+            <a href="../../{{REGION_HUB_SLUG}}" class="btn-section-outline">All {{REGION_HUB_NAME}} Treks →</a>
+            <a href="../../trekking-regions-nepal/" class="btn-section-outline">All 12 Regions</a>
+            <a href="../../nepal-trekking-packages/" class="btn-section-outline">All Trek Packages</a>
+            <a href="../../equipment-checklist/" class="btn-section-outline">Gear Checklist</a>
+            <a href="../../travel-insurance/" class="btn-section-outline">Heli Insurance</a>
+            <a href="../../recommended-medical-kit/" class="btn-section-outline">Medical Kit</a>
+            <a href="../../" class="btn-section-outline">← Home</a>
+          </div>
+        </div>
       </div>
     </section>
     </article>

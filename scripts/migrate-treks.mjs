@@ -2808,7 +2808,73 @@ function renderTripFactsHtml(facts) {
           </div>`).join('\n');
 }
 
+const TREK_REGION_HUB_MAP = {
+  'everest-base-camp-trek': { slug: 'everest-region-treks/', name: 'Everest Region' },
+  'everest-base-camp-luxury-trek': { slug: 'everest-region-treks/', name: 'Everest Region' },
+  'everest-base-camp-via-gokyo-lakes': { slug: 'everest-region-treks/', name: 'Everest Region' },
+  'everest-base-camp-with-cho-la-pass-trek': { slug: 'everest-region-treks/', name: 'Everest Region' },
+  'everest-three-high-passes-trek': { slug: 'everest-region-treks/', name: 'Everest Region' },
+  'everest-view-trek': { slug: 'everest-region-treks/', name: 'Everest Region' },
+  'gokyo-lakes-and-cho-la-pass': { slug: 'everest-region-treks/', name: 'Everest Region' },
+  'gokyo-lakes-trek': { slug: 'everest-region-treks/', name: 'Everest Region' },
+  'pikey-peak-trek': { slug: 'everest-region-treks/', name: 'Everest Region' },
+  'mera-peak-climbing': { slug: 'peak-climbing-nepal/', name: 'Peak Climbing in Nepal' },
+  'annapurna-base-camp-luxury-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'annapurna-base-camp-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'annapurna-circuit-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'annapurna-circuit-trek-with-tilicho-lake': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'annapurna-sanctuary-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'ghorepani-poon-hill-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'khopra-ridge-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'mardi-himal-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'mohare-danda-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'nar-phu-valley-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'panchase-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'poon-hill-abc-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'tilicho-lake-trek': { slug: 'annapurna-region-treks/', name: 'Annapurna Region' },
+  'gosaikunda-lake-trek': { slug: 'langtang-region-treks/', name: 'Langtang Region' },
+  'helambu-trek': { slug: 'langtang-region-treks/', name: 'Langtang Region' },
+  'langtang-gosaikunda-trek': { slug: 'langtang-region-treks/', name: 'Langtang Region' },
+  'langtang-valley-trek': { slug: 'langtang-region-treks/', name: 'Langtang Region' },
+  'tamang-heritage-trail-trek': { slug: 'langtang-region-treks/', name: 'Langtang Region' },
+  'manaslu-circuit-trek': { slug: 'manaslu-region-treks/', name: 'Manaslu Region' },
+  'manaslu-tsum-valley-trek': { slug: 'manaslu-region-treks/', name: 'Manaslu Region' },
+  'tsum-valley-trek': { slug: 'manaslu-region-treks/', name: 'Manaslu Region' },
+  'lower-mustang-trek': { slug: 'mustang-region-treks/', name: 'Mustang Region' },
+  'upper-mustang-trek': { slug: 'mustang-region-treks/', name: 'Mustang Region' },
+  'kanchenjunga-base-camp-trek': { slug: 'kanchenjunga-region-treks/', name: 'Kanchenjunga Region' },
+  'makalu-base-camp-trek': { slug: 'makalu-region-treks/', name: 'Makalu Region' },
+  'rolwaling-valley-trek': { slug: 'rolwaling-region-treks/', name: 'Rolwaling Region' },
+  'ruby-valley-trek': { slug: 'ganesh-himal-region-treks/', name: 'Ganesh Himal Region' },
+  'dhaulagiri-circuit-trek': { slug: 'trekking-regions-nepal/', name: 'Nepal Trekking Regions' },
+  'rara-lake-trek': { slug: 'trekking-regions-nepal/', name: 'Nepal Trekking Regions' }
+};
+
+function getRegionHubMeta(trek) {
+  const canonical = String(trek?.seo?.canonical || '');
+  if (canonical.includes('/tour/')) {
+    return { slug: 'nepal-tour-packages/', name: 'Nepal Tours', isTour: true };
+  }
+  return { ...(TREK_REGION_HUB_MAP[trek.slug] || { slug: 'trekking-regions-nepal/', name: 'Nepal Trekking Regions' }), isTour: false };
+}
+
+function normalizeBreadcrumbJsonLd(jsonLdScript, regionMeta) {
+  if (!jsonLdScript) return '';
+  return jsonLdScript.replace(
+    /("@type"\s*:\s*"BreadcrumbList"[\s\S]*?"position"\s*:\s*2\s*,\s*"name"\s*:\s*)"[^"]*"(\s*,\s*"item"\s*:\s*)"[^"]*"/,
+    `$1"${regionMeta.name}"$2"https://namastehikingtrek.com/${regionMeta.slug}"`
+  );
+}
+
 function renderTrekPage(trek, templateHtml, headerHtml, footerHtml) {
+  const regionMeta = getRegionHubMeta(trek);
+  const breadcrumbHtml = `<nav aria-label="Breadcrumb" class="breadcrumb-nav">
+          <a href="../../">Home</a><span class="breadcrumb-sep">›</span>
+          <a href="../../${regionMeta.slug}">${regionMeta.name}</a><span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-current">${trek.hero.title}</span>
+        </nav>`;
+  const normalizedJsonLd = normalizeBreadcrumbJsonLd(trek.seo.jsonLdScript || '', regionMeta);
+
   const replacements = {
     '{{SEO_TITLE}}': escapeHtmlAttr(trek.seo.title),
     '{{SEO_DESCRIPTION}}': escapeHtmlAttr(trek.seo.description),
@@ -2821,8 +2887,11 @@ function renderTrekPage(trek, templateHtml, headerHtml, footerHtml) {
     '{{TWITTER_TITLE}}': escapeHtmlAttr(trek.seo.twitterTitle),
     '{{TWITTER_DESCRIPTION}}': escapeHtmlAttr(trek.seo.twitterDescription),
     '{{TWITTER_IMAGE}}': escapeHtmlAttr(trek.seo.twitterImage),
-    '{{JSON_LD}}': trek.seo.jsonLdScript || '',
+    '{{JSON_LD}}': normalizedJsonLd,
     '{{SITE_HEADER}}': `<!-- SITE_HEADER_START -->\n${headerHtml.trimEnd()}\n  <!-- SITE_HEADER_END -->`,
+    '{{REGION_BREADCRUMB_HTML}}': breadcrumbHtml,
+    '{{REGION_HUB_SLUG}}': regionMeta.slug,
+    '{{REGION_HUB_NAME}}': regionMeta.name,
     '{{HERO_REGION_PILL}}': trek.hero.regionPill,
     '{{HERO_TITLE}}': trek.hero.title,
     '{{HERO_INTRO_HTML}}': renderHeroIntroHtml(trek.hero),

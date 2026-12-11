@@ -66,6 +66,32 @@
       .compare-map-grid, .three-col-guide-grid, .four-col-travel-grid, .cta-banner-grid, .faq-planner-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+          {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://namastehikingtrek.com/"
+          },
+          {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Trekking Regions",
+                "item": "https://namastehikingtrek.com/trekking-regions-nepal/"
+          },
+          {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Restricted Area Treks",
+                "item": "https://namastehikingtrek.com/restricted-area-treks-nepal/"
+          }
+    ]
+  }
+  </script>
 </head>
 <body>
     <!-- Header Navigation -->
@@ -408,6 +434,11 @@
   <main>
     <section class="hero-section-responsive" style="background: linear-gradient(rgba(7, 29, 54, 0.7), rgba(7, 29, 54, 0.85)), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; color: white; min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; padding: 60px 0;">
       <div class="container" style="max-width: 980px; text-align: center;">
+        <nav aria-label="Breadcrumb" class="breadcrumb-nav breadcrumb-nav-dark">
+          <a href="../">Home</a><span class="breadcrumb-sep">›</span>
+          <a href="../trekking-regions-nepal/">Trekking Regions</a><span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-current">Restricted Area Treks</span>
+        </nav>
         <h1 class="hero-title-responsive" style="font-size: 3.4rem; color: white; font-weight: 800; line-height: 1.15; margin-bottom: 16px;">Restricted Area Treks in Nepal</h1>
         <p style="font-size: 1.18rem; color: var(--color-neutral-200); line-height: 1.7; margin: 0 auto 32px auto; max-width: 840px;">Discover Nepal’s most pristine, preserved wilderness regions. Special government permits ensure low environmental impact, authentic ancient cultures, and crowd-free Himalayan trails.</p>
         <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
@@ -434,7 +465,88 @@
       <div class="container">
         <h2 class="section-heading-responsive" style="font-size: 2.2rem; color: var(--color-primary-navy); font-weight: 800; margin-bottom: 30px;">Best Treks in the Restricted Area Region</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
-          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;"><div style="position: relative; height: 200px;"><img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" alt="Upper Mustang Lo Manthang Trek" style="width:100%; height:100%; object-fit:cover;"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">14 DAYS</span></div><div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;"><div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Upper Mustang Lo Manthang Trek</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Walled medieval city of Lo Manthang with special $500 RAP permit.</p></div><div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;"><div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,650</strong></div><a href="../treks/upper-mustang-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a></div></div></div><div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;"><div style="position: relative; height: 200px;"><img src="../images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg" alt="Manaslu Circuit Trek" style="width:100%; height:100%; object-fit:cover;"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">14 DAYS</span></div><div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;"><div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Manaslu Circuit Trek</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Circle Mt. Manaslu (8,163m) across Larkya La Pass (5,106m).</p></div><div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;"><div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,130</strong></div><a href="../treks/manaslu-circuit-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a></div></div></div><div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;"><div style="position: relative; height: 200px;"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Tsum Valley Sacred Cultural Trek" style="width:100%; height:100%; object-fit:cover;"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">16 DAYS</span></div><div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;"><div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Tsum Valley Sacred Cultural Trek</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Hidden valley of Tibetan Buddhist heritage & ancient monasteries.</p></div><div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;"><div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,050</strong></div><a href="../treks/tsum-valley-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a></div></div></div><div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;"><div style="position: relative; height: 200px;"><img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80" alt="Upper Dolpo Shey Gompa Expedition" style="width:100%; height:100%; object-fit:cover;"><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">24 DAYS</span></div><div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;"><div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;">Upper Dolpo Shey Gompa Expedition</h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Remote wilderness expedition to Shey Phoksundo Lake & Crystal Mountain.</p></div><div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;"><div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$2,890</strong></div><a href="../dolpo-region-treks/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a></div></div></div>
+          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;"><div style="position: relative; height: 200px;"><a href="../treks/upper-mustang-trek/" class="card-link-img" aria-label="Upper Mustang Lo Manthang Trek"><img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" alt="Upper Mustang Lo Manthang Trek" style="width:100%; height:100%; object-fit:cover;"></a><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">14 DAYS</span></div><div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;"><div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;"><a href="../treks/upper-mustang-trek/" class="card-link-title">Upper Mustang Lo Manthang Trek</a></h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Walled medieval city of Lo Manthang with special $500 RAP permit.</p></div><div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;"><div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,650</strong></div><a href="../treks/upper-mustang-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a></div></div></div><div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;"><div style="position: relative; height: 200px;"><a href="../treks/manaslu-circuit-trek/" class="card-link-img" aria-label="Manaslu Circuit Trek"><img src="../images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg" alt="Manaslu Circuit Trek" style="width:100%; height:100%; object-fit:cover;"></a><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">14 DAYS</span></div><div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;"><div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;"><a href="../treks/manaslu-circuit-trek/" class="card-link-title">Manaslu Circuit Trek</a></h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Circle Mt. Manaslu (8,163m) across Larkya La Pass (5,106m).</p></div><div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;"><div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,130</strong></div><a href="../treks/manaslu-circuit-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a></div></div></div><div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;"><div style="position: relative; height: 200px;"><a href="../treks/tsum-valley-trek/" class="card-link-img" aria-label="Tsum Valley Sacred Cultural Trek"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Tsum Valley Sacred Cultural Trek" style="width:100%; height:100%; object-fit:cover;"></a><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">16 DAYS</span></div><div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;"><div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;"><a href="../treks/tsum-valley-trek/" class="card-link-title">Tsum Valley Sacred Cultural Trek</a></h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Hidden valley of Tibetan Buddhist heritage & ancient monasteries.</p></div><div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;"><div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,050</strong></div><a href="../treks/tsum-valley-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a></div></div></div><div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;"><div style="position: relative; height: 200px;"><a href="../dolpo-region-treks/" class="card-link-img" aria-label="Upper Dolpo Shey Gompa Expedition"><img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80" alt="Upper Dolpo Shey Gompa Expedition" style="width:100%; height:100%; object-fit:cover;"></a><span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">24 DAYS</span></div><div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;"><div><h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;"><a href="../dolpo-region-treks/" class="card-link-title">Upper Dolpo Shey Gompa Expedition</a></h3><p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Remote wilderness expedition to Shey Phoksundo Lake & Crystal Mountain.</p></div><div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;"><div><span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span><strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$2,890</strong></div><a href="../dolpo-region-treks/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none;">Explore →</a></div></div></div>
+        
+
+          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
+            <div class="exotic-img-wrapper" style="position: relative; height: 200px;">
+              <a href="../treks/manaslu-tsum-valley-trek/" class="card-link-img" aria-label="Manaslu Tsum Valley Trek"><img loading="lazy" src="../images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-clouds-11.jpg" alt="Manaslu Tsum Valley Trek" style="width:100%; height:100%; object-fit:cover;"></a>
+              <span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">21 DAYS</span>
+            </div>
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;"><a href="../treks/manaslu-tsum-valley-trek/" class="card-link-title">Manaslu Tsum Valley Trek</a></h3>
+                <p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Combined restricted-area journey uniting Tsum Valley monasteries with Larkya La Pass (5,106m).</p>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
+                <div>
+                  <span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span>
+                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,865</strong>
+                </div>
+                <a href="../treks/manaslu-tsum-valley-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; gap: 4px;">Explore →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
+            <div class="exotic-img-wrapper" style="position: relative; height: 200px;">
+              <a href="../treks/nar-phu-valley-trek/" class="card-link-img" aria-label="Nar Phu Valley Trek"><img loading="lazy" src="../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekkers-mountain-valley-13.jpg" alt="Nar Phu Valley Trek" style="width:100%; height:100%; object-fit:cover;"></a>
+              <span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">16 DAYS</span>
+            </div>
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;"><a href="../treks/nar-phu-valley-trek/" class="card-link-title">Nar Phu Valley Trek</a></h3>
+                <p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Remote stone-fortress villages of Nar and Phu above the Annapurna gorge requiring RAP permit.</p>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
+                <div>
+                  <span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span>
+                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,390</strong>
+                </div>
+                <a href="../treks/nar-phu-valley-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; gap: 4px;">Explore →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
+            <div class="exotic-img-wrapper" style="position: relative; height: 200px;">
+              <a href="../treks/kanchenjunga-base-camp-trek/" class="card-link-img" aria-label="Kanchenjunga Circuit Trek"><img loading="lazy" src="../images/treks/mera-peak/mera-peak-climber-summit-banner-06.jpg" alt="Kanchenjunga Circuit Trek" style="width:100%; height:100%; object-fit:cover;"></a>
+              <span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">26 DAYS</span>
+            </div>
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;"><a href="../treks/kanchenjunga-base-camp-trek/" class="card-link-title">Kanchenjunga Circuit Trek</a></h3>
+                <p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Restricted eastern Nepal expedition reaching both Pangpema North and Oktang South base camps.</p>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
+                <div>
+                  <span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span>
+                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,970</strong>
+                </div>
+                <a href="../treks/kanchenjunga-base-camp-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; gap: 4px;">Explore →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="exotic-trek-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column;">
+            <div class="exotic-img-wrapper" style="position: relative; height: 200px;">
+              <a href="../treks/makalu-base-camp-trek/" class="card-link-img" aria-label="Makalu Base Camp Trek"><img loading="lazy" src="../images/treks/mera-peak/mera-peak-climbers-sunrise-snowfield-10.jpg" alt="Makalu Base Camp Trek" style="width:100%; height:100%; object-fit:cover;"></a>
+              <span style="position: absolute; top: 12px; right: 12px; background: var(--color-primary-navy); color: white; padding: 4px 10px; border-radius: 14px; font-weight: 700; font-size: 0.75rem;">18 DAYS</span>
+            </div>
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 style="font-size: 1.25rem; color: var(--color-primary-navy); margin-bottom: 6px; font-weight: 700;"><a href="../treks/makalu-base-camp-trek/" class="card-link-title">Makalu Base Camp Trek</a></h3>
+                <p style="color: var(--color-neutral-600); font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">Wild protected sanctuary trek beneath the 5th highest mountain on Earth, Mount Makalu (8,485m).</p>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 14px;">
+                <div>
+                  <span style="font-size: 0.72rem; color: var(--color-neutral-500); text-transform: uppercase;">From</span>
+                  <strong style="display: block; font-size: 1.25rem; color: var(--color-primary-navy);">$1,890</strong>
+                </div>
+                <a href="../treks/makalu-base-camp-trek/" style="color: #10B981; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; gap: 4px;">Explore →</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -604,18 +716,25 @@
       </div>
     </section>
 
-    <!-- Hub Links -->
+        <!-- Hub Regional Links Banner -->
     <section style="background: var(--color-primary-navy); color: white; padding: 50px 0;">
       <div class="container" style="text-align: center;">
         <h3 style="font-size: 1.5rem; color: white; margin-bottom: 20px;">Explore Other Trekking Regions of Nepal</h3>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-          <a href="../everest-region-treks/" style="background: rgba(255,255,255,0.15); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem;">Everest Region</a>
-          <a href="../annapurna-region-treks/" style="background: rgba(255,255,255,0.15); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem;">Annapurna Region</a>
-          <a href="../langtang-region-treks/" style="background: rgba(255,255,255,0.15); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem;">Langtang Region</a>
-          <a href="../manaslu-region-treks/" style="background: rgba(255,255,255,0.15); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem;">Manaslu Region</a>
-          <a href="../mustang-region-treks/" style="background: rgba(255,255,255,0.15); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem;">Mustang Region</a>
-          <a href="../restricted-area-treks-nepal/" style="background: rgba(255,255,255,0.15); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem;">Restricted Areas</a>
-          <a href="../peak-climbing-nepal/" style="background: rgba(255,255,255,0.15); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem;">Peak Climbing</a>
+          <a href="../" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">← Namaste Hiking Home</a>
+          <a href="../trekking-regions-nepal/" style="background: #10B981; color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 700;">All 12 Nepal Trekking Regions</a>
+          <a href="../nepal-trekking-packages/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">All 39 Trekking Packages</a>
+          <a href="../everest-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Everest Region</a>
+          <a href="../annapurna-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Annapurna Region</a>
+          <a href="../langtang-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Langtang Region</a>
+          <a href="../manaslu-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Manaslu Region</a>
+          <a href="../mustang-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Mustang Region</a>
+          <a href="../dolpo-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Dolpo Region</a>
+          <a href="../kanchenjunga-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Kanchenjunga Region</a>
+          <a href="../makalu-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Makalu Region</a>
+          <a href="../rolwaling-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Rolwaling Region</a>
+          <a href="../ganesh-himal-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Ganesh Himal Region</a>
+          <a href="../peak-climbing-nepal/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Peak Climbing</a>
         </div>
       </div>
     </section>
@@ -930,12 +1049,12 @@
           <span class="accordion-toggle-icon">+</span>
         </button>
         <ul class="footer-links-list">
-          <li><a href="../treks/everest-base-camp-trek/index.html">Everest Base Camp Trek</a></li>
-          <li><a href="../treks/annapurna-base-camp-trek/index.html">Annapurna Base Camp Trek</a></li>
-          <li><a href="../treks/annapurna-circuit-trek/index.html">Annapurna Circuit Trek</a></li>
-          <li><a href="../treks/manaslu-circuit-trek/index.html">Manaslu Circuit Trek</a></li>
-          <li><a href="../treks/langtang-valley-trek/index.html">Langtang Valley Trek</a></li>
-          <li><a href="../nepal-trekking-packages/index.html" class="footer-explore-all">View all trek packages →</a></li>
+          <li><a href="../treks/everest-base-camp-trek/">Everest Base Camp Trek</a></li>
+          <li><a href="../treks/annapurna-base-camp-trek/">Annapurna Base Camp Trek</a></li>
+          <li><a href="../treks/annapurna-circuit-trek/">Annapurna Circuit Trek</a></li>
+          <li><a href="../treks/manaslu-circuit-trek/">Manaslu Circuit Trek</a></li>
+          <li><a href="../treks/langtang-valley-trek/">Langtang Valley Trek</a></li>
+          <li><a href="../nepal-trekking-packages/" class="footer-explore-all">View all trek packages →</a></li>
         </ul>
       </div>
 
@@ -947,12 +1066,14 @@
           <span class="accordion-toggle-icon">+</span>
         </button>
         <ul class="footer-links-list">
-          <li><a href="../trekking-regions-nepal/index.html#everest">Everest Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html#annapurna">Annapurna Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html#manaslu">Manaslu Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html#langtang">Langtang Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html#mustang">Mustang Region</a></li>
-          <li><a href="../trekking-regions-nepal/index.html" class="footer-explore-all">All destinations →</a></li>
+          <li><a href="../everest-region-treks/">Everest Region</a></li>
+          <li><a href="../annapurna-region-treks/">Annapurna Region</a></li>
+          <li><a href="../manaslu-region-treks/">Manaslu Region</a></li>
+          <li><a href="../langtang-region-treks/">Langtang Region</a></li>
+          <li><a href="../mustang-region-treks/">Mustang Region</a></li>
+          <li><a href="../peak-climbing-nepal/">Peak Climbing</a></li>
+          <li><a href="../nepal-tour-packages/">Nepal Tour Packages</a></li>
+          <li><a href="../trekking-regions-nepal/" class="footer-explore-all">All destinations →</a></li>
         </ul>
       </div>
 
@@ -964,13 +1085,12 @@
           <span class="accordion-toggle-icon">+</span>
         </button>
         <ul class="footer-links-list">
-          <li><a href="../nepal-travel-guide/index.html">Nepal Travel Guide</a></li>
-          <li><a href="../nepal-travel-guide/index.html#seasons">Best Time to Trek</a></li>
-          <li><a href="../nepal-travel-guide/index.html#permits">Trekking Permits</a></li>
-          <li><a href="../nepal-travel-guide/index.html#packing">Trekking Packing List</a></li>
-          <li><a href="../nepal-travel-guide/index.html#altitude">Altitude &amp; Safety Guide</a></li>
-          <li><a href="../travel-insurance.html">Travel Insurance</a></li>
-          <li><a href="../nepal-travel-guide/index.html" class="footer-explore-all">Travel resources →</a></li>
+          <li><a href="../nepal-travel-guide/">Nepal Travel Guide</a></li>
+          <li><a href="../nepal-visa/">Nepal Visa Guide</a></li>
+          <li><a href="../equipment-checklist/">Trekking Packing List</a></li>
+          <li><a href="../recommended-medical-kit/">Medical Kit &amp; Altitude</a></li>
+          <li><a href="../travel-insurance/">Travel Insurance</a></li>
+          <li><a href="../nepal-travel-guide/" class="footer-explore-all">Travel resources →</a></li>
         </ul>
       </div>
 

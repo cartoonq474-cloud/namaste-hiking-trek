@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "16 DAYS",
         tags: ["CLASSIC", "HIGH ALTITUDE", "TEAHOUSE"],
         name: "Everest Base Camp Trek",
-        slug: "everest-base-camp-trek",
+        url: "treks/everest-base-camp-trek/",
         region: "Khumbu Region, Nepal",
         altitude: "5545 m",
         difficulty: "challenging",
@@ -26,8 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "16 DAYS",
         tags: ["SCENIC", "PASS CROSSING", "LODGE"],
         name: "Annapurna Circuit Expedition",
-        slug: "annapurna-circuit-trek",
-        // Annapurna mountain image replacement
+        url: "treks/annapurna-circuit-trek/",
         region: "Annapurna Massif, Nepal",
         altitude: "5416 m",
         difficulty: "moderate",
@@ -40,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "15 DAYS",
         tags: ["RESTRICTED", "REMOTE", "CULTURE"],
         name: "Manaslu Circuit & Larke Pass",
-        slug: "manaslu-circuit-trek",
+        url: "treks/manaslu-circuit-trek/",
         region: "Manaslu Conservation Area",
         altitude: "5106 m",
         difficulty: "challenging",
@@ -55,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "20 DAYS",
         tags: ["GLACIER", "SUMMIT", "TECHNICAL"],
         name: "Island Peak Climbing (6,189m)",
+        url: "peak-climbing-nepal/",
         region: "Imja Valley, Everest Region",
         altitude: "6189 m",
         difficulty: "strenuous",
@@ -67,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "18 DAYS",
         tags: ["TREKKING PEAK", "HIGH PASS", "EXPEDITION"],
         name: "Mera Peak Expedition (6,476m)",
+        url: "treks/mera-peak-climbing/",
         region: "Hinku Valley, Nepal",
         altitude: "6476 m",
         difficulty: "challenging",
@@ -79,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "21 DAYS",
         tags: ["EVEREST REGION", "ICE CLIMB", "ALPINE"],
         name: "Lobuche East Peak (6,119m)",
+        url: "peak-climbing-nepal/",
         region: "Khumbu Valley, Nepal",
         altitude: "6119 m",
         difficulty: "strenuous",
@@ -93,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "7 DAYS",
         tags: ["HERITAGE", "TEMPLE", "EASY"],
         name: "Kathmandu & Pokhara Heritage",
+        url: "tour/kathmandu-pokhara-chitwan-tour/",
         region: "Kathmandu & Pokhara Valley",
         altitude: "1400 m",
         difficulty: "easy",
@@ -105,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "10 DAYS",
         tags: ["SAFARI", "PILGRIMAGE", "NATURE"],
         name: "Nepal Wildlife & Lumbini Tour",
+        url: "tour/lumbini-birthplace-of-buddha-tour/",
         region: "Chitwan & Lumbini, Nepal",
         altitude: "820 m",
         difficulty: "easy",
@@ -117,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "5 DAYS",
         tags: ["CROSS BORDER", "DRAGON KINGDOM", "CULTURE"],
         name: "Bhutan & Nepal Combined Tour",
+        url: "nepal-tour-packages/",
         region: "Kathmandu & Paro/Thimphu",
         altitude: "2320 m",
         difficulty: "moderate",
@@ -131,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "1 DAY",
         tags: ["SUNRISE", "VALLEY VIEW", "DAY TRIP"],
         name: "Nagarkot Sunrise & Changunarayan",
+        url: "tour/nagarkot-sunrise-bhaktapur-tour/",
         region: "Kathmandu Rim, Nepal",
         altitude: "2175 m",
         difficulty: "easy",
@@ -143,6 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "1 DAY",
         tags: ["MONASTERY", "RIDGE WALK", "FOREST"],
         name: "Champadevi Ridge & Monastery Trail",
+        url: "nepal-tour-packages/",
         region: "Southern Kathmandu Valley",
         altitude: "2280 m",
         difficulty: "moderate",
@@ -155,6 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "2 DAYS",
         tags: ["NATIONAL PARK", "OVERNIGHT", "FLORA"],
         name: "Shivapuri Peak & Chisapani Hike",
+        url: "nepal-tour-packages/",
         region: "Shivapuri National Park",
         altitude: "2732 m",
         difficulty: "moderate",
@@ -169,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "1 DAY",
         tags: ["HELI TOUR", "EVEREST", "LUXURY"],
         name: "Everest Base Camp Heli Flyover",
+        url: "tour/nepal-luxury-helicopter-tour/",
         region: "Khumbu Valley, Nepal",
         altitude: "5364 m",
         difficulty: "easy",
@@ -181,6 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "1 DAY",
         tags: ["ANNAPURNA", "PANORAMA", "EXPRESS"],
         name: "Annapurna Base Camp Heli Sightseeing",
+        url: "tour/nepal-luxury-helicopter-tour/",
         region: "Annapurna Sanctuary",
         altitude: "4130 m",
         difficulty: "easy",
@@ -193,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
         duration: "1 DAY",
         tags: ["SACRED LAKE", "LANGTANG", "CHARTER"],
         name: "Langtang Gosainkunda Heli Charter",
+        url: "tour/nepal-luxury-helicopter-tour/",
         region: "Langtang National Park",
         altitude: "4380 m",
         difficulty: "easy",
@@ -213,27 +224,29 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="act-package-card">
           <!-- Top Photo Banner with Floating Duration Badge & Smooth Hover Overlay -->
           <div class="act-card-img-wrapper">
-            <img src="${pkg.image}" alt="${pkg.name}" class="act-card-img" loading="lazy">
-            <div class="act-card-duration-badge">${pkg.duration}</div>
+            <a href="${pkg.url}" class="card-link-img" aria-label="${pkg.name}">
+              <img src="${pkg.image}" alt="${pkg.name}" class="act-card-img" loading="lazy">
+              <div class="act-card-duration-badge">${pkg.duration}</div>
 
-            <!-- Glassmorphism Hover Info Overlay -->
-            <div class="act-img-hover-overlay">
-              <div class="act-hover-tags">
-                ${pkg.tags.map(t => `<span class="act-hover-tag-pill">${t}</span>`).join('')}
-              </div>
-              <div class="act-hover-meta">
-                <div class="act-hover-meta-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  <span>Max: <strong>${pkg.altitude}</strong></span>
+              <!-- Glassmorphism Hover Info Overlay -->
+              <div class="act-img-hover-overlay">
+                <div class="act-hover-tags">
+                  ${pkg.tags.map(t => `<span class="act-hover-tag-pill">${t}</span>`).join('')}
                 </div>
-                <div class="act-hover-meta-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  <span>${pkg.difficulty}</span>
+                <div class="act-hover-meta">
+                  <div class="act-hover-meta-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Max: <strong>${pkg.altitude}</strong></span>
+                  </div>
+                  <div class="act-hover-meta-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>${pkg.difficulty}</span>
+                  </div>
                 </div>
+                <p class="act-hover-summary">${pkg.summary}</p>
+                <div class="act-hover-hint">View Details →</div>
               </div>
-              <p class="act-hover-summary">${pkg.summary}</p>
-              <div class="act-hover-hint">Hovered for details</div>
-            </div>
+            </a>
           </div>
 
           <!-- Clean Card Body -->
@@ -243,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="stars-gold">★★★★★</span>
                 <span class="reviews-count">(${pkg.reviews} Reviews)</span>
               </div>
-              <h3 class="act-card-title">${pkg.name}</h3>
+              <h3 class="act-card-title"><a href="${pkg.url}" class="card-link-title">${pkg.name}</a></h3>
               <div class="act-card-subregion">${pkg.region}</div>
             </div>
 
@@ -253,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="act-starting-label">Starting From</span>
                 <span class="act-price-val">${pkg.price}</span>
               </div>
-              <button class="btn-inquire-now open-inquiry-btn">Inquire Now</button>
+              <button class="btn-inquire-now open-inquiry-btn" data-trek-title="${pkg.name}" onclick="document.getElementById('inquiry-modal').classList.add('active'); document.body.style.overflow='hidden';">Inquire Now</button>
             </div>
           </div>
         </div>

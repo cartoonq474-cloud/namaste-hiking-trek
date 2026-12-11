@@ -130,15 +130,18 @@ document.addEventListener('DOMContentLoaded', () => {
     checklists: [
       {
         title: "Ultimate High-Altitude Gear & Packing Checklist for Everest Base Camp (Printable PDF)",
-        img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+        url: "equipment-checklist/"
       },
       {
         title: "First-Aid Kit & Altitude Sickness Prevention Checklist for Himalayan Remote Expeditions",
-        img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+        url: "recommended-medical-kit/"
       },
       {
         title: "Kathmandu Rental Guide: What Sleeping Bags & Down Jackets to Rent in Thamel",
-        img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+        url: "nepal-travel-guide/"
       }
     ]
   };
@@ -160,7 +163,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (grid) {
           grid.style.display = 'grid';
           const items = resourceData[catKey] || resourceData.webinars;
-          grid.innerHTML = items.map(item => `
+          grid.innerHTML = items.map(item => item.url ? `
+            <a href="${item.url}" class="resource-card" style="text-decoration:none; color:inherit;">
+              <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');">
+                <div class="yt-play-button">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="9.5,7.5 16.5,12 9.5,16.5"/></svg>
+                </div>
+              </div>
+              <div class="resource-card-content">
+                <h3 class="resource-card-title">${item.title}</h3>
+              </div>
+            </a>
+          ` : `
             <div class="resource-card open-inquiry-btn">
               <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');">
                 <div class="yt-play-button">

@@ -68,9 +68,10 @@
     <!-- Page Title Section -->
     <section style="padding: 30px 0 10px 0; background: var(--color-neutral-50);">
       <div class="container">
+        {{REGION_BREADCRUMB_HTML}}
         <!-- Top Row: Region Pill & Review Badges -->
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-          <span class="pill pill-copper" style="margin-bottom: 0;">{{HERO_REGION_PILL}}</span>
+          <a href="../../{{REGION_HUB_SLUG}}" class="pill pill-copper" style="margin-bottom: 0; text-decoration: none;">{{HERO_REGION_PILL}}</a>
 
           <!-- TripAdvisor Review Badge -->
           <div style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 100px; padding: 4px 12px; font-size: 0.85rem; color: #475569; box-shadow: 0 1px 2px rgba(0,0,0,0.05); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
@@ -313,6 +314,25 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- Tour Hub & Travel Resource Return Bar -->
+    <section style="padding: 0 0 42px 0;">
+      <div class="container">
+        <div class="trek-region-return-bar" style="margin-top: 0;">
+          <div>
+            <h3>Explore More Nepal Tours &amp; Himalayan Regions</h3>
+            <p>Browse all cultural tour packages, trekking regions, or essential Nepal visa and travel resources.</p>
+          </div>
+          <div class="trek-region-return-actions">
+            <a href="../../nepal-tour-packages/" class="btn-section-outline">All Nepal Tours →</a>
+            <a href="../../trekking-regions-nepal/" class="btn-section-outline">Trekking Regions</a>
+            <a href="../../nepal-travel-guide/" class="btn-section-outline">Nepal Travel Guide</a>
+            <a href="../../nepal-visa/" class="btn-section-outline">Visa Guide</a>
+            <a href="../../" class="btn-section-outline">← Home</a>
+          </div>
+        </div>
       </div>
     </section>
     </article>
