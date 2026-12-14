@@ -15726,7 +15726,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 /* ==================== UNIFIED FULL-BLEED .trip-card SYSTEM ==================== */
 .trip-card {
   position: relative;
-  height: 470px;
+  height: 400px;
   border-radius: 24px;
   overflow: hidden;
   display: flex;
@@ -15766,10 +15766,10 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(7, 17, 30, 0.16) 0%,
-    rgba(7, 17, 30, 0.06) 30%,
-    rgba(7, 17, 30, 0.58) 58%,
-    rgba(7, 17, 30, 0.90) 80%,
+    rgba(7, 17, 30, 0.14) 0%,
+    rgba(7, 17, 30, 0.04) 32%,
+    rgba(7, 17, 30, 0.56) 60%,
+    rgba(7, 17, 30, 0.90) 82%,
     rgba(7, 17, 30, 0.97) 100%
   );
 }
@@ -15777,7 +15777,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 .trip-card-top {
   position: relative;
   z-index: 3;
-  padding: 16px;
+  padding: 14px;
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
@@ -15802,7 +15802,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   position: relative;
   z-index: 4;
   margin-top: auto;
-  padding: 0 20px 20px 20px;
+  padding: 0 18px 16px 18px;
   display: flex;
   flex-direction: column;
 }
@@ -15819,11 +15819,11 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 
 .trip-card-title {
   font-family: var(--font-heading);
-  font-size: 1.38rem;
+  font-size: 1.26rem;
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.2;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
@@ -15859,8 +15859,8 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 12px;
-  padding: 7px 8px 7px 12px;
+  margin-top: 9px;
+  padding: 6px 8px 6px 11px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -15877,8 +15877,8 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 }
 
 .trip-plus-circle {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.42);
   display: inline-flex;
@@ -15895,11 +15895,6 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   color: #FFFFFF;
 }
 
-.trip-card-divider {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  margin: 12px 0;
-}
-
 .trip-card-footer {
   position: relative;
   z-index: 7;
@@ -15907,6 +15902,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
+  margin-top: 12px;
 }
 
 .trip-price-wrap {
@@ -15923,7 +15919,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 
 .trip-price-value {
   font-family: var(--font-heading);
-  font-size: 1.55rem;
+  font-size: 1.42rem;
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.1;
@@ -15936,36 +15932,38 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   border: none;
   color: #FFFFFF;
   border-radius: 9999px;
-  padding: 11px 20px;
+  padding: 9px 18px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   cursor: pointer;
   white-space: nowrap;
   box-shadow: none;
   line-height: 1.2;
 }
 
-/* Expandable Details Drawer (Stays Above Footer at bottom: 86px) */
+/* Expandable Details Drawer (Stays Above Footer at bottom: 74px) */
 .trip-card-drawer {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  bottom: 86px;
+  bottom: 74px;
   z-index: 6;
   background: rgba(7, 17, 30, 0.93);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  padding: 18px 20px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   opacity: 0;
   transform: translateY(16px);
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
@@ -15978,7 +15976,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 .drawer-content-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
 .drawer-header {
@@ -15990,7 +15988,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 
 .drawer-title {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.2;
@@ -16043,12 +16041,12 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
-  padding: 7px 11px;
-  font-size: 0.76rem;
+  padding: 5px 10px;
+  font-size: 0.74rem;
   color: #E2E8F0;
 }
 
@@ -16057,23 +16055,23 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 }
 
 .drawer-summary {
-  font-size: 0.82rem;
+  font-size: 0.79rem;
   color: rgba(255, 255, 255, 0.9);
-  line-height: 1.48;
+  line-height: 1.42;
   margin: 0;
 }
 
 .drawer-highlights {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .drawer-hl-item {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.79rem;
+  font-size: 0.76rem;
   color: #E2E8F0;
   font-weight: 500;
 }
@@ -16083,7 +16081,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 6px;
+  padding-top: 4px;
 }
 
 .drawer-trust-note {
@@ -16114,22 +16112,22 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 
 .trip-card.act-trip-card {
   flex: 0 0 calc((100% - 40px) / 3);
-  min-width: 280px;
-  height: 460px;
+  min-width: 0;
+  height: 390px;
   scroll-snap-align: start;
 }
 
 .trip-card.act-trip-card .trip-card-title {
-  font-size: 1.22rem;
+  font-size: 1.16rem;
 }
 
 .trip-card.act-trip-card .trip-card-body {
-  padding: 0 16px 16px 16px;
+  padding: 0 15px 14px 15px;
 }
 
 .trip-card.act-trip-card .trip-card-cta {
-  padding: 10px 16px;
-  font-size: 0.86rem;
+  padding: 8px 15px;
+  font-size: 0.84rem;
 }
 
 #peak-climbing .peak-carousel-track-scroll,
@@ -16141,7 +16139,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   flex: 0 0 calc((100% - 48px) / 3);
   width: calc((100% - 48px) / 3);
   min-width: 0;
-  height: 470px;
+  height: 400px;
   scroll-snap-align: start;
 }
 
@@ -16154,18 +16152,18 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 
 @media (max-width: 640px) {
   #treks-grid-container .trip-card {
-    height: 455px;
+    height: 395px;
   }
 
   .trip-card.act-trip-card {
     flex: 0 0 86%;
     min-width: 265px;
-    height: 455px;
+    height: 395px;
   }
 
   .trip-card.peak-package-card {
     flex: 0 0 100%;
     width: 100%;
-    height: 460px;
+    height: 395px;
   }
 }

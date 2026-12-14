@@ -1,7 +1,7 @@
 /**
  * Interactive Trek Finder & Search Filter (Unified Full-Bleed Card Design)
  */
-import { renderTripCard, initTripCardDrawers } from './trip-card.js?v=1';
+import { renderTripCard, initTripCardDrawers } from './trip-card.js?v=2';
 
 export const sampleTreks = [
   {

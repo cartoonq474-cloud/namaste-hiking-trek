@@ -138,8 +138,6 @@ export function renderTripCard(item, options = {}) {
           <span class="trip-plus-circle">${PLUS_SVG}</span>
         </button>
 
-        <div class="trip-card-divider"></div>
-
         <div class="trip-card-footer">
           <div class="trip-price-wrap">
             <span class="trip-price-label">Starting from</span>
