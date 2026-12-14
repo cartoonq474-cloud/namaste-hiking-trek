@@ -1,6 +1,6 @@
 /**
  * Interactive Carousel Slider for Best Tour Packages in Nepal Section
- * Displays 4 full cards per frame on desktop, 2 on tablet, 1 on mobile.
+ * Displays 3 full cards per frame on desktop, 2 on tablet, 1 on mobile.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,11 +11,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!container) return;
 
-  // Scroll distance calculation: card width + gap
+  // Scroll distance calculation: card width + dynamic flex gap
   const getScrollAmount = () => {
     const card = container.querySelector('.peak-package-card');
     if (!card) return container.offsetWidth;
-    return card.offsetWidth + 20; // card width + flex gap
+    const style = window.getComputedStyle(container);
+    const gap = parseFloat(style.columnGap || style.gap) || 24;
+    return card.offsetWidth + gap;
   };
 
   // Scroll Left (Previous) Button Click

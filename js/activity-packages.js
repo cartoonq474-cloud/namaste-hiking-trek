@@ -1,10 +1,13 @@
-// Activity Packages Category Switcher with Clean Card Design & Image Hover Overlay
+// Activity Packages Category Switcher with Unified Full-Bleed Card Design
+import { renderTripCard, initTripCardDrawers } from './trip-card.js?v=1';
+
 document.addEventListener('DOMContentLoaded', () => {
   const categoryBtns = document.querySelectorAll('.act-category-btn');
   const packagesContainer = document.getElementById('act-packages-grid');
   const progressDots = document.querySelectorAll('.act-progress-dot');
 
   if (!categoryBtns.length || !packagesContainer) return;
+  initTripCardDrawers();
 
   const activityData = {
     trekking: [
@@ -216,61 +219,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderCategoryPackages(categoryKey) {
     const packages = activityData[categoryKey] || activityData.trekking;
-    
+
     packagesContainer.style.opacity = '0';
     packagesContainer.style.transition = 'opacity 0.2s ease';
     setTimeout(() => {
-      packagesContainer.innerHTML = packages.map(pkg => `
-        <div class="act-package-card">
-          <!-- Top Photo Banner with Floating Duration Badge & Smooth Hover Overlay -->
-          <div class="act-card-img-wrapper">
-            <a href="${pkg.url}" class="card-link-img" aria-label="${pkg.name}">
-              <img src="${pkg.image}" alt="${pkg.name}" class="act-card-img" loading="lazy">
-              <div class="act-card-duration-badge">${pkg.duration}</div>
-
-              <!-- Glassmorphism Hover Info Overlay -->
-              <div class="act-img-hover-overlay">
-                <div class="act-hover-tags">
-                  ${pkg.tags.map(t => `<span class="act-hover-tag-pill">${t}</span>`).join('')}
-                </div>
-                <div class="act-hover-meta">
-                  <div class="act-hover-meta-item">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <span>Max: <strong>${pkg.altitude}</strong></span>
-                  </div>
-                  <div class="act-hover-meta-item">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    <span>${pkg.difficulty}</span>
-                  </div>
-                </div>
-                <p class="act-hover-summary">${pkg.summary}</p>
-                <div class="act-hover-hint">View Details →</div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Clean Card Body -->
-          <div class="act-card-content">
-            <div>
-              <div class="package-rating-row">
-                <span class="stars-gold">★★★★★</span>
-                <span class="reviews-count">(${pkg.reviews} Reviews)</span>
-              </div>
-              <h3 class="act-card-title"><a href="${pkg.url}" class="card-link-title">${pkg.name}</a></h3>
-              <div class="act-card-subregion">${pkg.region}</div>
-            </div>
-
-            <!-- Bottom Price & Inquire Now Row -->
-            <div class="act-card-bottom-row">
-              <div class="act-price-box">
-                <span class="act-starting-label">Starting From</span>
-                <span class="act-price-val">${pkg.price}</span>
-              </div>
-              <button class="btn-inquire-now open-inquiry-btn" data-trek-title="${pkg.name}" onclick="document.getElementById('inquiry-modal').classList.add('active'); document.body.style.overflow='hidden';">Inquire Now</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
+      packagesContainer.innerHTML = packages.map((pkg) => renderTripCard({
+        title: pkg.name,
+        url: pkg.url,
+        image: pkg.image,
+        alt: pkg.name,
+        duration: pkg.duration,
+        subregion: pkg.region,
+        reviews: pkg.reviews,
+        price: pkg.price,
+        tags: pkg.tags,
+        altitude: pkg.altitude,
+        difficulty: pkg.difficulty,
+        summary: pkg.summary
+      }, {
+        extraClass: 'act-trip-card',
+        itineraryLabel: 'View Details →'
+      })).join('');
 
       packagesContainer.style.opacity = '1';
     }, 180);
