@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderTripCard } from '../js/trip-card.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -2483,31 +2484,21 @@ function buildFallbackYmlHtml(currentSlug, regionLabel, allMeta) {
   }
   const picks = candidates.slice(0, 3);
 
-  const cards = picks.map(p => {
-    const numericPrice = p.price.replace(/^\$/, '');
-    return `
-        <a href="../../treks/${p.slug}/" class="yml-card">
-          <div class="yml-card-image">
-            <img src="${escapeHtmlAttr(p.coverImg)}" alt="${escapeHtmlAttr(p.title)}" loading="lazy">
-            <div class="yml-card-overlay"></div>
-            <span class="yml-card-badge">${escapeHtmlAttr(p.regionShort)}</span>
-          </div>
-          <div class="yml-card-body">
-            <h3 class="yml-card-title">${p.title}</h3>
-            <div class="yml-card-rating">
-              <span class="yml-stars"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-              <span class="yml-rating-text">5.0 · Verified</span>
-            </div>
-            <div class="yml-card-footer">
-              <div class="yml-card-price">
-                <span class="yml-price-label">Starting from</span>
-                <span class="yml-price-value">USD <strong>${numericPrice}</strong></span>
-              </div>
-              <span class="yml-view-trip-btn">View Trip →</span>
-            </div>
-          </div>
-        </a>`;
-  }).join('\n');
+  const cards = picks.map(p => renderTripCard({
+    title: p.title,
+    url: `../../treks/${p.slug}/`,
+    image: p.coverImg,
+    alt: p.title,
+    duration: p.duration || '12 Days',
+    subregion: p.regionShort || 'Nepal Himalayas',
+    ratingText: '5.0 · Verified',
+    price: p.price,
+    tags: ['HIMALAYAN TREK', (p.regionShort || 'NEPAL').toUpperCase(), (p.difficulty || 'MODERATE').toUpperCase()],
+    altitude: p.maxAltitude || '',
+    locationMeta: p.maxAltitude ? undefined : (p.regionShort || 'Nepal Himalayas'),
+    difficulty: p.difficulty || 'Moderate',
+    summary: `Handpicked ${p.regionShort || 'Himalayan'} itinerary with licensed local guides and transparent pricing.`
+  }, { itineraryLabel: 'View Trip →' })).join('\n');
 
   return `
     <div class="container">

@@ -64,6 +64,9 @@ export function renderTripCard(item, options = {}) {
   const tags = Array.isArray(item.tags) ? item.tags : [];
   const highlights = Array.isArray(item.highlights) ? item.highlights : [];
   const reviewsCount = item.reviews ?? 0;
+  const ratingDisplay = item.ratingText
+    ? escapeAttr(item.ratingText)
+    : (reviewsCount > 0 ? `5.0 · ${reviewsCount} reviews` : '5.0 · Verified');
 
   const primaryStat = item.altitude
     ? `<span>Max: <strong>${escapeAttr(item.altitude)}</strong></span>`
@@ -87,9 +90,15 @@ export function renderTripCard(item, options = {}) {
 
   const idAttr = item.id ? ` data-trek-id="${escapeAttr(item.id)}"` : '';
   const regionAttr = item.region ? ` data-region="${escapeAttr(item.region)}"` : '';
+  const extraDataAttrs = options.dataAttrs && typeof options.dataAttrs === 'object'
+    ? Object.entries(options.dataAttrs)
+        .filter(([k, v]) => k && v !== undefined && v !== null && String(v) !== '')
+        .map(([k, v]) => ` data-${k}="${escapeAttr(v)}"`)
+        .join('')
+    : '';
 
   return `
-    <article class="trip-card${extraClass}"${idAttr}${regionAttr}>
+    <article class="trip-card${extraClass}"${idAttr}${regionAttr}${extraDataAttrs}>
       <img class="trip-card-bg" src="${safeImage}" alt="${safeAlt}" loading="lazy">
       <div class="trip-card-scrim" aria-hidden="true"></div>
 
@@ -130,7 +139,7 @@ export function renderTripCard(item, options = {}) {
 
         <div class="trip-card-rating">
           <span class="trip-stars">${FIVE_STARS_HTML}</span>
-          <span>5.0 · ${reviewsCount} reviews</span>
+          <span>${ratingDisplay}</span>
         </div>
 
         <button type="button" class="trip-details-trigger" aria-expanded="false">
@@ -193,8 +202,10 @@ export function initTripCardDrawers() {
   });
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initTripCardDrawers);
-} else {
-  initTripCardDrawers();
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTripCardDrawers);
+  } else {
+    initTripCardDrawers();
+  }
 }

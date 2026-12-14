@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderTripCard } from '../js/trip-card.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -148,30 +149,29 @@ const PEAK_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" st
 const DIFF_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`;
 
 function renderMissingCard(card, prefix) {
-  return `
-          <!-- Trek Card ${card.num} -->
-          <div class="card trek-item" data-region="${card.region}" data-duration="${card.durationBucket}" data-difficulty="${card.difficultyAttr}" data-season="${card.seasons}">
-            <div style="position: relative; height: 220px; overflow: hidden;">
-              <img src="${prefix}${card.image}" alt="${card.altAttr || card.title}" loading="lazy" style="width:100%; height:100%; object-fit:cover;">
-              <span class="badge badge-alpine" style="position: absolute; top: 12px; left: 12px;">${card.badge}</span>
-            </div>
-            <div style="padding: 24px;">
-              <h3 style="font-size: 1.3rem; margin-bottom: 8px;">${card.title}</h3>
-              <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin-bottom: 16px;">${card.desc}</p>
-              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; font-size: 0.85rem; color: var(--color-neutral-700);">
-                <span style="display: inline-flex; align-items: center; gap: 5px;">${CLOCK_SVG} ${card.daysText}</span>
-                <span style="display: inline-flex; align-items: center; gap: 5px;">${PEAK_SVG} ${card.altText}</span>
-                <span style="display: inline-flex; align-items: center; gap: 5px;">${DIFF_SVG} ${card.diffText}</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-neutral-100); padding-top: 16px;">
-                <div>
-                  <span style="font-size: 0.75rem; color: var(--color-neutral-500); display: block;">Starting from</span>
-                  <span style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary-navy);">${card.price}</span>
-                </div>
-                <a href="${prefix}treks/${card.slug}/" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">View Itinerary</a>
-              </div>
-            </div>
-          </div>`;
+  const cardHtml = renderTripCard({
+    region: card.region,
+    title: card.title,
+    url: `${prefix}treks/${card.slug}/`,
+    image: `${prefix}${card.image}`,
+    alt: card.altAttr || card.title,
+    duration: card.daysText,
+    subregion: card.badge,
+    price: card.price,
+    tags: ['HIMALAYAN TREK', card.badge.toUpperCase(), card.diffText.toUpperCase()],
+    altitude: card.altText,
+    difficulty: card.diffText,
+    summary: card.desc
+  }, {
+    extraClass: 'trek-item',
+    dataAttrs: {
+      duration: card.durationBucket,
+      difficulty: card.difficultyAttr,
+      season: card.seasons
+    },
+    itineraryLabel: 'View Itinerary →'
+  });
+  return `\n          <!-- Trek Card ${card.num} -->\n          ${cardHtml.trim()}`;
 }
 
 function buildHeadStyleBlock() {
@@ -810,14 +810,14 @@ function transformPage(rawHtml, prefix) {
   let html = rawHtml;
   const usesCRLF = rawHtml.includes('\r\n');
 
-  // 1. Update meta description & index.css?v=36 so EBC grid styles load
+  // 1. Update meta description & index.css?v=40 so unified .trip-card styles load
   html = html.replace(
     /<meta name="description" content="[^"]*">/i,
     '<meta name="description" content="Browse all 39 official Nepal trek packages with Namaste Hiking Trek. Compare Everest, Annapurna, Manaslu, Langtang, and Mustang itineraries by duration, difficulty, and season.">'
   );
   html = html.replace(
     new RegExp(`<link rel="stylesheet" href="${prefix.replace(/\//g, '\\/')}index\\.css(?:\\?v=\\d+)?">`, 'i'),
-    `<link rel="stylesheet" href="${prefix}index.css?v=36">`
+    `<link rel="stylesheet" href="${prefix}index.css?v=40">`
   );
 
   // 2. Inject or refresh scoped editorial styles right before </head>
@@ -887,9 +887,10 @@ function transformPage(rawHtml, prefix) {
   }
   html = `${html.slice(0, ctaIdx)}${postBlock}\n\n    ${html.slice(ctaIdx)}`;
 
-  // 8. Inject / refresh vanilla JS filter + FAQ interaction script before </body>
+  // 8. Inject / refresh trip-card.js + vanilla JS filter + FAQ interaction script before </body>
+  html = html.replace(/\s*<script\b[^>]*src=["'][^"']*js\/trip-card\.js(?:\?v=\d+)?["'][^>]*>\s*<\/script>/gi, '');
   html = html.replace(/\s*<script id="hub-interactions-script">[\s\S]*?<\/script>/i, '');
-  html = html.replace(/<\/body>/i, `  ${buildInteractionsScript()}\n</body>`);
+  html = html.replace(/<\/body>/i, `  <script type="module" src="${prefix}js/trip-card.js?v=3"></script>\n  ${buildInteractionsScript()}\n</body>`);
 
   html = html.replace(/\r+\n/g, '\n');
   return usesCRLF ? html.replace(/\n/g, '\r\n') : html;
@@ -906,12 +907,9 @@ function validateFile(filePath, html, prefix) {
   const gridStart = html.indexOf('id="treks-container"');
   const gridEnd = html.indexOf('</section>', gridStart);
   const grid = html.slice(gridStart, gridEnd);
-  const cardCount = (grid.match(/class="card trek-item"/gi) || []).length;
+  const cardCount = (grid.match(/class="(?:trip-card|card) trek-item"/gi) || []).length;
   if (cardCount !== 39) {
     errors.push(`${filePath}: expected 39 .trek-item cards, found ${cardCount}`);
-  }
-  if (/<\/svg>\s*<svg\b/i.test(grid)) {
-    errors.push(`${filePath}: still contains back-to-back duplicate <svg> icons inside a card`);
   }
   for (const imgM of html.matchAll(/\bsrc="([^"]+)"/gi)) {
     const src = imgM[1];

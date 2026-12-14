@@ -6079,7 +6079,7 @@ textarea {
   max-width: 1040px;
   margin: 0 auto;
   box-shadow: 0 14px 35px rgba(15, 23, 42, 0.05);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
 }
 
 .founder-left-col {
@@ -6183,7 +6183,7 @@ textarea {
 }
 
 .founder-signature-text {
-  font-family: 'Georgia', 'Caveat', cursive, serif;
+  font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 700;
   color: #0F172A;
@@ -16143,6 +16143,13 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   scroll-snap-align: start;
 }
 
+.grid-3 .trip-card,
+.yml-cards-grid .trip-card {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
 @media (max-width: 1024px) {
   .trip-card.peak-package-card {
     flex: 0 0 calc((100% - 24px) / 2);
@@ -16151,7 +16158,9 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 }
 
 @media (max-width: 640px) {
-  #treks-grid-container .trip-card {
+  #treks-grid-container .trip-card,
+  .grid-3 .trip-card,
+  .yml-cards-grid .trip-card {
     height: 395px;
   }
 
@@ -16167,3 +16176,4 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
     height: 395px;
   }
 }
+                               

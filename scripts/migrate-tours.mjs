@@ -15,6 +15,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderTripCard } from '../js/trip-card.js';
 import {
   ROOT_DIR,
   HEADER_PATH,
@@ -1059,30 +1060,21 @@ function buildTourYmlHtml(currentSlug) {
   const cardsHtml = picks.map(s => {
     const m = TOUR_META[s];
     const thumb = m.images[0];
-    const numericPrice = m.defaultPrice.replace(/^\$/, '');
-    const stars = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'.repeat(5);
-    return `
-        <a href="../${s}/" class="yml-card">
-          <div class="yml-card-image">
-            <img src="${escapeHtmlAttr(thumb)}" alt="${escapeHtmlAttr(decodeHtmlEntities(stripTags(pickNames[s])))}" loading="lazy">
-            <div class="yml-card-overlay"></div>
-            <span class="yml-card-badge">${m.regionLabel.split('•')[0].trim()} · ${m.durationDays}d</span>
-          </div>
-          <div class="yml-card-body">
-            <h3 class="yml-card-title">${pickNames[s]}</h3>
-            <div class="yml-card-rating">
-              <span class="yml-stars">${stars}</span>
-              <span class="yml-rating-text">5.0 · Verified</span>
-            </div>
-            <div class="yml-card-footer">
-              <div class="yml-card-price">
-                <span class="yml-price-label">Starting from</span>
-                <span class="yml-price-value">USD <strong>${numericPrice}</strong></span>
-              </div>
-              <span class="yml-view-trip-btn">View Trip →</span>
-            </div>
-          </div>
-        </a>`;
+    const regionShort = m.regionLabel.split('•')[0].trim();
+    return renderTripCard({
+      title: decodeHtmlEntities(stripTags(pickNames[s])),
+      url: `../${s}/`,
+      image: thumb,
+      alt: decodeHtmlEntities(stripTags(pickNames[s])),
+      duration: `${m.durationDays} Days`,
+      subregion: regionShort,
+      ratingText: '5.0 · Verified',
+      price: m.defaultPrice,
+      tags: ['NEPAL TOUR', regionShort.toUpperCase().slice(0, 22), m.difficulty.split('/')[0].trim().toUpperCase()],
+      locationMeta: regionShort,
+      difficulty: m.difficulty,
+      summary: m.cardDesc || 'Curated cultural, wildlife, and scenic tour across Nepal with licensed local guides.'
+    }, { itineraryLabel: 'View Trip →' });
   }).join('\n');
 
   return `
