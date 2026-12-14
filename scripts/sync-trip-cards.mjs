@@ -25,7 +25,7 @@ import {
   writeFileSafe
 } from './migrate-treks.mjs';
 
-const CSS_VERSION = '40';
+const CSS_VERSION = '41';
 const TRIP_CARD_JS_VERSION = '3';
 
 const GROUP1_HUB_PAGES = [

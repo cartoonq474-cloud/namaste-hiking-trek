@@ -27,11 +27,17 @@
   <meta name="twitter:description" content="Dedicated Outreach Fund, ethical porter charters, village education, and eco-conservation in Nepal.">
   <meta name="twitter:image" content="https://namastehikingtrek.com/images/csr-community-gathering.jpg">
 
+  <!-- SITE_FONTS_START -->
   <!-- Brand Typography: Outfit (Display & Headings) & Inter (UI & Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="index.css?v=8">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  </noscript>
+  <!-- SITE_FONTS_END -->
+  <link rel="stylesheet" href="index.css?v=41">
 
   <!-- Schema.org JSON-LD Structured Data: Organization, E-E-A-T and FAQPage -->
   <script type="application/ld+json">
@@ -167,7 +173,7 @@
       backdrop-filter: blur(8px);
     }
     .csr-hero-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-heading);
       font-size: clamp(2.2rem, 4.2vw, 3.4rem);
       font-weight: 800;
       line-height: 1.18;
@@ -312,7 +318,7 @@
       margin-bottom: 16px;
     }
     .metric-number {
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-heading);
       font-size: 2.1rem;
       font-weight: 800;
       color: #0C2B4E;
@@ -375,7 +381,7 @@
       margin-bottom: 18px;
     }
     .founder-author-name {
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-heading);
       font-size: 1.15rem;
       font-weight: 700;
       color: #10B981;
@@ -417,7 +423,7 @@
       margin-bottom: 16px;
     }
     .pillar-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-heading);
       font-size: 1.45rem;
       font-weight: 700;
       color: #0C2B4E;
@@ -530,7 +536,7 @@
       border-radius: 6px;
     }
     .timeline-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-heading);
       font-size: 1.55rem;
       font-weight: 700;
       color: #0C2B4E;
@@ -657,7 +663,7 @@
       margin-bottom: 16px;
     }
     .porter-card-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-heading);
       font-size: 1.18rem;
       font-weight: 700;
       color: #0C2B4E;
@@ -732,7 +738,7 @@
       margin-bottom: 14px;
     }
     .step-card-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-heading);
       font-size: 1.25rem;
       font-weight: 700;
       margin-bottom: 10px;
@@ -770,7 +776,7 @@
       justify-content: space-between;
       align-items: center;
       text-align: left;
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-heading);
       font-size: 1.12rem;
       font-weight: 700;
       color: #0C2B4E;
@@ -1298,27 +1304,27 @@
       <div class="container">
         <div style="text-align: center; margin-bottom: 24px;">
           <span style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #10B981;">AUDITED FINANCIAL COMMITMENT</span>
-          <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem; color: #0C2B4E; margin: 6px 0 0 0;">The Namaste Hiking Trek Impact Ledger</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 1.6rem; color: #0C2B4E; margin: 6px 0 0 0;">The Namaste Hiking Trek Impact Ledger</h2>
         </div>
 
         <div class="ledger-strip-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 24px; background: #F8FAFC; border-radius: 18px; border: 1px solid #E2E8F0;">
           <div style="border-right: 1px solid #E2E8F0; padding-right: 16px;">
-            <div style="font-family: 'Outfit', sans-serif; font-size: 2.3rem; font-weight: 800; color: #0C2B4E; line-height: 1;">10%</div>
+            <div style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 800; color: #0C2B4E; line-height: 1;">10%</div>
             <div style="font-weight: 700; font-size: 0.92rem; color: #0F172A; margin: 8px 0 4px 0;">Net Operating Profit</div>
             <div style="font-size: 0.8rem; color: #64748B; line-height: 1.5;">Directly dedicated to community aid. Not a marketing slogan—written into our corporate operating charter.</div>
           </div>
           <div style="border-right: 1px solid #E2E8F0; padding-right: 16px;">
-            <div style="font-family: 'Outfit', sans-serif; font-size: 2.3rem; font-weight: 800; color: #10B981; line-height: 1;">NPR 11.5L+</div>
+            <div style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 800; color: #10B981; line-height: 1;">NPR 11.5L+</div>
             <div style="font-weight: 700; font-size: 0.92rem; color: #0F172A; margin: 8px 0 4px 0;">Direct 2026 Relief Disbursed</div>
             <div style="font-size: 0.8rem; color: #64748B; line-height: 1.5;">NPR 10 Lakh in emergency bedding and food packages + NPR 1.5 Lakh in direct cash survival grants.</div>
           </div>
           <div style="border-right: 1px solid #E2E8F0; padding-right: 16px;">
-            <div style="font-family: 'Outfit', sans-serif; font-size: 2.3rem; font-weight: 800; color: #2C82C9; line-height: 1;">100%</div>
+            <div style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 800; color: #2C82C9; line-height: 1;">100%</div>
             <div style="font-weight: 700; font-size: 0.92rem; color: #0F172A; margin: 8px 0 4px 0;">Field Crew Medical Cover</div>
             <div style="font-size: 0.8rem; color: #64748B; line-height: 1.5;">Every porter and guide carries active emergency hospital and helicopter evacuation insurance before stepping on trail.</div>
           </div>
           <div>
-            <div style="font-family: 'Outfit', sans-serif; font-size: 2.3rem; font-weight: 800; color: #8B5CF6; line-height: 1;">8 Schools</div>
+            <div style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 800; color: #8B5CF6; line-height: 1;">8 Schools</div>
             <div style="font-weight: 700; font-size: 0.92rem; color: #0F172A; margin: 8px 0 4px 0;">Equipped &amp; Winterized</div>
             <div style="font-size: 0.8rem; color: #64748B; line-height: 1.5;">Supplied with warm fleece tracksuits, books, and solar-powered digital laptops in off-grid Ganesh Himal villages.</div>
           </div>
@@ -1337,7 +1343,7 @@
             </div>
             <div>
               <span style="font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #10B981; display: block; margin-bottom: 8px;">A PERSONAL PROMISE TO OUR MOUNTAINS</span>
-              <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; color: #ffffff; margin: 0 0 14px 0;">"I started at age 16 carrying loads on the Langtang trail. I will never forget what it feels like."</h3>
+              <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: #ffffff; margin: 0 0 14px 0;">"I started at age 16 carrying loads on the Langtang trail. I will never forget what it feels like."</h3>
               <p style="font-size: 1.02rem; line-height: 1.75; color: rgba(255, 255, 255, 0.9); margin-bottom: 16px;">
                 "I was born in Chalish village, nestled under the ridge of Ganesh Himal in Dhading. Like many boys in my village, I didn't begin tourism in an air-conditioned office in Thamel—I began with a 30 kg basket on my back, sleeping in unheated teahouse entryways and walking through frozen mud. Over two decades, I guided through Everest, Annapurna, and summited Mera Peak.
               </p>
@@ -1346,7 +1352,7 @@
               </p>
               <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 14px;">
                 <div>
-                  <div style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700; color: #10B981;">Lal Gurung</div>
+                  <div style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: #10B981;">Lal Gurung</div>
                   <div style="font-size: 0.82rem; color: rgba(255, 255, 255, 0.7);">Founder &amp; Head of Trekking Operations · NATHM Licensed Guide #4128 · Mera Peak Summiter</div>
                 </div>
                 <a href="https://wa.me/9779849009919?text=Hi%20Lal,%20I'm%20reading%20your%20story%20on%20the%20CSR%20page." target="_blank" rel="noopener" style="font-size: 0.84rem; font-weight: 700; color: #ffffff; background: #10B981; padding: 8px 18px; border-radius: 9999px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
@@ -1368,7 +1374,7 @@
             <div style="display: inline-flex; align-items: center; gap: 8px; background: #FEE2E2; color: #DC2626; padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 12px;">
               FEATURE DISPATCH · AUGUST 2026
             </div>
-            <h2 style="font-family: 'Outfit', sans-serif; font-size: 2.1rem; color: #0C2B4E; line-height: 1.25; margin-bottom: 16px;">
+            <h2 style="font-family: var(--font-heading); font-size: 2.1rem; color: #0C2B4E; line-height: 1.25; margin-bottom: 16px;">
               Standing Together with Families Affected by the Rasuwa &amp; Nuwakot Floods
             </h2>
             <p style="font-size: 1.02rem; line-height: 1.7; color: #334155; margin-bottom: 14px;">
@@ -1670,7 +1676,7 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
                 <div style="width: 52px; height: 52px; border-radius: 50%; background: #0C2B4E; color: #10B981; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem;">JG</div>
                 <div>
-                  <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; color: #0C2B4E; margin: 0;">Jiban Gurung</h4>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.15rem; color: #0C2B4E; margin: 0;">Jiban Gurung</h4>
                   <div style="font-size: 0.8rem; color: #64748B;">Senior Porter &amp; Trail Leader · 8 Years with Namaste Hiking Trek · Native of Dhading</div>
                 </div>
               </div>
@@ -1689,7 +1695,7 @@
               <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
                 <div style="width: 52px; height: 52px; border-radius: 50%; background: #10B981; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem;">RT</div>
                 <div>
-                  <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; color: #0C2B4E; margin: 0;">Ram Bahadur Tamang</h4>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.15rem; color: #0C2B4E; margin: 0;">Ram Bahadur Tamang</h4>
                   <div style="font-size: 0.8rem; color: #64748B;">Senior Teacher &amp; Community Elder · Shree Kanyadevi Secondary School, Chalish</div>
                 </div>
               </div>
@@ -1726,7 +1732,7 @@
                 <span class="doc-status-badge" style="background: #ECFDF5; color: #059669; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;">School Official Record</span>
                 <span style="font-size: 0.8rem; color: #64748B;">Dhading District</span>
               </div>
-              <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: #0C2B4E; margin: 0 0 10px 0;">School Letter of Appreciation (विद्यालय प्रशंसा-पत्र)</h3>
+              <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: #0C2B4E; margin: 0 0 10px 0;">School Letter of Appreciation (विद्यालय प्रशंसा-पत्र)</h3>
               <p style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin-bottom: 16px;">
                 Formal certificate of appreciation issued by Shree Kanyadevi Secondary School acknowledging the donation of winter fleece tracksuits, books, and solar computer lab hardware.
               </p>
@@ -1750,7 +1756,7 @@
                 <span class="doc-status-badge" style="background: #EFF6FF; color: #2563EB; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;">Disaster Relief Handover</span>
                 <span style="font-size: 0.8rem; color: #64748B;">Rasuwa &amp; Nuwakot</span>
               </div>
-              <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: #0C2B4E; margin: 0 0 10px 0;">Disaster Relief Handover Record (राहत वितरण अभिलेख)</h3>
+              <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: #0C2B4E; margin: 0 0 10px 0;">Disaster Relief Handover Record (राहत वितरण अभिलेख)</h3>
               <p style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin-bottom: 16px;">
                 Field logistics and material handover manifest documenting the distribution of NPR 10 Lakh in bedding, food cartons, and NPR 1.5 Lakh in direct family survival grants.
               </p>
@@ -1774,7 +1780,7 @@
                 <span class="doc-status-badge" style="background: #FEF3C7; color: #D97706; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;">Statutory Crew Audit</span>
                 <span style="font-size: 0.8rem; color: #64748B;">DoT &amp; TAAN Audited</span>
               </div>
-              <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: #0C2B4E; margin: 0 0 10px 0;">Porter Welfare &amp; Insurance Audit (मजदुर कल्याण प्रमाण-पत्र)</h3>
+              <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: #0C2B4E; margin: 0 0 10px 0;">Porter Welfare &amp; Insurance Audit (मजदुर कल्याण प्रमाण-पत्र)</h3>
               <p style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin-bottom: 16px;">
                 Statutory regulatory compliance certificate certifying that all guides and porters employed by Namaste Hiking Trek hold active medical insurance policies and comply with the 20–25 kg load limit.
               </p>
@@ -1812,7 +1818,7 @@
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin-bottom: 36px; background: #F8FAFC; border-radius: 16px; padding: 28px; border: 1px solid #E2E8F0;">
             <div>
               <div style="font-size: 0.8rem; font-weight: 800; color: #10B981; text-transform: uppercase; margin-bottom: 6px;">DIGITAL SCALE VERIFICATION</div>
-              <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; color: #0C2B4E; margin: 0 0 12px 0;">The Strict 22 kg Maximum Load Standard</h3>
+              <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: #0C2B4E; margin: 0 0 12px 0;">The Strict 22 kg Maximum Load Standard</h3>
               <p style="font-size: 0.94rem; line-height: 1.65; color: #475569; margin-bottom: 14px;">
                 We assign one porter for every two trekkers. Each client duffel bag is strictly limited to <strong>10–12 kg</strong>. Together with the porter's own personal sleeping bag and warm layers (approx. 3 kg), the maximum combined load never exceeds 22–25 kg.
               </p>

@@ -283,6 +283,7 @@
   <link rel="preload" as="image" href="images/hero-himalayas.jpg" fetchpriority="high">
 
   <!-- Core Stylesheet -->
+  <!-- SITE_FONTS_START -->
   <!-- Brand Typography: Outfit (Display & Headings) & Inter (UI & Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -291,7 +292,8 @@
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
-  <link rel="stylesheet" href="index.css?v=40">
+  <!-- SITE_FONTS_END -->
+  <link rel="stylesheet" href="index.css?v=41">
 </head>
 
 <body>
@@ -839,7 +841,7 @@
 
             <style>
               .skyline-text-primary {
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                font-family: var(--font-heading);
                 font-size: 7.2px;
                 font-weight: 700;
                 fill: #0F172A;
@@ -851,7 +853,7 @@
               }
 
               .skyline-text-sub {
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                font-family: var(--font-body);
                 font-size: 6.2px;
                 font-weight: 500;
                 fill: #475569;

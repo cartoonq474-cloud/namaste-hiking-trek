@@ -15,6 +15,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
+const CSS_VERSION = '41';
+
+const FONTS_START = '<!-- SITE_FONTS_START -->';
+const FONTS_END = '<!-- SITE_FONTS_END -->';
 const HEADER_START = '<!-- SITE_HEADER_START -->';
 const HEADER_END = '<!-- SITE_HEADER_END -->';
 const FOOTER_START = '<!-- SITE_FOOTER_START -->';
@@ -72,6 +76,53 @@ function escapeRegExp(str) {
 }
 
 /**
+ * Syncs the homepage Google Fonts preload/async block and normalizes the index.css
+ * cache-busting query string strictly inside <head>...</head>.
+ */
+function syncHeadTypography(html, rootPrefix, fontsTemplate) {
+  const headMatch = html.match(/(<head\b[^>]*>)([\s\S]*?)(<\/head>)/i);
+  if (!headMatch) return { html, found: false };
+
+  let headBody = headMatch[2];
+  const wrappedFonts = `  ${FONTS_START}\n${fontsTemplate.trimEnd()}\n  ${FONTS_END}`;
+  const fontsMarkerRegex = new RegExp(
+    `[ \\t]*${escapeRegExp(FONTS_START)}[\\s\\S]*?${escapeRegExp(FONTS_END)}`,
+    'm'
+  );
+
+  if (fontsMarkerRegex.test(headBody)) {
+    headBody = headBody.replace(fontsMarkerRegex, () => wrappedFonts);
+  } else {
+    headBody = headBody
+      .replace(/[ \t]*<!--\s*Brand Typography:[^\n]*-->\n?/gi, '')
+      .replace(/[ \t]*<noscript>\s*<link[^>]*href=["']https:\/\/fonts\.googleapis\.com[^"']*["'][^>]*>\s*<\/noscript>\n?/gi, '')
+      .replace(/[ \t]*<link[^>]*href=["']https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"']*["'][^>]*>\n?/gi, '')
+      .replace(/\n{3,}/g, '\n\n');
+
+    const cssLinkRegex = /([ \t]*)(<link\b[^>]*href=["'](?:\.\.\/)*index\.css(?:\?v=\d+)?["'][^>]*>)/i;
+    if (!cssLinkRegex.test(headBody)) {
+      return { html, found: false };
+    }
+    headBody = headBody.replace(cssLinkRegex, (_, indent, linkTag) => `${wrappedFonts}\n${indent}${linkTag}`);
+  }
+
+  const cssHrefRegex = /(<link\b[^>]*\bhref=["'])(?:\.\.\/)*index\.css(?:\?v=\d+)?(["'][^>]*>)/i;
+  if (!cssHrefRegex.test(headBody)) {
+    return { html, found: false };
+  }
+  headBody = headBody.replace(
+    cssHrefRegex,
+    (_, before, after) => `${before}${rootPrefix}index.css?v=${CSS_VERSION}${after}`
+  );
+
+  const updated = html.replace(
+    /(<head\b[^>]*>)([\s\S]*?)(<\/head>)/i,
+    (_, openTag, _oldBody, closeTag) => `${openTag}${headBody}${closeTag}`
+  );
+  return { html: updated, found: true };
+}
+
+/**
  * Ensures core header/footer interaction scripts are loaded before </body>.
  */
 function ensureShellScripts(html, rootPrefix) {
@@ -95,6 +146,9 @@ function ensureShellScripts(html, rootPrefix) {
 function main() {
   const isCheck = process.argv.includes('--check');
 
+  const fontsTemplate = fs
+    .readFileSync(path.join(ROOT_DIR, 'partials', 'fonts.html'), 'utf8')
+    .replace(/\r\n/g, '\n');
   const headerTemplate = fs.readFileSync(path.join(ROOT_DIR, 'partials', 'header.html'), 'utf8');
   const footerTemplate = fs.readFileSync(path.join(ROOT_DIR, 'partials', 'footer.html'), 'utf8');
 
@@ -120,8 +174,10 @@ function main() {
     const renderedHeader = headerTemplate.replace(/\{\{ROOT\}\}/g, rootPrefix);
     const renderedFooter = footerTemplate.replace(/\{\{ROOT\}\}/g, rootPrefix);
 
+    const headResult = syncHeadTypography(normalized, rootPrefix, fontsTemplate);
+
     const headerResult = replaceSection(
-      normalized,
+      headResult.html,
       HEADER_START,
       HEADER_END,
       /<header class="main-header">[\s\S]*?<\/header>/,
@@ -136,9 +192,10 @@ function main() {
       renderedFooter
     );
 
-    if (!headerResult.found || !footerResult.found) {
+    if (!headResult.found || !headerResult.found || !footerResult.found) {
       missingShell.push({
         file: path.relative(ROOT_DIR, filePath),
+        headFound: headResult.found,
         headerFound: headerResult.found,
         footerFound: footerResult.found,
       });

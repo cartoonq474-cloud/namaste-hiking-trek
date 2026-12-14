@@ -810,14 +810,14 @@ function transformPage(rawHtml, prefix) {
   let html = rawHtml;
   const usesCRLF = rawHtml.includes('\r\n');
 
-  // 1. Update meta description & index.css?v=40 so unified .trip-card styles load
+  // 1. Update meta description & index.css?v=41 so unified .trip-card styles load
   html = html.replace(
     /<meta name="description" content="[^"]*">/i,
     '<meta name="description" content="Browse all 39 official Nepal trek packages with Namaste Hiking Trek. Compare Everest, Annapurna, Manaslu, Langtang, and Mustang itineraries by duration, difficulty, and season.">'
   );
   html = html.replace(
     new RegExp(`<link rel="stylesheet" href="${prefix.replace(/\//g, '\\/')}index\\.css(?:\\?v=\\d+)?">`, 'i'),
-    `<link rel="stylesheet" href="${prefix}index.css?v=40">`
+    `<link rel="stylesheet" href="${prefix}index.css?v=41">`
   );
 
   // 2. Inject or refresh scoped editorial styles right before </head>

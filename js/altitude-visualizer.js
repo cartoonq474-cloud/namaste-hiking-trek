@@ -1626,13 +1626,13 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
       svgClone.style.borderRadius = "12px";
       
       svgClone.querySelectorAll('text').forEach(t => {
-        t.style.fontFamily = "system-ui, -apple-system, sans-serif";
+        t.style.fontFamily = "'Inter', system-ui, -apple-system, sans-serif";
       });
 
       // Embed gradient definition styles in exported SVG
       const styleTag = document.createElementNS("http://www.w3.org/2000/svg", "style");
       styleTag.textContent = `
-        text { font-family: system-ui, -apple-system, sans-serif; }
+        text { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
       `;
       svgClone.insertBefore(styleTag, svgClone.firstChild);
       
