@@ -55,96 +55,244 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // FAQ Category Pill Switcher
-  const faqCatBtns = document.querySelectorAll('.faq-category-btn');
-  const faqPanels = document.querySelectorAll('.faq-category-panel');
+  // Resources Subtab Handler (Videos, Blogs, Checklists)
+  const resTabBtns = document.querySelectorAll('.res-tab-btn');
+  const videosShowcase = document.getElementById('res-videos-showcase');
+  const blogsShowcase = document.getElementById('res-blogs-showcase');
+  const resourcesGrid = document.querySelector('.resources-grid');
 
-  faqCatBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const catKey = btn.getAttribute('data-faq-cat');
+  const checklistItems = [
+    {
+      title: "Ultimate High-Altitude Gear & Packing Checklist for Everest Base Camp (Printable PDF)",
+      img: "images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg",
+      url: "equipment-checklist/"
+    },
+    {
+      title: "First-Aid Kit & Altitude Sickness Prevention Checklist for Himalayan Remote Expeditions",
+      img: "images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg",
+      url: "recommended-medical-kit/"
+    },
+    {
+      title: "Kathmandu Rental Guide: What Sleeping Bags & Down Jackets to Rent in Thamel",
+      img: "images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-11.jpg",
+      url: "nepal-travel-guide/"
+    }
+  ];
 
-      faqCatBtns.forEach(b => b.classList.remove('active'));
-      faqPanels.forEach(p => p.classList.remove('active'));
+  // Videos Carousel Controls
+  const videosTrack = document.getElementById('res-videos-track');
+  const videosPrevBtn = document.getElementById('res-videos-prev');
+  const videosNextBtn = document.getElementById('res-videos-next');
+  const videoCards = videosTrack ? Array.from(videosTrack.querySelectorAll('.res-video-card')) : [];
 
-      btn.classList.add('active');
-      const targetFaqPanel = document.getElementById(`faq-cat-${catKey}`);
-      if (targetFaqPanel) {
-        targetFaqPanel.classList.add('active');
-      }
+  function getVideoScrollStep() {
+    if (!videosTrack) return 320;
+    const card = videosTrack.querySelector('.res-video-card');
+    if (!card) return videosTrack.clientWidth;
+    const style = window.getComputedStyle(videosTrack);
+    const gap = parseFloat(style.columnGap || style.gap) || 30;
+    return card.offsetWidth + gap;
+  }
+
+  function updateVideosNavPosition() {
+    if (!videosTrack || !videosPrevBtn || !videosNextBtn) return;
+    const preview = videosTrack.querySelector('.res-video-preview');
+    if (!preview || preview.offsetHeight <= 0) return;
+    const centerY = preview.offsetTop + preview.offsetHeight / 2;
+    videosPrevBtn.style.top = `${centerY}px`;
+    videosNextBtn.style.top = `${centerY}px`;
+  }
+
+  function updateVideosNavState() {
+    if (!videosTrack || !videosPrevBtn || !videosNextBtn) return;
+    const maxScroll = videosTrack.scrollWidth - videosTrack.clientWidth;
+    videosPrevBtn.disabled = videosTrack.scrollLeft <= 2;
+    videosNextBtn.disabled = maxScroll <= 2 || videosTrack.scrollLeft >= maxScroll - 2;
+  }
+
+  if (videosTrack && videosPrevBtn && videosNextBtn) {
+    videosPrevBtn.addEventListener('click', () => {
+      videosTrack.scrollBy({ left: -getVideoScrollStep(), behavior: 'smooth' });
     });
-  });
 
-  // FAQ Accordion Card Toggle
-  const accordionItems = document.querySelectorAll('.faq-accordion-item');
-  accordionItems.forEach(item => {
-    const header = item.querySelector('.faq-accordion-header');
-    if (header) {
-      header.addEventListener('click', () => {
-        const isOpen = item.classList.contains('active');
-        
-        const parentPanel = item.closest('.faq-category-panel');
-        if (parentPanel) {
-          parentPanel.querySelectorAll('.faq-accordion-item').forEach(sibling => {
-            sibling.classList.remove('active');
-          });
-        }
+    videosNextBtn.addEventListener('click', () => {
+      videosTrack.scrollBy({ left: getVideoScrollStep(), behavior: 'smooth' });
+    });
 
-        if (!isOpen) {
-          item.classList.add('active');
+    videosTrack.addEventListener('scroll', updateVideosNavState, { passive: true });
+    window.addEventListener('resize', () => {
+      updateVideosNavPosition();
+      updateVideosNavState();
+    });
+    updateVideosNavPosition();
+    updateVideosNavState();
+  }
+
+  // Video Lightbox Modal Controller (Supports YouTube IDs & Local MP4 Previews + Prev/Next)
+  let videoModalEl = null;
+  let activeVideoIndex = -1;
+
+  function closeVideoModal() {
+    if (!videoModalEl) return;
+    const stage = videoModalEl.querySelector('.res-video-modal-stage');
+    if (stage) stage.innerHTML = '';
+    videoModalEl.classList.remove('is-open');
+    videoModalEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    activeVideoIndex = -1;
+  }
+
+  function ensureVideoModal() {
+    if (videoModalEl) return videoModalEl;
+
+    const modal = document.createElement('div');
+    modal.id = 'res-video-modal';
+    modal.className = 'res-video-modal-overlay';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('aria-labelledby', 'res-video-modal-title');
+    modal.innerHTML = `
+      <div class="res-video-modal-shell">
+        <button type="button" class="res-video-modal-nav res-video-modal-prev" aria-label="Previous video">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="res-video-modal-dialog">
+          <div class="res-video-modal-header">
+            <div class="res-video-modal-meta">
+              <span id="res-video-modal-counter" class="res-video-modal-counter"></span>
+              <h3 id="res-video-modal-title" class="res-video-modal-title"></h3>
+            </div>
+            <button type="button" class="res-video-modal-close" aria-label="Close video">&times;</button>
+          </div>
+          <div class="res-video-modal-stage"></div>
+        </div>
+        <button type="button" class="res-video-modal-nav res-video-modal-next" aria-label="Next video">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const closeBtn = modal.querySelector('.res-video-modal-close');
+    const prevModalBtn = modal.querySelector('.res-video-modal-prev');
+    const nextModalBtn = modal.querySelector('.res-video-modal-next');
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeVideoModal);
+    }
+
+    if (prevModalBtn) {
+      prevModalBtn.addEventListener('click', () => {
+        if (activeVideoIndex > 0) {
+          openVideoByIndex(activeVideoIndex - 1);
         }
       });
     }
-  });
 
-  // Resources Subtab Handler
-  const resTabBtns = document.querySelectorAll('.res-tab-btn');
-  const resourceData = {
-    webinars: [
-      {
-        title: "Everest Base Camp High Altitude Ranking & Gear Webinar - By Namaste Sherpa Experts",
-        img: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        title: "Revealing Altitude Tactics You Already Know To Pass Thorong La In Annapurna Circuit",
-        img: "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        title: "Nepal Trekking Playbook: Exact Steps We Followed to Keep Our Trekkers Safe & Hydrated",
-        img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+    if (nextModalBtn) {
+      nextModalBtn.addEventListener('click', () => {
+        if (activeVideoIndex < videoCards.length - 1) {
+          openVideoByIndex(activeVideoIndex + 1);
+        }
+      });
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.classList.contains('res-video-modal-shell')) {
+        closeVideoModal();
       }
-    ],
-    blogs: [
-      {
-        title: "Top 10 Essential Teahouse Etiquette Tips Every First-Time Everest Trekker Must Know",
-        img: "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        title: "Autumn vs Spring in Nepal: How to Pick the Perfect Trekking Season for Clear Mountain Views",
-        img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        title: "Manaslu Circuit vs Annapurna Circuit: Comprehensive Route Breakdown and Permit Guide",
-        img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        closeVideoModal();
+      } else if (e.key === 'ArrowLeft' && activeVideoIndex > 0) {
+        openVideoByIndex(activeVideoIndex - 1);
+      } else if (e.key === 'ArrowRight' && activeVideoIndex < videoCards.length - 1) {
+        openVideoByIndex(activeVideoIndex + 1);
       }
-    ],
-    checklists: [
-      {
-        title: "Ultimate High-Altitude Gear & Packing Checklist for Everest Base Camp (Printable PDF)",
-        img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-        url: "equipment-checklist/"
-      },
-      {
-        title: "First-Aid Kit & Altitude Sickness Prevention Checklist for Himalayan Remote Expeditions",
-        img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
-        url: "recommended-medical-kit/"
-      },
-      {
-        title: "Kathmandu Rental Guide: What Sleeping Bags & Down Jackets to Rent in Thamel",
-        img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
-        url: "nepal-travel-guide/"
+    });
+
+    videoModalEl = modal;
+    return modal;
+  }
+
+  function openVideoByIndex(index) {
+    if (!videoCards.length) return;
+    const clampedIndex = Math.max(0, Math.min(index, videoCards.length - 1));
+    const card = videoCards[clampedIndex];
+    if (!card) return;
+
+    activeVideoIndex = clampedIndex;
+
+    const modal = ensureVideoModal();
+    const titleEl = modal.querySelector('#res-video-modal-title');
+    const counterEl = modal.querySelector('#res-video-modal-counter');
+    const prevModalBtn = modal.querySelector('.res-video-modal-prev');
+    const nextModalBtn = modal.querySelector('.res-video-modal-next');
+    const stage = modal.querySelector('.res-video-modal-stage');
+    if (!stage) return;
+
+    const title = card.getAttribute('data-video-title') || 'Namaste Hiking Trek Video';
+    const youtubeId = card.getAttribute('data-youtube-id');
+    const desktopSrc = card.getAttribute('data-video-src');
+    const mobileSrc = card.getAttribute('data-mobile-video-src');
+
+    if (titleEl) {
+      titleEl.textContent = title;
+    }
+    if (counterEl) {
+      counterEl.textContent = `${clampedIndex + 1} / ${videoCards.length}`;
+    }
+    if (prevModalBtn) {
+      prevModalBtn.disabled = clampedIndex <= 0;
+    }
+    if (nextModalBtn) {
+      nextModalBtn.disabled = clampedIndex >= videoCards.length - 1;
+    }
+
+    stage.innerHTML = '';
+    const cleanYtId = (youtubeId || '').trim();
+
+    if (cleanYtId) {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cleanYtId)}?autoplay=1&rel=0&controls=1`;
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      stage.appendChild(iframe);
+    } else {
+      const useMobile = window.innerWidth < 768 && mobileSrc;
+      const src = useMobile ? mobileSrc : desktopSrc;
+      if (src) {
+        const video = document.createElement('video');
+        video.src = src;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        stage.appendChild(video);
+        video.play().catch(() => {});
       }
-    ]
-  };
+    }
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  if (videosTrack) {
+    videosTrack.addEventListener('click', (e) => {
+      const card = e.target.closest('.res-video-card');
+      if (!card) return;
+      const attrIndex = parseInt(card.getAttribute('data-video-index'), 10);
+      const index = Number.isInteger(attrIndex) ? attrIndex : videoCards.indexOf(card);
+      openVideoByIndex(index);
+    });
+  }
 
   resTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -152,39 +300,30 @@ document.addEventListener('DOMContentLoaded', () => {
       resTabBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      const grid = document.querySelector('.resources-grid');
-      const blogsShowcase = document.getElementById('res-blogs-showcase');
-
-      if (catKey === 'blogs') {
-        if (grid) grid.style.display = 'none';
-        if (blogsShowcase) blogsShowcase.style.display = 'block';
-      } else {
+      if (catKey === 'videos') {
+        if (videosShowcase) videosShowcase.style.display = 'block';
         if (blogsShowcase) blogsShowcase.style.display = 'none';
-        if (grid) {
-          grid.style.display = 'grid';
-          const items = resourceData[catKey] || resourceData.webinars;
-          grid.innerHTML = items.map(item => item.url ? `
+        if (resourcesGrid) resourcesGrid.style.display = 'none';
+        requestAnimationFrame(() => {
+          updateVideosNavPosition();
+          updateVideosNavState();
+        });
+      } else if (catKey === 'blogs') {
+        if (videosShowcase) videosShowcase.style.display = 'none';
+        if (blogsShowcase) blogsShowcase.style.display = 'block';
+        if (resourcesGrid) resourcesGrid.style.display = 'none';
+      } else if (catKey === 'checklists') {
+        if (videosShowcase) videosShowcase.style.display = 'none';
+        if (blogsShowcase) blogsShowcase.style.display = 'none';
+        if (resourcesGrid) {
+          resourcesGrid.style.display = 'grid';
+          resourcesGrid.innerHTML = checklistItems.map(item => `
             <a href="${item.url}" class="resource-card" style="text-decoration:none; color:inherit;">
-              <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');">
-                <div class="yt-play-button">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="9.5,7.5 16.5,12 9.5,16.5"/></svg>
-                </div>
-              </div>
+              <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');"></div>
               <div class="resource-card-content">
                 <h3 class="resource-card-title">${item.title}</h3>
               </div>
             </a>
-          ` : `
-            <div class="resource-card open-inquiry-btn">
-              <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');">
-                <div class="yt-play-button">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="9.5,7.5 16.5,12 9.5,16.5"/></svg>
-                </div>
-              </div>
-              <div class="resource-card-content">
-                <h3 class="resource-card-title">${item.title}</h3>
-              </div>
-            </div>
           `).join('');
         }
       }

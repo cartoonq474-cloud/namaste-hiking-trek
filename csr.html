@@ -37,7 +37,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="index.css?v=41">
+  <link rel="stylesheet" href="index.css?v=43">
 
   <!-- Schema.org JSON-LD Structured Data: Organization, E-E-A-T and FAQPage -->
   <script type="application/ld+json">
@@ -201,7 +201,7 @@
       flex-wrap: wrap;
     }
     .btn-csr-primary {
-      background: #10B981;
+      background: var(--cta-primary-bg);
       color: #ffffff;
       padding: 13px 28px;
       border-radius: 9999px;
@@ -211,15 +211,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
       transition: all 0.25s ease;
       border: none;
       cursor: pointer;
     }
     .btn-csr-primary:hover {
-      background: #059669;
+      background: var(--cta-primary-hover);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45);
       color: #ffffff;
     }
     .btn-csr-secondary {
@@ -750,70 +748,6 @@
       color: rgba(255, 255, 255, 0.8);
     }
 
-    /* FAQ Section */
-    .faq-container {
-      max-width: 860px;
-      margin: 0 auto 90px auto;
-    }
-    .faq-accordion-item {
-      background: #ffffff;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      margin-bottom: 14px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .faq-accordion-item.active {
-      border-color: #10B981;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08);
-    }
-    .faq-accordion-header {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-align: left;
-      font-family: var(--font-heading);
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #0C2B4E;
-      cursor: pointer;
-      gap: 16px;
-    }
-    .faq-accordion-header:hover {
-      color: #10B981;
-    }
-    .faq-accordion-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #F1F5F9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #0C2B4E;
-      flex-shrink: 0;
-      transition: transform 0.2s;
-    }
-    .faq-accordion-item.active .faq-accordion-icon {
-      background: #10B981;
-      color: #ffffff;
-    }
-    .faq-accordion-body {
-      padding: 0 24px 22px 24px;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: #475569;
-      display: none;
-    }
-    .faq-accordion-item.active .faq-accordion-body {
-      display: block;
-    }
 
     /* Floating WhatsApp Trigger */
     .csr-whatsapp-float {
@@ -831,12 +765,10 @@
       font-weight: 700;
       font-size: 0.9rem;
       text-decoration: none;
-      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
       transition: all 0.25s ease;
     }
     .csr-whatsapp-float:hover {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.55);
       color: #ffffff;
     }
 
@@ -1894,48 +1826,58 @@
           </p>
         </div>
 
-        <div class="faq-container">
-
+        <div class="faq-frame-container">
           <div class="faq-accordion-item active">
-            <button class="faq-accordion-header" type="button" aria-expanded="true">
-              <span>Where does the money for the Namaste Outreach Fund actually come from?</span>
-              <span class="faq-accordion-icon">−</span>
+            <button type="button" class="faq-accordion-header" aria-expanded="true">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">Where does the money for the Namaste Outreach Fund actually come from?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
             </button>
-            <div class="faq-accordion-body" style="display: block;">
-              The fund is financed entirely by dedicating 10% of Namaste Hiking Trek's corporate net profit at the close of every fiscal year. We do not tack an extra "charity surcharge" onto your trek invoice. When you book a trip at our transparent published prices, you are automatically funding these relief operations, school supplies, and crew protections.
+            <div class="faq-accordion-body">
+              <p>The fund is financed entirely by dedicating 10% of Namaste Hiking Trek's corporate net profit at the close of every fiscal year. We do not tack an extra "charity surcharge" onto your trek invoice. When you book a trip at our transparent published prices, you are automatically funding these relief operations, school supplies, and crew protections.</p>
             </div>
           </div>
 
           <div class="faq-accordion-item">
-            <button class="faq-accordion-header" type="button" aria-expanded="false">
-              <span>How do you prove that porters are not being overloaded on the trail?</span>
-              <span class="faq-accordion-icon">+</span>
+            <button type="button" class="faq-accordion-header" aria-expanded="false">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">How do you prove that porters are not being overloaded on the trail?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
             </button>
             <div class="faq-accordion-body">
-              Every client duffel bag is weighed on digital luggage scales before departing Kathmandu or domestic airfields (Lukla/Pokhara). If a client's bag exceeds 12 kg, excess weight must be transferred or a second porter hired. Furthermore, our lead guides carry personal responsibility: if a porter is found overloaded on trail, the guide faces internal operational sanctions.
+              <p>Every client duffel bag is weighed on digital luggage scales before departing Kathmandu or domestic airfields (Lukla/Pokhara). If a client's bag exceeds 12 kg, excess weight must be transferred or a second porter hired. Furthermore, our lead guides carry personal responsibility: if a porter is found overloaded on trail, the guide faces internal operational sanctions.</p>
             </div>
           </div>
 
           <div class="faq-accordion-item">
-            <button class="faq-accordion-header" type="button" aria-expanded="false">
-              <span>Can I visit Shree Kanyadevi School or bring supplies during my trek?</span>
-              <span class="faq-accordion-icon">+</span>
+            <button type="button" class="faq-accordion-header" aria-expanded="false">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">Can I visit Shree Kanyadevi School or bring supplies during my trek?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
             </button>
             <div class="faq-accordion-body">
-              Yes. If you are trekking in the Ganesh Himal / Ruby Valley or Langtang region, our itineraries can be adjusted to include a stop at Chalish Village. Travelers can bring compact educational materials (storybooks, stationery, colored pens, warm gloves). Founder Lal Gurung coordinates these handovers directly with headmaster Ram Bahadur Tamang so items reach the children with complete transparency.
+              <p>Yes. If you are trekking in the Ganesh Himal / Ruby Valley or Langtang region, our itineraries can be adjusted to include a stop at Chalish Village. Travelers can bring compact educational materials (storybooks, stationery, colored pens, warm gloves). Founder Lal Gurung coordinates these handovers directly with headmaster Ram Bahadur Tamang so items reach the children with complete transparency.</p>
             </div>
           </div>
 
           <div class="faq-accordion-item">
-            <button class="faq-accordion-header" type="button" aria-expanded="false">
-              <span>What happens if a porter falls ill or gets acute mountain sickness (AMS)?</span>
-              <span class="faq-accordion-icon">+</span>
+            <button type="button" class="faq-accordion-header" aria-expanded="false">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">What happens if a porter falls ill or gets acute mountain sickness (AMS)?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
             </button>
             <div class="faq-accordion-body">
-              Porters receive the exact same medical protocols as our paying international clients. Every crew member is insured with Himalayan Rescue Association (HRA) recognized mountain insurance. If a porter suffers from severe altitude sickness, they are accompanied down to a lower altitude immediately by an assistant guide, and if necessary, an emergency rescue helicopter is dispatched without hesitation.
+              <p>Porters receive the exact same medical protocols as our paying international clients. Every crew member is insured with Himalayan Rescue Association (HRA) recognized mountain insurance. If a porter suffers from severe altitude sickness, they are accompanied down to a lower altitude immediately by an assistant guide, and if necessary, an emergency rescue helicopter is dispatched without hesitation.</p>
             </div>
           </div>
-
         </div>
       </div>
     </section>
@@ -2543,41 +2485,7 @@
       }
     });
 
-    // FAQ Accordion Interaction
-    document.querySelectorAll('.faq-accordion-header').forEach(header => {
-      header.addEventListener('click', function() {
-        const item = this.closest('.faq-accordion-item');
-        const isActive = item.classList.contains('active');
-        const body = item.querySelector('.faq-accordion-body');
-        const icon = item.querySelector('.faq-accordion-icon');
-
-        // Close other items
-        document.querySelectorAll('.faq-accordion-item').forEach(other => {
-          if (other !== item) {
-            other.classList.remove('active');
-            const otherBody = other.querySelector('.faq-accordion-body');
-            const otherIcon = other.querySelector('.faq-accordion-icon');
-            if (otherBody) otherBody.style.display = 'none';
-            if (otherIcon) otherIcon.textContent = '+';
-            const otherHeader = other.querySelector('.faq-accordion-header');
-            if (otherHeader) otherHeader.setAttribute('aria-expanded', 'false');
-          }
-        });
-
-        // Toggle current item
-        if (isActive) {
-          item.classList.remove('active');
-          if (body) body.style.display = 'none';
-          if (icon) icon.textContent = '+';
-          this.setAttribute('aria-expanded', 'false');
-        } else {
-          item.classList.add('active');
-          if (body) body.style.display = 'block';
-          if (icon) icon.textContent = '−';
-          this.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
   </script>
+  <script src="js/faq-accordion.js"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="../index.css?v=41">
+  <link rel="stylesheet" href="../index.css?v=43">
   <meta property="og:title" content="Recommended Medical Kit & High-Altitude Pharmacy for Nepal — Namaste Hiking Trek">
   <meta property="og:description" content="Doctor-approved personal medical kit guide for trekking in Nepal. Diamox dosage, AMS symptoms, pain relief, stomach remedies, blister treatment, and water purification.">
   <meta property="og:type" content="article">
@@ -91,7 +91,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: #10B981;
+      background: var(--cta-primary-bg);
       color: #FFFFFF;
       border: none;
       border-radius: 9999px;
@@ -100,11 +100,10 @@
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
       transition: all 0.2s ease;
     }
     .medkit-btn-primary:hover {
-      background: #059669;
+      background: var(--cta-primary-hover);
       transform: translateY(-2px);
     }
     .medkit-btn-ghost {
@@ -1602,34 +1601,43 @@
           </div>
         </div>
 
-        <div class="region-faq-list">
-          <div class="faq-accordion-item open active">
-            <button class="faq-accordion-header" aria-expanded="true">
-              <span>Can I buy Diamox and basic medicines over the counter in Kathmandu?</span>
-              <span>▾</span>
+        <div class="faq-frame-container">
+          <div class="faq-accordion-item active">
+            <button type="button" class="faq-accordion-header" aria-expanded="true">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">Can I buy Diamox and basic medicines over the counter in Kathmandu?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
             </button>
             <div class="faq-accordion-body">
-              Yes. Pharmacies in Thamel, Kathmandu carry generic Acetazolamide (Diamox 250mg) as well as rehydration salts, ibuprofen, and blister patches over the counter at very economical prices (approx. NPR 200–300 per strip of 10 tablets). However, specialized prescription antibiotics should preferably be sourced from your home doctor.
+              <p>Yes. Pharmacies in Thamel, Kathmandu carry generic Acetazolamide (Diamox 250mg) as well as rehydration salts, ibuprofen, and blister patches over the counter at very economical prices (approx. NPR 200–300 per strip of 10 tablets). However, specialized prescription antibiotics should preferably be sourced from your home doctor.</p>
             </div>
           </div>
 
           <div class="faq-accordion-item">
-            <button class="faq-accordion-header" aria-expanded="false">
-              <span>Does Diamox mask altitude sickness symptoms?</span>
-              <span>▾</span>
+            <button type="button" class="faq-accordion-header" aria-expanded="false">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">Does Diamox mask altitude sickness symptoms?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
             </button>
             <div class="faq-accordion-body">
-              No! This is a widespread myth. Diamox does not act as a painkiller or mask symptoms. It actively accelerates your physiological acclimatization. If you ascend too fast and experience AMS, symptoms will break right through Diamox, serving as a clear warning to halt ascent.
+              <p>No! This is a widespread myth. Diamox does not act as a painkiller or mask symptoms. It actively accelerates your physiological acclimatization. If you ascend too fast and experience AMS, symptoms will break right through Diamox, serving as a clear warning to halt ascent.</p>
             </div>
           </div>
 
           <div class="faq-accordion-item">
-            <button class="faq-accordion-header" aria-expanded="false">
-              <span>What medical equipment does my Namaste Hiking Trek guide carry?</span>
-              <span>▾</span>
+            <button type="button" class="faq-accordion-header" aria-expanded="false">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">What medical equipment does my Namaste Hiking Trek guide carry?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
             </button>
             <div class="faq-accordion-body">
-              Every lead guide carries a comprehensive group wilderness first aid kit, digital pulse oximeter for daily SpO2 tracking, emergency medical trauma dressings, sterile burn care, splints, and satellite communication devices to coordinate emergency evacuations.
+              <p>Every lead guide carries a comprehensive group wilderness first aid kit, digital pulse oximeter for daily SpO2 tracking, emergency medical trauma dressings, sterile burn care, splints, and satellite communication devices to coordinate emergency evacuations.</p>
             </div>
           </div>
         </div>
@@ -2165,16 +2173,6 @@
   
 
   <script>
-    document.querySelectorAll('.faq-accordion-header').forEach(header => {
-      header.addEventListener('click', () => {
-        const item = header.closest('.faq-accordion-item');
-        if (!item) return;
-        const isOpen = item.classList.toggle('open');
-        item.classList.toggle('active', isOpen);
-        header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
-    });
-
     // Highlight active section pill in sticky jump bar while scrolling
     const jumpList = document.querySelector('.medkit-jump-list');
     const jumpLinks = document.querySelectorAll('.medkit-jump-link');
@@ -2203,5 +2201,6 @@
   </script>
   <!-- Luxury Footer Interactions (Mobile Accordion & Newsletter Toast) -->
   <script src="../js/footer-interactions.js"></script>
+  <script src="../js/faq-accordion.js"></script>
 </body>
 </html>

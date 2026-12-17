@@ -40,7 +40,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="index.css?v=41">
+  <link rel="stylesheet" href="index.css?v=43">
   <style id="hub-editorial-styles">
     .hub-compare-wrap {
       overflow-x: auto;
@@ -3130,229 +3130,275 @@
     </section>
 
     <!-- Section E: Nepal Trekking Frequently Asked Questions (EBC Pattern) -->
-    <section id="section-faqs" class="section-padding" style="background: #ffffff; border-top: 1px solid var(--color-neutral-100);">
+    <section id="section-faqs" class="faq-section" style="border-top: 1px solid var(--color-neutral-100);">
       <div class="container">
-        <h2 class="faq-section-accent-title">
-          <span class="faq-accent-bar"></span>
-          Frequently Asked Questions About Trekking in Nepal
-        </h2>
+        <div class="text-center" style="margin-bottom: 30px;">
+          <h2 class="faq-title-main">Frequently Asked Questions About <span>Trekking in Nepal</span></h2>
+          <p class="faq-subtitle-text">Answers on choosing a trek, permits, teahouses, altitude safety, booking, and packing.</p>
+        </div>
 
-        <div class="faq-layout-container">
-          <!-- Left Sidebar Category Navigation -->
-          <div class="faq-sidebar-card">
-            <div class="faq-category-nav">
-                  <button type="button" class="faq-category-btn active" data-category="general">
-                    <span class="faq-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
-                    Choosing a Trek
-                  </button>
-                  <button type="button" class="faq-category-btn" data-category="permits">
-                    <span class="faq-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-                    Permits &amp; Regulations
-                  </button>
-                  <button type="button" class="faq-category-btn" data-category="accommodation">
-                    <span class="faq-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-                    Teahouses &amp; Food
-                  </button>
-                  <button type="button" class="faq-category-btn" data-category="health">
-                    <span class="faq-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
-                    Altitude &amp; Safety
-                  </button>
-                  <button type="button" class="faq-category-btn" data-category="payments">
-                    <span class="faq-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
-                    Booking &amp; Pricing
-                  </button>
-                  <button type="button" class="faq-category-btn" data-category="packing">
-                    <span class="faq-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
-                    Packing &amp; Porters
-                  </button>
+        <div class="faq-categories-bar">
+          <div class="faq-pill-nav">
+            <button type="button" class="faq-category-btn active" data-faq-cat="general">Choosing a Trek</button>
+            <button type="button" class="faq-category-btn" data-faq-cat="permits">Permits &amp; Regulations</button>
+            <button type="button" class="faq-category-btn" data-faq-cat="accommodation">Teahouses &amp; Food</button>
+            <button type="button" class="faq-category-btn" data-faq-cat="health">Altitude &amp; Safety</button>
+            <button type="button" class="faq-category-btn" data-faq-cat="payments">Booking &amp; Pricing</button>
+            <button type="button" class="faq-category-btn" data-faq-cat="packing">Packing &amp; Porters</button>
+          </div>
+        </div>
+
+        <div class="faq-frame-container">
+          <!-- Category: Choosing a Trek -->
+          <div id="faq-cat-general" class="faq-category-panel active">
+            <div class="faq-accordion-item active">
+              <button type="button" class="faq-accordion-header" aria-expanded="true">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Which Nepal trek is best for first-time Himalayan trekkers?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Annapurna Base Camp (12 days), Langtang Valley (8–11 days), and Ghorepani Poon Hill (5 days) are top beginner-friendly options with comfortable lodge spacing and gradual altitude gain. Travelers wanting the iconic high-altitude goal can also succeed comfortably on our 14–16 day Everest Base Camp itinerary with two acclimatization stops.</p>
+              </div>
+            </div>
+
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">What is the difference between Everest and Annapurna treks?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Everest region treks typically fly into Lukla (2,860m), immerse you in Sherpa Buddhist villages beneath four 8,000m giants, and sit above 3,800m for several nights. Annapurna routes start closer to Pokhara by road, travel through diverse subtropical terraces and deep Kali Gandaki gorges, and finish with natural hot springs or dramatic Thorong La pass views.</p>
+              </div>
+            </div>
+
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">When are the best months for clear Himalayan visibility in Nepal?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Autumn (September to November) and Spring (March to May) deliver the highest stability and crisp sunrise mountain views across Everest, Annapurna, Manaslu, and Langtang. Winter suits low-to-mid elevation routes like Poon Hill, Pikey Peak, and Helambu, while monsoon months (June to August) shift cleanly into rain-shadow trans-Himalayan trails like Upper Mustang and Dolpo.</p>
+              </div>
             </div>
           </div>
 
-          <!-- Right FAQ Content Panel -->
-          <div class="faq-main-panel">
-            <div class="faq-panel-header">
-              <div class="faq-active-category-title" id="faq-current-category-title">Choosing a Trek</div>
-              <button type="button" class="faq-expand-all-btn" id="faq-expand-all-btn">Expand All</button>
+          <!-- Category: Permits &amp; Regulations -->
+          <div id="faq-cat-permits" class="faq-category-panel">
+            <div class="faq-accordion-item active">
+              <button type="button" class="faq-accordion-header" aria-expanded="true">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Are Nepal trekking permits and TIMS cards included in the package price?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Yes. Every trek package includes all required National Park or Conservation Area entry permits (such as Sagarmatha, ACAP, MCAP, or Langtang National Park) along with required municipal and restricted area permits prepared prior to departure.</p>
+              </div>
             </div>
-                <div class="faq-category-content active" id="faq-cat-general">
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Which Nepal trek is best for first-time Himalayan trekkers?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Annapurna Base Camp (12 days), Langtang Valley (8–11 days), and Ghorepani Poon Hill (5 days) are top beginner-friendly options with comfortable lodge spacing and gradual altitude gain. Travelers wanting the iconic high-altitude goal can also succeed comfortably on our 14–16 day Everest Base Camp itinerary with two acclimatization stops.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">What is the difference between Everest and Annapurna treks?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Everest region treks typically fly into Lukla (2,860m), immerse you in Sherpa Buddhist villages beneath four 8,000m giants, and sit above 3,800m for several nights. Annapurna routes start closer to Pokhara by road, travel through diverse subtropical terraces and deep Kali Gandaki gorges, and finish with natural hot springs or dramatic Thorong La pass views.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">When are the best months for clear Himalayan visibility in Nepal?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Autumn (September to November) and Spring (March to May) deliver the highest stability and crisp sunrise mountain views across Everest, Annapurna, Manaslu, and Langtang. Winter suits low-to-mid elevation routes like Poon Hill, Pikey Peak, and Helambu, while monsoon months (June to August) shift cleanly into rain-shadow trans-Himalayan trails like Upper Mustang and Dolpo.</p>
-                    </div>
-                  </div>
-                </div>
 
-                <div class="faq-category-content" id="faq-cat-permits">
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Are Nepal trekking permits and TIMS cards included in the package price?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Yes. Every trek package includes all required National Park or Conservation Area entry permits (such as Sagarmatha, ACAP, MCAP, or Langtang National Park) along with required municipal and restricted area permits prepared prior to departure.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Which regions require a Restricted Area Permit (RAP) and a minimum of 2 trekkers?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Manaslu Circuit, Tsum Valley, Upper Mustang, Nar Phu Valley, Upper Dolpo, and Kanchenjunga require government Restricted Area Permits issued exclusively through a registered Nepali agency with a licensed guide and at least two paying trekkers.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Can solo trekkers join fixed departures on restricted routes?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Yes! Solo guests frequently join our scheduled small-group departures to satisfy the two-trekker Restricted Area Permit rule cleanly while sharing guide costs at group rates.</p>
-                    </div>
-                  </div>
-                </div>
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Which regions require a Restricted Area Permit (RAP) and a minimum of 2 trekkers?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Manaslu Circuit, Tsum Valley, Upper Mustang, Nar Phu Valley, Upper Dolpo, and Kanchenjunga require government Restricted Area Permits issued exclusively through a registered Nepali agency with a licensed guide and at least two paying trekkers.</p>
+              </div>
+            </div>
 
-                <div class="faq-category-content" id="faq-cat-accommodation">
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">What are Himalayan teahouses like along Everest, Annapurna, and Manaslu?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Teahouses are family-run mountain lodges offering twin-bed timber rooms, warm quilts, heated communal dining halls around a central stove, and freshly cooked hot meals. Lower villages offer attached en-suite bathrooms, while higher stops above 4,000m prioritize insulation and shared facilities.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Are vegetarian, vegan, or gluten-free diets supported during treks?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Yes. Dal Bhat (lentil soup, rice, seasonal curries), vegetable thukpa, porridge, buckwheat pancakes, potatoes, and fried rice are cooked fresh to order at every lodge. Actually, experienced guides recommend vegetarian dishes above 3,500m where meat has been carried up from lower valleys.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Can luxury upgrades be arranged on teahouse treks?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Yes — on both our Everest Base Camp Luxury Trek and Annapurna Base Camp Luxury Trek, stays incorporate upgraded comfort lodges in major hubs paired with 5-star hotels in Kathmandu and Pokhara.</p>
-                    </div>
-                  </div>
-                </div>
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Can solo trekkers join fixed departures on restricted routes?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Yes! Solo guests frequently join our scheduled small-group departures to satisfy the two-trekker Restricted Area Permit rule cleanly while sharing guide costs at group rates.</p>
+              </div>
+            </div>
+          </div>
 
-                <div class="faq-category-content" id="faq-cat-health">
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">How do your guides manage altitude sickness (AMS) above 3,500m?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Every high-altitude itinerary schedules rest and active-acclimatization days at key thresholds (such as Namche Bazaar, Dingboche, Manang, or Sama Gaon). Guides monitor blood oxygen saturation and resting heart rate twice daily with pulse oximeters and carry supplementary medical kits.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Is travel insurance mandatory before trekking in Nepal?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Yes. Every trekker on itineraries exceeding 3,000m must carry travel insurance explicitly covering high-altitude trekking up to your route maximum (typically 5,500m–6,500m) plus emergency helicopter evacuation.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">What happens if Lukla domestic flights are delayed by mountain weather?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>We advise building a 1–2 day buffer in Kathmandu after Khumbu treks, or upgrading the Lukla sector to a shared helicopter charter from Manthali or Kathmandu when fixed-wing cloud ceilings close temporarily.</p>
-                    </div>
-                  </div>
-                </div>
+          <!-- Category: Teahouses &amp; Food -->
+          <div id="faq-cat-accommodation" class="faq-category-panel">
+            <div class="faq-accordion-item active">
+              <button type="button" class="faq-accordion-header" aria-expanded="true">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">What are Himalayan teahouses like along Everest, Annapurna, and Manaslu?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Teahouses are family-run mountain lodges offering twin-bed timber rooms, warm quilts, heated communal dining halls around a central stove, and freshly cooked hot meals. Lower villages offer attached en-suite bathrooms, while higher stops above 4,000m prioritize insulation and shared facilities.</p>
+              </div>
+            </div>
 
-                <div class="faq-category-content" id="faq-cat-payments">
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Do you offer group discounts or private departure customization?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Yes! Group bookings of 2+ travelers unlock automatic tiered savings listed on every trek page, and every itinerary can be booked either as a scheduled small-group departure or 100% privately customized to your exact arrival dates.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Are there any hidden fees beyond the listed package price?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Never. All itemized inclusions and exclusions (like personal hot showers, Wi-Fi/charging cards at remote lodges, bar bills, and tips) are transparently documented inside each trek itinerary page prior to deposit.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">What deposit secures a booking, and can dates be rescheduled?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>A small online booking deposit locks in your permits, domestic flights, and guide team. Guests benefit from flexible date rescheduling with zero penalty when notified in advance of flight/permit issuance.</p>
-                    </div>
-                  </div>
-                </div>
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Are vegetarian, vegan, or gluten-free diets supported during treks?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Yes. Dal Bhat (lentil soup, rice, seasonal curries), vegetable thukpa, porridge, buckwheat pancakes, potatoes, and fried rice are cooked fresh to order at every lodge. Actually, experienced guides recommend vegetarian dishes above 3,500m where meat has been carried up from lower valleys.</p>
+              </div>
+            </div>
 
-                <div class="faq-category-content" id="faq-cat-packing">
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Can I rent quality down jackets, sleeping bags, and trekking poles in Kathmandu?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Yes! Rather than buying expensive winter mountaineering equipment for one holiday, guests can rent clean sub-zero down jackets, -15°C sleeping bags, microspikes, and trekking poles from us in Thamel from USD $1/day per item.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">How much luggage will my porter carry during the trek?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Each porter carries a maximum safe load of 20–24 kg shared across two trekkers (up to 10–12 kg per person) packed into our complimentary waterproof duffel bags, while surplus city suitcases store free of charge at your Kathmandu hotel.</p>
-                    </div>
-                  </div>
-                  <div class="faq-item">
-                    <div class="faq-item-question">
-                      <h3 class="faq-question-title">Do you provide packing checklists specific to each elevation band?</h3>
-                      <span class="faq-toggle-circle">∨</span>
-                    </div>
-                    <div class="faq-item-answer">
-                      <p>Yes — every trek detail page features an interactive browser-saved Packing List tailored to that trail’s altitude, season, and technical requirements.</p>
-                    </div>
-                  </div>
-                </div>
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Can luxury upgrades be arranged on teahouse treks?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Yes — on both our Everest Base Camp Luxury Trek and Annapurna Base Camp Luxury Trek, stays incorporate upgraded comfort lodges in major hubs paired with 5-star hotels in Kathmandu and Pokhara.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category: Altitude &amp; Safety -->
+          <div id="faq-cat-health" class="faq-category-panel">
+            <div class="faq-accordion-item active">
+              <button type="button" class="faq-accordion-header" aria-expanded="true">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">How do your guides manage altitude sickness (AMS) above 3,500m?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Every high-altitude itinerary schedules rest and active-acclimatization days at key thresholds (such as Namche Bazaar, Dingboche, Manang, or Sama Gaon). Guides monitor blood oxygen saturation and resting heart rate twice daily with pulse oximeters and carry supplementary medical kits.</p>
+              </div>
+            </div>
+
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Is travel insurance mandatory before trekking in Nepal?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Yes. Every trekker on itineraries exceeding 3,000m must carry travel insurance explicitly covering high-altitude trekking up to your route maximum (typically 5,500m–6,500m) plus emergency helicopter evacuation.</p>
+              </div>
+            </div>
+
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">What happens if Lukla domestic flights are delayed by mountain weather?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>We advise building a 1–2 day buffer in Kathmandu after Khumbu treks, or upgrading the Lukla sector to a shared helicopter charter from Manthali or Kathmandu when fixed-wing cloud ceilings close temporarily.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category: Booking &amp; Pricing -->
+          <div id="faq-cat-payments" class="faq-category-panel">
+            <div class="faq-accordion-item active">
+              <button type="button" class="faq-accordion-header" aria-expanded="true">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Do you offer group discounts or private departure customization?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Yes! Group bookings of 2+ travelers unlock automatic tiered savings listed on every trek page, and every itinerary can be booked either as a scheduled small-group departure or 100% privately customized to your exact arrival dates.</p>
+              </div>
+            </div>
+
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Are there any hidden fees beyond the listed package price?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Never. All itemized inclusions and exclusions (like personal hot showers, Wi-Fi/charging cards at remote lodges, bar bills, and tips) are transparently documented inside each trek itinerary page prior to deposit.</p>
+              </div>
+            </div>
+
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">What deposit secures a booking, and can dates be rescheduled?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>A small online booking deposit locks in your permits, domestic flights, and guide team. Guests benefit from flexible date rescheduling with zero penalty when notified in advance of flight/permit issuance.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category: Packing &amp; Porters -->
+          <div id="faq-cat-packing" class="faq-category-panel">
+            <div class="faq-accordion-item active">
+              <button type="button" class="faq-accordion-header" aria-expanded="true">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Can I rent quality down jackets, sleeping bags, and trekking poles in Kathmandu?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Yes! Rather than buying expensive winter mountaineering equipment for one holiday, guests can rent clean sub-zero down jackets, -15°C sleeping bags, microspikes, and trekking poles from us in Thamel from USD $1/day per item.</p>
+              </div>
+            </div>
+
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">How much luggage will my porter carry during the trek?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Each porter carries a maximum safe load of 20–24 kg shared across two trekkers (up to 10–12 kg per person) packed into our complimentary waterproof duffel bags, while surplus city suitcases store free of charge at your Kathmandu hotel.</p>
+              </div>
+            </div>
+
+            <div class="faq-accordion-item">
+              <button type="button" class="faq-accordion-header" aria-expanded="false">
+                <span class="faq-header-left">
+                  <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="faq-question-title">Do you provide packing checklists specific to each elevation band?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">▼</span>
+              </button>
+              <div class="faq-accordion-body">
+                <p>Yes — every trek detail page features an interactive browser-saved Packing List tailored to that trail’s altitude, season, and technical requirements.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -3927,46 +3973,8 @@
       }
     }
 
-    // 2. Categorized FAQ Tabs & Accordion Handler (#section-faqs)
-    const faqSection = document.getElementById('section-faqs');
-    if (faqSection) {
-      const catBtns = faqSection.querySelectorAll('.faq-category-btn');
-      const catPanels = faqSection.querySelectorAll('.faq-category-content');
-      const titleEl = document.getElementById('faq-current-category-title');
-      const expandAllBtn = document.getElementById('faq-expand-all-btn');
-
-      catBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          catBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const key = btn.getAttribute('data-category');
-          if (titleEl) titleEl.textContent = btn.textContent.trim();
-          catPanels.forEach(p => {
-            p.classList.toggle('active', p.id === 'faq-cat-' + key);
-          });
-          if (expandAllBtn) expandAllBtn.textContent = 'Expand All';
-        });
-      });
-
-      faqSection.querySelectorAll('.faq-item-question').forEach(q => {
-        q.addEventListener('click', () => {
-          const item = q.closest('.faq-item');
-          if (item) item.classList.toggle('active');
-        });
-      });
-
-      if (expandAllBtn) {
-        expandAllBtn.addEventListener('click', () => {
-          const activePanel = faqSection.querySelector('.faq-category-content.active');
-          if (!activePanel) return;
-          const items = activePanel.querySelectorAll('.faq-item');
-          const collapse = expandAllBtn.textContent.trim() === 'Collapse All';
-          items.forEach(it => it.classList.toggle('active', !collapse));
-          expandAllBtn.textContent = collapse ? 'Expand All' : 'Collapse All';
-        });
-      }
-    }
   })();
   </script>
+  <script src="js/faq-accordion.js"></script>
 </body>
 </html>

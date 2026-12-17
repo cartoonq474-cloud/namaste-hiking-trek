@@ -39,7 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="../index.css?v=41">
+  <link rel="stylesheet" href="../index.css?v=43">
 
   <!-- JSON-LD Structured Data Schema -->
   <script type="application/ld+json">
@@ -108,290 +108,7 @@
     ]
   }
   </script>
-
-  <style>
-    /* Category Filter Grid Styling */
-    .filter-category-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 14px;
-      margin-top: 28px;
-    }
-    @media (max-width: 1200px) {
-      .filter-category-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    @media (max-width: 768px) {
-      .filter-category-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 480px) {
-      .filter-category-grid { grid-template-columns: 1fr; }
-    }
-
-    .category-filter-card {
-      background: #ffffff;
-      border: 1px solid var(--color-neutral-200);
-      border-radius: 12px;
-      padding: 20px 16px;
-      text-align: center;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    .category-filter-card:hover {
-      border-color: var(--color-copper-orange);
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(12, 43, 78, 0.1);
-    }
-    .category-filter-icon {
-      width: 48px;
-      height: 48px;
-      background: rgba(16, 185, 129, 0.08);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      color: var(--color-primary-navy);
-      transition: background 0.25s ease;
-    }
-    .category-filter-card:hover .category-filter-icon {
-      background: var(--color-copper-orange);
-      color: #ffffff;
-    }
-    .category-filter-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--color-primary-navy);
-      margin-bottom: 6px;
-      line-height: 1.3;
-    }
-    .category-filter-desc {
-      font-size: 0.78rem;
-      color: var(--color-neutral-600);
-      line-height: 1.4;
-    }
-
-    /* Comparison Table Styling */
-    .compare-table-wrapper {
-      overflow-x: auto;
-      background: #ffffff;
-      border-radius: 12px;
-      border: 1px solid var(--color-neutral-200);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
-    }
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      text-align: left;
-    }
-    .compare-table th {
-      background: var(--color-primary-navy);
-      color: #ffffff;
-      padding: 14px 18px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .compare-table td {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--color-neutral-100);
-      color: var(--color-neutral-700);
-    }
-    .compare-table tr:hover td {
-      background: rgba(16, 185, 129, 0.04);
-    }
-
-    /* Map Graphic Container */
-    .map-card-wrapper {
-      background: #ffffff;
-      border: 1px solid var(--color-neutral-200);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-    .map-visual-box {
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 20px;
-      margin: 16px 0;
-      position: relative;
-      min-height: 280px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    /* Experience Category Cards (6 Grid) */
-    .experience-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 30px;
-    }
-    @media (max-width: 900px) {
-      .experience-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .experience-grid { grid-template-columns: 1fr; }
-    }
-    .experience-card {
-      background: #ffffff;
-      border: 1px solid var(--color-neutral-200);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .experience-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    }
-    .experience-img {
-      height: 160px;
-      width: 100%;
-      object-fit: cover;
-    }
-    .experience-body {
-      padding: 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* Season Badges */
-    .season-badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .badge-excellent { background: #d1fae5; color: #065f46; }
-    .badge-good { background: #fef3c7; color: #92400e; }
-    .badge-rainy { background: #fee2e2; color: #991b1b; }
-
-    /* FAQ Details Summary Styling */
-    .faq-accordion-item {
-      background: #ffffff;
-      border: 1px solid var(--color-neutral-200);
-      border-radius: 10px;
-      margin-bottom: 12px;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-    .faq-accordion-item[open] {
-      border-color: var(--color-copper-orange);
-    }
-    .faq-accordion-summary {
-      padding: 16px 20px;
-      font-weight: 700;
-      color: var(--color-primary-navy);
-      font-size: 0.98rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-    }
-    .faq-accordion-summary::-webkit-details-marker { display: none; }
-    .faq-accordion-summary::after {
-      content: '+';
-      font-size: 1.3rem;
-      color: var(--color-copper-orange);
-      font-weight: 400;
-    }
-    .faq-accordion-item[open] .faq-accordion-summary::after {
-      content: '−';
-    }
-    .faq-accordion-body {
-      padding: 0 20px 18px 20px;
-      color: var(--color-neutral-600);
-      font-size: 0.92rem;
-      line-height: 1.6;
-    }
-    /* Mobile & Responsive Typography & Spacing Overrides */
-    @media (max-width: 992px) {
-      .hero-title-responsive {
-        font-size: 2.5rem !important;
-      }
-      .cta-heading-responsive {
-        font-size: 2rem !important;
-      }
-    }
-    @media (max-width: 768px) {
-      .hero-section-responsive {
-        min-height: auto !important;
-        padding: 70px 16px !important;
-      }
-      .hero-title-responsive {
-        font-size: 2rem !important;
-      }
-      .hero-desc-responsive {
-        font-size: 0.98rem !important;
-      }
-      .section-heading-responsive {
-        font-size: 1.65rem !important;
-      }
-      .cta-heading-responsive {
-        font-size: 1.6rem !important;
-      }
-      .compare-map-grid,
-      .three-col-guide-grid,
-      .four-col-travel-grid,
-      .cta-banner-grid,
-      .faq-planner-grid {
-        grid-template-columns: 1fr !important;
-        gap: 24px !important;
-      }
-    }
-
-    /* Prevent CSS grid children from blowing out narrow mobile viewports */
-    .compare-map-grid > *,
-    .three-col-guide-grid > *,
-    .four-col-travel-grid > *,
-    .cta-banner-grid > *,
-    .faq-planner-grid > * {
-      min-width: 0;
-    }
-    .compare-table-wrapper,
-    .map-card-wrapper {
-      max-width: 100%;
-    }
-
-    @media (max-width: 480px) {
-      .hero-title-responsive {
-        font-size: 1.65rem !important;
-      }
-      .category-filter-card {
-        padding: 16px 12px;
-      }
-      .compare-table th,
-      .compare-table td {
-        padding: 10px 12px;
-      }
-      .map-card-wrapper {
-        padding: 16px;
-      }
-      .map-visual-box {
-        padding: 12px;
-      }
-    }
-  </style>
-  <script type="application/ld+json">
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -758,117 +475,53 @@
   </header>
   <!-- SITE_HEADER_END -->
 
-  <main>
+  <main id="main-content">
 
-    <!-- Hero Banner Section -->
-    <section class="hero-section-responsive" style="background: linear-gradient(rgba(7, 29, 54, 0.7), rgba(7, 29, 54, 0.85)), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; color: white; min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; padding: 60px 0;">
-      <div class="container" style="max-width: 980px; text-align: center;">
-        <nav aria-label="Breadcrumb" class="breadcrumb-nav breadcrumb-nav-dark">
+    <section class="region-hero" style="--region-hero-image: url('../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg');">
+      <div class="container">
+        <div class="region-hero-inner">
+          <nav aria-label="Breadcrumb" class="breadcrumb-nav breadcrumb-nav-dark">
           <a href="../">Home</a><span class="breadcrumb-sep">›</span>
           <a href="../trekking-regions-nepal/">Trekking Regions</a><span class="breadcrumb-sep">›</span>
           <span class="breadcrumb-current">Everest Region Treks</span>
         </nav>
-        <h1 class="hero-title-responsive" style="font-size: 3.4rem; color: white; font-weight: 800; line-height: 1.15; margin-bottom: 16px;">Everest Region Treks</h1>
-        <p class="hero-desc-responsive" style="font-size: 1.18rem; color: var(--color-neutral-200); line-height: 1.7; margin: 0 auto 32px auto; max-width: 840px;">
-          Explore the Everest region through classic base camp journeys, high-altitude passes, turquoise alpine lakes, Sherpa villages, luxury itineraries, short treks and peak-climbing adventures in the Khumbu.
-        </p>
-
-        <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
-          <a href="#best-treks" class="btn" style="background: #10B981; color: white; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 1rem; box-shadow: 0 4px 14px rgba(16,185,129,0.35);">Explore Everest Treks ↓</a>
-          <button class="btn open-inquiry-btn" style="background: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 1rem; backdrop-filter: blur(4px); cursor: pointer;">Plan Your Everest Trek</button>
+          <h1 class="region-hero-title">Everest Region Treks</h1>
+          <p class="region-hero-desc">Explore the Everest region through classic base camp journeys, high-altitude passes, turquoise alpine lakes, Sherpa villages, luxury itineraries, short treks and peak-climbing adventures in the Khumbu.</p>
+          <div class="region-hero-actions">
+            <a href="#best-treks" class="btn btn-primary">Explore Everest Treks ↓</a>
+            <button type="button" class="btn btn-hero-ghost open-inquiry-btn">Plan Your Everest Trek</button>
+          </div>
+          <div class="region-quick-facts">
+          <div class="region-fact-item">
+            <span class="region-fact-label">Max Altitude</span>
+            <span class="region-fact-value">5,545 m (Kala Patthar)</span>
+          </div>
+          <div class="region-fact-item">
+            <span class="region-fact-label">Best Seasons</span>
+            <span class="region-fact-value">Mar–May & Sep–Nov</span>
+          </div>
+          <div class="region-fact-item">
+            <span class="region-fact-label">Permits Required</span>
+            <span class="region-fact-value">Sagarmatha NP + Khumbu</span>
+          </div>
+          <div class="region-fact-item">
+            <span class="region-fact-label">Access Method</span>
+            <span class="region-fact-value">Lukla Flight / Salleri Drive</span>
+          </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: Find the Right Everest Region Trek (7 Quick Filter Cards) -->
-    <section class="section-padding" style="padding: 60px 0; background: #ffffff;">
+    <section id="best-treks" class="section-padding region-section--snow">
       <div class="container">
-        <div style="text-align: center; max-width: 800px; margin: 0 auto 30px auto;">
-          <h2 class="section-heading-responsive" style="font-size: 2.2rem; color: var(--color-primary-navy); font-weight: 800; margin-bottom: 10px;">Find the Right Everest Region Trek</h2>
-          <p style="color: var(--color-neutral-600); font-size: 1.02rem; line-height: 1.6;">
-            The Everest region offers far more than a single route to Everest Base Camp. Choose from scenic lakes, challenging high passes, shorter itineraries, luxury treks and peak-climbing adventures.
-          </p>
+        <div class="region-section-header region-section-header--left">
+          <h2 class="region-section-title">Best Treks in the Everest Region</h2>
+          <p class="region-section-subtitle">Handcrafted itineraries guided by licensed local Sherpa experts.</p>
         </div>
 
-        <div class="filter-category-grid">
-          <!-- 1. EBC -->
-          <a href="#best-treks" class="category-filter-card">
-            <div class="category-filter-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22L12 2l8 20H4z"/><path d="M9 22l3-7 3 7H9z" fill="currentColor"/></svg>
-            </div>
-            <span class="category-filter-title">Everest Base Camp Trek</span>
-            <span class="category-filter-desc">First-time Everest trekkers and the iconic Khumbu experience</span>
-          </a>
-
-          <!-- 2. Gokyo Lakes -->
-          <a href="#best-treks" class="category-filter-card">
-            <div class="category-filter-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 17h20M2 7h20"/></svg>
-            </div>
-            <span class="category-filter-title">Gokyo Lakes Trek</span>
-            <span class="category-filter-desc">Alpine lakes, glaciers and a quieter Everest experience</span>
-          </a>
-
-          <!-- 3. Three High Passes -->
-          <a href="#best-treks" class="category-filter-card">
-            <div class="category-filter-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/></svg>
-            </div>
-            <span class="category-filter-title">Three High Passes Trek</span>
-            <span class="category-filter-desc">For seasoned trekkers seeking a demanding circuit</span>
-          </a>
-
-          <!-- 4. Cho La Pass -->
-          <a href="#best-treks" class="category-filter-card">
-            <div class="category-filter-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
-            </div>
-            <span class="category-filter-title">Cho La Pass Trek</span>
-            <span class="category-filter-desc">Combining Everest with a high mountain pass</span>
-          </a>
-
-          <!-- 5. Short Everest -->
-          <a href="#best-treks" class="category-filter-card">
-            <div class="category-filter-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <span class="category-filter-title">Short Everest Treks</span>
-            <span class="category-filter-desc">For trekkers with limited time available</span>
-          </a>
-
-          <!-- 6. Luxury Everest -->
-          <a href="#best-treks" class="category-filter-card">
-            <div class="category-filter-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </div>
-            <span class="category-filter-title">Luxury Everest Treks</span>
-            <span class="category-filter-desc">More comfort, premium lodges, same incredible scenery</span>
-          </a>
-
-          <!-- 7. Peak Climbing -->
-          <a href="../peak-climbing-nepal/" class="category-filter-card">
-            <div class="category-filter-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><path d="M12 8v8M8 12h8M6 21l6-5 6 5"/></svg>
-            </div>
-            <span class="category-filter-title">Peak Climbing</span>
-            <span class="category-filter-desc">Island Peak, Lobuche Peak, Mera Peak and more</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: Best Treks in the Everest Region (Package Cards Grid) -->
-    <section id="best-treks" class="section-padding" style="padding: 70px 0; background: var(--color-neutral-100);">
-      <div class="container">
-        <div style="margin-bottom: 36px;">
-          <h2 class="section-heading-responsive" style="font-size: 2.2rem; color: var(--color-primary-navy); font-weight: 800;">Best Treks in the Everest Region</h2>
-          <p style="color: var(--color-neutral-600); margin-top: 6px;">Handcrafted itineraries guided by licensed local Sherpa experts.</p>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
-
-          <!-- Package Card 1 -->
-                    <article class="trip-card">
+        <div class="region-trip-grid">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg" alt="Everest Base Camp Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -927,8 +580,7 @@
                 </div>
               </article>
 
-          <!-- Package Card 2 -->
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/gokyo-lakes/gokyo-trek-turquoise-lake-panorama-13.jpg" alt="Gokyo Lakes Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -987,8 +639,7 @@
                 </div>
               </article>
 
-          <!-- Package Card 3 -->
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/everest-cho-la-pass/everest-cho-la-pass-trekking-group-pass-celebration-10.jpg" alt="Everest Three Passes Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1047,8 +698,7 @@
                 </div>
               </article>
 
-          <!-- Package Card 4 -->
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg" alt="Cho La Pass Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1107,8 +757,7 @@
                 </div>
               </article>
 
-          <!-- Package Card 5 -->
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg" alt="Short EBC Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1167,8 +816,7 @@
                 </div>
               </article>
 
-          <!-- Package Card 6 -->
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/everest-base-camp/everest-base-camp-trekking-group-monastery-09.jpg" alt="Everest View Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1227,8 +875,7 @@
                 </div>
               </article>
 
-          <!-- Package Card 7 -->
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg" alt="Everest Luxury Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1287,8 +934,7 @@
                 </div>
               </article>
 
-          <!-- Package Card 8 -->
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg" alt="Jiri to EBC Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1347,8 +993,7 @@
                 </div>
               </article>
 
-          <!-- Package Card 9 -->
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/everest-base-camp/everest-base-camp-island-peak-view-dingboche-32.jpg" alt="Island Peak Climbing" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1407,9 +1052,7 @@
                 </div>
               </article>
 
-        
-
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg" alt="Gokyo Lakes &amp; Cho La Pass Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1467,9 +1110,8 @@
                   </div>
                 </div>
               </article>
-        
 
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/gokyo-lakes/gokyo-trek-hiker-lake-view-05.jpg" alt="Everest Base Camp via Gokyo Lakes Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1528,7 +1170,7 @@
                 </div>
               </article>
 
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/pikey-peak/pikey-peak-himalayan-sunrise-01.jpg" alt="Pikey Peak Trek" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1587,7 +1229,7 @@
                 </div>
               </article>
 
-                    <article class="trip-card">
+          <article class="trip-card">
                 <img class="trip-card-bg" src="../images/treks/mera-peak/mera-peak-climbers-summit-banner-05.jpg" alt="Mera Peak Climbing" loading="lazy">
                 <div class="trip-card-scrim" aria-hidden="true"></div>
           
@@ -1649,22 +1291,14 @@
       </div>
     </section>
 
-    <!-- SECTION 3: Compare Treks & Interactive Map (Split Layout) -->
-    <section class="section-padding" style="padding: 70px 0; background: #ffffff;">
+    <section class="section-padding region-section--white">
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px;" class="compare-map-grid">
-          <style>
-            @media (max-width: 992px) {
-              .compare-map-grid { grid-template-columns: 1fr !important; }
-            }
-          </style>
+        <div class="region-section-header region-section-header--left">
+          <h2 class="region-section-title">Compare Everest Region Treks</h2>
+          <p class="region-section-subtitle">See how each trek differs in terms of experience, terrain and highlights.</p>
+        </div>
 
-          <!-- Left Column: Compare Table -->
-          <div>
-            <h2 class="section-heading-responsive" style="font-size: 1.8rem; color: var(--color-primary-navy); font-weight: 800; margin-bottom: 6px;">Compare Everest Region Treks</h2>
-            <p style="color: var(--color-neutral-600); font-size: 0.92rem; margin-bottom: 20px;">See how each trek differs in terms of experience, terrain and highlights.</p>
-
-            <div class="compare-table-wrapper">
+        <div class="compare-table-wrapper">
               <table class="compare-table">
                 <thead>
                   <tr>
@@ -1726,494 +1360,375 @@
                 </tbody>
               </table>
             </div>
-            <div style="margin-top: 16px;">
-              <a href="../nepal-trekking-packages/" class="btn" style="background: var(--color-primary-navy); color: white; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; font-size: 0.9rem;">View All Everest Treks →</a>
-            </div>
-          </div>
-
-          <!-- Right Column: Trekking Map Graphic -->
-          <div>
-            <div class="map-card-wrapper">
-              <h2 class="section-heading-responsive" style="font-size: 1.8rem; color: var(--color-primary-navy); font-weight: 800; margin-bottom: 6px;">Everest Region Trekking Map</h2>
-              <p style="color: var(--color-neutral-600); font-size: 0.92rem;">Explore the key trekking routes and major highlights in the Everest region.</p>
-
-              <!-- Map Visual Diagram Box -->
-              <div class="map-visual-box">
-                <svg viewBox="0 0 420 250" role="img" aria-label="Everest Region Trekking Map showing Lukla, Phakding, Namche Bazaar, Tengboche, Gokyo Ri, Dingboche, Lobuche, and Everest Base Camp" style="width: 100%; height: auto;">
-                  <path d="M 48 208 Q 112 188 174 148 T 274 96 T 368 48" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 4" />
-                  <path d="M 174 148 Q 186 94 226 62 Q 268 38 317 76" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="4 3" />
-                  <path d="M 274 96 Q 328 112 378 110" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3" />
-
-                  <circle cx="48" cy="208" r="6" fill="#0C2B4E" />
-                  <text x="52" y="229" font-size="10" font-weight="bold" fill="#0C2B4E" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Lukla (2,860m)</text>
-
-                  <circle cx="112" cy="183" r="5" fill="#0C2B4E" />
-                  <text x="106" y="169" font-size="9.5" fill="#475569" text-anchor="end" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Phakding</text>
-
-                  <circle cx="174" cy="148" r="7" fill="#10B981" />
-                  <text x="184" y="168" font-size="10" font-weight="bold" fill="#0C2B4E" text-anchor="start" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Namche Bazaar (3,440m)</text>
-
-                  <circle cx="230" cy="116" r="5" fill="#0C2B4E" />
-                  <text x="236" y="136" font-size="9.5" fill="#475569" text-anchor="start" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Tengboche</text>
-
-                  <circle cx="274" cy="96" r="5" fill="#0C2B4E" />
-                  <text x="272" y="81" font-size="9.5" fill="#475569" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Dingboche</text>
-
-                  <circle cx="317" cy="76" r="5" fill="#0C2B4E" />
-                  <text x="326" y="92" font-size="9.5" fill="#475569" text-anchor="start" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Lobuche</text>
-
-                  <circle cx="368" cy="48" r="8" fill="#D97706" />
-                  <text x="368" y="31" font-size="10" font-weight="bold" fill="#D97706" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke">EBC (5,364m)</text>
-
-                  <circle cx="226" cy="62" r="6" fill="#2563eb" />
-                  <text x="212" y="45" font-size="9.5" font-weight="bold" fill="#2563eb" text-anchor="middle" stroke="#f8fafc" stroke-width="3" paint-order="stroke">Gokyo Ri (5,357m)</text>
-                </svg>
-              </div>
-
-              <!-- Map Legend Pills -->
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
-                <span style="font-size: 0.75rem; background: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 12px; font-weight: 700;">● Classic EBC Route</span>
-                <span style="font-size: 0.75rem; background: #ecfdf5; color: #047857; padding: 4px 10px; border-radius: 12px; font-weight: 700;">● Gokyo Route</span>
-                <span style="font-size: 0.75rem; background: #fffbeb; color: #b45309; padding: 4px 10px; border-radius: 12px; font-weight: 700;">● Three High Passes Route</span>
-              </div>
-
-              <div style="margin-top: auto;">
-                <a href="../treks/everest-base-camp-trek/#section-map" class="btn" style="background: var(--color-primary-navy); color: white; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 0.88rem; width: 100%; text-align: center; display: block;">View Detailed Map →</a>
-              </div>
-            </div>
-          </div>
-
-        </div>
       </div>
     </section>
 
-    <!-- SECTION 4: Choose Your Trek by Experience (6 Visual Style Cards) -->
-    <section class="section-padding" style="padding: 70px 0; background: var(--color-neutral-100);">
+    <section class="section-padding region-section--snow">
       <div class="container">
-        <div style="margin-bottom: 24px;">
-          <h2 class="section-heading-responsive" style="font-size: 2.2rem; color: var(--color-primary-navy); font-weight: 800;">Choose Your Trek by Experience</h2>
-          <p style="color: var(--color-neutral-600); margin-top: 6px;">Match your personal travel style, timeline, and physical goals.</p>
+        <div class="region-section-header region-section-header--left">
+          <h2 class="region-section-title">Choose Your Trek by Experience</h2>
+          <p class="region-section-subtitle">Match your personal travel style, timeline, and physical goals.</p>
         </div>
 
         <div class="experience-grid">
-          <!-- Card 1 -->
           <div class="experience-card">
-            <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=600&q=80" alt="First-Time Trekkers" class="experience-img">
+            <img src="../images/gallery-bridge.jpg" alt="First-Time Trekkers" class="experience-img" loading="lazy" decoding="async" width="600" height="360">
             <div class="experience-body">
               <div>
-                <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 6px;">First-Time Trekkers</h3>
-                <p style="font-size: 0.88rem; color: var(--color-neutral-600); line-height: 1.5; margin-bottom: 12px;">EBC and short treks are great starting points for first-time Himalayan adventurers.</p>
+                <h3 class="experience-title">First-Time Trekkers</h3>
+                <p class="experience-desc">EBC and short treks are great starting points for first-time Himalayan adventurers.</p>
               </div>
-              <a href="../treks/everest-base-camp-trek/" style="color: #10B981; font-weight: 700; font-size: 0.88rem; text-decoration: none;">View Treks →</a>
+              <a href="../treks/everest-base-camp-trek/" class="region-text-link">View Treks →</a>
             </div>
           </div>
 
           <!-- Card 2 -->
           <div class="experience-card">
-            <img src="../images/treks/gokyo-lakes/gokyo-trek-alpine-lake-mountain-reflection-10.jpg" alt="Alpine Lakes Lovers" class="experience-img">
+            <img src="../images/treks/gokyo-lakes/gokyo-trek-alpine-lake-mountain-reflection-10.jpg" alt="Alpine Lakes Lovers" class="experience-img" loading="lazy" decoding="async" width="600" height="360">
             <div class="experience-body">
               <div>
-                <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 6px;">Alpine Lakes Lovers</h3>
-                <p style="font-size: 0.88rem; color: var(--color-neutral-600); line-height: 1.5; margin-bottom: 12px;">The Gokyo Lakes route is perfect for scenic glacial lake panoramas and quiet trails.</p>
+                <h3 class="experience-title">Alpine Lakes Lovers</h3>
+                <p class="experience-desc">The Gokyo Lakes route is perfect for scenic glacial lake panoramas and quiet trails.</p>
               </div>
-              <a href="../treks/gokyo-lakes-trek/" style="color: #10B981; font-weight: 700; font-size: 0.88rem; text-decoration: none;">View Treks →</a>
+              <a href="../treks/gokyo-lakes-trek/" class="region-text-link">View Treks →</a>
             </div>
           </div>
 
           <!-- Card 3 -->
           <div class="experience-card">
-            <img src="../images/treks/everest-cho-la-pass/everest-cho-la-pass-trekkers-icy-trail-07.jpg" alt="Experienced Trekkers" class="experience-img">
+            <img src="../images/treks/everest-cho-la-pass/everest-cho-la-pass-trekkers-icy-trail-07.jpg" alt="Experienced Trekkers" class="experience-img" loading="lazy" decoding="async" width="600" height="360">
             <div class="experience-body">
               <div>
-                <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 6px;">Experienced Trekkers</h3>
-                <p style="font-size: 0.88rem; color: var(--color-neutral-600); line-height: 1.5; margin-bottom: 12px;">Tackle the Three Passes or Cho La Pass for a high-altitude mountaineering circuit.</p>
+                <h3 class="experience-title">Experienced Trekkers</h3>
+                <p class="experience-desc">Tackle the Three Passes or Cho La Pass for a high-altitude mountaineering circuit.</p>
               </div>
-              <a href="../treks/everest-three-high-passes-trek/" style="color: #10B981; font-weight: 700; font-size: 0.88rem; text-decoration: none;">View Treks →</a>
+              <a href="../treks/everest-three-high-passes-trek/" class="region-text-link">View Treks →</a>
             </div>
           </div>
 
           <!-- Card 4 -->
           <div class="experience-card">
-            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80" alt="Limited Time" class="experience-img">
+            <img src="../images/gallery-lake.jpg" alt="Limited Time" class="experience-img" loading="lazy" decoding="async" width="600" height="360">
             <div class="experience-body">
               <div>
-                <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 6px;">Limited Time</h3>
-                <p style="font-size: 0.88rem; color: var(--color-neutral-600); line-height: 1.5; margin-bottom: 12px;">Short and mini treks tailored for busy travelers with 7 to 10 days available.</p>
+                <h3 class="experience-title">Limited Time</h3>
+                <p class="experience-desc">Short and mini treks tailored for busy travelers with 7 to 10 days available.</p>
               </div>
-              <a href="../treks/everest-view-trek/" style="color: #10B981; font-weight: 700; font-size: 0.88rem; text-decoration: none;">View Treks →</a>
+              <a href="../treks/everest-view-trek/" class="region-text-link">View Treks →</a>
             </div>
           </div>
 
           <!-- Card 5 -->
           <div class="experience-card">
-            <img src="../images/treks/everest-base-camp/everest-base-camp-island-peak-view-dingboche-32.jpg" alt="Comfort Seekers" class="experience-img">
+            <img src="../images/treks/everest-base-camp/everest-base-camp-island-peak-view-dingboche-32.jpg" alt="Comfort Seekers" class="experience-img" loading="lazy" decoding="async" width="600" height="360">
             <div class="experience-body">
               <div>
-                <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 6px;">Comfort Seekers</h3>
-                <p style="font-size: 0.88rem; color: var(--color-neutral-600); line-height: 1.5; margin-bottom: 12px;">Enjoy the region with luxury lodge comfort, private en-suite rooms, and heli options.</p>
+                <h3 class="experience-title">Comfort Seekers</h3>
+                <p class="experience-desc">Enjoy the region with luxury lodge comfort, private en-suite rooms, and heli options.</p>
               </div>
-              <a href="../treks/everest-base-camp-luxury-trek/" style="color: #10B981; font-weight: 700; font-size: 0.88rem; text-decoration: none;">View Treks →</a>
+              <a href="../treks/everest-base-camp-luxury-trek/" class="region-text-link">View Treks →</a>
             </div>
           </div>
 
           <!-- Card 6 -->
           <div class="experience-card">
-            <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=600&q=80" alt="Mountaineers" class="experience-img">
+            <img src="../images/gallery-pass.jpg" alt="Mountaineers" class="experience-img" loading="lazy" decoding="async" width="600" height="360">
             <div class="experience-body">
               <div>
-                <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 6px;">Mountaineers</h3>
-                <p style="font-size: 0.88rem; color: var(--color-neutral-600); line-height: 1.5; margin-bottom: 12px;">Climb Island Peak (6,189m), Lobuche Peak or Mera Peak with certified Sherpa guides.</p>
+                <h3 class="experience-title">Mountaineers</h3>
+                <p class="experience-desc">Climb Island Peak (6,189m), Lobuche Peak or Mera Peak with certified Sherpa guides.</p>
               </div>
-              <a href="../peak-climbing-nepal/" style="color: #10B981; font-weight: 700; font-size: 0.88rem; text-decoration: none;">View Treks →</a>
+              <a href="../peak-climbing-nepal/" class="region-text-link">View Treks →</a>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: 3-Column Guide (Why Trek, Best Time, Altitude) -->
-    <section class="section-padding" style="padding: 70px 0; background: #ffffff;">
+    <section class="section-padding region-section--white">
       <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;" class="three-col-guide-grid">
-          <style>
-            @media (max-width: 900px) {
-              .three-col-guide-grid { grid-template-columns: 1fr !important; }
-            }
-          </style>
-
-          <!-- Col 1: Why Trek -->
-          <div style="background: var(--color-neutral-100); padding: 24px; border-radius: 12px; border: 1px solid var(--color-neutral-200);">
-            <h3 style="font-size: 1.35rem; color: var(--color-primary-navy); font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.5"><polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/></svg>
-              Why Trek in the Everest Region?
-            </h3>
-            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.92rem; color: var(--color-neutral-700);">
-              <li style="display: flex; align-items: flex-start; gap: 8px;">
-                <span style="color: #10B981; font-weight: bold;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span> Views of Mount Everest and surrounding 8,000m peaks
-              </li>
-              <li style="display: flex; align-items: flex-start; gap: 8px;">
-                <span style="color: #10B981; font-weight: bold;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span> Sherpa villages and authentic mountain culture
-              </li>
-              <li style="display: flex; align-items: flex-start; gap: 8px;">
-                <span style="color: #10B981; font-weight: bold;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span> Buddhist monasteries and sacred prayer monuments
-              </li>
-              <li style="display: flex; align-items: flex-start; gap: 8px;">
-                <span style="color: #10B981; font-weight: bold;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span> UNESCO World Heritage Sagarmatha National Park
-              </li>
-              <li style="display: flex; align-items: flex-start; gap: 8px;">
-                <span style="color: #10B981; font-weight: bold;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span> Turquoise Gokyo lakes and Khumbu glaciers
-              </li>
-              <li style="display: flex; align-items: flex-start; gap: 8px;">
-                <span style="color: #10B981; font-weight: bold;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span> Thrilling suspension bridges over mountain rivers
-              </li>
-            </ul>
+        <div class="region-guide-grid">
+          <div class="region-guide-card">
+            <div>
+              <h3 class="region-guide-heading"><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> <span>Why Trek in the Everest Region?</span></h3>
+              <ul class="region-checklist">
+              <li><span class="region-check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span>Views of Mount Everest and surrounding 8,000m peaks</span></li>
+              <li><span class="region-check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span>Sherpa villages and authentic mountain culture</span></li>
+              <li><span class="region-check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span>Buddhist monasteries and sacred prayer monuments</span></li>
+              <li><span class="region-check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span>UNESCO World Heritage Sagarmatha National Park</span></li>
+              <li><span class="region-check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span>Turquoise Gokyo lakes and Khumbu glaciers</span></li>
+              <li><span class="region-check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span>Thrilling suspension bridges over mountain rivers</span></li>
+              </ul>
+            </div>
           </div>
 
-          <!-- Col 2: Best Time -->
-          <div style="background: var(--color-neutral-100); padding: 24px; border-radius: 12px; border: 1px solid var(--color-neutral-200); display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="region-guide-card">
             <div>
-              <h3 style="font-size: 1.35rem; color: var(--color-primary-navy); font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
-                Best Time to Trek
-              </h3>
-              <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <div><strong>Spring (Mar–May)</strong><br><span style="font-size: 0.8rem; color: var(--color-neutral-500);">Warm days, blooming rhododendrons.</span></div>
+              <h3 class="region-guide-heading"><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></span> <span>Best Time to Trek</span></h3>
+              <div class="region-season-list">
+                <div class="region-season-row">
+                  <div><strong>Spring (Mar–May)</strong><br><span class="region-season-note">Warm days, blooming rhododendrons.</span></div>
                   <span class="season-badge badge-excellent">Excellent</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <div><strong>Autumn (Sep–Nov)</strong><br><span style="font-size: 0.8rem; color: var(--color-neutral-500);">Clear skies, stable weather.</span></div>
+                <div class="region-season-row">
+                  <div><strong>Autumn (Sep–Nov)</strong><br><span class="region-season-note">Clear skies, stable weather.</span></div>
                   <span class="season-badge badge-excellent">Excellent</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <div><strong>Winter (Dec–Feb)</strong><br><span style="font-size: 0.8rem; color: var(--color-neutral-500);">Cold, snow, warm layers required.</span></div>
+                <div class="region-season-row">
+                  <div><strong>Winter (Dec–Feb)</strong><br><span class="region-season-note">Cold, snow, warm layers required.</span></div>
                   <span class="season-badge badge-good">Need 5-6 layers</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <div><strong>Monsoon (Jun–Aug)</strong><br><span style="font-size: 0.8rem; color: var(--color-neutral-500);">Rain in lower elevations.</span></div>
+                <div class="region-season-row">
+                  <div><strong>Monsoon (Jun–Aug)</strong><br><span class="region-season-note">Rain in lower elevations.</span></div>
                   <span class="season-badge badge-rainy">Rainy</span>
                 </div>
               </div>
             </div>
-            <div style="margin-top: 20px;">
-              <a href="../nepal-travel-guide/" style="color: #10B981; font-weight: 700; font-size: 0.88rem; text-decoration: none;">View Detailed Season Guide →</a>
+            <div>
+              <a href="../nepal-travel-guide/" class="region-text-link">View Detailed Season Guide →</a>
             </div>
           </div>
 
-          <!-- Col 3: Altitude & Acclimatization -->
-          <div style="background: var(--color-neutral-100); padding: 24px; border-radius: 12px; border: 1px solid var(--color-neutral-200); display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="region-guide-card">
             <div>
-              <h3 style="font-size: 1.35rem; color: var(--color-primary-navy); font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                Altitude & Acclimatization
-              </h3>
-              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; color: var(--color-neutral-700);">
-                <li style="display: flex; align-items: flex-start; gap: 8px;">
-                  <span style="color: var(--color-primary-navy);">•</span> Gradual ascent schedule with planned rest days
-                </li>
-                <li style="display: flex; align-items: flex-start; gap: 8px;">
-                  <span style="color: var(--color-primary-navy);">•</span> Acclimatization days at Namche (3,440m) & Dingboche (4,410m)
-                </li>
-                <li style="display: flex; align-items: flex-start; gap: 8px;">
-                  <span style="color: var(--color-primary-navy);">•</span> Daily hydration & proper high-altitude nutrition
-                </li>
-                <li style="display: flex; align-items: flex-start; gap: 8px;">
-                  <span style="color: var(--color-primary-navy);">•</span> Daily pulse oximeter monitoring by Sherpa guides
-                </li>
-                <li style="display: flex; align-items: flex-start; gap: 8px;">
-                  <span style="color: var(--color-primary-navy);">•</span> Trek at a comfortable, steady pace ("Bistari, Bistari")
-                </li>
+              <h3 class="region-guide-heading"><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span> <span>Altitude & Acclimatization</span></h3>
+              <ul class="region-checklist">
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>Gradual ascent schedule with planned rest days</span></li>
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>Acclimatization days at Namche (3,440m) & Dingboche (4,410m)</span></li>
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>Daily hydration & proper high-altitude nutrition</span></li>
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>Daily pulse oximeter monitoring by Sherpa guides</span></li>
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>Trek at a comfortable, steady pace ("Bistari, Bistari")</span></li>
               </ul>
             </div>
-            <div style="margin-top: 20px;">
-              <a href="../nepal-travel-guide/" style="color: #10B981; font-weight: 700; font-size: 0.88rem; text-decoration: none;">Learn More →</a>
+            <div>
+              <a href="../nepal-travel-guide/" class="region-text-link">Learn More →</a>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: 4-Column Travel Information Grid -->
-    <section class="section-padding" style="padding: 60px 0; background: var(--color-neutral-100);">
+    <section class="section-padding region-section--snow">
       <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;" class="four-col-travel-grid">
-          <style>
-            @media (max-width: 992px) {
-              .four-col-travel-grid { grid-template-columns: repeat(2, 1fr) !important; }
-            }
-            @media (max-width: 560px) {
-              .four-col-travel-grid { grid-template-columns: 1fr !important; }
-            }
-          </style>
+        <div class="region-section-header region-section-header--left">
+          <h2 class="region-section-title">Essential Travel Logistics</h2>
+          <p class="region-section-subtitle">Key permits, food &amp; lodging, transport access, and climbing extensions.</p>
+        </div>
 
-          <!-- Item 1 -->
-          <div style="background: white; padding: 20px; border-radius: 10px; border: 1px solid var(--color-neutral-200);">
-            <h4 style="font-size: 1.1rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 10px;">Permits & Regulations</h4>
-            <ul style="padding-left: 16px; margin: 0 0 14px 0; font-size: 0.85rem; color: var(--color-neutral-600); line-height: 1.6;">
+        <div class="region-travel-grid">
+          <div class="region-travel-card">
+            <div>
+              <h3>Permits & Regulations</h3>
+              <ul>
               <li>Sagarmatha National Park entry</li>
               <li>Khumbu Rural permit</li>
               <li>Local requirements included</li>
             </ul>
-            <a href="../nepal-travel-guide/" style="color: #10B981; font-weight: 700; font-size: 0.82rem; text-decoration: none;">View Permit Details →</a>
+            </div>
+            <a href="../nepal-travel-guide/" class="region-text-link">View Permit Details →</a>
           </div>
 
-          <!-- Item 2 -->
-          <div style="background: white; padding: 20px; border-radius: 10px; border: 1px solid var(--color-neutral-200);">
-            <h4 style="font-size: 1.1rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 10px;">Accommodation & Food</h4>
-            <ul style="padding-left: 16px; margin: 0 0 14px 0; font-size: 0.85rem; color: var(--color-neutral-600); line-height: 1.6;">
+          <div class="region-travel-card">
+            <div>
+              <h3>Accommodation & Food</h3>
+              <ul>
               <li>Teahouses & mountain lodges</li>
               <li>Dal bhat, noodles, soup, rice</li>
               <li>Tea, coffee & hot drinks</li>
             </ul>
-            <a href="../nepal-travel-guide/" style="color: #10B981; font-weight: 700; font-size: 0.82rem; text-decoration: none;">What to Expect →</a>
+            </div>
+            <a href="../nepal-travel-guide/" class="region-text-link">What to Expect →</a>
           </div>
 
-          <!-- Item 3 -->
-          <div style="background: white; padding: 20px; border-radius: 10px; border: 1px solid var(--color-neutral-200);">
-            <h4 style="font-size: 1.1rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 10px;">Getting to the Everest Region</h4>
-            <ul style="padding-left: 16px; margin: 0 0 14px 0; font-size: 0.85rem; color: var(--color-neutral-600); line-height: 1.6;">
+          <div class="region-travel-card">
+            <div>
+              <h3>Getting to the Everest Region</h3>
+              <ul>
               <li>Mountain flight to Lukla (25 mins)</li>
               <li>Ramechhap flight option in peak season</li>
               <li>Helicopter shuttle availability</li>
             </ul>
-            <a href="../nepal-travel-guide/" style="color: #10B981; font-weight: 700; font-size: 0.82rem; text-decoration: none;">Travel Guide →</a>
+            </div>
+            <a href="../nepal-travel-guide/" class="region-text-link">Travel Guide →</a>
           </div>
 
-          <!-- Item 4 -->
-          <div style="background: white; padding: 20px; border-radius: 10px; border: 1px solid var(--color-neutral-200);">
-            <h4 style="font-size: 1.1rem; color: var(--color-primary-navy); font-weight: 700; margin-bottom: 10px;">Peak Climbing</h4>
-            <ul style="padding-left: 16px; margin: 0 0 14px 0; font-size: 0.85rem; color: var(--color-neutral-600); line-height: 1.6;">
+          <div class="region-travel-card">
+            <div>
+              <h3>Peak Climbing</h3>
+              <ul>
               <li>Island Peak (6,189m)</li>
               <li>Lobuche East Peak (6,119m)</li>
               <li>Mera Peak (6,476m)</li>
             </ul>
-            <a href="../peak-climbing-nepal/" style="color: #10B981; font-weight: 700; font-size: 0.82rem; text-decoration: none;">View All Peaks →</a>
+            </div>
+            <a href="../peak-climbing-nepal/" class="region-text-link">View All Peaks →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 7: Full-Width Feature Hero CTA Banner -->
-    <section style="background: linear-gradient(rgba(12, 43, 78, 0.88), rgba(7, 29, 54, 0.95)), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; color: white; padding: 70px 0;">
+    <section class="region-trust-band">
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;" class="cta-banner-grid">
-          <style>
-            @media (max-width: 900px) {
-              .cta-banner-grid { grid-template-columns: 1fr !important; }
-            }
-          </style>
+        <div class="region-trust-grid">
           <div>
-            <span style="color: #F59E0B; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">TREK THE EVEREST REGION WITH NAMASTE HIKING TREK</span>
-            <h2 class="cta-heading-responsive" style="font-size: 2.6rem; color: white; font-weight: 800; line-height: 1.2; margin: 10px 0 16px 0;">Experienced Guides. Proven Support. Real Adventures.</h2>
-            <p style="color: var(--color-neutral-300); font-size: 1.05rem; line-height: 1.6; margin-bottom: 28px;">
-              From planning to the summit, we're with you every step of the way. Join our Everest region treks and experience the Himalayas with confidence.
-            </p>
-            <button class="btn open-inquiry-btn" style="background: #10B981; color: white; border: none; padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 16px rgba(16,185,129,0.35);">Request a Custom Itinerary →</button>
+            <span class="region-trust-eyebrow">TREK THE EVEREST REGION WITH NAMASTE HIKING TREK</span>
+            <h2 class="region-trust-title">Experienced Guides. Proven Support. Real Adventures.</h2>
+            <p class="region-trust-desc">From planning to the summit, we're with you every step of the way. Join our Everest region treks and experience the Himalayas with confidence.</p>
+            <button type="button" class="btn btn-primary open-inquiry-btn">Request a Custom Itinerary →</button>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-            <div style="background: rgba(255,255,255,0.08); padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);">
-              <strong style="color: #10B981; display: block; font-size: 1.1rem; margin-bottom: 4px;">Sherpa Guides</strong>
-              <span style="font-size: 0.82rem; color: var(--color-neutral-300);">Experienced local high-altitude experts.</span>
+          <div class="region-trust-pillars">
+            <div class="region-trust-pillar">
+              <strong>Sherpa Guides</strong>
+              <span>Experienced local high-altitude experts.</span>
             </div>
-            <div style="background: rgba(255,255,255,0.08); padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);">
-              <strong style="color: #10B981; display: block; font-size: 1.1rem; margin-bottom: 4px;">Safe Itineraries</strong>
-              <span style="font-size: 0.82rem; color: var(--color-neutral-300);">Safe & well-planned acclimatization schedules.</span>
+            <div class="region-trust-pillar">
+              <strong>Safe Itineraries</strong>
+              <span>Safe & well-planned acclimatization schedules.</span>
             </div>
-            <div style="background: rgba(255,255,255,0.08); padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);">
-              <strong style="color: #10B981; display: block; font-size: 1.1rem; margin-bottom: 4px;">Emergency Support</strong>
-              <span style="font-size: 0.82rem; color: var(--color-neutral-300);">Full safety monitoring & rescue backing.</span>
+            <div class="region-trust-pillar">
+              <strong>Emergency Support</strong>
+              <span>Full safety monitoring & rescue backing.</span>
             </div>
-            <div style="background: rgba(255,255,255,0.08); padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);">
-              <strong style="color: #10B981; display: block; font-size: 1.1rem; margin-bottom: 4px;">Authentic Experience</strong>
-              <span style="font-size: 0.82rem; color: var(--color-neutral-300);">100% locally operated Nepal agency.</span>
+            <div class="region-trust-pillar">
+              <strong>Authentic Experience</strong>
+              <span>100% locally operated Nepal agency.</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 8: FAQ Accordions & Ready to Plan Split Section -->
-    <section class="section-padding" style="padding: 70px 0; background: #ffffff;">
+    <section class="section-padding region-section--white">
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px;" class="faq-planner-grid">
-          <style>
-            @media (max-width: 900px) {
-              .faq-planner-grid { grid-template-columns: 1fr !important; }
-            }
-          </style>
-
-          <!-- Left Column: FAQ Accordion -->
+        <div class="region-faq-grid">
           <div>
-            <h2 class="section-heading-responsive" style="font-size: 2.2rem; color: var(--color-primary-navy); font-weight: 800; margin-bottom: 24px;">Frequently Asked Questions</h2>
-
-            <details class="faq-accordion-item">
-              <summary class="faq-accordion-summary">What are the best treks in the Everest region?</summary>
-              <div class="faq-accordion-body">
-                The top treks in the Khumbu region include the classic Everest Base Camp Trek (14 Days), Gokyo Lakes Trek (14 Days), Three High Passes Trek (19 Days), and short itineraries like Everest View Trek (7 Days).
+            <h2 class="region-section-title region-faq-title">Frequently Asked Questions</h2>
+            <div class="faq-frame-container">
+              <div class="faq-accordion-item active">
+                <button type="button" class="faq-accordion-header" aria-expanded="true">
+                  <span class="faq-header-left">
+                    <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="faq-question-title">What are the best treks in the Everest region?</span>
+                  </span>
+                  <span class="faq-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="faq-accordion-body">
+                  <p>The top treks in the Khumbu region include the classic Everest Base Camp Trek (14 Days), Gokyo Lakes Trek (14 Days), Three High Passes Trek (19 Days), and short itineraries like Everest View Trek (7 Days).</p>
+                </div>
               </div>
-            </details>
 
-            <details class="faq-accordion-item">
-              <summary class="faq-accordion-summary">Which trek is best for first-time Everest trekkers?</summary>
-              <div class="faq-accordion-body">
-                The standard 14-day Everest Base Camp Trek or the 7-day Everest View Trek are ideal for first-timers with good cardiovascular fitness.
+              <div class="faq-accordion-item">
+                <button type="button" class="faq-accordion-header" aria-expanded="false">
+                  <span class="faq-header-left">
+                    <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="faq-question-title">Which trek is best for first-time Everest trekkers?</span>
+                  </span>
+                  <span class="faq-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="faq-accordion-body">
+                  <p>The standard 14-day Everest Base Camp Trek or the 7-day Everest View Trek are ideal for first-timers with good cardiovascular fitness.</p>
+                </div>
               </div>
-            </details>
 
-            <details class="faq-accordion-item">
-              <summary class="faq-accordion-summary">Is Everest region trekking difficult?</summary>
-              <div class="faq-accordion-body">
-                Treks in the Everest region range from moderate to challenging. Altitude is the main factor, with key viewpoints like Kala Patthar reaching 5,545m.
+              <div class="faq-accordion-item">
+                <button type="button" class="faq-accordion-header" aria-expanded="false">
+                  <span class="faq-header-left">
+                    <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="faq-question-title">Is Everest region trekking difficult?</span>
+                  </span>
+                  <span class="faq-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="faq-accordion-body">
+                  <p>Treks in the Everest region range from moderate to challenging. Altitude is the main factor, with key viewpoints like Kala Patthar reaching 5,545m.</p>
+                </div>
               </div>
-            </details>
 
-            <details class="faq-accordion-item">
-              <summary class="faq-accordion-summary">What is the best time to enter the Khumbu?</summary>
-              <div class="faq-accordion-body">
-                Spring (March to May) and Autumn (September to November) offer clear mountain views, comfortable daytime temperatures, and stable weather.
+              <div class="faq-accordion-item">
+                <button type="button" class="faq-accordion-header" aria-expanded="false">
+                  <span class="faq-header-left">
+                    <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="faq-question-title">What is the best time to enter the Khumbu?</span>
+                  </span>
+                  <span class="faq-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="faq-accordion-body">
+                  <p>Spring (March to May) and Autumn (September to November) offer clear mountain views, comfortable daytime temperatures, and stable weather.</p>
+                </div>
               </div>
-            </details>
 
-            <details class="faq-accordion-item">
-              <summary class="faq-accordion-summary">Do I need a guide for Everest region trekking?</summary>
-              <div class="faq-accordion-body">
-                Yes, trekking with a licensed Sherpa guide is highly recommended for safety, altitude monitoring, logistics management, and rich local cultural insights.
+              <div class="faq-accordion-item">
+                <button type="button" class="faq-accordion-header" aria-expanded="false">
+                  <span class="faq-header-left">
+                    <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="faq-question-title">Do I need a guide for Everest region trekking?</span>
+                  </span>
+                  <span class="faq-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="faq-accordion-body">
+                  <p>Yes, trekking with a licensed Sherpa guide is highly recommended for safety, altitude monitoring, logistics management, and rich local cultural insights.</p>
+                </div>
               </div>
-            </details>
 
-            <details class="faq-accordion-item">
-              <summary class="faq-accordion-summary">What permits are required?</summary>
-              <div class="faq-accordion-body">
-                You require two permits: the Khumbu Pasang Lhamu Rural Municipality Permit (NPR 3,000) and the Sagarmatha National Park Entry Permit (NPR 3,000). Both are arranged by Namaste Hiking Trek.
+              <div class="faq-accordion-item">
+                <button type="button" class="faq-accordion-header" aria-expanded="false">
+                  <span class="faq-header-left">
+                    <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="faq-question-title">What permits are required?</span>
+                  </span>
+                  <span class="faq-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="faq-accordion-body">
+                  <p>You require two permits: the Khumbu Pasang Lhamu Rural Municipality Permit (NPR 3,000) and the Sagarmatha National Park Entry Permit (NPR 3,000). Both are arranged by Namaste Hiking Trek.</p>
+                </div>
               </div>
-            </details>
 
-            <details class="faq-accordion-item">
-              <summary class="faq-accordion-summary">What is the highest altitude reached?</summary>
-              <div class="faq-accordion-body">
-                The highest trekking viewpoint is Kala Patthar at 5,545m, followed by Everest Base Camp at 5,364m and high passes like Kongma La at 5,535m.
+              <div class="faq-accordion-item">
+                <button type="button" class="faq-accordion-header" aria-expanded="false">
+                  <span class="faq-header-left">
+                    <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="faq-question-title">What is the highest altitude reached?</span>
+                  </span>
+                  <span class="faq-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="faq-accordion-body">
+                  <p>The highest trekking viewpoint is Kala Patthar at 5,545m, followed by Everest Base Camp at 5,364m and high passes like Kongma La at 5,535m.</p>
+                </div>
               </div>
-            </details>
 
-            <details class="faq-accordion-item">
-              <summary class="faq-accordion-summary">Can I combine trekking with peak climbing?</summary>
-              <div class="faq-accordion-body">
-                Yes! Island Peak (6,189m), Lobuche East (6,119m), and Mera Peak (6,476m) can all be combined with Everest Base Camp treks.
+              <div class="faq-accordion-item">
+                <button type="button" class="faq-accordion-header" aria-expanded="false">
+                  <span class="faq-header-left">
+                    <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="faq-question-title">Can I combine trekking with peak climbing?</span>
+                  </span>
+                  <span class="faq-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="faq-accordion-body">
+                  <p>Yes! Island Peak (6,189m), Lobuche East (6,119m), and Mera Peak (6,476m) can all be combined with Everest Base Camp treks.</p>
+                </div>
               </div>
-            </details>
-          </div>
-
-          <!-- Right Column: Ready to Plan Callout Box -->
-          <div>
-            <div style="background: var(--color-neutral-100); border: 1px solid var(--color-neutral-200); border-radius: 12px; padding: 30px; text-align: center; position: sticky; top: 100px;">
-              <div style="width: 54px; height: 54px; background: rgba(16,185,129,0.1); color: #10B981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <h3 style="font-size: 1.4rem; color: var(--color-primary-navy); font-weight: 800; margin-bottom: 8px;">Ready to Plan Your Everest Trek?</h3>
-              <p style="color: var(--color-neutral-600); font-size: 0.92rem; line-height: 1.5; margin-bottom: 20px;">
-                Get expert advice and a custom itinerary tailored for your next adventure.
-              </p>
-              <button class="btn open-inquiry-btn" style="background: var(--color-primary-navy); color: white; border: none; padding: 12px 24px; border-radius: 6px; font-weight: 700; font-size: 0.95rem; width: 100%; cursor: pointer;">Talk to a Trek Specialist →</button>
             </div>
           </div>
 
+          <div>
+            <div class="region-planner-card">
+              <div class="region-planner-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <h3 class="region-planner-title">Ready to Plan Your Everest Trek?</h3>
+              <p class="region-planner-desc">Get expert advice and a custom itinerary tailored for your next adventure.</p>
+              <button type="button" class="btn btn-primary open-inquiry-btn region-planner-btn">Talk to a Trek Specialist →</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-        <!-- Hub Regional Links Banner -->
-    <section style="background: var(--color-primary-navy); color: white; padding: 50px 0;">
-      <div class="container" style="text-align: center;">
-        <h3 style="font-size: 1.5rem; color: white; margin-bottom: 20px;">Explore Other Trekking Regions of Nepal</h3>
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-          <a href="../" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">← Namaste Hiking Home</a>
-          <a href="../trekking-regions-nepal/" style="background: #10B981; color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 700;">All 12 Nepal Trekking Regions</a>
-          <a href="../nepal-trekking-packages/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">All 39 Trekking Packages</a>
-          <a href="../annapurna-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Annapurna Region</a>
-          <a href="../langtang-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Langtang Region</a>
-          <a href="../manaslu-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Manaslu Region</a>
-          <a href="../mustang-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Mustang Region</a>
-          <a href="../dolpo-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Dolpo Region</a>
-          <a href="../kanchenjunga-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Kanchenjunga Region</a>
-          <a href="../makalu-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Makalu Region</a>
-          <a href="../rolwaling-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Rolwaling Region</a>
-          <a href="../ganesh-himal-region-treks/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Ganesh Himal Region</a>
-          <a href="../restricted-area-treks-nepal/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Restricted Areas</a>
-          <a href="../peak-climbing-nepal/" style="background: rgba(255,255,255,0.14); color: white; padding: 8px 18px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Peak Climbing</a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- Inquiry Modal -->
-  <div id="inquiry-modal" class="modal-overlay">
-    <div class="modal-card">
-      <button class="modal-close" id="modal-close-btn">&times;</button>
-      <h3 id="modal-trek-title" style="font-size: 1.5rem; margin-bottom: 6px;">Plan Your Everest Expedition</h3>
-      <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin-bottom: 20px;">
-        Fill out this quick form and our lead Everest guide will respond within 4 hours.
-      </p>
-      <form id="inquiry-form">
-        <div class="filter-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 14px;">
-          <div class="form-group">
-            <label class="form-label" for="inq-name">Full Name *</label>
-            <input type="text" id="inq-name" class="form-input" required placeholder="e.g. Sarah Jenkins">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="inq-email">Email Address *</label>
-            <input type="email" id="inq-email" class="form-input" required placeholder="e.g. sarah@example.com">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom: 20px;">
-          <label class="form-label" for="inq-notes">Preferred Travel Date & Questions</label>
-          <textarea id="inq-notes" class="form-textarea" rows="3" placeholder="Tell us your target travel date or custom requests..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Submit Booking Inquiry</button>
-      </form>
-    </div>
-  </div>
+  
 
   <!-- Footer -->
     <!-- Luxury Footer -->
@@ -2673,5 +2188,6 @@
   <script src="../js/mega-menu.js"></script>
   <!-- Luxury Footer Interactions (Mobile Accordion & Newsletter Toast) -->
   <script src="../js/footer-interactions.js"></script>
+  <script src="../js/faq-accordion.js"></script>
 </body>
 </html>

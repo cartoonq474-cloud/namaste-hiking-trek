@@ -274,20 +274,4 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
-  // 8. FAQ Accordion Toggle
-  const faqHeaders = document.querySelectorAll('.faq-accordion-header');
-  faqHeaders.forEach(header => {
-    header.addEventListener('click', (e) => {
-      e.preventDefault();
-      const item = header.parentElement;
-      const isOpen = item.classList.contains('open') || item.classList.contains('active');
-      
-      document.querySelectorAll('.faq-accordion-item').forEach(el => el.classList.remove('open', 'active'));
-      
-      if (!isOpen) {
-        item.classList.add('open', 'active');
-      }
-    });
-  });
 });

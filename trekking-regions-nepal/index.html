@@ -25,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="../index.css?v=41">
+  <link rel="stylesheet" href="../index.css?v=43">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -396,7 +396,7 @@
     <!-- 1. Hero Section -->
     <section class="regions-hero-section">
       <div class="container">
-        <span class="pill pill-copper">Himalayan Geography & Hub Directory</span>
+        <span class="pill pill-copper">Himalayan Geography &amp; Hub Directory</span>
         <nav aria-label="Breadcrumb" class="breadcrumb-nav breadcrumb-nav-dark">
           <a href="../">Home</a><span class="breadcrumb-sep">›</span>
           <span class="breadcrumb-current">Trekking Regions in Nepal</span>
@@ -409,42 +409,62 @@
           Explore Nepal by trekking region and discover the routes that best match your experience, time, interests and travel style.
         </p>
         <div class="regions-hero-cta-group">
-          <a href="#explore-regions" class="btn btn-primary" style="padding: 14px 28px; font-size: 1.05rem;">Explore Trekking Regions ↓</a>
-          <button class="btn open-inquiry-btn" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 14px 28px; font-size: 1.05rem;">Talk to a Trekking Expert ↗</button>
+          <a href="#explore-regions" class="btn btn-primary">Explore Trekking Regions ↓</a>
+          <button type="button" class="btn btn-hero-ghost open-inquiry-btn">Talk to a Trekking Expert ↗</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. Nepal Trekking Regions Map -->
-    <section class="regions-map-section">
+    <!-- 2. Nepal Trekking Regions Range Explorer -->
+    <section class="regions-map-section region-section--snow">
       <div class="container">
-        <div class="text-center" style="margin-bottom: 30px;">
-          <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Geographic Interactive Overview</span>
-          <h2 style="font-size: 2.2rem; color: #0F172A;">Nepal Trekking Regions Map</h2>
-          <p style="color: #64748B; max-width: 680px; margin: 8px auto 0 auto; font-size: 0.98rem;">
-            Nepal's mountain geography stretches 800 km across the Great Himalayan Range. Click any region marker on the map below to jump directly to its detailed profile.
+        <div class="region-section-header">
+          <span class="badge badge-alpine">Geographic Interactive Overview</span>
+          <h2 class="region-section-title">Nepal Trekking Regions Map</h2>
+          <p class="region-section-subtitle">
+            Nepal's mountain geography stretches 800 km across the Great Himalayan Range. Select any region below to jump directly to its detailed profile.
           </p>
         </div>
 
-        <div class="map-wrapper-card">
-          <div class="nepal-map-container" style="background: #ECFDF5; border-radius: 16px; border: 1px solid #A7F3D0; padding: 40px 20px; position: relative; min-height: 280px;">
-            <!-- Schematic West-to-East Geographic Layout -->
-            <div style="position: relative; width: 100%; height: 200px; background: linear-gradient(90deg, #E2E8F0 0%, #D1FAE5 50%, #E2E8F0 100%); border-radius: 12px; border: 2px dashed #10B981; display: flex; align-items: center; justify-content: space-around;">
-              
-              <a href="#farwest" class="map-hotspot-btn" style="left: 6%; top: 40%;"><span class="map-dot-pulse"></span> Far West</a>
-              <a href="#rara" class="map-hotspot-btn" style="left: 15%; top: 60%;"><span class="map-dot-pulse"></span> Rara Lake</a>
-              <a href="#dolpo" class="map-hotspot-btn" style="left: 27%; top: 30%;"><span class="map-dot-pulse"></span> Upper Dolpo</a>
-              <a href="#annapurna" class="map-hotspot-btn" style="left: 40%; top: 65%;"><span class="map-dot-pulse"></span> Annapurna</a>
-              <a href="#mustang" class="map-hotspot-btn" style="left: 42%; top: 25%;"><span class="map-dot-pulse"></span> Upper Mustang</a>
-              <a href="#manaslu" class="map-hotspot-btn" style="left: 54%; top: 45%;"><span class="map-dot-pulse"></span> Manaslu Circuit</a>
-              <a href="#langtang" class="map-hotspot-btn" style="left: 65%; top: 70%;"><span class="map-dot-pulse"></span> Langtang</a>
-              <a href="#rolwaling" class="map-hotspot-btn" style="left: 74%; top: 35%;"><span class="map-dot-pulse"></span> Rolwaling</a>
-              <a href="#everest" class="map-hotspot-btn" style="left: 82%; top: 60%;"><span class="map-dot-pulse"></span> Everest (Khumbu)</a>
-              <a href="#makalu" class="map-hotspot-btn" style="left: 89%; top: 30%;"><span class="map-dot-pulse"></span> Makalu</a>
-              <a href="#kanchenjunga" class="map-hotspot-btn" style="left: 95%; top: 65%;"><span class="map-dot-pulse"></span> Kanchenjunga</a>
+        <div class="range-explorer-card">
+          <div class="range-explorer-visual">
+            <svg class="range-explorer-silhouette" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,180 L0,120 L90,72 L165,105 L260,42 L345,95 L430,55 L520,100 L620,24 L715,88 L810,36 L905,90 L1000,28 L1100,82 L1200,52 L1200,180 Z" fill="#FFFFFF" />
+            </svg>
 
+            <div class="range-zones-grid">
+              <div class="range-zone-col">
+                <div class="range-zone-title">Western &amp; Far-West Himalayas</div>
+                <div class="range-zone-pins">
+                  <a href="#rara" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Rara Lake &amp; Far West</a>
+                  <a href="#dolpo" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Upper &amp; Lower Dolpo</a>
+                  <a href="#dhaulagiri" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Dhaulagiri Circuit</a>
+                </div>
+              </div>
+
+              <div class="range-zone-col">
+                <div class="range-zone-title">Central Himalayan Corridors</div>
+                <div class="range-zone-pins">
+                  <a href="#annapurna" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Annapurna</a>
+                  <a href="#mustang" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Upper Mustang</a>
+                  <a href="#manaslu" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Manaslu Circuit</a>
+                  <a href="#ganesh-himal" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Ganesh Himal</a>
+                  <a href="#langtang" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Langtang</a>
+                </div>
+              </div>
+
+              <div class="range-zone-col">
+                <div class="range-zone-title">Eastern Himalayas</div>
+                <div class="range-zone-pins">
+                  <a href="#rolwaling" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Rolwaling</a>
+                  <a href="#everest" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Everest (Khumbu)</a>
+                  <a href="#makalu" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Makalu</a>
+                  <a href="#kanchenjunga" class="range-pin-link"><span class="range-pin-dot" aria-hidden="true"></span> Kanchenjunga</a>
+                </div>
+              </div>
             </div>
-            <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 0.8rem; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.05em;">
+
+            <div class="range-explorer-axis">
               <span>← Far-Western Himalayas</span>
               <span>Central Himalayan Ranges</span>
               <span>Eastern Himalayas →</span>
@@ -455,12 +475,12 @@
     </section>
 
     <!-- 3. Quick Region Finder Section -->
-    <section class="section-padding" style="background: #FFFFFF;">
+    <section class="section-padding region-section--white">
       <div class="container">
-        <div class="text-center" style="margin-bottom: 30px;">
+        <div class="region-section-header">
           <span class="pill pill-copper">Decision Matrix</span>
-          <h2 style="font-size: 2.2rem; color: #0F172A; margin-top: 8px;">Which Trekking Region in Nepal Is Right for You?</h2>
-          <p style="color: #64748B; max-width: 720px; margin: 8px auto 0 auto; font-size: 0.98rem;">
+          <h2 class="region-section-title">Which Trekking Region in Nepal Is Right for You?</h2>
+          <p class="region-section-subtitle">
             Instead of searching through dozens of routes, filter Nepal's main Himalayan regions by your top trip priority.
           </p>
         </div>
@@ -476,7 +496,7 @@
           <a href="#annapurna" class="finder-option-card">
             <div>
               <div class="finder-label-sub">Looking for...</div>
-              <div class="finder-label-main">Diverse Landscapes & Trails</div>
+              <div class="finder-label-main">Diverse Landscapes &amp; Trails</div>
             </div>
             <span class="finder-target-pill">→ Annapurna</span>
           </a>
@@ -490,7 +510,7 @@
           <a href="#manaslu" class="finder-option-card">
             <div>
               <div class="finder-label-sub">Looking for...</div>
-              <div class="finder-label-main">Remote & Quieter Trails</div>
+              <div class="finder-label-main">Remote &amp; Quieter Trails</div>
             </div>
             <span class="finder-target-pill">→ Manaslu</span>
           </a>
@@ -504,7 +524,7 @@
           <a href="#dolpo" class="finder-option-card">
             <div>
               <div class="finder-label-sub">Looking for...</div>
-              <div class="finder-label-main">Extreme Wilderness & Trans-Himalaya</div>
+              <div class="finder-label-main">Extreme Wilderness &amp; Trans-Himalaya</div>
             </div>
             <span class="finder-target-pill">→ Dolpo</span>
           </a>
@@ -522,7 +542,7 @@
             </div>
             <span class="finder-target-pill">→ Makalu</span>
           </a>
-          <a href="#farwest" class="finder-option-card">
+          <a href="#rara" class="finder-option-card">
             <div>
               <div class="finder-label-sub">Looking for...</div>
               <div class="finder-label-main">Very Remote Western Frontier</div>
@@ -534,12 +554,12 @@
     </section>
 
     <!-- 4. Region Comparison Table -->
-    <section class="section-padding" style="background: #F8FAFC; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
+    <section class="section-padding region-section--snow">
       <div class="container">
-        <div class="text-center" style="margin-bottom: 30px;">
-          <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Side-by-Side Analysis</span>
-          <h2 style="font-size: 2.2rem; color: #0F172A;">Compare Nepal's Trekking Regions</h2>
-          <p style="color: #64748B; max-width: 720px; margin: 8px auto 0 auto; font-size: 0.98rem;">
+        <div class="region-section-header">
+          <span class="badge badge-alpine">Side-by-Side Analysis</span>
+          <h2 class="region-section-title">Compare Nepal's Trekking Regions</h2>
+          <p class="region-section-subtitle">
             Compare difficulty levels, access methods, trail crowd density, and key highlights across all major regions.
           </p>
         </div>
@@ -561,17 +581,17 @@
                 <td><strong>Everest (Khumbu)</strong></td>
                 <td>EBC, Gokyo Lakes, Three Passes, Everest View</td>
                 <td>Moderate – Challenging</td>
-                <td>Iconic high mountain scenery & Sherpa culture</td>
+                <td>Iconic high mountain scenery &amp; Sherpa culture</td>
                 <td>Flight (Lukla) / Overland Drive</td>
-                <td><span class="badge" style="background: #FEE2E2; color: #991B1B;">High</span></td>
+                <td><span class="badge badge-crowd-high">High</span></td>
               </tr>
               <tr>
                 <td><strong>Annapurna Massif</strong></td>
                 <td>Circuit, ABC, Mardi Himal, Khopra Ridge, Poon Hill</td>
                 <td>Easy – Challenging</td>
-                <td>Landscape diversity & strong lodge infrastructure</td>
+                <td>Landscape diversity &amp; strong lodge infrastructure</td>
                 <td>Road Access / Pokhara Flight</td>
-                <td><span class="badge" style="background: #FEE2E2; color: #991B1B;">High</span></td>
+                <td><span class="badge badge-crowd-high">High</span></td>
               </tr>
               <tr>
                 <td><strong>Langtang Valley</strong></td>
@@ -579,15 +599,15 @@
                 <td>Moderate</td>
                 <td>Shorter Himalayan trips close to Kathmandu</td>
                 <td>Direct Overland Road (Syabrubesi)</td>
-                <td><span class="badge" style="background: #FEF3C7; color: #92400E;">Moderate</span></td>
+                <td><span class="badge badge-crowd-moderate">Moderate</span></td>
               </tr>
               <tr>
                 <td><strong>Manaslu Zone</strong></td>
                 <td>Manaslu Circuit, Tsum Valley</td>
                 <td>Challenging</td>
-                <td>Unspoiled restricted circle & Tibetan villages</td>
+                <td>Unspoiled restricted circle &amp; Tibetan villages</td>
                 <td>Overland Jeep / Bus</td>
-                <td><span class="badge" style="background: #D1FAE5; color: #065F46;">Lower</span></td>
+                <td><span class="badge badge-crowd-low">Lower</span></td>
               </tr>
               <tr>
                 <td><strong>Mustang (Lo)</strong></td>
@@ -595,47 +615,47 @@
                 <td>Moderate</td>
                 <td>Ancient Tibetan kingdom, arid canyons, monsoon trek</td>
                 <td>Road / Jomsom Flight</td>
-                <td><span class="badge" style="background: #FEF3C7; color: #92400E;">Moderate</span></td>
+                <td><span class="badge badge-crowd-moderate">Moderate</span></td>
               </tr>
               <tr>
                 <td><strong>Kanchenjunga</strong></td>
-                <td>North & South Base Camp Circuit</td>
+                <td>North &amp; South Base Camp Circuit</td>
                 <td>Challenging</td>
-                <td>Wilderness expedition & 3rd highest peak views</td>
+                <td>Wilderness expedition &amp; 3rd highest peak views</td>
                 <td>Flight (Bhadrapur) + Jeep Drive</td>
-                <td><span class="badge" style="background: #D1FAE5; color: #065F46;">Low</span></td>
+                <td><span class="badge badge-crowd-low">Low</span></td>
               </tr>
               <tr>
                 <td><strong>Makalu Barun</strong></td>
                 <td>Makalu Base Camp Trek</td>
                 <td>Challenging</td>
-                <td>Strenuous alpine sanctuary & bio-diversity</td>
+                <td>Strenuous alpine sanctuary &amp; bio-diversity</td>
                 <td>Flight (Tumlingtar) + Jeep</td>
-                <td><span class="badge" style="background: #D1FAE5; color: #065F46;">Low</span></td>
+                <td><span class="badge badge-crowd-low">Low</span></td>
               </tr>
               <tr>
                 <td><strong>Dolpo Plateau</strong></td>
                 <td>Upper Dolpo, Lower Dolpo, Shey Phoksundo Lake</td>
                 <td>Challenging</td>
-                <td>Trans-Himalayan desert & ancient Bon culture</td>
+                <td>Trans-Himalayan desert &amp; ancient Bon culture</td>
                 <td>Flight (Juphal via Nepalgunj)</td>
-                <td><span class="badge" style="background: #D1FAE5; color: #065F46;">Very Low</span></td>
+                <td><span class="badge badge-crowd-low">Very Low</span></td>
               </tr>
               <tr>
                 <td><strong>Rolwaling Valley</strong></td>
                 <td>Rolwaling Valley, Tashi Lapcha Pass</td>
                 <td>Challenging / Technical</td>
-                <td>Glacial pass crossing & mountaineering routes</td>
+                <td>Glacial pass crossing &amp; mountaineering routes</td>
                 <td>Overland Road Drive</td>
-                <td><span class="badge" style="background: #D1FAE5; color: #065F46;">Low</span></td>
+                <td><span class="badge badge-crowd-low">Low</span></td>
               </tr>
               <tr>
-                <td><strong>Rara & Far West</strong></td>
+                <td><strong>Rara &amp; Far West</strong></td>
                 <td>Rara Lake Trek, Khaptad National Park, Api Base Camp</td>
                 <td>Moderate – Challenging</td>
-                <td>Alpine lakes, untouched forests & total solitude</td>
+                <td>Alpine lakes, untouched forests &amp; total solitude</td>
                 <td>Flight (Talcha/Simikot) / Long Drive</td>
-                <td><span class="badge" style="background: #D1FAE5; color: #065F46;">Very Low</span></td>
+                <td><span class="badge badge-crowd-low">Very Low</span></td>
               </tr>
             </tbody>
           </table>
@@ -644,12 +664,12 @@
     </section>
 
     <!-- 5. Main Region Profiles (Tier 1, Tier 2, Tier 3) -->
-    <section id="explore-regions" class="section-padding">
+    <section id="explore-regions" class="section-padding region-section--white">
       <div class="container">
-        <div class="text-center" style="margin-bottom: 40px;">
+        <div class="region-section-header">
           <span class="pill pill-copper">Comprehensive Hub Profiles</span>
-          <h2 style="font-size: 2.4rem; color: #0F172A; margin-top: 8px;">Explore the Trekking Regions of Nepal</h2>
-          <p style="color: #64748B; max-width: 800px; margin: 10px auto 0 auto; font-size: 1.02rem;">
+          <h2 class="region-section-title">Explore the Trekking Regions of Nepal</h2>
+          <p class="region-section-subtitle">
             Each trekking region in Nepal offers a different Himalayan experience. Some are known for iconic 8,000m peaks and established teahouse trails, while others offer remote villages, restricted-area permits, Tibetan-influenced cultures, and deep wilderness far from the country's busiest routes.
           </p>
         </div>
@@ -658,13 +678,13 @@
         <div id="everest" class="templated-region-card">
           <div class="region-card-split">
             <div class="region-card-media">
-              <img src="../images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg" alt="Everest Khumbu Region">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg" alt="Everest Khumbu Region">
             </div>
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Sagarmatha National Park</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">1. Everest (Khumbu) Region</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Sagarmatha National Park</span>
+                <h3 class="region-card-title">1. Everest (Khumbu) Region</h3>
+                <p class="region-card-desc">
                   The Everest Region, also known as the Khumbu, is Nepal's most internationally recognized trekking area and home to the world's highest mountain, Mount Everest (8,848.86m). The region combines high-altitude Himalayan scenery with authentic Sherpa villages, ancient Buddhist monasteries, established teahouse trails, and classic routes leading toward Everest Base Camp, Gokyo Lakes, and the high mountain passes.
                 </p>
 
@@ -683,11 +703,11 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Best Seasons</span>
-                    <span class="spec-val">Mar–May & Sep–Nov</span>
+                    <span class="spec-val">Mar–May &amp; Sep–Nov</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
-                    <span class="spec-val">Excellent Teahouses & Wi-Fi</span>
+                    <span class="spec-val">Excellent Teahouses &amp; Wi-Fi</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Access Method</span>
@@ -695,19 +715,19 @@
                   </div>
                 </div>
 
-                <div style="margin-bottom: 18px;">
-                  <strong style="color: #0F172A; font-size: 0.92rem; display: block; margin-bottom: 8px;">Popular Treks in Everest:</strong>
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                    <a href="../treks/everest-base-camp-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Everest Base Camp (14 Days)</a>
-                    <a href="../treks/gokyo-lakes-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Gokyo Lakes (15 Days)</a>
-                    <a href="../treks/everest-three-high-passes-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Three Passes Trek (19 Days)</a>
-                    <a href="../treks/everest-view-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Everest View Trek (7 Days)</a>
+                <div>
+                  <span class="region-card-treks-label">Popular Treks in Everest:</span>
+                  <div class="region-card-treks-pills">
+                    <a href="../treks/everest-base-camp-trek/" class="badge badge-trek-link">Everest Base Camp (14 Days)</a>
+                    <a href="../treks/gokyo-lakes-trek/" class="badge badge-trek-link">Gokyo Lakes (15 Days)</a>
+                    <a href="../treks/everest-three-high-passes-trek/" class="badge badge-trek-link">Three Passes Trek (19 Days)</a>
+                    <a href="../treks/everest-view-trek/" class="badge badge-trek-link">Everest View Trek (7 Days)</a>
                   </div>
                 </div>
               </div>
 
-              <div>
-                <a href="../everest-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Everest Region Hub →</a>
+              <div class="region-card-actions">
+                <a href="../everest-region-treks/" class="btn btn-primary">Explore Everest Region Hub →</a>
               </div>
             </div>
           </div>
@@ -718,9 +738,9 @@
           <div class="region-card-split">
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Annapurna Conservation Area (ACAP)</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">2. Annapurna Massif Region</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Annapurna Conservation Area (ACAP)</span>
+                <h3 class="region-card-title">2. Annapurna Massif Region</h3>
+                <p class="region-card-desc">
                   The Annapurna Region is famous for offering the greatest geographical diversity in Nepal within a single trekking area. From subtropical banana groves and dense rhododendron forests to the high-altitude glacial basin of Annapurna Sanctuary and the dry Tibetan-style rain-shadow of Manang, Annapurna caters to both first-time hikers and veteran mountaineers.
                 </p>
 
@@ -739,7 +759,7 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Best Seasons</span>
-                    <span class="spec-val">Mar–May & Sep–Dec</span>
+                    <span class="spec-val">Mar–May &amp; Sep–Dec</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
@@ -751,23 +771,23 @@
                   </div>
                 </div>
 
-                <div style="margin-bottom: 18px;">
-                  <strong style="color: #0F172A; font-size: 0.92rem; display: block; margin-bottom: 8px;">Popular Treks in Annapurna:</strong>
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                    <a href="../treks/annapurna-circuit-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Annapurna Circuit (13 Days)</a>
-                    <a href="../treks/annapurna-base-camp-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Annapurna Base Camp (9 Days)</a>
-                    <a href="../treks/mardi-himal-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Mardi Himal Ridge (6 Days)</a>
-                    <a href="../treks/ghorepani-poon-hill-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Poon Hill Trek (4 Days)</a>
+                <div>
+                  <span class="region-card-treks-label">Popular Treks in Annapurna:</span>
+                  <div class="region-card-treks-pills">
+                    <a href="../treks/annapurna-circuit-trek/" class="badge badge-trek-link">Annapurna Circuit (13 Days)</a>
+                    <a href="../treks/annapurna-base-camp-trek/" class="badge badge-trek-link">Annapurna Base Camp (9 Days)</a>
+                    <a href="../treks/mardi-himal-trek/" class="badge badge-trek-link">Mardi Himal Ridge (6 Days)</a>
+                    <a href="../treks/ghorepani-poon-hill-trek/" class="badge badge-trek-link">Poon Hill Trek (4 Days)</a>
                   </div>
                 </div>
               </div>
 
-              <div>
-                <a href="../annapurna-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Annapurna Region Hub →</a>
+              <div class="region-card-actions">
+                <a href="../annapurna-region-treks/" class="btn btn-primary">Explore Annapurna Region Hub →</a>
               </div>
             </div>
             <div class="region-card-media">
-              <img src="../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-11.jpg" alt="Annapurna Region">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-11.jpg" alt="Annapurna Region">
             </div>
           </div>
         </div>
@@ -776,13 +796,13 @@
         <div id="langtang" class="templated-region-card">
           <div class="region-card-split">
             <div class="region-card-media">
-              <img src="../images/treks/langtang-valley/langtang-trek-snowy-mountain-landscape-05.jpg" alt="Langtang Valley">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/langtang-valley/langtang-trek-snowy-mountain-landscape-05.jpg" alt="Langtang Valley">
             </div>
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Langtang National Park</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">3. Langtang Valley Region</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Langtang National Park</span>
+                <h3 class="region-card-title">3. Langtang Valley Region</h3>
+                <p class="region-card-desc">
                   Located directly north of Kathmandu, Langtang is Nepal's most accessible high-altitude Himalayan region. Known as the "Valley of Glaciers", it combines rich Tamang Buddhist culture, alpine meadows, pristine yak pastures, and sacred high-altitude alpine lakes like Gosaikunda without requiring domestic flights.
                 </p>
 
@@ -801,7 +821,7 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Best Seasons</span>
-                    <span class="spec-val">Mar–May & Sep–Nov</span>
+                    <span class="spec-val">Mar–May &amp; Sep–Nov</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
@@ -813,18 +833,18 @@
                   </div>
                 </div>
 
-                <div style="margin-bottom: 18px;">
-                  <strong style="color: #0F172A; font-size: 0.92rem; display: block; margin-bottom: 8px;">Popular Treks in Langtang:</strong>
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                    <a href="../treks/langtang-valley-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Langtang Valley (8 Days)</a>
-                    <a href="../treks/gosaikunda-lake-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Gosaikunda Sacred Lake (7 Days)</a>
-                    <a href="../treks/tamang-heritage-trail-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Tamang Heritage Trail (9 Days)</a>
+                <div>
+                  <span class="region-card-treks-label">Popular Treks in Langtang:</span>
+                  <div class="region-card-treks-pills">
+                    <a href="../treks/langtang-valley-trek/" class="badge badge-trek-link">Langtang Valley (8 Days)</a>
+                    <a href="../treks/gosaikunda-lake-trek/" class="badge badge-trek-link">Gosaikunda Sacred Lake (7 Days)</a>
+                    <a href="../treks/tamang-heritage-trail-trek/" class="badge badge-trek-link">Tamang Heritage Trail (9 Days)</a>
                   </div>
                 </div>
               </div>
 
-              <div>
-                <a href="../langtang-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Langtang Region Hub →</a>
+              <div class="region-card-actions">
+                <a href="../langtang-region-treks/" class="btn btn-primary">Explore Langtang Region Hub →</a>
               </div>
             </div>
           </div>
@@ -835,9 +855,9 @@
           <div class="region-card-split">
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Manaslu Conservation Area (Restricted)</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">4. Manaslu Circuit Region</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Manaslu Conservation Area (Restricted)</span>
+                <h3 class="region-card-title">4. Manaslu Circuit Region</h3>
+                <p class="region-card-desc">
                   The Manaslu Region offers a pristine restricted-area alternative to the crowded Annapurna Circuit. Circumnavigating Mount Manaslu (8,163m)—the world's 8th highest mountain—this region preserves ancient Tibetan Buddhist culture, dramatic gorge scenery, authentic stone-house villages, and the high Larkya La pass.
                 </p>
 
@@ -856,7 +876,7 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Best Seasons</span>
-                    <span class="spec-val">Mar–May & Sep–Nov</span>
+                    <span class="spec-val">Mar–May &amp; Sep–Nov</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
@@ -868,22 +888,22 @@
                   </div>
                 </div>
 
-                <div style="margin-bottom: 18px;">
-                  <strong style="color: #0F172A; font-size: 0.92rem; display: block; margin-bottom: 8px;">Popular Treks in Manaslu:</strong>
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                    <a href="../treks/manaslu-circuit-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Manaslu Circuit (13 Days)</a>
-                    <a href="../treks/manaslu-tsum-valley-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Manaslu & Tsum Combo (18 Days)</a>
-                    <a href="../treks/tsum-valley-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Tsum Hidden Valley (14 Days)</a>
+                <div>
+                  <span class="region-card-treks-label">Popular Treks in Manaslu:</span>
+                  <div class="region-card-treks-pills">
+                    <a href="../treks/manaslu-circuit-trek/" class="badge badge-trek-link">Manaslu Circuit (13 Days)</a>
+                    <a href="../treks/manaslu-tsum-valley-trek/" class="badge badge-trek-link">Manaslu &amp; Tsum Combo (18 Days)</a>
+                    <a href="../treks/tsum-valley-trek/" class="badge badge-trek-link">Tsum Hidden Valley (14 Days)</a>
                   </div>
                 </div>
               </div>
 
-              <div>
-                <a href="../manaslu-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Manaslu Region Hub →</a>
+              <div class="region-card-actions">
+                <a href="../manaslu-region-treks/" class="btn btn-primary">Explore Manaslu Region Hub →</a>
               </div>
             </div>
             <div class="region-card-media">
-              <img src="../images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg" alt="Manaslu Circuit Region">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg" alt="Manaslu Circuit Region">
             </div>
           </div>
         </div>
@@ -892,14 +912,14 @@
         <div id="mustang" class="templated-region-card">
           <div class="region-card-split">
             <div class="region-card-media">
-              <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80" alt="Upper Mustang Region">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/upper-mustang/upper-mustang-lo-manthang-walled-city-01.jpg" alt="Upper Mustang Region">
             </div>
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">The Walled Kingdom of Lo</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">5. Mustang Region (Upper & Lower)</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
-                  Located in the rain shadow of the Annapurna and Dhaulagiri massifs, Mustang is a dry Himalayan desert region resembling the Tibetan plateau. It is divided into Lower Mustang (pilgrimage site of Muktinath & Jomsom) and Upper Mustang—a restricted former Buddhist kingdom centered around the walled city of Lo Manthang.
+                <span class="badge badge-alpine">The Walled Kingdom of Lo</span>
+                <h3 class="region-card-title">5. Mustang Region (Upper &amp; Lower)</h3>
+                <p class="region-card-desc">
+                  Located in the rain shadow of the Annapurna and Dhaulagiri massifs, Mustang is a dry Himalayan desert region resembling the Tibetan plateau. It is divided into Lower Mustang (pilgrimage site of Muktinath &amp; Jomsom) and Upper Mustang—a restricted former Buddhist kingdom centered around the walled city of Lo Manthang.
                 </p>
 
                 <div class="region-spec-grid">
@@ -909,7 +929,7 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Landscape</span>
-                    <span class="spec-val">Red Sandstone Canyons & Caves</span>
+                    <span class="spec-val">Red Sandstone Canyons &amp; Caves</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Permits Required</span>
@@ -921,7 +941,7 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
-                    <span class="spec-val">Comfortable Teahouses & Hotels</span>
+                    <span class="spec-val">Comfortable Teahouses &amp; Hotels</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Access Method</span>
@@ -929,17 +949,17 @@
                   </div>
                 </div>
 
-                <div style="margin-bottom: 18px;">
-                  <strong style="color: #0F172A; font-size: 0.92rem; display: block; margin-bottom: 8px;">Popular Treks in Mustang:</strong>
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                    <a href="../treks/upper-mustang-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Upper Mustang Trek (14 Days)</a>
-                    <a href="../treks/lower-mustang-trek/" class="badge" style="background: #ECFDF5; color: #047857; text-decoration: none; border: 1px solid #A7F3D0;">Lower Mustang & Muktinath (7 Days)</a>
+                <div>
+                  <span class="region-card-treks-label">Popular Treks in Mustang:</span>
+                  <div class="region-card-treks-pills">
+                    <a href="../treks/upper-mustang-trek/" class="badge badge-trek-link">Upper Mustang Trek (14 Days)</a>
+                    <a href="../treks/lower-mustang-trek/" class="badge badge-trek-link">Lower Mustang &amp; Muktinath (7 Days)</a>
                   </div>
                 </div>
               </div>
 
-              <div>
-                <a href="../mustang-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Mustang Region Hub →</a>
+              <div class="region-card-actions">
+                <a href="../mustang-region-treks/" class="btn btn-primary">Explore Mustang Region Hub →</a>
               </div>
             </div>
           </div>
@@ -950,9 +970,9 @@
           <div class="region-card-split">
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Kanchenjunga Conservation Area</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">6. Kanchenjunga Region</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Kanchenjunga Conservation Area</span>
+                <h3 class="region-card-title">6. Kanchenjunga Region</h3>
+                <p class="region-card-desc">
                   Dominating the far eastern border of Nepal, Kanchenjunga is the world's 3rd highest mountain (8,586m). This region offers a long, remote wilderness experience leading to both North (Pangpema) and South (Yalung) Base Camps, surrounded by ancient rhododendron forests and quiet Limbu villages.
                 </p>
 
@@ -971,11 +991,11 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Best Seasons</span>
-                    <span class="spec-val">Mar–May & Oct–Nov</span>
+                    <span class="spec-val">Mar–May &amp; Oct–Nov</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
-                    <span class="spec-val">Basic Homestays & Teahouses</span>
+                    <span class="spec-val">Basic Homestays &amp; Teahouses</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Access Method</span>
@@ -984,12 +1004,12 @@
                 </div>
               </div>
 
-              <div>
-                <a href="../kanchenjunga-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Kanchenjunga Hub →</a>
+              <div class="region-card-actions">
+                <a href="../kanchenjunga-region-treks/" class="btn btn-primary">Explore Kanchenjunga Hub →</a>
               </div>
             </div>
             <div class="region-card-media">
-              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" alt="Kanchenjunga Region">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/pikey-peak/pikey-peak-everest-range-panorama-08.jpg" alt="Kanchenjunga Region">
             </div>
           </div>
         </div>
@@ -998,14 +1018,14 @@
         <div id="makalu" class="templated-region-card">
           <div class="region-card-split">
             <div class="region-card-media">
-              <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80" alt="Makalu Barun Region">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/mera-peak/mera-peak-climbers-sunrise-snowfield-10.jpg" alt="Makalu Barun Region">
             </div>
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Makalu Barun National Park</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">7. Makalu Region</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
-                  The Makalu Region encompasses the pristine Arun Valley and Barun River Gorge leading up to Mount Makalu (8,485m)—the world's 5th highest peak. Renowned for its rare flora, snow leopards, and steep granite cliffs, Makalu Base Camp is an demanding expedition for experienced trekkers.
+                <span class="badge badge-alpine">Makalu Barun National Park</span>
+                <h3 class="region-card-title">7. Makalu Region</h3>
+                <p class="region-card-desc">
+                  The Makalu Region encompasses the pristine Arun Valley and Barun River Gorge leading up to Mount Makalu (8,485m)—the world's 5th highest peak. Renowned for its rare flora, snow leopards, and steep granite cliffs, Makalu Base Camp is a demanding expedition for experienced trekkers.
                 </p>
 
                 <div class="region-spec-grid">
@@ -1023,11 +1043,11 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Best Seasons</span>
-                    <span class="spec-val">Apr–May & Sep–Nov</span>
+                    <span class="spec-val">Apr–May &amp; Sep–Nov</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
-                    <span class="spec-val">Basic Teahouses & Camping</span>
+                    <span class="spec-val">Basic Teahouses &amp; Camping</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Access Method</span>
@@ -1036,8 +1056,8 @@
                 </div>
               </div>
 
-              <div>
-                <a href="../makalu-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Makalu Region Hub →</a>
+              <div class="region-card-actions">
+                <a href="../makalu-region-treks/" class="btn btn-primary">Explore Makalu Region Hub →</a>
               </div>
             </div>
           </div>
@@ -1048,9 +1068,9 @@
           <div class="region-card-split">
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Shey Phoksundo National Park (Restricted)</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">8. Dolpo Region (Upper & Lower)</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Shey Phoksundo National Park (Restricted)</span>
+                <h3 class="region-card-title">8. Dolpo Region (Upper &amp; Lower)</h3>
+                <p class="region-card-desc">
                   Immortally documented in Peter Matthiessen's "The Snow Leopard", Dolpo is Nepal's ultimate trans-Himalayan wilderness. Featuring deep turquoise Lake Phoksundo, ancient Bon monasteries, high alpine passes, and authentic Tibetan caravan routes.
                 </p>
 
@@ -1073,7 +1093,7 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
-                    <span class="spec-val">Camping & Basic Homestays</span>
+                    <span class="spec-val">Camping &amp; Basic Homestays</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Access Method</span>
@@ -1082,12 +1102,12 @@
                 </div>
               </div>
 
-              <div>
-                <a href="../dolpo-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Dolpo Region Hub →</a>
+              <div class="region-card-actions">
+                <a href="../dolpo-region-treks/" class="btn btn-primary">Explore Dolpo Region Hub →</a>
               </div>
             </div>
             <div class="region-card-media">
-              <img src="https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=1000&q=80" alt="Dolpo Region">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/gokyo-lakes/gokyo-trek-turquoise-lake-panorama-13.jpg" alt="Dolpo Region">
             </div>
           </div>
         </div>
@@ -1096,13 +1116,13 @@
         <div id="rolwaling" class="templated-region-card">
           <div class="region-card-split">
             <div class="region-card-media">
-              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80" alt="Rolwaling Valley">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/everest-cho-la-pass/everest-cho-la-pass-trekkers-icy-trail-07.jpg" alt="Rolwaling Valley">
             </div>
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Gaurishankar Conservation Area</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">9. Rolwaling Region</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Gaurishankar Conservation Area</span>
+                <h3 class="region-card-title">9. Rolwaling Region</h3>
+                <p class="region-card-desc">
                   Nestled west of Everest under the shadow of holy Mount Gaurishankar (7,134m), Rolwaling is a steep alpine valley rich in Sherpa folklore. Crossing Tso Rolpa glacial lake and technical Tashi Lapcha Pass (5,755m) connects Rolwaling directly into the Khumbu region.
                 </p>
 
@@ -1121,11 +1141,11 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Best Seasons</span>
-                    <span class="spec-val">Apr–May & Oct–Nov</span>
+                    <span class="spec-val">Apr–May &amp; Oct–Nov</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
-                    <span class="spec-val">Camping & Simple Teahouses</span>
+                    <span class="spec-val">Camping &amp; Simple Teahouses</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Access Method</span>
@@ -1134,8 +1154,8 @@
                 </div>
               </div>
 
-              <div>
-                <a href="../rolwaling-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Rolwaling Region Hub →</a>
+              <div class="region-card-actions">
+                <a href="../rolwaling-region-treks/" class="btn btn-primary">Explore Rolwaling Region Hub →</a>
               </div>
             </div>
           </div>
@@ -1146,9 +1166,9 @@
           <div class="region-card-split">
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Rara National Park & Far-Western Frontier</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">10. Rara Lake & Far-Western Nepal</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Rara National Park &amp; Far-Western Frontier</span>
+                <h3 class="region-card-title">10. Rara Lake &amp; Far-Western Nepal</h3>
+                <p class="region-card-desc">
                   Far-Western Nepal is the country's most pristine wilderness frontier. Centered around Rara Lake—Nepal's largest freshwater lake at 2,990m—and extending to Khaptad plateau and Api/Saipal base camps, this area offers pine-forested solitude far removed from commercial trails.
                 </p>
 
@@ -1159,7 +1179,7 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Key Highlights</span>
-                    <span class="spec-val">Deep Blue Lake & Pine Forests</span>
+                    <span class="spec-val">Deep Blue Lake &amp; Pine Forests</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Permits Required</span>
@@ -1167,11 +1187,11 @@
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Best Seasons</span>
-                    <span class="spec-val">Mar–May & Sep–Dec</span>
+                    <span class="spec-val">Mar–May &amp; Sep–Dec</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Infrastructure</span>
-                    <span class="spec-val">Lakeside Lodges & Camping</span>
+                    <span class="spec-val">Lakeside Lodges &amp; Camping</span>
                   </div>
                   <div class="spec-item">
                     <span class="spec-label">Access Method</span>
@@ -1180,25 +1200,24 @@
                 </div>
               </div>
 
-              <div>
-                <a href="../treks/rara-lake-trek/" class="btn btn-primary" style="padding: 12px 24px;">Explore Rara Lake Trek →</a>
+              <div class="region-card-actions">
+                <a href="../treks/rara-lake-trek/" class="btn btn-primary">Explore Rara Lake Trek →</a>
               </div>
             </div>
             <div class="region-card-media">
-              <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1000&q=80" alt="Rara Lake Wilderness">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/gosaikunda-lake/gosaikunda-lake-trek-mountain-panorama-prayer-flags-09.jpg" alt="Rara Lake Wilderness">
             </div>
           </div>
         </div>
 
-      
         <!-- 11. GANESH HIMAL & RUBY VALLEY REGION -->
         <div id="ganesh-himal" class="templated-region-card">
           <div class="region-card-split">
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Central Himalaya • Between Langtang &amp; Manaslu</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">11. Ganesh Himal &amp; Ruby Valley</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Central Himalaya • Between Langtang &amp; Manaslu</span>
+                <h3 class="region-card-title">11. Ganesh Himal &amp; Ruby Valley</h3>
+                <p class="region-card-desc">
                   Tucked between Langtang and Manaslu, the Ganesh Himal and Ruby Valley corridor offers uncrowded Tamang and Gurung homestay trails, hot springs, alpine meadows, and sweeping panoramas across Pangsang Pass (3,842m).
                 </p>
                 <div class="region-spec-grid">
@@ -1206,13 +1225,13 @@
                   <div class="spec-item"><span class="spec-label">Best Seasons</span><span class="spec-val">Mar–May &amp; Sep–Nov</span></div>
                 </div>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                <a href="../ganesh-himal-region-treks/" class="btn btn-primary" style="padding: 12px 24px;">Explore Ganesh Himal Hub →</a>
-                <a href="../treks/ruby-valley-trek/" class="btn" style="padding: 12px 20px; border: 1px solid #CBD5E1; color: #0F172A; text-decoration: none; border-radius: 8px; font-weight: 600;">Ruby Valley Trek →</a>
+              <div class="region-card-actions">
+                <a href="../ganesh-himal-region-treks/" class="btn btn-primary">Explore Ganesh Himal Hub →</a>
+                <a href="../treks/ruby-valley-trek/" class="btn region-btn-secondary">Ruby Valley Trek →</a>
               </div>
             </div>
             <div class="region-card-media">
-              <img loading="lazy" src="../images/treks/langtang-valley/langtang-trek-trekkers-mountain-view-01.jpg" alt="Ganesh Himal and Ruby Valley Trek">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/treks/langtang-valley/langtang-trek-trekkers-mountain-view-01.jpg" alt="Ganesh Himal and Ruby Valley Trek">
             </div>
           </div>
         </div>
@@ -1222,183 +1241,184 @@
           <div class="region-card-split">
             <div class="region-card-content">
               <div>
-                <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">Expedition Corridors &amp; Special Hubs</span>
-                <h3 style="font-size: 1.8rem; color: #0F172A; margin-bottom: 10px;">12. Dhaulagiri Circuit, Restricted Areas &amp; Peak Climbing</h3>
-                <p style="color: #475569; font-size: 0.96rem; line-height: 1.65; margin-bottom: 14px;">
+                <span class="badge badge-alpine">Expedition Corridors &amp; Special Hubs</span>
+                <h3 class="region-card-title">12. Dhaulagiri Circuit, Restricted Areas &amp; Peak Climbing</h3>
+                <p class="region-card-desc">
                   Beyond the 11 main geographic valleys, experienced trekkers tackle the remote Dhaulagiri Circuit across French Pass (5,360m), permit-controlled Tibetan frontier trails like Humla and Mount Kailash, or step onto 6,000m+ trekking peaks.
                 </p>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="../treks/dhaulagiri-circuit-trek/" class="btn btn-primary" style="padding: 12px 22px;">Dhaulagiri Circuit Trek →</a>
-                <a href="../restricted-area-treks-nepal/" class="btn" style="padding: 12px 20px; border: 1px solid #CBD5E1; color: #0F172A; text-decoration: none; border-radius: 8px; font-weight: 600;">Restricted Area Treks →</a>
-                <a href="../peak-climbing-nepal/" class="btn" style="padding: 12px 20px; border: 1px solid #CBD5E1; color: #0F172A; text-decoration: none; border-radius: 8px; font-weight: 600;">Peak Climbing Hub →</a>
-                <a href="../" class="btn" style="padding: 12px 20px; border: 1px solid #CBD5E1; color: #0F172A; text-decoration: none; border-radius: 8px; font-weight: 600;">← Back to Home</a>
+              <div class="region-card-actions">
+                <a href="../treks/dhaulagiri-circuit-trek/" class="btn btn-primary">Dhaulagiri Circuit Trek →</a>
+                <a href="../restricted-area-treks-nepal/" class="btn region-btn-secondary">Restricted Area Treks →</a>
+                <a href="../peak-climbing-nepal/" class="btn region-btn-secondary">Peak Climbing Hub →</a>
               </div>
             </div>
             <div class="region-card-media">
-              <img loading="lazy" src="../images/hero-himalayas.jpg" alt="Dhaulagiri and High Himalayan Expeditions">
+              <img loading="lazy" decoding="async" width="800" height="560" src="../images/hero-himalayas.jpg" alt="Dhaulagiri and High Himalayan Expeditions">
             </div>
           </div>
         </div>
 
-</div>
+      </div>
     </section>
 
     <!-- 6. Decision-Making & Comparison Breakdown Sections -->
-    <section class="section-padding" style="background: #F8FAFC; border-top: 1px solid #E2E8F0;">
+    <section class="section-padding region-section--snow">
       <div class="container">
-        
+
         <!-- A. Trekking Style -->
-        <div style="margin-bottom: 50px;">
-          <h2 style="font-size: 2rem; color: #0F172A; margin-bottom: 16px; text-align: center;">Which Part of Nepal Should You Trek? (By Style)</h2>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-            <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid #E2E8F0;">
-              <h3 style="font-size: 1.2rem; color: #059669; margin-bottom: 8px;">For First-Time Trekkers</h3>
-              <p style="color: #64748B; font-size: 0.92rem; line-height: 1.5; margin-bottom: 12px;">Regions with reliable teahouses, clear trail markers, and manageable altitude progression.</p>
-              <strong style="color: #0F172A;">Recommended:</strong> Annapurna Foothills, Everest View, Langtang Valley.
-            </div>
-            <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid #E2E8F0;">
-              <h3 style="font-size: 1.2rem; color: #059669; margin-bottom: 8px;">For Experienced Adventurers</h3>
-              <p style="color: #64748B; font-size: 0.92rem; line-height: 1.5; margin-bottom: 12px;">High-pass crossings over 5,000 meters requiring endurance and mountain safety skills.</p>
-              <strong style="color: #0F172A;">Recommended:</strong> Everest Three Passes, Manaslu Circuit, Kanchenjunga.
-            </div>
-            <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid #E2E8F0;">
-              <h3 style="font-size: 1.2rem; color: #059669; margin-bottom: 8px;">For Rich Cultural Immunity</h3>
-              <p style="color: #64748B; font-size: 0.92rem; line-height: 1.5; margin-bottom: 12px;">Deep immersion in Sherpa, Tamang, Gurung, and ancient Tibetan Buddhist heritage.</p>
-              <strong style="color: #0F172A;">Recommended:</strong> Upper Mustang, Tsum Valley, Tamang Heritage Trail.
-            </div>
-            <div style="background: white; border-radius: 16px; padding: 24px; border: 1px solid #E2E8F0;">
-              <h3 style="font-size: 1.2rem; color: #059669; margin-bottom: 8px;">For Remote Untouched Wilderness</h3>
-              <p style="color: #64748B; font-size: 0.92rem; line-height: 1.5; margin-bottom: 12px;">Minimal commercial foot traffic, camping logistics, and total mountain solitude.</p>
-              <strong style="color: #0F172A;">Recommended:</strong> Upper Dolpo, Makalu Base Camp, Rolwaling Valley.
-            </div>
+        <div class="region-section-header">
+          <span class="badge badge-alpine">Trekking Style Guide</span>
+          <h2 class="region-section-title">Which Part of Nepal Should You Trek? (By Style)</h2>
+        </div>
+
+        <div class="hub-style-grid">
+          <div class="hub-style-card">
+            <h3>For First-Time Trekkers</h3>
+            <p>Regions with reliable teahouses, clear trail markers, and manageable altitude progression.</p>
+            <div class="hub-style-rec"><strong>Recommended:</strong> Annapurna Foothills, Everest View, Langtang Valley.</div>
+          </div>
+          <div class="hub-style-card">
+            <h3>For Experienced Adventurers</h3>
+            <p>High-pass crossings over 5,000 meters requiring endurance and mountain safety skills.</p>
+            <div class="hub-style-rec"><strong>Recommended:</strong> Everest Three Passes, Manaslu Circuit, Kanchenjunga.</div>
+          </div>
+          <div class="hub-style-card">
+            <h3>For Rich Cultural Immersion</h3>
+            <p>Deep immersion in Sherpa, Tamang, Gurung, and ancient Tibetan Buddhist heritage.</p>
+            <div class="hub-style-rec"><strong>Recommended:</strong> Upper Mustang, Tsum Valley, Tamang Heritage Trail.</div>
+          </div>
+          <div class="hub-style-card">
+            <h3>For Remote Untouched Wilderness</h3>
+            <p>Minimal commercial foot traffic, camping logistics, and total mountain solitude.</p>
+            <div class="hub-style-rec"><strong>Recommended:</strong> Upper Dolpo, Makalu Base Camp, Rolwaling Valley.</div>
           </div>
         </div>
 
         <!-- B. Seasons -->
-        <div style="margin-bottom: 50px;">
-          <h2 style="font-size: 2rem; color: #0F172A; margin-bottom: 16px; text-align: center;">Best Trekking Regions in Nepal by Season</h2>
-          <div class="region-table-wrapper">
-            <table class="region-comp-table">
-              <thead>
-                <tr>
-                  <th>Season</th>
-                  <th>Months</th>
-                  <th>Weather & Trail Conditions</th>
-                  <th>Recommended Regions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Spring</strong></td>
-                  <td>March – May</td>
-                  <td>Rhododendron blossoms, warming temps, crystal clear morning views</td>
-                  <td>Everest, Annapurna, Langtang, Manaslu, Kanchenjunga</td>
-                </tr>
-                <tr>
-                  <td><strong>Summer / Monsoon</strong></td>
-                  <td>June – August</td>
-                  <td>Rain in main valleys; arid rain-shadow regions remain dry and clear</td>
-                  <td><strong style="color: #059669;">Upper Mustang & Upper Dolpo</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Autumn</strong></td>
-                  <td>September – November</td>
-                  <td>Peak season; sharp mountain visibility, stable dry weather</td>
-                  <td>All Trekking Regions across Nepal</td>
-                </tr>
-                <tr>
-                  <td><strong>Winter</strong></td>
-                  <td>December – February</td>
-                  <td>Crisp clear skies; heavy snow on high passes over 5,000m</td>
-                  <td>Lower Annapurna, Ghorepani, Everest Short Treks, Langtang</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="region-section-header">
+          <span class="pill pill-copper">Seasonal Calendar</span>
+          <h2 class="region-section-title">Best Trekking Regions in Nepal by Season</h2>
+        </div>
+        <div class="region-table-wrapper">
+          <table class="region-comp-table">
+            <thead>
+              <tr>
+                <th>Season</th>
+                <th>Months</th>
+                <th>Weather &amp; Trail Conditions</th>
+                <th>Recommended Regions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Spring</strong></td>
+                <td>March – May</td>
+                <td>Rhododendron blossoms, warming temps, crystal clear morning views</td>
+                <td>Everest, Annapurna, Langtang, Manaslu, Kanchenjunga</td>
+              </tr>
+              <tr>
+                <td><strong>Summer / Monsoon</strong></td>
+                <td>June – August</td>
+                <td>Rain in main valleys; arid rain-shadow regions remain dry and clear</td>
+                <td><strong class="region-text-link">Upper Mustang &amp; Upper Dolpo</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Autumn</strong></td>
+                <td>September – November</td>
+                <td>Peak season; sharp mountain visibility, stable dry weather</td>
+                <td>All Trekking Regions across Nepal</td>
+              </tr>
+              <tr>
+                <td><strong>Winter</strong></td>
+                <td>December – February</td>
+                <td>Crisp clear skies; heavy snow on high passes over 5,000m</td>
+                <td>Lower Annapurna, Ghorepani, Everest Short Treks, Langtang</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
       </div>
     </section>
 
-    <!-- 7. Treks Directory, Permits, Conservation & Wildlife -->
-    <section class="section-padding" style="background: #FFFFFF;">
+    <!-- 7. Treks Directory & Everest vs Annapurna -->
+    <section class="section-padding region-section--white">
       <div class="container">
-        
-        <!-- Directory Grid -->
-        <div style="margin-bottom: 50px;">
-          <h2 style="font-size: 2rem; color: #0F172A; margin-bottom: 16px;">Trekking Routes Directory by Region</h2>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-            
-            <div style="background: #F8FAFC; border-radius: 16px; padding: 20px; border: 1px solid #E2E8F0;">
-              <h4 style="font-size: 1.1rem; color: #0F172A; margin-bottom: 12px;">Everest Region</h4>
-              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem;">
-                <li><a href="../treks/everest-base-camp-trek/" style="color: #059669; text-decoration: none;">• Everest Base Camp Trek (14D)</a></li>
-                <li><a href="../treks/gokyo-lakes-trek/" style="color: #059669; text-decoration: none;">• Gokyo Lakes Trek (15D)</a></li>
-                <li><a href="../treks/everest-three-high-passes-trek/" style="color: #059669; text-decoration: none;">• Three Passes Trek (19D)</a></li>
-                <li><a href="../treks/everest-view-trek/" style="color: #059669; text-decoration: none;">• Everest View Trek (7D)</a></li>
-                <li><a href="../treks/pikey-peak-trek/" style="color: #059669; text-decoration: none;">• Pikey Peak Panorama (9D)</a></li>
-              </ul>
-            </div>
 
-            <div style="background: #F8FAFC; border-radius: 16px; padding: 20px; border: 1px solid #E2E8F0;">
-              <h4 style="font-size: 1.1rem; color: #0F172A; margin-bottom: 12px;">Annapurna Region</h4>
-              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem;">
-                <li><a href="../treks/annapurna-circuit-trek/" style="color: #059669; text-decoration: none;">• Annapurna Circuit Trek (13D)</a></li>
-                <li><a href="../treks/annapurna-base-camp-trek/" style="color: #059669; text-decoration: none;">• Annapurna Base Camp (9D)</a></li>
-                <li><a href="../treks/mardi-himal-trek/" style="color: #059669; text-decoration: none;">• Mardi Himal Ridge Trek (6D)</a></li>
-                <li><a href="../treks/khopra-ridge-trek/" style="color: #059669; text-decoration: none;">• Khopra Ridge & Mohare (9D)</a></li>
-                <li><a href="../treks/ghorepani-poon-hill-trek/" style="color: #059669; text-decoration: none;">• Ghorepani Poon Hill (4D)</a></li>
-              </ul>
-            </div>
+        <div class="region-section-header region-section-header--left">
+          <span class="badge badge-alpine">Route Index</span>
+          <h2 class="region-section-title">Trekking Routes Directory by Region</h2>
+        </div>
 
-            <div style="background: #F8FAFC; border-radius: 16px; padding: 20px; border: 1px solid #E2E8F0;">
-              <h4 style="font-size: 1.1rem; color: #0F172A; margin-bottom: 12px;">Manaslu & Langtang</h4>
-              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem;">
-                <li><a href="../treks/manaslu-circuit-trek/" style="color: #059669; text-decoration: none;">• Manaslu Circuit Trek (13D)</a></li>
-                <li><a href="../treks/manaslu-tsum-valley-trek/" style="color: #059669; text-decoration: none;">• Manaslu & Tsum Combo (18D)</a></li>
-                <li><a href="../treks/langtang-valley-trek/" style="color: #059669; text-decoration: none;">• Langtang Valley Trek (8D)</a></li>
-                <li><a href="../treks/gosaikunda-lake-trek/" style="color: #059669; text-decoration: none;">• Sacred Gosaikunda Lake (7D)</a></li>
-              </ul>
-            </div>
+        <div class="hub-directory-grid">
+          <div class="hub-directory-card">
+            <h3>Everest Region</h3>
+            <ul class="hub-directory-list">
+              <li><a href="../treks/everest-base-camp-trek/">• Everest Base Camp Trek (14D)</a></li>
+              <li><a href="../treks/gokyo-lakes-trek/">• Gokyo Lakes Trek (15D)</a></li>
+              <li><a href="../treks/everest-three-high-passes-trek/">• Three Passes Trek (19D)</a></li>
+              <li><a href="../treks/everest-view-trek/">• Everest View Trek (7D)</a></li>
+              <li><a href="../treks/pikey-peak-trek/">• Pikey Peak Panorama (9D)</a></li>
+            </ul>
+          </div>
 
-            <div style="background: #F8FAFC; border-radius: 16px; padding: 20px; border: 1px solid #E2E8F0;">
-              <h4 style="font-size: 1.1rem; color: #0F172A; margin-bottom: 12px;">Remote & Restricted</h4>
-              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem;">
-                <li><a href="../treks/upper-mustang-trek/" style="color: #059669; text-decoration: none;">• Upper Mustang Kingdom (14D)</a></li>
-                <li><a href="../treks/kanchenjunga-base-camp-trek/" style="color: #059669; text-decoration: none;">• Kanchenjunga Circuit (18D)</a></li>
-                <li><a href="../dolpo-region-treks/" style="color: #059669; text-decoration: none;">• Upper Dolpo Circuit (24D)</a></li>
-                <li><a href="../treks/makalu-base-camp-trek/" style="color: #059669; text-decoration: none;">• Makalu Base Camp (16D)</a></li>
-                <li><a href="../treks/rolwaling-valley-trek/" style="color: #059669; text-decoration: none;">• Rolwaling & Tashi Lapcha (19D)</a></li>
-              </ul>
-            </div>
+          <div class="hub-directory-card">
+            <h3>Annapurna Region</h3>
+            <ul class="hub-directory-list">
+              <li><a href="../treks/annapurna-circuit-trek/">• Annapurna Circuit Trek (13D)</a></li>
+              <li><a href="../treks/annapurna-base-camp-trek/">• Annapurna Base Camp (9D)</a></li>
+              <li><a href="../treks/mardi-himal-trek/">• Mardi Himal Ridge Trek (6D)</a></li>
+              <li><a href="../treks/khopra-ridge-trek/">• Khopra Ridge &amp; Mohare (9D)</a></li>
+              <li><a href="../treks/ghorepani-poon-hill-trek/">• Ghorepani Poon Hill (4D)</a></li>
+            </ul>
+          </div>
 
+          <div class="hub-directory-card">
+            <h3>Manaslu &amp; Langtang</h3>
+            <ul class="hub-directory-list">
+              <li><a href="../treks/manaslu-circuit-trek/">• Manaslu Circuit Trek (13D)</a></li>
+              <li><a href="../treks/manaslu-tsum-valley-trek/">• Manaslu &amp; Tsum Combo (18D)</a></li>
+              <li><a href="../treks/langtang-valley-trek/">• Langtang Valley Trek (8D)</a></li>
+              <li><a href="../treks/gosaikunda-lake-trek/">• Sacred Gosaikunda Lake (7D)</a></li>
+            </ul>
+          </div>
+
+          <div class="hub-directory-card">
+            <h3>Remote &amp; Restricted</h3>
+            <ul class="hub-directory-list">
+              <li><a href="../treks/upper-mustang-trek/">• Upper Mustang Kingdom (14D)</a></li>
+              <li><a href="../treks/kanchenjunga-base-camp-trek/">• Kanchenjunga Circuit (18D)</a></li>
+              <li><a href="../dolpo-region-treks/">• Upper Dolpo Circuit (24D)</a></li>
+              <li><a href="../treks/makalu-base-camp-trek/">• Makalu Base Camp (16D)</a></li>
+              <li><a href="../treks/rolwaling-valley-trek/">• Rolwaling &amp; Tashi Lapcha (19D)</a></li>
+            </ul>
           </div>
         </div>
 
         <!-- Everest vs Annapurna Comparison Block -->
-        <div style="background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 20px; padding: 30px; margin-bottom: 50px;">
-          <h3 style="font-size: 1.6rem; color: #065F46; margin-bottom: 12px;">Everest vs Annapurna: Which Region Should You Choose?</h3>
-          <p style="color: #047857; font-size: 0.96rem; line-height: 1.65; margin-bottom: 20px;">
+        <div class="hub-versus-box">
+          <h3>Everest vs Annapurna: Which Region Should You Choose?</h3>
+          <p class="hub-versus-intro">
             The two most famous trekking regions in Nepal offer distinct advantages depending on your travel goals:
           </p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-            <div style="background: white; padding: 20px; border-radius: 12px;">
-              <strong style="color: #0F172A; font-size: 1.1rem; display: block; margin-bottom: 8px;">Choose Everest If:</strong>
-              <ul style="color: #475569; font-size: 0.9rem; line-height: 1.6; padding-left: 18px;">
+          <div class="hub-versus-grid">
+            <div class="hub-versus-card">
+              <h4>Choose Everest If:</h4>
+              <ul>
                 <li>Your lifelong dream is seeing Mount Everest in person</li>
                 <li>You want pure, high-altitude alpine terrain over 4,000m</li>
-                <li>You wish to experience traditional Sherpa hospitality & monasteries</li>
+                <li>You wish to experience traditional Sherpa hospitality &amp; monasteries</li>
                 <li>You are comfortable taking a mountain flight to Lukla</li>
               </ul>
             </div>
-            <div style="background: white; padding: 20px; border-radius: 12px;">
-              <strong style="color: #0F172A; font-size: 1.1rem; display: block; margin-bottom: 8px;">Choose Annapurna If:</strong>
-              <ul style="color: #475569; font-size: 0.9rem; line-height: 1.6; padding-left: 18px;">
+            <div class="hub-versus-card">
+              <h4>Choose Annapurna If:</h4>
+              <ul>
                 <li>You want maximum landscape variety (forests to arid passes)</li>
                 <li>You prefer flexible overland transport without domestic flights</li>
                 <li>You want options ranging from 3-day hikes to 2-week circuits</li>
-                <li>You want highly comfortable teahouses & varied menus</li>
+                <li>You want highly comfortable teahouses &amp; varied menus</li>
               </ul>
             </div>
           </div>
@@ -1407,134 +1427,144 @@
       </div>
     </section>
 
-    <!-- 8. Guide Expertise, FAQ, Filter Tool & Final CTA -->
-    <section class="section-padding" style="background: #F8FAFC; border-top: 1px solid #E2E8F0;">
+    <!-- 8. Authentic Leadership & Guide Perspectives -->
+    <section class="section-padding region-section--snow">
       <div class="container">
-        
-        <!-- Guide Experience Quotes -->
-        <div style="margin-bottom: 60px;">
-          <div class="text-center" style="margin-bottom: 30px;">
-            <span class="badge badge-alpine" style="margin-bottom: 8px; display: inline-block;">First-Hand Field Knowledge</span>
-            <h2 style="font-size: 2.2rem; color: #0F172A;">What Our Guides Say About Each Region</h2>
+        <div class="region-section-header">
+          <span class="badge badge-alpine">First-Hand Field Knowledge</span>
+          <h2 class="region-section-title">What Our Guides Say About Each Region</h2>
+        </div>
+
+        <div class="hub-guides-grid">
+          <div class="hub-guide-card">
+            <div class="hub-guide-header">
+              <img loading="lazy" decoding="async" width="56" height="56" src="../images/team/lal-gurung.avif" alt="Lal Gurung" class="hub-guide-avatar">
+              <div>
+                <span class="hub-guide-name">Lal Gurung</span>
+                <span class="hub-guide-role">Founder &amp; Head of Operations (20+ Years)</span>
+              </div>
+            </div>
+            <p class="hub-guide-quote">
+              "After leading 100+ Everest expeditions and 80+ Mustang journeys, I always remind guests that branching toward Gokyo Lakes or stepping into Upper Mustang delivers pure Himalayan silence beyond the main trail."
+            </p>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-            
-            <div style="background: white; padding: 24px; border-radius: 18px; border: 1px solid #E2E8F0;">
-              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <div style="width: 46px; height: 46px; background: #10B981; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">PS</div>
-                <div>
-                  <strong style="color: #0F172A; display: block;">Pemba Sherpa</strong>
-                  <span style="font-size: 0.8rem; color: #64748B;">Senior Everest Guide (50+ Trips)</span>
-                </div>
-              </div>
-              <p style="color: #475569; font-size: 0.92rem; font-style: italic; line-height: 1.6;">
-                "The Khumbu is busy during October, but once you branch off toward the Gokyo Lakes or cross Cho La Pass, you get pure Himalayan silence surrounded by 8,000m giants."
-              </p>
-            </div>
 
-            <div style="background: white; padding: 24px; border-radius: 18px; border: 1px solid #E2E8F0;">
-              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <div style="width: 46px; height: 46px; background: #10B981; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">MS</div>
-                <div>
-                  <strong style="color: #0F172A; display: block;">Mingma Sherpa</strong>
-                  <span style="font-size: 0.8rem; color: #64748B;">Manaslu Expedition Leader</span>
-                </div>
+          <div class="hub-guide-card">
+            <div class="hub-guide-header">
+              <img loading="lazy" decoding="async" width="56" height="56" src="../images/team/bhagawan-kumal.avif" alt="Bhagawan Kumal" class="hub-guide-avatar">
+              <div>
+                <span class="hub-guide-name">Bhagawan Kumal</span>
+                <span class="hub-guide-role">Senior Trekking Guide &amp; Team Leader (22 Years)</span>
               </div>
-              <p style="color: #475569; font-size: 0.92rem; font-style: italic; line-height: 1.6;">
-                "Manaslu gives trekkers what the Annapurna Circuit was 20 years ago—authentic stone villages, zero road noise for days, and a breathtaking crossing over Larkya La."
-              </p>
             </div>
+            <p class="hub-guide-quote">
+              "With over 200 Annapurna and 30 Manaslu crossings, Manaslu still gives trekkers what the Annapurna Circuit offered two decades ago—authentic stone villages, quiet forest gorges, and the sweeping Larkya La crossing."
+            </p>
+          </div>
 
-            <div style="background: white; padding: 24px; border-radius: 18px; border: 1px solid #E2E8F0;">
-              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                <div style="width: 46px; height: 46px; background: #10B981; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">DT</div>
-                <div>
-                  <strong style="color: #0F172A; display: block;">Dawa Tenzing</strong>
-                  <span style="font-size: 0.8rem; color: #64748B;">Mustang Cultural Specialist</span>
-                </div>
+          <div class="hub-guide-card">
+            <div class="hub-guide-header">
+              <img loading="lazy" decoding="async" width="56" height="56" src="../images/team/bir-gurung.avif" alt="Bir Gurung" class="hub-guide-avatar">
+              <div>
+                <span class="hub-guide-name">Bir Gurung (Prince)</span>
+                <span class="hub-guide-role">Trekking &amp; Mountain Guide (12+ Years)</span>
               </div>
-              <p style="color: #475569; font-size: 0.92rem; font-style: italic; line-height: 1.6;">
-                "Upper Mustang is like entering another world. The red clay canyons, ancient cave dwellings, and preserved Tibetan culture in Lo Manthang make it ideal during monsoon season."
-              </p>
             </div>
+            <p class="hub-guide-quote">
+              "Every Himalayan valley rewards steady pacing and local weather awareness. Whether trekking Annapurna, Everest, or Kanchenjunga, thoughtful acclimatization turns a hard climb into an unforgettable journey."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- 9. FAQ & Specialist CTA -->
+    <section class="section-padding region-section--white">
+      <div class="container">
+        <div class="region-section-header">
+          <span class="pill pill-copper">Common Questions</span>
+          <h2 class="region-section-title">Frequently Asked Questions About Trekking Regions in Nepal</h2>
+        </div>
+
+        <div class="faq-frame-container">
+          <div class="faq-accordion-item active">
+            <button type="button" class="faq-accordion-header" aria-expanded="true">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">What are the main trekking regions in Nepal?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="faq-accordion-body">
+              <p>The major trekking regions in Nepal are Everest (Khumbu), Annapurna, Langtang, Manaslu, Mustang, Kanchenjunga, Makalu, Dolpo, Rolwaling, and Rara/Far-Western Nepal. Each region varies significantly in altitude, culture, accessibility, and trail infrastructure.</p>
+            </div>
+          </div>
+
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-accordion-header" aria-expanded="false">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">Which trekking region is best for first-time trekkers?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="faq-accordion-body">
+              <p>The Annapurna Region (Ghorepani Poon Hill, Mardi Himal) and Langtang Valley are ideal for first-time trekkers due to lower risk of severe altitude sickness, well-established teahouses, and direct road access from Kathmandu or Pokhara.</p>
+            </div>
+          </div>
+
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-accordion-header" aria-expanded="false">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">Which region can I trek during the monsoon season (June to August)?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="faq-accordion-body">
+              <p>Upper Mustang and Upper Dolpo lie in the rain shadow of the main Himalayan range and receive minimal rainfall during summer monsoon months, making them perfect for summer trekking.</p>
+            </div>
+          </div>
+
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-accordion-header" aria-expanded="false">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">Which Nepal trekking regions require restricted area permits?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="faq-accordion-body">
+              <p>Restricted trekking zones requiring special government permits and mandatory licensed guides include Manaslu Circuit, Tsum Valley, Upper Mustang, Upper &amp; Lower Dolpo, Kanchenjunga, Nar Phu Valley, and Humla.</p>
+            </div>
+          </div>
+
+          <div class="faq-accordion-item">
+            <button type="button" class="faq-accordion-header" aria-expanded="false">
+              <span class="faq-header-left">
+                <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="faq-question-title">How do I choose between the Everest and Annapurna regions?</span>
+              </span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="faq-accordion-body">
+              <p>Choose Everest if your top priority is standing near Mount Everest, high-altitude alpine views, and traditional Sherpa culture. Choose Annapurna if you prefer diverse landscapes, easier road access, lower altitude options, and varied scenery.</p>
+            </div>
           </div>
         </div>
 
-        <!-- FAQ Section -->
-        <div style="margin-bottom: 60px;">
-          <div class="text-center" style="margin-bottom: 30px;">
-            <span class="pill pill-copper">Common Questions</span>
-            <h2 style="font-size: 2.2rem; color: #0F172A; margin-top: 8px;">Frequently Asked Questions About Trekking Regions in Nepal</h2>
+        <div class="hub-cta-card">
+          <div class="hub-cta-copy">
+            <h3>Not Sure Which Nepal Trekking Region Is Right for You?</h3>
+            <p>
+              Tell us how many days you have, your preferred scenery, fitness level, and travel dates. Our Kathmandu-based trekking specialists will help you compare regions and customize an itinerary that fits your trip.
+            </p>
           </div>
-
-          <div class="region-faq-list" style="max-width: 900px; margin: 0 auto;">
-            
-            <div class="faq-accordion-item open active">
-              <button class="faq-accordion-header">
-                <span>What are the main trekking regions in Nepal?</span>
-                <span>▾</span>
-              </button>
-              <div class="faq-accordion-body">
-                The major trekking regions in Nepal are Everest (Khumbu), Annapurna, Langtang, Manaslu, Mustang, Kanchenjunga, Makalu, Dolpo, Rolwaling, and Rara/Far-Western Nepal. Each region varies significantly in altitude, culture, accessibility, and trail infrastructure.
-              </div>
-            </div>
-
-            <div class="faq-accordion-item">
-              <button class="faq-accordion-header">
-                <span>Which trekking region is best for first-time trekkers?</span>
-                <span>▾</span>
-              </button>
-              <div class="faq-accordion-body">
-                The Annapurna Region (Ghorepani Poon Hill, Mardi Himal) and Langtang Valley are ideal for first-time trekkers due to lower risk of severe altitude sickness, well-established teahouses, and direct road access from Kathmandu or Pokhara.
-              </div>
-            </div>
-
-            <div class="faq-accordion-item">
-              <button class="faq-accordion-header">
-                <span>Which region can I trek during the monsoon season (June to August)?</span>
-                <span>▾</span>
-              </button>
-              <div class="faq-accordion-body">
-                Upper Mustang and Upper Dolpo lie in the rain shadow of the main Himalayan range and receive minimal rainfall during summer monsoon months, making them perfect for summer trekking.
-              </div>
-            </div>
-
-            <div class="faq-accordion-item">
-              <button class="faq-accordion-header">
-                <span>Which Nepal trekking regions require restricted area permits?</span>
-                <span>▾</span>
-              </button>
-              <div class="faq-accordion-body">
-                Restricted trekking zones requiring special government permits and mandatory licensed guides include Manaslu Circuit, Tsum Valley, Upper Mustang, Upper & Lower Dolpo, Kanchenjunga, Nar Phu Valley, and Humla.
-              </div>
-            </div>
-
-            <div class="faq-accordion-item">
-              <button class="faq-accordion-header">
-                <span>How do I choose between the Everest and Annapurna regions?</span>
-                <span>▾</span>
-              </button>
-              <div class="faq-accordion-body">
-                Choose Everest if your top priority is standing near Mount Everest, high-altitude alpine views, and traditional Sherpa culture. Choose Annapurna if you prefer diverse landscapes, easier road access, lower altitude options, and varied scenery.
-              </div>
-            </div>
-
+          <div class="hub-cta-actions">
+            <button type="button" class="btn btn-primary open-inquiry-btn">Help Me Choose a Trek</button>
+            <a href="../nepal-trekking-packages/" class="btn region-btn-secondary">Explore All Treks</a>
           </div>
         </div>
-
-        <!-- Final CTA Section -->
-        <div style="background: linear-gradient(135deg, #071D36 0%, #0F172A 100%); border-radius: 24px; padding: 48px 36px; color: white; text-align: center;">
-          <h2 style="font-size: 2.2rem; color: white; margin-bottom: 12px;">Not Sure Which Nepal Trekking Region Is Right for You?</h2>
-          <p style="font-size: 1.08rem; color: #CBD5E1; max-width: 720px; margin: 0 auto 28px auto; line-height: 1.6;">
-            Tell us how many days you have, your preferred scenery, fitness level, and travel dates. Our Kathmandu-based trekking specialists will help you compare regions and customize an itinerary that fits your trip.
-          </p>
-          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-            <button class="btn btn-primary open-inquiry-btn" style="padding: 14px 32px; font-size: 1.05rem;">Help Me Choose a Trek</button>
-            <a href="../nepal-trekking-packages/" class="btn" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 14px 32px; font-size: 1.05rem; text-decoration: none;">Explore All Treks</a>
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -1996,5 +2026,6 @@
   <script src="../js/regions-hub.js"></script>
   <!-- Luxury Footer Interactions (Mobile Accordion & Newsletter Toast) -->
   <script src="../js/footer-interactions.js"></script>
+  <script src="../js/faq-accordion.js"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="../index.css?v=41">
+  <link rel="stylesheet" href="../index.css?v=43">
   <style id="visa-layout-styles">
     html {
       scroll-behavior: smooth;
@@ -104,14 +104,13 @@
     }
 
     .visa-hero-btn-primary {
-      background: #10B981;
+      background: var(--cta-primary-bg);
       color: #FFFFFF;
       border: 1px solid #10B981;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
     }
 
     .visa-hero-btn-primary:hover {
-      background: #059669;
+      background: var(--cta-primary-hover);
       border-color: #059669;
       transform: translateY(-1px);
     }
@@ -132,10 +131,6 @@
 
     .visa-hero-btn:focus-visible,
     .visa-scroll-cue:focus-visible,
-    .faq-accordion-header:focus-visible {
-      outline: 2px solid #34D399;
-      outline-offset: 2px;
-    }
 
     .visa-hero-footer-cue {
       padding: 0 16px 20px;
@@ -315,10 +310,6 @@
         font-size: 0.88rem;
       }
 
-      .faq-accordion-header {
-        padding: 16px;
-        font-size: 0.96rem;
-      }
 
       .modal-card {
         padding: 24px 18px;
@@ -951,34 +942,43 @@
                 Frequently Asked Visa Questions
               </h2>
 
-              <div class="region-faq-list">
-                <div class="faq-accordion-item open active">
-                  <button class="faq-accordion-header">
-                    <span>How far in advance can I fill out the online visa pre-application?</span>
-                    <span>▾</span>
+              <div class="faq-frame-container">
+                <div class="faq-accordion-item active">
+                  <button type="button" class="faq-accordion-header" aria-expanded="true">
+                    <span class="faq-header-left">
+                      <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                      <span class="faq-question-title">How far in advance can I fill out the online visa pre-application?</span>
+                    </span>
+                    <span class="faq-chevron" aria-hidden="true">▼</span>
                   </button>
                   <div class="faq-accordion-body">
-                    The online application at nepaliport.immigration.gov.np remains active in the immigration database for 14 days from submission. We advise completing it within 3 to 7 days before your flight to Kathmandu.
+                    <p>The online application at nepaliport.immigration.gov.np remains active in the immigration database for 14 days from submission. We advise completing it within 3 to 7 days before your flight to Kathmandu.</p>
                   </div>
                 </div>
 
                 <div class="faq-accordion-item">
-                  <button class="faq-accordion-header">
-                    <span>Can I pay for my visa with a credit card at Kathmandu Airport?</span>
-                    <span>▾</span>
+                  <button type="button" class="faq-accordion-header" aria-expanded="false">
+                    <span class="faq-header-left">
+                      <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                      <span class="faq-question-title">Can I pay for my visa with a credit card at Kathmandu Airport?</span>
+                    </span>
+                    <span class="faq-chevron" aria-hidden="true">▼</span>
                   </button>
                   <div class="faq-accordion-body">
-                    Yes, Visa and Mastercard credit/debit cards are officially accepted at the Rastriya Banijya Bank counters. However, banking server interruptions and POS terminal timeouts occur frequently. Having exact cash in US Dollars or Euros ensures you never get stranded at the payment counter.
+                    <p>Yes, Visa and Mastercard credit/debit cards are officially accepted at the Rastriya Banijya Bank counters. However, banking server interruptions and POS terminal timeouts occur frequently. Having exact cash in US Dollars or Euros ensures you never get stranded at the payment counter.</p>
                   </div>
                 </div>
 
                 <div class="faq-accordion-item">
-                  <button class="faq-accordion-header">
-                    <span>Can I leave and re-enter Nepal on the same tourist visa?</span>
-                    <span>▾</span>
+                  <button type="button" class="faq-accordion-header" aria-expanded="false">
+                    <span class="faq-header-left">
+                      <span class="faq-icon-bubble" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                      <span class="faq-question-title">Can I leave and re-enter Nepal on the same tourist visa?</span>
+                    </span>
+                    <span class="faq-chevron" aria-hidden="true">▼</span>
                   </button>
                   <div class="faq-accordion-body">
-                    Yes! All tourist visas issued on arrival are multiple-entry by default, meaning you can take short trips to Bhutan, Tibet, or India and return to Nepal without paying for a brand-new visa, provided your original validity period has not expired.
+                    <p>Yes! All tourist visas issued on arrival are multiple-entry by default, meaning you can take short trips to Bhutan, Tibet, or India and return to Nepal without paying for a brand-new visa, provided your original validity period has not expired.</p>
                   </div>
                 </div>
               </div>
@@ -1514,15 +1514,8 @@
   <script src="../js/mega-menu.js"></script>
   
 
-  <script>
-    document.querySelectorAll('.faq-accordion-header').forEach(header => {
-      header.addEventListener('click', () => {
-        const item = header.closest('.faq-accordion-item');
-        if (item) item.classList.toggle('open');
-      });
-    });
-  </script>
   <!-- Luxury Footer Interactions (Mobile Accordion & Newsletter Toast) -->
   <script src="../js/footer-interactions.js"></script>
+  <script src="../js/faq-accordion.js"></script>
 </body>
 </html>

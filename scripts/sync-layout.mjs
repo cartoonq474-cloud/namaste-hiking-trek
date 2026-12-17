@@ -15,7 +15,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const CSS_VERSION = '41';
+const CSS_VERSION = '43';
 
 const FONTS_START = '<!-- SITE_FONTS_START -->';
 const FONTS_END = '<!-- SITE_FONTS_END -->';
@@ -131,6 +131,7 @@ function ensureShellScripts(html, rootPrefix) {
     'js/header-scroll.js',
     'js/mega-menu.js',
     'js/footer-interactions.js',
+    'js/faq-accordion.js',
   ];
 
   const missingTags = requiredScripts
