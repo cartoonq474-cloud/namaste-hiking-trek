@@ -16,7 +16,7 @@ export const sampleTreks = [
     basePriceUSD: 1950,
     summary: "Wilderness high-altitude expedition circuit crossing French Pass (5,360m) and Dhampus Pass (5,250m) with supported camping at Dhaulagiri Base Camp and Hidden Valley.",
     bestSeason: ["spring", "autumn"],
-    image: "images/gallery-pass.jpg",
+    image: "images/treks/dhaulagiri-circuit/dhaulagiri-circuit-mountain-massif-snowfield-01.jpg",
     tags: ["EXPEDITION CAMPING", "HIGH PASSES", "REMOTE WILDERNESS", "CHALLENGING"],
     reviews: 42
   },

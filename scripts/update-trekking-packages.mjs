@@ -39,7 +39,7 @@ const CARD_LOCAL_IMAGE_OVERRIDES = {
   'rara-lake-trek': 'images/treks/gokyo-lakes/gokyo-trek-prayer-flags-mountain-view-15.jpg',
   'makalu-base-camp-trek': 'images/treks/mera-peak/mera-peak-climbers-sunrise-snowfield-10.jpg',
   'kanchenjunga-base-camp-trek': 'images/treks/mera-peak/mera-peak-climber-summit-banner-06.jpg',
-  'dhaulagiri-circuit-trek': 'images/hero-himalayas.jpg',
+  'dhaulagiri-circuit-trek': 'images/treks/dhaulagiri-circuit/dhaulagiri-circuit-mountain-massif-snowfield-01.jpg',
   'rolwaling-valley-trek': 'images/treks/everest-cho-la-pass/everest-cho-la-pass-trekking-group-alpine-lake-13.jpg'
 };
 
