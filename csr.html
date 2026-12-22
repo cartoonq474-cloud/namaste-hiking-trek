@@ -772,6 +772,103 @@
       color: #ffffff;
     }
 
+    /* Education & Student Sponsorship Real-Photo Gallery */
+    .csr-photo-gallery-section {
+      padding: 75px 0;
+      background: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+    }
+    .csr-real-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+    }
+    .csr-gallery-item {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      padding: 0;
+      background: #0C2B4E;
+      cursor: pointer;
+      text-align: left;
+      display: block;
+      width: 100%;
+      box-shadow: 0 6px 20px rgba(12, 43, 78, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      font-family: inherit;
+    }
+    .csr-gallery-item.span-4 {
+      grid-column: span 4;
+      height: 420px;
+    }
+    .csr-gallery-item.span-2 {
+      grid-column: span 2;
+      height: 420px;
+    }
+    .csr-gallery-item.portrait-row {
+      height: 440px;
+    }
+    .csr-gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(12, 43, 78, 0.14);
+    }
+    .csr-gallery-item:focus-visible {
+      outline: 3px solid #10B981;
+      outline-offset: 2px;
+    }
+    .csr-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .csr-gallery-item:hover img {
+      transform: scale(1.03);
+    }
+    .csr-gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(7, 29, 54, 0.92) 0%, rgba(7, 29, 54, 0.35) 60%, transparent 100%);
+      padding: 36px 18px 16px 18px;
+      color: #ffffff;
+    }
+    .csr-gallery-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #10B981;
+      margin-bottom: 4px;
+    }
+    .csr-gallery-caption-title {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .csr-gallery-caption-hint {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 500;
+    }
+    #doc-modal #modal-doc-img {
+      max-height: 70vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      margin: 0 auto;
+      display: block;
+    }
+
     /* Responsive Queries */
     @media (max-width: 1024px) {
       .metrics-grid {
@@ -785,6 +882,18 @@
       }
       .involvement-steps-grid {
         grid-template-columns: 1fr;
+      }
+      .csr-real-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .csr-gallery-item.span-4 {
+        grid-column: span 2;
+        height: 360px;
+      }
+      .csr-gallery-item.span-2,
+      .csr-gallery-item.portrait-row {
+        grid-column: span 1;
+        height: 380px;
       }
     }
     @media (max-width: 768px) {
@@ -836,6 +945,20 @@
       .csr-whatsapp-float {
         padding: 14px;
         border-radius: 50%;
+      }
+    }
+    @media (max-width: 640px) {
+      .csr-real-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .csr-gallery-item.span-4 {
+        grid-column: span 1;
+        height: 260px;
+      }
+      .csr-gallery-item.span-2,
+      .csr-gallery-item.portrait-row {
+        grid-column: span 1;
+        height: 380px;
       }
     }
   </style>
@@ -1223,6 +1346,7 @@
           <li><a href="#founder-story" class="csr-nav-link">Founder's Story</a></li>
           <li><a href="#feature-story" class="csr-nav-link">2026 Flood Mission</a></li>
           <li><a href="#timeline" class="csr-nav-link">Field Journal (2016–2025)</a></li>
+          <li><a href="#education-gallery" class="csr-nav-link">Education Gallery</a></li>
           <li><a href="#trail-voices" class="csr-nav-link">Trail Voices</a></li>
           <li><a href="#primary-records" class="csr-nav-link">Official Records &amp; Proof</a></li>
           <li><a href="#porter-charter" class="csr-nav-link">Porter Welfare Standard</a></li>
@@ -1411,10 +1535,22 @@
               </div>
 
               <div class="timeline-mosaic">
-                <div class="timeline-photo-card mosaic-wide">
-                  <img src="images/csr-school-supplies.jpg" alt="Students of Shree Kanyadevi School in Chalish, Dhading wearing new fleece tracksuits" class="timeline-photo-img" loading="lazy">
+                <div class="timeline-photo-card mosaic-wide" style="height: 320px;">
+                  <img src="images/csr/csr-winter-jackets-team.webp" alt="Sponsored Himalayan students with our team member wearing warm winter fleece jackets" class="timeline-photo-img" style="object-position: center 25%;" loading="lazy">
                   <div class="photo-caption-bar">
-                    Students of Shree Kanyadevi School in Chalish, Dhading proudly displaying their new winter uniforms and curriculum books.
+                    Sponsored Himalayan students with our team member wearing warm winter fleece jackets provided for the cold mountain school term.
+                  </div>
+                </div>
+                <div class="timeline-photo-card" style="height: 290px;">
+                  <img src="images/csr/csr-classroom-stationery-distribution.webp" alt="Classroom stationery and notebook distribution to young rural Himalayan students" class="timeline-photo-img" style="object-position: center 20%;" loading="lazy">
+                  <div class="photo-caption-bar">
+                    Direct classroom handover of notebooks and stationery kits to young students in a rural mountain school.
+                  </div>
+                </div>
+                <div class="timeline-photo-card" style="height: 290px;">
+                  <img src="images/csr/csr-sponsored-students-pair.webp" alt="Two sponsored students standing together in full school uniforms" class="timeline-photo-img" style="object-position: center 15%;" loading="lazy">
+                  <div class="photo-caption-bar">
+                    Sponsored students in complete school uniforms and backpacks supported across academic years through the Outreach Fund.
                   </div>
                 </div>
               </div>
@@ -1589,6 +1725,96 @@
       </div>
     </section>
 
+    <!-- Section 5B: Real-Photo Student Sponsorship & Classroom Outreach Gallery -->
+    <section class="csr-photo-gallery-section" id="education-gallery">
+      <div class="container">
+        <div class="section-header text-center" style="max-width: 820px; margin: 0 auto 44px auto;">
+          <span class="pill pill-alpine" style="letter-spacing: 0.12em; font-weight: 800;">REAL FIELD PHOTOGRAPHY</span>
+          <h2 class="section-title" style="margin-top: 12px; margin-bottom: 16px;">Student Sponsorship &amp; Classroom Outreach Gallery</h2>
+          <p class="section-desc" style="font-size: 1.05rem; line-height: 1.7; color: #64748B;">
+            Authentic photographs documenting our multi-year student sponsorships, winter fleece clothing, complete school uniforms, and classroom stationery handovers across rural Himalayan schools. Click any photo to view it in full.
+          </p>
+        </div>
+
+        <div class="csr-real-gallery-grid">
+          <!-- Photo 1: Landscape — Winter Jackets & Community Care -->
+          <button type="button" class="csr-gallery-item span-4 doc-open-trigger"
+                  data-doc-title="Winter Fleece Jackets &amp; Student Sponsorship"
+                  data-doc-authority="Namaste Hiking Trek Outreach Fund"
+                  data-doc-valid="Verified Field Photograph"
+                  data-doc-img="images/csr/csr-winter-jackets-team.webp"
+                  data-doc-desc="A team member standing outdoors with two sponsored Himalayan students wearing matching insulated winter fleece jackets provided through our ongoing education support program.">
+            <img src="images/csr/csr-winter-jackets-team.webp" alt="Team member with sponsored students wearing warm winter fleece jackets" style="object-position: center 22%;" loading="lazy">
+            <span class="csr-gallery-caption">
+              <span class="csr-gallery-tag">Warmth for Learning</span>
+              <span class="csr-gallery-caption-title">Winter Fleece Jackets &amp; Student Care</span>
+              <span class="csr-gallery-caption-hint">View photo ↗</span>
+            </span>
+          </button>
+
+          <!-- Photo 2: Portrait — Classroom Stationery Distribution -->
+          <button type="button" class="csr-gallery-item span-2 doc-open-trigger"
+                  data-doc-title="Classroom Stationery &amp; Notebook Distribution"
+                  data-doc-authority="Namaste Hiking Trek Outreach Fund"
+                  data-doc-valid="Verified Field Photograph"
+                  data-doc-img="images/csr/csr-classroom-stationery-distribution.webp"
+                  data-doc-desc="Direct classroom handover of lined notebooks, study supplies, and stationery kits from cartons to young students in a rural mountain school.">
+            <img src="images/csr/csr-classroom-stationery-distribution.webp" alt="Notebook and stationery distribution to young students in a rural classroom" style="object-position: center 22%;" loading="lazy">
+            <span class="csr-gallery-caption">
+              <span class="csr-gallery-tag">Classroom Outreach</span>
+              <span class="csr-gallery-caption-title">Stationery &amp; Books Handover</span>
+              <span class="csr-gallery-caption-hint">View photo ↗</span>
+            </span>
+          </button>
+
+          <!-- Photo 3: Portrait — Sponsored Students Pair -->
+          <button type="button" class="csr-gallery-item span-2 portrait-row doc-open-trigger"
+                  data-doc-title="Multi-Year Student Sponsorship in Full Uniform"
+                  data-doc-authority="Namaste Hiking Trek Outreach Fund"
+                  data-doc-valid="Verified Field Photograph"
+                  data-doc-img="images/csr/csr-sponsored-students-pair.webp"
+                  data-doc-desc="Two sponsored Himalayan students dressed in complete school uniforms with striped ties, belts, and school backpacks supported across multiple academic years.">
+            <img src="images/csr/csr-sponsored-students-pair.webp" alt="Two sponsored Himalayan students standing together in school uniforms" style="object-position: center 12%;" loading="lazy">
+            <span class="csr-gallery-caption">
+              <span class="csr-gallery-tag">Student Sponsorship</span>
+              <span class="csr-gallery-caption-title">Sponsored Students Together</span>
+              <span class="csr-gallery-caption-hint">View photo ↗</span>
+            </span>
+          </button>
+
+          <!-- Photo 4: Tall Portrait — Individual Uniform Support -->
+          <button type="button" class="csr-gallery-item span-2 portrait-row doc-open-trigger"
+                  data-doc-title="Complete School Uniform Support"
+                  data-doc-authority="Namaste Hiking Trek Outreach Fund"
+                  data-doc-valid="Verified Field Photograph"
+                  data-doc-img="images/csr/csr-student-portrait-1.webp"
+                  data-doc-desc="A sponsored rural student wearing a complete school uniform funded by the Namaste Hiking Trek Outreach Fund so financial barriers do not interrupt education.">
+            <img src="images/csr/csr-student-portrait-1.webp" alt="Sponsored Himalayan student portrait in complete school uniform" style="object-position: center 12%;" loading="lazy">
+            <span class="csr-gallery-caption">
+              <span class="csr-gallery-tag">Youth Empowerment</span>
+              <span class="csr-gallery-caption-title">Complete School Uniforms</span>
+              <span class="csr-gallery-caption-hint">View photo ↗</span>
+            </span>
+          </button>
+
+          <!-- Photo 5: Tall Portrait — Ongoing Education Sponsorship -->
+          <button type="button" class="csr-gallery-item span-2 portrait-row doc-open-trigger"
+                  data-doc-title="Ongoing Academic Sponsorship in Rural Nepal"
+                  data-doc-authority="Namaste Hiking Trek Outreach Fund"
+                  data-doc-valid="Verified Field Photograph"
+                  data-doc-img="images/csr/csr-student-portrait-2.webp"
+                  data-doc-desc="A sponsored student smiling in full school uniform. Every trek booked with Namaste Hiking Trek helps sustain multi-year uniforms, books, and school fees.">
+            <img src="images/csr/csr-student-portrait-2.webp" alt="Smiling sponsored Himalayan student in school uniform" style="object-position: center 12%;" loading="lazy">
+            <span class="csr-gallery-caption">
+              <span class="csr-gallery-tag">Community Impact</span>
+              <span class="csr-gallery-caption-title">Every Trek Gives Back</span>
+              <span class="csr-gallery-caption-hint">View photo ↗</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 6: Authentic Voices from the Trail (Not Just the Founder) -->
     <section class="section" id="trail-voices" style="padding: 70px 0; background: #F8FAFC; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
       <div class="container">
@@ -1674,7 +1900,7 @@
                     data-doc-authority="Shree Kanyadevi Secondary School · Chalish Village, Dhading"
                     data-doc-num="Official School Letterhead Record"
                     data-doc-valid="Verified Educational Handover"
-                    data-doc-img="images/csr-school-supplies.jpg"
+                    data-doc-img="images/csr/csr-classroom-stationery-distribution.webp"
                     data-doc-desc="Official testimonial letter from the School Management Committee of Shree Kanyadevi Secondary School certifying the delivery of 150+ custom winter tracksuits and curriculum learning kits to primary students."
                     style="width: 100%; padding: 10px; font-size: 0.88rem; font-weight: 700; border-radius: 8px; cursor: pointer;">
               <span>Inspect Official Record ↗</span>
@@ -2403,7 +2629,7 @@
 
     // Update active jump link on scroll
     window.addEventListener('scroll', () => {
-      const sections = ['overview', 'impact-metrics', 'pillars', 'timeline', 'porter-charter', 'eco-stewardship', 'get-involved', 'faq'];
+      const sections = ['overview', 'impact-ledger', 'founder-story', 'feature-story', 'timeline', 'education-gallery', 'trail-voices', 'primary-records', 'porter-charter', 'faq'];
       const scrollPos = window.pageYOffset + 160;
 
       sections.forEach(id => {
