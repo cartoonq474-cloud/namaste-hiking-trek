@@ -107,17 +107,19 @@ const TOUR_META = {
     ends: 'Kathmandu Valley',
     packageStart: 'Kathmandu',
     packageEnd: 'Kathmandu',
-    mapSrc: '../../images/hero-himalayas.jpg',
+    mapSrc: '../../images/tours/kathmandu-cultural-heritage-tour/kathmandu-valley-heritage-tour-map.jpg',
     mapAlt: 'Kathmandu Valley 7 UNESCO World Heritage Sites Tour Map',
     routeInfo: 'Set across the historic Kathmandu Valley basin (1,325 m–1,420 m), this relaxed cultural route connects ancient royal palaces in Kathmandu, Patan, and Bhaktapur alongside sacred pilgrimage stupas and hillside shrines via private climate-controlled vehicle.',
     images: [
-      '../../images/treks/everest-base-camp/everest-base-camp-kathmandu-hotel-welcome-39.jpg',
-      '../../images/treks/pikey-peak/pikey-peak-jhapre-stupa-village-03.jpg',
-      '../../images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
-      '../../images/treks/gosaikunda-lake/gosaikunda-lake-trek-mountain-gateway-prayer-flags-05.jpg',
-      '../../images/treks/everest-base-camp/everest-base-camp-kathmandu-airport-welcome-38.jpg',
-      '../../images/gallery-teahouse.jpg',
-      '../../images/hero-himalayas.jpg'
+      '../../images/tours/kathmandu-cultural-heritage-tour/boudhanath-stupa-golden-hour.jpg',
+      '../../images/tours/kathmandu-cultural-heritage-tour/swayambhunath-monkey-temple-kathmandu.jpg',
+      '../../images/tours/kathmandu-cultural-heritage-tour/bhaktapur-durbar-square-nyatapola.jpg',
+      '../../images/tours/kathmandu-cultural-heritage-tour/pashupatinath-temple-bagmati-ghats.jpg',
+      '../../images/tours/kathmandu-cultural-heritage-tour/patan-durbar-square-krishna-mandir.jpg',
+      '../../images/tours/kathmandu-cultural-heritage-tour/kathmandu-durbar-square-basantapur.jpg',
+      '../../images/tours/kathmandu-cultural-heritage-tour/pashupatinath-evening-aarati.jpg',
+      '../../images/tours/kathmandu-cultural-heritage-tour/bhaktapur-pottery-square-craftsmen.jpg',
+      '../../images/tours/kathmandu-cultural-heritage-tour/thamel-bazaar-kathmandu-crafts.jpg'
     ],
     cardDesc: 'Explore 7 UNESCO World Heritage monuments across Kathmandu, Patan, and Bhaktapur with a licensed historian and private AC transport.'
   },
