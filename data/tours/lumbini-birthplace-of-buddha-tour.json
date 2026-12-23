@@ -6,16 +6,16 @@
   "seo": {
     "title": "Lumbini Birthplace of Buddha Sacred Tour (4 Days) — Namaste Hiking Trek",
     "description": "4-day UNESCO pilgrimage to Lumbini, birthplace of Lord Buddha: Maya Devi Temple, Ashoka Pillar, international monasteries, and Tilaurakot Kapilvastu.",
-    "canonical": "https://namastehikingtrek.com/tour/lumbini-birthplace-of-buddha-tour/",
+    "canonical": "https://www.namastehikingtrek.com/tour/lumbini-birthplace-of-buddha-tour/",
     "ogType": "article",
-    "ogUrl": "https://namastehikingtrek.com/tour/lumbini-birthplace-of-buddha-tour/",
+    "ogUrl": "https://www.namastehikingtrek.com/tour/lumbini-birthplace-of-buddha-tour/",
     "ogTitle": "Lumbini Birthplace of Buddha Sacred Tour (4 Days) — Namaste Hiking Trek",
     "ogDescription": "Guided 4-day Lumbini spiritual tour covering Maya Devi Temple, Sacred Garden, Peace Pagoda meditation, and Kapilvastu.",
-    "ogImage": "https://namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg",
+    "ogImage": "https://www.namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg",
     "twitterTitle": "Lumbini Birthplace of Buddha Sacred Tour (4 Days) — Namaste Hiking Trek",
     "twitterDescription": "Discover the sacred birthplace of Siddhartha Gautama on a peaceful guided 4-day Lumbini heritage tour.",
-    "twitterImage": "https://namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg",
-    "jsonLdScript": "<script type=\"application/ld+json\">{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"TouristTrip\",\n  \"name\": \"Lumbini Birthplace of Buddha Sacred Tour\",\n  \"description\": \"Walk in the footsteps of Siddhartha Gautama at Maya Devi Temple, Ashoka Pillar, and international monasteries on a serene 4-day pilgrimage.\",\n  \"url\": \"https://namastehikingtrek.com/tour/lumbini-birthplace-of-buddha-tour/\",\n  \"image\": \"https://namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg\",\n  \"provider\": {\n    \"@type\": \"TravelAgency\",\n    \"name\": \"Namaste Hiking Trek\"\n  }\n}</script>"
+    "twitterImage": "https://www.namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg",
+    "jsonLdScript": "<script type=\"application/ld+json\">{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"TouristTrip\",\n  \"name\": \"Lumbini Birthplace of Buddha Sacred Tour\",\n  \"description\": \"Walk in the footsteps of Siddhartha Gautama at Maya Devi Temple, Ashoka Pillar, and international monasteries on a serene 4-day pilgrimage.\",\n  \"url\": \"https://www.namastehikingtrek.com/tour/lumbini-birthplace-of-buddha-tour/\",\n  \"image\": \"https://www.namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg\",\n  \"provider\": {\n    \"@type\": \"TravelAgency\",\n    \"name\": \"Namaste Hiking Trek\"\n  }\n}</script>"
   },
   "hero": {
     "regionPill": "Lumbini Sacred Garden • UNESCO Heritage",

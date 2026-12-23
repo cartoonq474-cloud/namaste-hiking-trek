@@ -321,7 +321,7 @@ function extractSeo(html, slug) {
   const canonicalMatch = head.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["']/i);
   const jsonLdMatch = head.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i);
 
-  const defaultCanonical = `https://namastehikingtrek.com/treks/${slug}/`;
+  const defaultCanonical = `https://www.namastehikingtrek.com/treks/${slug}/`;
   const title = titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : slug;
   const description = getMeta('name', 'description');
 
@@ -2575,7 +2575,7 @@ function extractTrekData(slug, html) {
     };
   });
   const canonicalCoverUrl = hero.gallery[0]
-    ? `https://namastehikingtrek.com/${hero.gallery[0].src.replace(/^\.\.\/\.\.\//, '')}`
+    ? `https://www.namastehikingtrek.com/${hero.gallery[0].src.replace(/^\.\.\/\.\.\//, '')}`
     : '';
   if (canonicalCoverUrl) {
     if (!seo.ogImage || /unsplash\.com/i.test(seo.ogImage)) seo.ogImage = canonicalCoverUrl;
@@ -2853,7 +2853,7 @@ function normalizeBreadcrumbJsonLd(jsonLdScript, regionMeta) {
   if (!jsonLdScript) return '';
   return jsonLdScript.replace(
     /("@type"\s*:\s*"BreadcrumbList"[\s\S]*?"position"\s*:\s*2\s*,\s*"name"\s*:\s*)"[^"]*"(\s*,\s*"item"\s*:\s*)"[^"]*"/,
-    `$1"${regionMeta.name}"$2"https://namastehikingtrek.com/${regionMeta.slug}"`
+    `$1"${regionMeta.name}"$2"https://www.namastehikingtrek.com/${regionMeta.slug}"`
   );
 }
 

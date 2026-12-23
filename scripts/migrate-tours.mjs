@@ -344,8 +344,8 @@ function replaceUnsplashSeoUrls(str, slug) {
   if (!str || !/unsplash\.com/i.test(str)) return str;
   const pool = getLocalTourImagePool(slug);
   const absImg = pool.length
-    ? `https://namastehikingtrek.com/${pool[0].replace(/^\.\.\/\.\.\//, '')}`
-    : 'https://namastehikingtrek.com/images/hero-himalayas.jpg';
+    ? `https://www.namastehikingtrek.com/${pool[0].replace(/^\.\.\/\.\.\//, '')}`
+    : 'https://www.namastehikingtrek.com/images/hero-himalayas.jpg';
   return str.replace(/https?:\/\/images\.unsplash\.com\/[^"'\s)]+/gi, absImg);
 }
 
@@ -1233,22 +1233,22 @@ function buildLumbiniTourSeedData() {
     seo: {
       title: `${title} (4 Days) — Namaste Hiking Trek`,
       description: '4-day UNESCO pilgrimage to Lumbini, birthplace of Lord Buddha: Maya Devi Temple, Ashoka Pillar, international monasteries, and Tilaurakot Kapilvastu.',
-      canonical: `https://namastehikingtrek.com/tour/${slug}/`,
+      canonical: `https://www.namastehikingtrek.com/tour/${slug}/`,
       ogType: 'article',
-      ogUrl: `https://namastehikingtrek.com/tour/${slug}/`,
+      ogUrl: `https://www.namastehikingtrek.com/tour/${slug}/`,
       ogTitle: `${title} (4 Days) — Namaste Hiking Trek`,
       ogDescription: 'Guided 4-day Lumbini spiritual tour covering Maya Devi Temple, Sacred Garden, Peace Pagoda meditation, and Kapilvastu.',
-      ogImage: 'https://namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
+      ogImage: 'https://www.namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
       twitterTitle: `${title} (4 Days) — Namaste Hiking Trek`,
       twitterDescription: 'Discover the sacred birthplace of Siddhartha Gautama on a peaceful guided 4-day Lumbini heritage tour.',
-      twitterImage: 'https://namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
+      twitterImage: 'https://www.namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
       jsonLdScript: `<script type="application/ld+json">${JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'TouristTrip',
         name: title,
         description: meta.cardDesc,
-        url: `https://namastehikingtrek.com/tour/${slug}/`,
-        image: 'https://namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
+        url: `https://www.namastehikingtrek.com/tour/${slug}/`,
+        image: 'https://www.namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
         provider: { '@type': 'TravelAgency', name: 'Namaste Hiking Trek' }
       }, null, 2)}</script>`
     },
@@ -1318,7 +1318,7 @@ function extractTourData(slug, html) {
   const mainHtml = mainMatch ? mainMatch[1] : html;
 
   const seo = extractSeo(html, slug);
-  seo.canonical = seo.canonical.replace(/\/treks\//, '/tour/') || `https://namastehikingtrek.com/tour/${slug}/`;
+  seo.canonical = seo.canonical.replace(/\/treks\//, '/tour/') || `https://www.namastehikingtrek.com/tour/${slug}/`;
   seo.ogUrl = seo.ogUrl.replace(/\/treks\//, '/tour/') || seo.canonical;
   seo.ogImage = replaceUnsplashSeoUrls(seo.ogImage, slug);
   seo.twitterImage = replaceUnsplashSeoUrls(seo.twitterImage, slug);
