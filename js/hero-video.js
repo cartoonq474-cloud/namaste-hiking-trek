@@ -31,11 +31,11 @@
     const useMobileStreams = isMobileViewport || isMediumConnection;
 
     const desktopPlaylist = [
-      'video/Clip%20Video%20First.mp4',
-      'video/Clip%20Video%20Second.mp4',
-      'video/Clip%20Video%20Third.mp4',
-      'video/Clip%20Video%20Fourth.mp4',
-      'video/Clip%20Video%20Fifth.mp4'
+      'video/desktop/clip-1.mp4',
+      'video/desktop/clip-2.mp4',
+      'video/desktop/clip-3.mp4',
+      'video/desktop/clip-4.mp4',
+      'video/desktop/clip-5.mp4'
     ];
 
     const mobilePlaylist = [
@@ -106,22 +106,44 @@
       nextVideo.load();
     }
 
-    // Set initial source after page load so hero poster paints first for fast LCP
-    video1.preload = 'auto';
-    video1.src = playlist[0];
+    // Set initial source immediately for video-only hero background
+    const alreadyStarted =
+      video1.dataset.heroBootstrapped === '1' &&
+      video1.getAttribute('src') === playlist[0];
+
     video1.classList.add('active');
     video2.classList.remove('active');
-    video1.load();
 
-    if (useMobileStreams) {
-      // Wait for clip 1 to begin playing before queueing clip 2 on cellular connections
-      video1.addEventListener('playing', preloadNextClip, { once: true });
-      setTimeout(preloadNextClip, 3500);
-    } else {
-      preloadNextClip();
+    if (!alreadyStarted) {
+      video1.preload = 'auto';
+      video1.src = playlist[0];
+      video1.load();
     }
 
-    safePlay(video1);
+    // Clear the static Frame 0 fallback once Clip 1 is actively playing
+    // so subsequent clip crossfades never ghost Frame 0 underneath.
+    const heroSection = video1.closest('.hero-container-light');
+    let heroMarkedReady = false;
+    function markHeroVideoReady() {
+      if (heroMarkedReady) return;
+      heroMarkedReady = true;
+      video1.removeAttribute('poster');
+      if (heroSection) heroSection.classList.add('hero-video-ready');
+    }
+
+    // Wait for clip 1 to begin playing before queueing clip 2 on both desktop and mobile
+    if (!video1.paused && video1.readyState >= 3) {
+      markHeroVideoReady();
+      preloadNextClip();
+    } else {
+      video1.addEventListener('playing', markHeroVideoReady, { once: true });
+      video1.addEventListener('playing', preloadNextClip, { once: true });
+      setTimeout(preloadNextClip, 3500);
+    }
+
+    if (video1.paused) {
+      safePlay(video1);
+    }
 
     function transitionToNext() {
       if (isTransitioning || document.hidden) return;
@@ -238,25 +260,10 @@
   }
 
   function initHeroVideo() {
-    let started = false;
-    const startOnce = () => {
-      if (started) return;
-      started = true;
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(setupHeroVideo, { timeout: 600 });
-      } else {
-        setTimeout(setupHeroVideo, 100);
-      }
-    };
-
-    if (document.readyState === 'complete') {
-      startOnce();
+    if (document.getElementById('hero-bg-video-1') && document.getElementById('hero-bg-video-2')) {
+      setupHeroVideo();
     } else {
-      window.addEventListener('load', startOnce, { once: true });
-      // Fallback in case external resources delay window.load
-      document.addEventListener('DOMContentLoaded', () => {
-        setTimeout(startOnce, 2500);
-      }, { once: true });
+      document.addEventListener('DOMContentLoaded', setupHeroVideo, { once: true });
     }
   }
 

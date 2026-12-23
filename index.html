@@ -279,8 +279,8 @@
   }
   </script>
 
-  <!-- Critical Hero Image Preload for Fast LCP -->
-  <link rel="preload" as="image" href="images/hero-himalayas.jpg" fetchpriority="high">
+  <!-- Preload Exact Frame 0 of Hero Video for Instant Zero-Flash First Paint -->
+  <link rel="preload" as="image" type="image/webp" href="images/hero-clip1-frame0.webp" fetchpriority="high">
 
   <!-- Core Stylesheet -->
   <!-- SITE_FONTS_START -->
@@ -293,7 +293,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="index.css?v=60">
+  <link rel="stylesheet" href="index.css?v=62">
 </head>
 
 <body>
@@ -650,9 +650,28 @@
     <section class="hero-container-light">
       <!-- Background Video Dual-Layer for Seamless Crossfade Transitions -->
       <div class="hero-video-bg-wrap" aria-hidden="true">
-        <video id="hero-bg-video-1" class="hero-bg-video active" autoplay muted playsinline webkit-playsinline preload="none" poster="images/hero-himalayas.jpg"></video>
+        <video id="hero-bg-video-1" class="hero-bg-video active" autoplay muted playsinline webkit-playsinline preload="none" poster="images/hero-clip1-frame0.webp"></video>
         <video id="hero-bg-video-2" class="hero-bg-video" muted playsinline webkit-playsinline preload="none"></video>
       </div>
+      <script>
+        (function () {
+          var v1 = document.getElementById('hero-bg-video-1');
+          if (!v1) return;
+          var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          var sd = c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g');
+          if (rm || sd) return;
+          var mob = window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || (c && c.effectiveType === '3g');
+          v1.defaultMuted = true;
+          v1.muted = true;
+          v1.playsInline = true;
+          v1.preload = 'auto';
+          v1.src = mob ? 'video/mobile/clip-1.mp4' : 'video/desktop/clip-1.mp4';
+          v1.dataset.heroBootstrapped = '1';
+          var p = v1.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        })();
+      </script>
 
       <div class="container">
 
@@ -5802,7 +5821,7 @@
   <script type="module" src="js/reviews-tabs.js?v=13"></script>
   <script type="module" src="js/schema-generator.js"></script>
   <script type="module" src="js/hero-expand.js"></script>
-  <script src="js/hero-video.js?v=3"></script>
+  <script src="js/hero-video.js?v=6"></script>
   <script type="module" src="js/activity-packages.js?v=6"></script>
   <script type="module" src="js/peak-climbing-carousel.js?v=2"></script>
   <script type="module" src="js/tour-packages-carousel.js?v=2"></script>
