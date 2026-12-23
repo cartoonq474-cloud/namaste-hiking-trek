@@ -19,7 +19,6 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const TARGET_FILES = [
-  { filePath: path.join(ROOT_DIR, 'nepal-trekking-packages', 'index.html'), prefix: '../' },
   { filePath: path.join(ROOT_DIR, 'nepal-trekking-packages.html'), prefix: '' }
 ];
 
@@ -152,7 +151,7 @@ function renderMissingCard(card, prefix) {
   const cardHtml = renderTripCard({
     region: card.region,
     title: card.title,
-    url: `${prefix}treks/${card.slug}/`,
+    url: `${prefix}treks/${card.slug}`,
     image: `${prefix}${card.image}`,
     alt: card.altAttr || card.title,
     duration: card.daysText,
@@ -419,7 +418,7 @@ ${qHtml}
                 <td>5,545 m – 6,476 m</td>
                 <td>Mt. Everest views, Sherpa monasteries, Gokyo Lakes &amp; Cho La</td>
                 <td>Lukla flight or Phaplu drive; comfort teahouses</td>
-                <td><a href="${prefix}everest-region-treks/" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Everest →</a></td>
+                <td><a href="${prefix}everest-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Everest →</a></td>
               </tr>
               <tr>
                 <td><strong>Annapurna Region</strong></td>
@@ -427,7 +426,7 @@ ${qHtml}
                 <td>3,210 m – 5,416 m</td>
                 <td>Annapurna Sanctuary, Thorong La Pass, Tilicho Lake, Poon Hill</td>
                 <td>Pokhara highway or 25-min flight; varied lodges</td>
-                <td><a href="${prefix}annapurna-region-treks/" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Annapurna →</a></td>
+                <td><a href="${prefix}annapurna-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Annapurna →</a></td>
               </tr>
               <tr>
                 <td><strong>Langtang &amp; Helambu</strong></td>
@@ -435,7 +434,7 @@ ${qHtml}
                 <td>3,870 m – 4,984 m</td>
                 <td>Tamang heritage, alpine glacier valleys, sacred Gosaikunda Lake</td>
                 <td>Overland drive north of Kathmandu (no domestic flight)</td>
-                <td><a href="${prefix}langtang-region-treks/" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Langtang →</a></td>
+                <td><a href="${prefix}langtang-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Langtang →</a></td>
               </tr>
               <tr>
                 <td><strong>Manaslu &amp; Tsum Valley</strong></td>
@@ -443,7 +442,7 @@ ${qHtml}
                 <td>5,106 m (Larke La)</td>
                 <td>Tibetan-border monasteries, quiet trails, 8th highest peak circuit</td>
                 <td>Restricted Area Permit (min 2 trekkers) + private jeep</td>
-                <td><a href="${prefix}manaslu-region-treks/" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Manaslu →</a></td>
+                <td><a href="${prefix}manaslu-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Manaslu →</a></td>
               </tr>
               <tr>
                 <td><strong>Upper &amp; Lower Mustang</strong></td>
@@ -451,7 +450,7 @@ ${qHtml}
                 <td>3,840 m – 4,230 m</td>
                 <td>Walled kingdom Lo Manthang, red canyons, sky caves, monsoon-dry</td>
                 <td>Jomsom flight or Kali Gandaki jeep; rain-shadow climate</td>
-                <td><a href="${prefix}mustang-region-treks/" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Mustang →</a></td>
+                <td><a href="${prefix}mustang-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Mustang →</a></td>
               </tr>
               <tr>
                 <td><strong>Eastern &amp; Far-West Wilds</strong></td>
@@ -459,7 +458,7 @@ ${qHtml}
                 <td>4,039 m – 5,755 m</td>
                 <td>Kanchenjunga, Makalu, Dhaulagiri &amp; Rara alpine wilderness</td>
                 <td>Teahouse &amp; supported camping expeditions</td>
-                <td><a href="${prefix}kanchenjunga-region-treks/" style="color: #047857; font-weight: 700; text-decoration: underline;">Remote Hubs →</a></td>
+                <td><a href="${prefix}kanchenjunga-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Remote Hubs →</a></td>
               </tr>
             </tbody>
           </table>
@@ -810,14 +809,14 @@ function transformPage(rawHtml, prefix) {
   let html = rawHtml;
   const usesCRLF = rawHtml.includes('\r\n');
 
-  // 1. Update meta description & index.css?v=41 so unified .trip-card styles load
+  // 1. Update meta description & index.css?v=43 so unified .trip-card styles load
   html = html.replace(
     /<meta name="description" content="[^"]*">/i,
     '<meta name="description" content="Browse all 39 official Nepal trek packages with Namaste Hiking Trek. Compare Everest, Annapurna, Manaslu, Langtang, and Mustang itineraries by duration, difficulty, and season.">'
   );
   html = html.replace(
     new RegExp(`<link rel="stylesheet" href="${prefix.replace(/\//g, '\\/')}index\\.css(?:\\?v=\\d+)?">`, 'i'),
-    `<link rel="stylesheet" href="${prefix}index.css?v=41">`
+    `<link rel="stylesheet" href="${prefix}index.css?v=43">`
   );
 
   // 2. Inject or refresh scoped editorial styles right before </head>
@@ -849,7 +848,7 @@ function transformPage(rawHtml, prefix) {
   // Append missing 5 cards right before #treks-container closing </div>\n      </div>
   let newCardsMarkup = '';
   for (const card of MISSING_TREK_CARDS) {
-    if (!gridBlock.includes(`treks/${card.slug}/`)) {
+    if (!gridBlock.includes(`treks/${card.slug}`)) {
       newCardsMarkup += renderMissingCard(card, prefix) + '\n';
     }
   }

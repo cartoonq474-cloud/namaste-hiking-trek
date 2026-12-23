@@ -236,17 +236,17 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       title: "Ultimate High-Altitude Gear & Packing Checklist for Everest Base Camp (Printable PDF)",
       img: "images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg",
-      url: "equipment-checklist/"
+      url: "equipment-checklist"
     },
     {
       title: "First-Aid Kit & Altitude Sickness Prevention Checklist for Himalayan Remote Expeditions",
       img: "images/treks/manaslu-circuit/manaslu-circuit-mountain-sunrise-04.jpg",
-      url: "recommended-medical-kit/"
+      url: "recommended-medical-kit"
     },
     {
       title: "Kathmandu Rental Guide: What Sleeping Bags & Down Jackets to Rent in Thamel",
       img: "images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-tilicho-lake-11.jpg",
-      url: "nepal-travel-guide/"
+      url: "nepal-travel-guide"
     }
   ];
 

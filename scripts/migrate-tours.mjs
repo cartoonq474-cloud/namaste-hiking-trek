@@ -76,17 +76,17 @@ const TOUR_META = {
     ends: 'Chitwan (Sauraha)',
     packageStart: 'Kathmandu',
     packageEnd: 'Kathmandu',
-    mapSrc: '../../images/hero-himalayas.jpg',
+    mapSrc: '../images/hero-himalayas.jpg',
     mapAlt: 'Chitwan National Park Wildlife Safari Route Overview Map',
     routeInfo: 'Starting from Kathmandu (1,400 m), this journey descends along the Trishuli River gorge through Mugling into Nepal\'s subtropical inner Terai plains at Sauraha (150 m). Enjoy gentle river safaris on the Rapti and forest drives through alluvial grasslands before returning via highway or quick flight.',
     images: [
-      '../../images/treks/pikey-peak/pikey-peak-solu-valley-landscape-04.jpg',
-      '../../images/treks/langtang-valley/langtang-trek-trekkers-mountain-view-01.jpg',
-      '../../images/treks/annapurna-base-camp/annapurna-base-camp-mountain-sunrise-04.jpg',
-      '../../images/gallery-bridge.jpg',
-      '../../images/treks/mardi-himal/mardi-himal-village-mountain-sunrise-28.jpg',
-      '../../images/treks/pikey-peak/pikey-peak-jhapre-stupa-village-03.jpg',
-      '../../images/hero-himalayas.jpg'
+      '../images/treks/pikey-peak/pikey-peak-solu-valley-landscape-04.jpg',
+      '../images/treks/langtang-valley/langtang-trek-trekkers-mountain-view-01.jpg',
+      '../images/treks/annapurna-base-camp/annapurna-base-camp-mountain-sunrise-04.jpg',
+      '../images/gallery-bridge.jpg',
+      '../images/treks/mardi-himal/mardi-himal-village-mountain-sunrise-28.jpg',
+      '../images/treks/pikey-peak/pikey-peak-jhapre-stupa-village-03.jpg',
+      '../images/hero-himalayas.jpg'
     ],
     cardDesc: 'Spot wild one-horned rhinos on a 4WD jeep safari, glide past gharials on a Rapti dugout canoe ride, and experience Tharu village culture.'
   },
@@ -107,19 +107,19 @@ const TOUR_META = {
     ends: 'Kathmandu Valley',
     packageStart: 'Kathmandu',
     packageEnd: 'Kathmandu',
-    mapSrc: '../../images/tours/kathmandu-cultural-heritage-tour/kathmandu-valley-heritage-tour-map.jpg',
+    mapSrc: '../images/tours/kathmandu-cultural-heritage-tour/kathmandu-valley-heritage-tour-map.jpg',
     mapAlt: 'Kathmandu Valley 7 UNESCO World Heritage Sites Tour Map',
     routeInfo: 'Set across the historic Kathmandu Valley basin (1,325 m–1,420 m), this relaxed cultural route connects ancient royal palaces in Kathmandu, Patan, and Bhaktapur alongside sacred pilgrimage stupas and hillside shrines via private climate-controlled vehicle.',
     images: [
-      '../../images/tours/kathmandu-cultural-heritage-tour/boudhanath-stupa-golden-hour.jpg',
-      '../../images/tours/kathmandu-cultural-heritage-tour/swayambhunath-monkey-temple-kathmandu.jpg',
-      '../../images/tours/kathmandu-cultural-heritage-tour/bhaktapur-durbar-square-nyatapola.jpg',
-      '../../images/tours/kathmandu-cultural-heritage-tour/pashupatinath-temple-bagmati-ghats.jpg',
-      '../../images/tours/kathmandu-cultural-heritage-tour/patan-durbar-square-krishna-mandir.jpg',
-      '../../images/tours/kathmandu-cultural-heritage-tour/kathmandu-durbar-square-basantapur.jpg',
-      '../../images/tours/kathmandu-cultural-heritage-tour/pashupatinath-evening-aarati.jpg',
-      '../../images/tours/kathmandu-cultural-heritage-tour/bhaktapur-pottery-square-craftsmen.jpg',
-      '../../images/tours/kathmandu-cultural-heritage-tour/thamel-bazaar-kathmandu-crafts.jpg'
+      '../images/tours/kathmandu-cultural-heritage-tour/boudhanath-stupa-golden-hour.jpg',
+      '../images/tours/kathmandu-cultural-heritage-tour/swayambhunath-monkey-temple-kathmandu.jpg',
+      '../images/tours/kathmandu-cultural-heritage-tour/bhaktapur-durbar-square-nyatapola.jpg',
+      '../images/tours/kathmandu-cultural-heritage-tour/pashupatinath-temple-bagmati-ghats.jpg',
+      '../images/tours/kathmandu-cultural-heritage-tour/patan-durbar-square-krishna-mandir.jpg',
+      '../images/tours/kathmandu-cultural-heritage-tour/kathmandu-durbar-square-basantapur.jpg',
+      '../images/tours/kathmandu-cultural-heritage-tour/pashupatinath-evening-aarati.jpg',
+      '../images/tours/kathmandu-cultural-heritage-tour/bhaktapur-pottery-square-craftsmen.jpg',
+      '../images/tours/kathmandu-cultural-heritage-tour/thamel-bazaar-kathmandu-crafts.jpg'
     ],
     cardDesc: 'Explore 7 UNESCO World Heritage monuments across Kathmandu, Patan, and Bhaktapur with a licensed historian and private AC transport.'
   },
@@ -140,18 +140,18 @@ const TOUR_META = {
     ends: 'Kathmandu',
     packageStart: 'Kathmandu',
     packageEnd: 'Kathmandu',
-    mapSrc: '../../images/annapurna-base-camp-trek-map.jpg',
+    mapSrc: '../images/annapurna-base-camp-trek-map.jpg',
     mapAlt: 'Nepal Golden Triangle Kathmandu Chitwan Pokhara Tour Route Map',
     routeInfo: 'Tracing Nepal\'s classic triangle from the cultural capital of Kathmandu (1,400 m) down to subtropical Chitwan (150 m) and across the scenic foothills to Pokhara Lakeside (822 m) and Sarangkot ridge (1,600 m), this route blends diverse geography without steep trekking.',
     images: [
-      '../../images/hero-himalayas.jpg',
-      '../../images/treks/gokyo-lakes/gokyo-trek-alpine-lake-mountain-reflection-10.jpg',
-      '../../images/treks/everest-base-camp/everest-base-camp-kathmandu-hotel-welcome-39.jpg',
-      '../../images/treks/pikey-peak/pikey-peak-solu-valley-landscape-04.jpg',
-      '../../images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg',
-      '../../images/gallery-lake.jpg',
-      '../../images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
-      '../../images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-clouds-22.jpg'
+      '../images/hero-himalayas.jpg',
+      '../images/treks/gokyo-lakes/gokyo-trek-alpine-lake-mountain-reflection-10.jpg',
+      '../images/treks/everest-base-camp/everest-base-camp-kathmandu-hotel-welcome-39.jpg',
+      '../images/treks/pikey-peak/pikey-peak-solu-valley-landscape-04.jpg',
+      '../images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg',
+      '../images/gallery-lake.jpg',
+      '../images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
+      '../images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-clouds-22.jpg'
     ],
     cardDesc: 'Combine UNESCO temples in Kathmandu, wildlife safaris in Chitwan National Park, and lakeside Himalayan sunrises in Pokhara in 8 days.'
   },
@@ -172,16 +172,16 @@ const TOUR_META = {
     ends: 'Kathmandu',
     packageStart: 'Kathmandu',
     packageEnd: 'Kathmandu',
-    mapSrc: '../../images/ebc-map.png',
+    mapSrc: '../images/ebc-map.png',
     mapAlt: 'Nagarkot Himalayan Sunrise Panorama & Bhaktapur Route Overview',
     routeInfo: 'Ascending smoothly from Bhaktapur\'s medieval courtyard squares (1,401 m) up pine-clad ridgelines to Nagarkot hill station (2,175 m), this short scenic getaway commands an uninterrupted panorama from Langtang and Dorje Lakpa to Mount Everest before an easy ridge walk to Changu Narayan.',
     images: [
-      '../../images/treks/pikey-peak/pikey-peak-himalayan-sunrise-01.jpg',
-      '../../images/treks/pikey-peak/pikey-peak-everest-range-panorama-08.jpg',
-      '../../images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-14.jpg',
-      '../../images/treks/pikey-peak/pikey-peak-jhapre-stupa-village-03.jpg',
-      '../../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg',
-      '../../images/gallery-peak.jpg'
+      '../images/treks/pikey-peak/pikey-peak-himalayan-sunrise-01.jpg',
+      '../images/treks/pikey-peak/pikey-peak-everest-range-panorama-08.jpg',
+      '../images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-14.jpg',
+      '../images/treks/pikey-peak/pikey-peak-jhapre-stupa-village-03.jpg',
+      '../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg',
+      '../images/gallery-peak.jpg'
     ],
     cardDesc: 'Watch golden Himalayan sunrises stretching toward Mt. Everest from Nagarkot (2,175 m) and wander timeless brick squares of Bhaktapur.'
   },
@@ -202,16 +202,16 @@ const TOUR_META = {
     ends: 'Kathmandu Heliport',
     packageStart: 'Kathmandu',
     packageEnd: 'Kathmandu',
-    mapSrc: '../../images/ebc-map.png',
+    mapSrc: '../images/ebc-map.png',
     mapAlt: 'Everest Base Camp & Annapurna Helicopter Sightseeing Flight Map',
     routeInfo: 'Operating directly from Tribhuvan Domestic Heliport (1,400 m), private Airbus H125 flights trace the Khumbu Glacier to brief high-altitude landings at Kala Patthar (5,545 m) and Hotel Everest View (3,880 m) before sweeping west to Annapurna Sanctuary (4,130 m) and Pokhara.',
     images: [
-      '../../images/treks/everest-base-camp/everest-base-camp-ama-dablam-view-pangboche-33.jpg',
-      '../../images/treks/annapurna-base-camp/annapurna-base-camp-snow-covered-mountain-valley-10.jpg',
-      '../../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg',
-      '../../images/treks/gokyo-lakes/gokyo-trek-glacier-mountain-view-01.jpg',
-      '../../images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg',
-      '../../images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-clouds-22.jpg'
+      '../images/treks/everest-base-camp/everest-base-camp-ama-dablam-view-pangboche-33.jpg',
+      '../images/treks/annapurna-base-camp/annapurna-base-camp-snow-covered-mountain-valley-10.jpg',
+      '../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg',
+      '../images/treks/gokyo-lakes/gokyo-trek-glacier-mountain-view-01.jpg',
+      '../images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg',
+      '../images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-clouds-22.jpg'
     ],
     cardDesc: 'Soar above Mt. Everest, Kala Patthar (5,545 m), and the Annapurna Sanctuary by private helicopter with 5-star Kathmandu and Pokhara stays.'
   },
@@ -232,16 +232,16 @@ const TOUR_META = {
     ends: 'Pokhara Valley',
     packageStart: 'Kathmandu',
     packageEnd: 'Kathmandu',
-    mapSrc: '../../images/annapurna-base-camp-trek-map.jpg',
+    mapSrc: '../images/annapurna-base-camp-trek-map.jpg',
     mapAlt: 'Pokhara Valley Lakes, Sarangkot & Peace Pagoda Sightseeing Map',
     routeInfo: 'Travelling along the emerald Trishuli and Marshyangdi river corridors to lakeside Pokhara (822 m), days are paced gently around Phewa Lake reflections, Sarangkot sunrise ridge (1,600 m), Shanti Stupa Peace Pagoda (1,113 m), Davis Fall, and Gupteshwor Cave.',
     images: [
-      '../../images/treks/gokyo-lakes/gokyo-trek-lake-mountain-reflection-14.jpg',
-      '../../images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-32.jpg',
-      '../../images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg',
-      '../../images/treks/gokyo-lakes/gokyo-trek-alpine-lake-mountain-reflection-10.jpg',
-      '../../images/gallery-lake.jpg',
-      '../../images/treks/mardi-himal/mardi-himal-annapurna-range-morning-light-24.jpg'
+      '../images/treks/gokyo-lakes/gokyo-trek-lake-mountain-reflection-14.jpg',
+      '../images/treks/mardi-himal/mardi-himal-annapurna-range-sunrise-32.jpg',
+      '../images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg',
+      '../images/treks/gokyo-lakes/gokyo-trek-alpine-lake-mountain-reflection-10.jpg',
+      '../images/gallery-lake.jpg',
+      '../images/treks/mardi-himal/mardi-himal-annapurna-range-morning-light-24.jpg'
     ],
     cardDesc: 'Drift across tranquil Phewa Lake beneath Fishtail reflections, catch first light from Sarangkot, and explore Davis Fall and World Peace Pagoda.'
   },
@@ -262,16 +262,16 @@ const TOUR_META = {
     ends: 'Lumbini / Bhairahawa',
     packageStart: 'Kathmandu',
     packageEnd: 'Kathmandu',
-    mapSrc: '../../images/hero-himalayas.jpg',
+    mapSrc: '../images/hero-himalayas.jpg',
     mapAlt: 'Lumbini UNESCO Sacred Garden, Maya Devi Temple & Kapilvastu Map',
     routeInfo: 'Journey southwest from Kathmandu (1,400 m) to the tranquil plains of Rupandehi (150 m). Explore the serene UNESCO Sacred Garden centered on Maya Devi Temple, the inscribed Ashoka Pillar, dozens of international Buddhist monasteries, and ancient Sakya kingdom ruins at Tilaurakot.',
     images: [
-      '../../images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
-      '../../images/treks/pikey-peak/pikey-peak-jhapre-stupa-village-03.jpg',
-      '../../images/treks/gosaikunda-lake/gosaikunda-lake-trek-mountain-gateway-prayer-flags-05.jpg',
-      '../../images/treks/everest-base-camp/everest-base-camp-kathmandu-hotel-welcome-39.jpg',
-      '../../images/treks/pikey-peak/pikey-peak-solu-valley-landscape-04.jpg',
-      '../../images/hero-himalayas.jpg'
+      '../images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
+      '../images/treks/pikey-peak/pikey-peak-jhapre-stupa-village-03.jpg',
+      '../images/treks/gosaikunda-lake/gosaikunda-lake-trek-mountain-gateway-prayer-flags-05.jpg',
+      '../images/treks/everest-base-camp/everest-base-camp-kathmandu-hotel-welcome-39.jpg',
+      '../images/treks/pikey-peak/pikey-peak-solu-valley-landscape-04.jpg',
+      '../images/hero-himalayas.jpg'
     ],
     cardDesc: 'Walk in the footsteps of Siddhartha Gautama at Maya Devi Temple, Ashoka Pillar, and international monasteries on a serene 4-day pilgrimage.'
   }
@@ -327,7 +327,7 @@ function getLocalTourImagePool(slug) {
   const meta = TOUR_META[slug];
   const list = meta ? meta.images : TOUR_META['kathmandu-cultural-heritage-tour'].images;
   return list.filter(rel => {
-    const clean = rel.replace(/^\.\.\/\.\.\//, '');
+    const clean = rel.replace(/^\.\.\//, '');
     return fs.existsSync(path.join(ROOT_DIR, clean));
   });
 }
@@ -344,7 +344,7 @@ function replaceUnsplashSeoUrls(str, slug) {
   if (!str || !/unsplash\.com/i.test(str)) return str;
   const pool = getLocalTourImagePool(slug);
   const absImg = pool.length
-    ? `https://www.namastehikingtrek.com/${pool[0].replace(/^\.\.\/\.\.\//, '')}`
+    ? `https://www.namastehikingtrek.com/${pool[0].replace(/^\.\.\//, '')}`
     : 'https://www.namastehikingtrek.com/images/hero-himalayas.jpg';
   return str.replace(/https?:\/\/images\.unsplash\.com\/[^"'\s)]+/gi, absImg);
 }
@@ -1233,9 +1233,9 @@ function buildLumbiniTourSeedData() {
     seo: {
       title: `${title} (4 Days) — Namaste Hiking Trek`,
       description: '4-day UNESCO pilgrimage to Lumbini, birthplace of Lord Buddha: Maya Devi Temple, Ashoka Pillar, international monasteries, and Tilaurakot Kapilvastu.',
-      canonical: `https://www.namastehikingtrek.com/tour/${slug}/`,
+      canonical: `https://www.namastehikingtrek.com/tour/${slug}`,
       ogType: 'article',
-      ogUrl: `https://www.namastehikingtrek.com/tour/${slug}/`,
+      ogUrl: `https://www.namastehikingtrek.com/tour/${slug}`,
       ogTitle: `${title} (4 Days) — Namaste Hiking Trek`,
       ogDescription: 'Guided 4-day Lumbini spiritual tour covering Maya Devi Temple, Sacred Garden, Peace Pagoda meditation, and Kapilvastu.',
       ogImage: 'https://www.namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
@@ -1247,7 +1247,7 @@ function buildLumbiniTourSeedData() {
         '@type': 'TouristTrip',
         name: title,
         description: meta.cardDesc,
-        url: `https://www.namastehikingtrek.com/tour/${slug}/`,
+        url: `https://www.namastehikingtrek.com/tour/${slug}`,
         image: 'https://www.namastehikingtrek.com/images/treks/pikey-peak/pikey-peak-thupten-chholing-monastery-02.jpg',
         provider: { '@type': 'TravelAgency', name: 'Namaste Hiking Trek' }
       }, null, 2)}</script>`
@@ -1318,7 +1318,7 @@ function extractTourData(slug, html) {
   const mainHtml = mainMatch ? mainMatch[1] : html;
 
   const seo = extractSeo(html, slug);
-  seo.canonical = seo.canonical.replace(/\/treks\//, '/tour/') || `https://www.namastehikingtrek.com/tour/${slug}/`;
+  seo.canonical = seo.canonical.replace(/\/treks\//, '/tour/') || `https://www.namastehikingtrek.com/tour/${slug}`;
   seo.ogUrl = seo.ogUrl.replace(/\/treks\//, '/tour/') || seo.canonical;
   seo.ogImage = replaceUnsplashSeoUrls(seo.ogImage, slug);
   seo.twitterImage = replaceUnsplashSeoUrls(seo.twitterImage, slug);
@@ -1410,7 +1410,7 @@ function runTourExtract() {
   const summary = [];
 
   for (const slug of slugs) {
-    const htmlPath = path.join(TOURS_DIR, slug, 'index.html');
+    const htmlPath = path.join(TOURS_DIR, `${slug}.html`);
     const data = fs.existsSync(htmlPath)
       ? extractTourData(slug, fs.readFileSync(htmlPath, 'utf8'))
       : buildLumbiniTourSeedData();
@@ -1437,40 +1437,40 @@ function runTourExtract() {
 function validateTourStructure(slug, html) {
   const issues = [];
   if (/images\.unsplash\.com/i.test(html)) {
-    issues.push(`tour/${slug}/index.html: contains disallowed external Unsplash image URL`);
+    issues.push(`tour/${slug}.html: contains disallowed external Unsplash image URL`);
   }
   if (/&amp;amp;/i.test(html)) {
-    issues.push(`tour/${slug}/index.html: contains double-escaped &amp;amp; entity`);
+    issues.push(`tour/${slug}.html: contains double-escaped &amp;amp; entity`);
   }
-  for (const imgM of html.matchAll(/<img\b[^>]*\bsrc=["'](\.\.\/\.\.\/images\/[^"']+)["']/gi)) {
-    const rel = imgM[1].replace(/^\.\.\/\.\.\//, '').split('?')[0];
+  for (const imgM of html.matchAll(/<img\b[^>]*\bsrc=["'](\.\.\/images\/[^"']+)["']/gi)) {
+    const rel = imgM[1].replace(/^\.\.\//, '').split('?')[0];
     if (!fs.existsSync(path.join(ROOT_DIR, rel))) {
-      issues.push(`tour/${slug}/index.html: missing image file on disk (${rel})`);
+      issues.push(`tour/${slug}.html: missing image file on disk (${rel})`);
       break;
     }
   }
   const factEls = findAllElementsByClass(html, 'trip-fact-item');
   if (factEls.length !== 14) {
-    issues.push(`tour/${slug}/index.html: expected 14 .trip-fact-item slots, found ${factEls.length}`);
+    issues.push(`tour/${slug}.html: expected 14 .trip-fact-item slots, found ${factEls.length}`);
   }
   const whyCards = (html.match(/class=["'](?:[^"']*\s)?why-book-card(?:\s[^"']*)?["']/gi) || []).length;
   if (!html.includes('why-book-container') || whyCards !== 10) {
-    issues.push(`tour/${slug}/index.html: expected 1 .why-book-container with 10 .why-book-card items, found ${whyCards}`);
+    issues.push(`tour/${slug}.html: expected 1 .why-book-container with 10 .why-book-card items, found ${whyCards}`);
   }
   if (!html.includes('ebc-highlights-section') || !html.includes('ebc-glance-box')) {
-    issues.push(`tour/${slug}/index.html: missing .ebc-highlights-section or .ebc-glance-box`);
+    issues.push(`tour/${slug}.html: missing .ebc-highlights-section or .ebc-glance-box`);
   }
   if (!html.includes('custom-trip-cta-card') || !html.includes('data-intro-toggle') || !html.includes('id="toggle-all-itinerary"')) {
-    issues.push(`tour/${slug}/index.html: missing custom-trip CTA, data-intro-toggle, or #toggle-all-itinerary`);
+    issues.push(`tour/${slug}.html: missing custom-trip CTA, data-intro-toggle, or #toggle-all-itinerary`);
   }
   if (!html.includes('id="guideSearchInput"') || !html.includes('id="guidesToggleAllBtn"') || !html.includes('details-progress-ring-bar')) {
-    issues.push(`tour/${slug}/index.html: missing Details search, toggle, or progress ring`);
+    issues.push(`tour/${slug}.html: missing Details search, toggle, or progress ring`);
   }
   if (!html.includes('id="altitude-chart-wrapper"') || !html.includes('id="weather-chart-wrapper"')) {
-    issues.push(`tour/${slug}/index.html: missing altitude or weather chart wrapper`);
+    issues.push(`tour/${slug}.html: missing altitude or weather chart wrapper`);
   }
   if (!html.includes('review-tabs-container') || !html.includes('video-review-modal')) {
-    issues.push(`tour/${slug}/index.html: missing 3-tab Reviews UI or video modal`);
+    issues.push(`tour/${slug}.html: missing 3-tab Reviews UI or video modal`);
   }
   if (
     !html.includes('faq-section-accent-title') ||
@@ -1485,17 +1485,17 @@ function validateTourStructure(slug, html) {
     html.includes('faq-layout-wrapper') ||
     html.includes('faq-category-list')
   ) {
-    issues.push(`tour/${slug}/index.html: FAQ section does not match EBC .faq-layout-container structure`);
+    issues.push(`tour/${slug}.html: FAQ section does not match EBC .faq-layout-container structure`);
   }
   if (!html.includes('you-might-like-section') || !html.includes('mobile-book-cta')) {
-    issues.push(`tour/${slug}/index.html: missing YML recommendations or mobile CTA`);
+    issues.push(`tour/${slug}.html: missing YML recommendations or mobile CTA`);
   }
 
   for (const secMatch of html.matchAll(/<section\b[^>]*\bid=["'](section-[^"']+)["'][^>]*>([\s\S]*?)<\/section>/gi)) {
     const secId = secMatch[1];
     const rawSec = secMatch[2];
     if (/<style\b/i.test(rawSec)) {
-      issues.push(`tour/${slug}/index.html #${secId}: inline <style> block still present`);
+      issues.push(`tour/${slug}.html #${secId}: inline <style> block still present`);
     }
     const cleaned = rawSec
       .replace(/<!--[\s\S]*?-->/g, '')
@@ -1505,14 +1505,14 @@ function validateTourStructure(slug, html) {
     let minDepth = 0;
     for (const m of cleaned.matchAll(/<(\/?)(div|section)\b[^>]*>/gi)) {
       if (m[2].toLowerCase() === 'section') {
-        issues.push(`tour/${slug}/index.html #${secId}: nested <section> tag detected`);
+        issues.push(`tour/${slug}.html #${secId}: nested <section> tag detected`);
       } else {
         divDepth += m[1] === '/' ? -1 : 1;
         if (divDepth < minDepth) minDepth = divDepth;
       }
     }
     if (divDepth !== 0 || minDepth < 0) {
-      issues.push(`tour/${slug}/index.html #${secId}: unbalanced <div> tags (divEnd=${divDepth}, divMin=${minDepth})`);
+      issues.push(`tour/${slug}.html #${secId}: unbalanced <div> tags (divEnd=${divDepth}, divMin=${minDepth})`);
     }
   }
   return issues;
@@ -1520,8 +1520,8 @@ function validateTourStructure(slug, html) {
 
 function runTourApplyOrCheck({ isCheck = false } = {}) {
   const templateHtml = fs.readFileSync(TOUR_TEMPLATE_PATH, 'utf8');
-  const headerHtml = fs.readFileSync(HEADER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../../');
-  const footerHtml = fs.readFileSync(FOOTER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../../');
+  const headerHtml = fs.readFileSync(HEADER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../');
+  const footerHtml = fs.readFileSync(FOOTER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../');
 
   const jsonFiles = fs.existsSync(DATA_TOURS_DIR)
     ? fs.readdirSync(DATA_TOURS_DIR).filter(f => f.endsWith('.json')).sort()
@@ -1533,8 +1533,8 @@ function runTourApplyOrCheck({ isCheck = false } = {}) {
 
   for (const file of jsonFiles) {
     const tour = JSON.parse(fs.readFileSync(path.join(DATA_TOURS_DIR, file), 'utf8'));
-    const targetDir = path.join(TOURS_DIR, tour.slug);
-    const targetPath = path.join(targetDir, 'index.html');
+    const targetDir = TOURS_DIR;
+    const targetPath = path.join(targetDir, `${tour.slug}.html`);
     const existingRaw = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf8') : '';
     const usesCRLF = existingRaw.includes('\r\n');
 
@@ -1543,7 +1543,7 @@ function runTourApplyOrCheck({ isCheck = false } = {}) {
 
     if (rendered !== existingRaw) {
       if (isCheck) {
-        outOfSync.push(`tour/${tour.slug}/index.html`);
+        outOfSync.push(`tour/${tour.slug}.html`);
       } else {
         fs.mkdirSync(targetDir, { recursive: true });
         writeFileSafe(targetPath, rendered);

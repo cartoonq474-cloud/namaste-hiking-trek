@@ -157,7 +157,7 @@ export function initTrekFinder(containerId, treks = sampleTreks) {
   initTripCardDrawers();
 
   const isTreksPage = window.location.pathname.includes('treks') || window.location.pathname.includes('nepal-trekking-packages');
-  const linkPrefix = window.location.pathname.includes('/nepal-trekking-packages/') ? '../' : '';
+  const linkPrefix = /^\/(?:treks|tour|team)\//.test(window.location.pathname) ? '../' : '';
 
   // Dynamic Image Path Normalizer to resolve relative paths across root and subfolder depths
   const getTrekImageSrc = (img) => {
@@ -177,7 +177,7 @@ export function initTrekFinder(containerId, treks = sampleTreks) {
       id: t.id,
       region: t.region,
       title: t.title,
-      url: `${linkPrefix}treks/${t.slug}/`,
+      url: `${linkPrefix}treks/${t.slug}`,
       image: getTrekImageSrc(t.image),
       alt: t.title,
       duration: `${t.durationDays} Days`,

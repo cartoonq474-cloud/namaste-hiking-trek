@@ -25,31 +25,29 @@ import {
   writeFileSafe
 } from './migrate-treks.mjs';
 
-const CSS_VERSION = '41';
+const CSS_VERSION = '43';
 const TRIP_CARD_JS_VERSION = '3';
 
 const GROUP1_HUB_PAGES = [
-  { rel: 'everest-region-treks/index.html', regionName: 'Everest Region', expected: 13 },
-  { rel: 'annapurna-region-treks/index.html', regionName: 'Annapurna Region', expected: 11 },
-  { rel: 'langtang-region-treks/index.html', regionName: 'Langtang Region', expected: 6 },
-  { rel: 'manaslu-region-treks/index.html', regionName: 'Manaslu Region', expected: 4 },
-  { rel: 'mustang-region-treks/index.html', regionName: 'Mustang Region', expected: 3 },
-  { rel: 'dolpo-region-treks/index.html', regionName: 'Dolpo Region', expected: 3 },
-  { rel: 'kanchenjunga-region-treks/index.html', regionName: 'Kanchenjunga Region', expected: 2 },
-  { rel: 'ganesh-himal-region-treks/index.html', regionName: 'Ganesh Himal Region', expected: 2 },
-  { rel: 'makalu-region-treks/index.html', regionName: 'Makalu Region', expected: 2 },
-  { rel: 'rolwaling-region-treks/index.html', regionName: 'Rolwaling Region', expected: 2 },
-  { rel: 'restricted-area-treks-nepal/index.html', regionName: 'Restricted Area, Nepal', expected: 8 },
-  { rel: 'peak-climbing-nepal/index.html', regionName: 'Peak Climbing, Nepal', expected: 4 }
+  { rel: 'everest-region-treks.html', regionName: 'Everest Region', expected: 13 },
+  { rel: 'annapurna-region-treks.html', regionName: 'Annapurna Region', expected: 11 },
+  { rel: 'langtang-region-treks.html', regionName: 'Langtang Region', expected: 6 },
+  { rel: 'manaslu-region-treks.html', regionName: 'Manaslu Region', expected: 4 },
+  { rel: 'mustang-region-treks.html', regionName: 'Mustang Region', expected: 3 },
+  { rel: 'dolpo-region-treks.html', regionName: 'Dolpo Region', expected: 3 },
+  { rel: 'kanchenjunga-region-treks.html', regionName: 'Kanchenjunga Region', expected: 2 },
+  { rel: 'ganesh-himal-region-treks.html', regionName: 'Ganesh Himal Region', expected: 2 },
+  { rel: 'makalu-region-treks.html', regionName: 'Makalu Region', expected: 2 },
+  { rel: 'rolwaling-region-treks.html', regionName: 'Rolwaling Region', expected: 2 },
+  { rel: 'restricted-area-treks-nepal.html', regionName: 'Restricted Area, Nepal', expected: 8 },
+  { rel: 'peak-climbing-nepal.html', regionName: 'Peak Climbing, Nepal', expected: 4 }
 ];
 
 const GROUP2_TREK_CATALOGS = [
-  { rel: 'nepal-trekking-packages/index.html', prefix: '../', expected: 39 },
   { rel: 'nepal-trekking-packages.html', prefix: '', expected: 39 }
 ];
 
 const GROUP2_TOUR_CATALOGS = [
-  { rel: 'nepal-tour-packages/index.html', prefix: '../', expected: 7 },
   { rel: 'nepal-tour-packages.html', prefix: '', expected: 7 }
 ];
 
@@ -255,7 +253,7 @@ function indentBlock(html, spaces) {
 
 /* ==================== GROUP 1: 12 REGION & CATEGORY HUB PAGES ==================== */
 function transformHubPage(html, { regionName }, catalog) {
-  const prefix = '../';
+  const prefix = '';
   const cards = findAllElementsByClass(html, 'exotic-trek-card');
   if (cards.length === 0) return { html, count: 0 };
 
@@ -472,7 +470,7 @@ function transformTourCatalog(html, prefix, catalog) {
 
 /* ==================== GROUP 3: DETAIL PAGES "YOU MIGHT ALSO LIKE" ==================== */
 function transformDetailYmlPage(html, catalog) {
-  const prefix = '../../';
+  const prefix = '../';
   const ymlCards = findAllElementsByClass(html, 'yml-card');
   if (ymlCards.length === 0) return { html, count: 0 };
 
@@ -543,8 +541,8 @@ function transformDetailYmlPage(html, catalog) {
 function checkAllPages() {
   const errors = [];
   const collectDetailPages = (dir) => fs.readdirSync(path.join(ROOT_DIR, dir), { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => `${dir}/${d.name}/index.html`)
+    .filter((d) => d.isFile() && d.name.endsWith('.html') && d.name !== 'index.html')
+    .map((d) => `${dir}/${d.name}`)
     .filter((rel) => {
       const abs = path.join(ROOT_DIR, rel);
       if (!fs.existsSync(abs)) return false;
@@ -553,11 +551,11 @@ function checkAllPages() {
     });
 
   const targets = [
-    ...GROUP1_HUB_PAGES.map((p) => ({ ...p, prefix: '../', group: 'Group 1' })),
+    ...GROUP1_HUB_PAGES.map((p) => ({ ...p, prefix: '', group: 'Group 1' })),
     ...GROUP2_TREK_CATALOGS.map((p) => ({ ...p, group: 'Group 2A' })),
     ...GROUP2_TOUR_CATALOGS.map((p) => ({ ...p, group: 'Group 2B' })),
-    ...collectDetailPages('treks').map((rel) => ({ rel, prefix: '../../', expected: 3, group: 'Group 3 (Trek)' })),
-    ...collectDetailPages('tour').map((rel) => ({ rel, prefix: '../../', expected: 3, group: 'Group 3 (Tour)' }))
+    ...collectDetailPages('treks').map((rel) => ({ rel, prefix: '../', expected: 3, group: 'Group 3 (Trek)' })),
+    ...collectDetailPages('tour').map((rel) => ({ rel, prefix: '../', expected: 3, group: 'Group 3 (Tour)' }))
   ];
 
   let totalCards = 0;
@@ -656,9 +654,9 @@ if (isCheck) {
   }
 
   for (const dir of ['treks', 'tour']) {
-    const dirs = fs.readdirSync(path.join(ROOT_DIR, dir), { withFileTypes: true }).filter((d) => d.isDirectory());
-    for (const d of dirs) {
-      const rel = `${dir}/${d.name}/index.html`;
+    const files = fs.readdirSync(path.join(ROOT_DIR, dir), { withFileTypes: true }).filter((d) => d.isFile() && d.name.endsWith('.html') && d.name !== 'index.html');
+    for (const d of files) {
+      const rel = `${dir}/${d.name}`;
       const abs = path.join(ROOT_DIR, rel);
       if (!fs.existsSync(abs)) continue;
       const orig = fs.readFileSync(abs, 'utf8');

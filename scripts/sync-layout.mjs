@@ -25,7 +25,7 @@ const FOOTER_START = '<!-- SITE_FOOTER_START -->';
 const FOOTER_END = '<!-- SITE_FOOTER_END -->';
 
 const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'scratch', 'partials', 'scripts']);
-const SKIP_FILES = new Set(['scratch_ace.html']);
+const SKIP_FILES = new Set(['scratch_ace.html', '404.html']);
 
 /**
  * Recursively collects all target .html files under `dir`.

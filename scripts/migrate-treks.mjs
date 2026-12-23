@@ -321,7 +321,7 @@ function extractSeo(html, slug) {
   const canonicalMatch = head.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["']/i);
   const jsonLdMatch = head.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i);
 
-  const defaultCanonical = `https://www.namastehikingtrek.com/treks/${slug}/`;
+  const defaultCanonical = `https://www.namastehikingtrek.com/treks/${slug}`;
   const title = titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : slug;
   const description = getMeta('name', 'description');
 
@@ -390,7 +390,7 @@ function extractHero(mainHtml, seo) {
     if (src && !src.includes('logo.png')) {
       if (src.startsWith('/images/')) src = `../..${src}`;
       if (src.endsWith('/hero-home.jpg') && !fs.existsSync(path.join(ROOT_DIR, 'images', 'hero-home.jpg'))) {
-        src = '../../images/gallery-bridge.jpg';
+        src = '../images/gallery-bridge.jpg';
       }
       gallery.push({ src, alt });
     }
@@ -1673,7 +1673,7 @@ function getLocalTrekImagePool(slug) {
       .filter(f => /\.(jpg|jpeg|png|webp)$/i.test(f) && !/route-map|map\./i.test(f))
       .sort();
     for (const f of files) {
-      combined.push(`../../images/treks/${folder}/${f}`);
+      combined.push(`../images/treks/${folder}/${f}`);
     }
   }
   const len = combined.length || 1;
@@ -2486,7 +2486,7 @@ function buildFallbackYmlHtml(currentSlug, regionLabel, allMeta) {
 
   const cards = picks.map(p => renderTripCard({
     title: p.title,
-    url: `../../treks/${p.slug}/`,
+    url: `../treks/${p.slug}`,
     image: p.coverImg,
     alt: p.title,
     duration: p.duration || '12 Days',
@@ -2575,7 +2575,7 @@ function extractTrekData(slug, html) {
     };
   });
   const canonicalCoverUrl = hero.gallery[0]
-    ? `https://www.namastehikingtrek.com/${hero.gallery[0].src.replace(/^\.\.\/\.\.\//, '')}`
+    ? `https://www.namastehikingtrek.com/${hero.gallery[0].src.replace(/^\.\.\//, '')}`
     : '';
   if (canonicalCoverUrl) {
     if (!seo.ogImage || /unsplash\.com/i.test(seo.ogImage)) seo.ogImage = canonicalCoverUrl;
@@ -2665,11 +2665,11 @@ function extractTrekData(slug, html) {
   const mapTitleM = mapSecEl ? mapSecEl.innerHtml.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i) : null;
   const mapTitle = mapTitleM ? stripTags(mapTitleM[1]) : `${hero.title} Map`;
   const mapImgM = mapSecEl ? mapSecEl.innerHtml.match(/<img\b[^>]*>/i) : null;
-  let mapImageSrc = mapImgM ? getAttr(mapImgM[0], 'src') : '../../images/ebc-map.png';
+  let mapImageSrc = mapImgM ? getAttr(mapImgM[0], 'src') : '../images/ebc-map.png';
   if (mapImageSrc.startsWith('/images/')) mapImageSrc = `../..${mapImageSrc}`;
   mapImageSrc = fixKnownMissingImages(mapImageSrc);
   if (slug === 'annapurna-base-camp-luxury-trek' && mapImageSrc.includes('ebc-map.png')) {
-    mapImageSrc = '../../images/annapurna-base-camp-trek-map.jpg';
+    mapImageSrc = '../images/annapurna-base-camp-trek-map.jpg';
   }
   const mapImageAlt = mapImgM ? (getAttr(mapImgM[0], 'alt') || `${hero.title} Route Map`) : `${hero.title} Route Map`;
 
@@ -2860,8 +2860,8 @@ function normalizeBreadcrumbJsonLd(jsonLdScript, regionMeta) {
 function renderTrekPage(trek, templateHtml, headerHtml, footerHtml) {
   const regionMeta = getRegionHubMeta(trek);
   const breadcrumbHtml = `<nav aria-label="Breadcrumb" class="breadcrumb-nav">
-          <a href="../../">Home</a><span class="breadcrumb-sep">›</span>
-          <a href="../../${regionMeta.slug}">${regionMeta.name}</a><span class="breadcrumb-sep">›</span>
+          <a href="https://www.namastehikingtrek.com/">Home</a><span class="breadcrumb-sep">›</span>
+          <a href="../${regionMeta.slug}">${regionMeta.name}</a><span class="breadcrumb-sep">›</span>
           <span class="breadcrumb-current">${trek.hero.title}</span>
         </nav>`;
   const normalizedJsonLd = normalizeBreadcrumbJsonLd(trek.seo.jsonLdScript || '', regionMeta);
@@ -2928,8 +2928,8 @@ function renderTrekPage(trek, templateHtml, headerHtml, footerHtml) {
 function getTrekSlugs() {
   return fs
     .readdirSync(TREKS_DIR, { withFileTypes: true })
-    .filter(d => d.isDirectory())
-    .map(d => d.name)
+    .filter(d => d.isFile() && d.name.endsWith('.html') && d.name !== 'index.html')
+    .map(d => d.name.replace(/\.html$/, ''))
     .sort();
 }
 
@@ -2957,7 +2957,7 @@ function runExtract() {
   const skippedRedirects = [];
 
   for (const slug of slugs) {
-    const filePath = path.join(TREKS_DIR, slug, 'index.html');
+    const filePath = path.join(TREKS_DIR, `${slug}.html`);
     if (!fs.existsSync(filePath)) continue;
     const raw = fs.readFileSync(filePath, 'utf8').replace(/\r+\n/g, '\n');
     if (/http-equiv=["']refresh["']/i.test(raw)) {
@@ -2974,7 +2974,7 @@ function runExtract() {
     title: t.hero.title,
     region: t.hero.regionPill,
     regionShort: (t.hero.regionPill.split('•')[0] || 'Himalayan Region').trim(),
-    coverImg: t.hero.gallery[0] ? t.hero.gallery[0].src : '../../images/hero-himalayas.jpg',
+    coverImg: t.hero.gallery[0] ? t.hero.gallery[0].src : '../images/hero-himalayas.jpg',
     price: t.sidebar.price
   }));
 
@@ -2986,7 +2986,7 @@ function runExtract() {
       trek.ymlHtml = trek.ymlHtml.replace(
         /(<a\b[^>]*href=["'][^"']*\/treks\/([a-z0-9-]+)\/["'][^>]*>[\s\S]*?<img\b[^>]*\bsrc=["'])https?:\/\/images\.unsplash\.com\/[^"']+(["'][^>]*>)/gi,
         (full, prefix, targetSlug, suffix) => {
-          const cover = coverBySlug.get(targetSlug) || allMeta[0]?.coverImg || '../../images/hero-himalayas.jpg';
+          const cover = coverBySlug.get(targetSlug) || allMeta[0]?.coverImg || '../images/hero-himalayas.jpg';
           return `${prefix}${escapeHtmlAttr(cover)}${suffix}`;
         }
       );
@@ -3015,28 +3015,28 @@ function runExtract() {
 function validateRenderedStructure(slug, html) {
   const issues = [];
   if (/images\.unsplash\.com/i.test(html)) {
-    issues.push(`treks/${slug}/index.html: contains disallowed external Unsplash image URL`);
+    issues.push(`treks/${slug}.html: contains disallowed external Unsplash image URL`);
   }
   if (/&amp;amp;/i.test(html)) {
-    issues.push(`treks/${slug}/index.html: contains double-escaped &amp;amp; HTML entity`);
+    issues.push(`treks/${slug}.html: contains double-escaped &amp;amp; HTML entity`);
   }
-  for (const imgM of html.matchAll(/<img\b[^>]*\bsrc=["'](\.\.\/\.\.\/images\/[^"']+)["']/gi)) {
-    const rel = imgM[1].replace(/^\.\.\/\.\.\//, '').split('?')[0];
+  for (const imgM of html.matchAll(/<img\b[^>]*\bsrc=["'](\.\.\/images\/[^"']+)["']/gi)) {
+    const rel = imgM[1].replace(/^\.\.\//, '').split('?')[0];
     if (!fs.existsSync(path.join(ROOT_DIR, rel))) {
-      issues.push(`treks/${slug}/index.html: missing image file on disk (${rel})`);
+      issues.push(`treks/${slug}.html: missing image file on disk (${rel})`);
       break;
     }
   }
   const factEls = findAllElementsByClass(html, 'trip-fact-item');
   const canonicalLabels = CANONICAL_TRIP_FACT_DEFS.map(d => d.label);
   if (factEls.length !== 14) {
-    issues.push(`treks/${slug}/index.html: expected 14 .trip-fact-item slots, found ${factEls.length}`);
+    issues.push(`treks/${slug}.html: expected 14 .trip-fact-item slots, found ${factEls.length}`);
   } else {
     for (let i = 0; i < 14; i++) {
       const m = factEls[i].innerHtml.match(/<span\b[^>]*>([\s\S]*?)<\/span>/i);
       const lbl = m ? stripTags(m[1]).trim() : '';
       if (lbl !== canonicalLabels[i]) {
-        issues.push(`treks/${slug}/index.html: tripFact #${i + 1} expected "${canonicalLabels[i]}", found "${lbl}"`);
+        issues.push(`treks/${slug}.html: tripFact #${i + 1} expected "${canonicalLabels[i]}", found "${lbl}"`);
         break;
       }
     }
@@ -3045,30 +3045,30 @@ function validateRenderedStructure(slug, html) {
   const altCount = (html.match(/id=["']altitude-chart-wrapper["']/gi) || []).length;
   const wthCount = (html.match(/id=["']weather-chart-wrapper["']/gi) || []).length;
   if (altCount !== 1 || wthCount !== 1) {
-    issues.push(`treks/${slug}/index.html: expected 1 altitude/weather chart wrapper, found alt=${altCount}, wth=${wthCount}`);
+    issues.push(`treks/${slug}.html: expected 1 altitude/weather chart wrapper, found alt=${altCount}, wth=${wthCount}`);
   }
   const whyBookContainers = (html.match(/class=["'](?:[^"']*\s)?why-book-container(?:\s[^"']*)?["']/gi) || []).length;
   const whyBookCards = (html.match(/class=["'](?:[^"']*\s)?why-book-card(?:\s[^"']*)?["']/gi) || []).length;
   if (whyBookContainers !== 1 || whyBookCards !== 10) {
-    issues.push(`treks/${slug}/index.html: expected 1 .why-book-container with 10 .why-book-card items, found containers=${whyBookContainers}, cards=${whyBookCards}`);
+    issues.push(`treks/${slug}.html: expected 1 .why-book-container with 10 .why-book-card items, found containers=${whyBookContainers}, cards=${whyBookCards}`);
   }
   const faqCats = (html.match(/class=["'](?:[^"']*\s)?faq-category-btn(?:\s[^"']*)?["']/gi) || []).length;
   const faqPanels = (html.match(/class=["'](?:[^"']*\s)?faq-category-(?:content|panel)(?:\s[^"']*)?["']/gi) || []).length;
   if (!html.includes('faq-main-panel') || !html.includes('faq-expand-all-btn') || faqCats < 3 || faqCats !== faqPanels) {
-    issues.push(`treks/${slug}/index.html: FAQ panel mismatch (mainPanel=${html.includes('faq-main-panel')}, expandBtn=${html.includes('faq-expand-all-btn')}, cats=${faqCats}, panels=${faqPanels})`);
+    issues.push(`treks/${slug}.html: FAQ panel mismatch (mainPanel=${html.includes('faq-main-panel')}, expandBtn=${html.includes('faq-expand-all-btn')}, cats=${faqCats}, panels=${faqPanels})`);
   }
   const ctaCount = (html.match(/class=["'](?:[^"']*\s)?custom-trip-cta-card(?:\s[^"']*)?["']/gi) || []).length;
   if (ctaCount !== 1) {
-    issues.push(`treks/${slug}/index.html: expected 1 .custom-trip-cta-card, found ${ctaCount}`);
+    issues.push(`treks/${slug}.html: expected 1 .custom-trip-cta-card, found ${ctaCount}`);
   }
   if (!html.includes('data-intro-toggle')) {
-    issues.push(`treks/${slug}/index.html: missing hero data-intro-toggle ("Learn more")`);
+    issues.push(`treks/${slug}.html: missing hero data-intro-toggle ("Learn more")`);
   }
   if (!/id=["']toggle-all-itinerary["']/i.test(html)) {
-    issues.push(`treks/${slug}/index.html: missing #toggle-all-itinerary button`);
+    issues.push(`treks/${slug}.html: missing #toggle-all-itinerary button`);
   }
   if (!html.includes('id="guideSearchInput"') || !html.includes('id="guidesToggleAllBtn"')) {
-    issues.push(`treks/${slug}/index.html: missing #guideSearchInput or #guidesToggleAllBtn`);
+    issues.push(`treks/${slug}.html: missing #guideSearchInput or #guidesToggleAllBtn`);
   }
 
   for (const secMatch of html.matchAll(/<section\b[^>]*\bid=["'](section-[^"']+)["'][^>]*>([\s\S]*?)<\/section>/gi)) {
@@ -3089,45 +3089,45 @@ function validateRenderedStructure(slug, html) {
         divDepth += isClose ? -1 : 1;
         if (divDepth < minDepth) minDepth = divDepth;
       } else if (tag === 'section') {
-        issues.push(`treks/${slug}/index.html #${secId}: nested <section> tag detected`);
+        issues.push(`treks/${slug}.html #${secId}: nested <section> tag detected`);
       }
     }
     if (divDepth !== 0 || minDepth < 0) {
-      issues.push(`treks/${slug}/index.html #${secId}: unbalanced <div> tags (divEnd=${divDepth}, divMin=${minDepth})`);
+      issues.push(`treks/${slug}.html #${secId}: unbalanced <div> tags (divEnd=${divDepth}, divMin=${minDepth})`);
     }
 
     if (secId === 'section-overview') {
       if (!cleaned.includes('ebc-highlights-section') || !cleaned.includes('ebc-glance-box') || !cleaned.includes('why-book-container')) {
-        issues.push(`treks/${slug}/index.html #section-overview: missing .ebc-highlights-section, .ebc-glance-box, or .why-book-container`);
+        issues.push(`treks/${slug}.html #section-overview: missing .ebc-highlights-section, .ebc-glance-box, or .why-book-container`);
       }
       if (/<table\b/i.test(cleaned)) {
-        issues.push(`treks/${slug}/index.html #section-overview: unexpected raw <table> element`);
+        issues.push(`treks/${slug}.html #section-overview: unexpected raw <table> element`);
       }
     }
 
     if (secId === 'section-itinerary') {
       if (!cleaned.includes('itinerary-timeline') || !cleaned.includes('itinerary-card') || !cleaned.includes('itinerary-metrics-list') || !cleaned.includes('itinerary-toggle-btn-new')) {
-        issues.push(`treks/${slug}/index.html #section-itinerary: missing EBC itinerary classes`);
+        issues.push(`treks/${slug}.html #section-itinerary: missing EBC itinerary classes`);
       }
       if (/<table\b/i.test(cleaned)) {
-        issues.push(`treks/${slug}/index.html #section-itinerary: unexpected raw <table> element`);
+        issues.push(`treks/${slug}.html #section-itinerary: unexpected raw <table> element`);
       }
     }
 
     if (secId === 'section-includes') {
       const incH2s = (cleaned.match(/<h2\b[^>]*class=["'][^"']*inc-exc-section-title/gi) || []).length;
       if (incH2s !== 2 || !cleaned.includes('inc-exc-icon-box') || !cleaned.includes('inc-exc-lead-text')) {
-        issues.push(`treks/${slug}/index.html #section-includes: expected 2 h2.inc-exc-section-title, .inc-exc-icon-box, and .inc-exc-lead-text`);
+        issues.push(`treks/${slug}.html #section-includes: expected 2 h2.inc-exc-section-title, .inc-exc-icon-box, and .inc-exc-lead-text`);
       }
       if (/<ul\b|<li\b/i.test(cleaned)) {
-        issues.push(`treks/${slug}/index.html #section-includes: unnormalized <ul>/<li> markup detected`);
+        issues.push(`treks/${slug}.html #section-includes: unnormalized <ul>/<li> markup detected`);
       }
       if (/<\/?line\b/i.test(cleaned)) {
-        issues.push(`treks/${slug}/index.html #section-includes: stray SVG <line> fragment detected`);
+        issues.push(`treks/${slug}.html #section-includes: stray SVG <line> fragment detected`);
       }
       for (const gridEl of findAllElementsByClass(cleaned, 'inc-exc-grid')) {
         if (/<h3\b/i.test(gridEl.html)) {
-          issues.push(`treks/${slug}/index.html #section-includes: unexpected <h3> inside .inc-exc-grid`);
+          issues.push(`treks/${slug}.html #section-includes: unexpected <h3> inside .inc-exc-grid`);
         }
       }
       for (const titleEl of findAllElementsByClass(cleaned, 'inc-exc-card-title')) {
@@ -3137,7 +3137,7 @@ function validateRenderedStructure(slug, html) {
           /<\/?svg\b|<\/?line\b|<\/?ul\b|<\/?li\b|<h[1-6]\b|^\s*<\/span>/i.test(titleEl.innerHtml) ||
           spanOpens !== spanCloses
         ) {
-          issues.push(`treks/${slug}/index.html #section-includes: malformed .inc-exc-card-title markup detected`);
+          issues.push(`treks/${slug}.html #section-includes: malformed .inc-exc-card-title markup detected`);
           break;
         }
       }
@@ -3145,28 +3145,28 @@ function validateRenderedStructure(slug, html) {
 
     if (secId === 'section-dates') {
       if (!cleaned.includes('dates-mode-toggle') || !cleaned.includes('calendar-ring-dots') || !cleaned.includes('dual-calendar-mount')) {
-        issues.push(`treks/${slug}/index.html #section-dates: missing EBC dates UI components`);
+        issues.push(`treks/${slug}.html #section-dates: missing EBC dates UI components`);
       }
     }
 
     if (secId === 'section-packing') {
       if (!cleaned.includes('gear-checked-count') || !cleaned.includes('saved automatically') || !cleaned.includes('This packing list is a guide')) {
-        issues.push(`treks/${slug}/index.html #section-packing: missing EBC packing counter, helper text, or rental note`);
+        issues.push(`treks/${slug}.html #section-packing: missing EBC packing counter, helper text, or rental note`);
       }
     }
 
     if (secId === 'section-details') {
       if (/<style\b/i.test(rawSec)) {
-        issues.push(`treks/${slug}/index.html #section-details: inline <style> block still present`);
+        issues.push(`treks/${slug}.html #section-details: inline <style> block still present`);
       }
       if (!cleaned.includes('details-section-container') || !cleaned.includes('details-progress-wrapper')) {
-        issues.push(`treks/${slug}/index.html #section-details: missing .details-section-container or .details-progress-wrapper`);
+        issues.push(`treks/${slug}.html #section-details: missing .details-section-container or .details-progress-wrapper`);
       }
     }
 
     if (secId === 'section-faqs') {
       if (!cleaned.includes('faq-section-accent-title') || !cleaned.includes('faq-sidebar-card') || !cleaned.includes('faq-toggle-circle')) {
-        issues.push(`treks/${slug}/index.html #section-faqs: missing EBC FAQ heading, sidebar, or toggle circle`);
+        issues.push(`treks/${slug}.html #section-faqs: missing EBC FAQ heading, sidebar, or toggle circle`);
       }
     }
   }
@@ -3175,8 +3175,8 @@ function validateRenderedStructure(slug, html) {
 
 function runApplyOrCheck({ isCheck = false } = {}) {
   const templateHtml = fs.readFileSync(TEMPLATE_PATH, 'utf8');
-  const headerHtml = fs.readFileSync(HEADER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../../');
-  const footerHtml = fs.readFileSync(FOOTER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../../');
+  const headerHtml = fs.readFileSync(HEADER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../');
+  const footerHtml = fs.readFileSync(FOOTER_PATH, 'utf8').replace(/\{\{ROOT\}\}/g, '../');
 
   const jsonFiles = fs
     .readdirSync(DATA_TREKS_DIR)
@@ -3189,7 +3189,7 @@ function runApplyOrCheck({ isCheck = false } = {}) {
 
   for (const file of jsonFiles) {
     const trek = JSON.parse(fs.readFileSync(path.join(DATA_TREKS_DIR, file), 'utf8'));
-    const targetPath = path.join(TREKS_DIR, trek.slug, 'index.html');
+    const targetPath = path.join(TREKS_DIR, `${trek.slug}.html`);
     const existingRaw = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf8') : '';
     const usesCRLF = existingRaw.includes('\r\n');
 
@@ -3198,7 +3198,7 @@ function runApplyOrCheck({ isCheck = false } = {}) {
 
     if (rendered !== existingRaw) {
       if (isCheck) {
-        outOfSync.push(`treks/${trek.slug}/index.html`);
+        outOfSync.push(`treks/${trek.slug}.html`);
       } else {
         writeFileSafe(targetPath, rendered);
         updatedCount++;

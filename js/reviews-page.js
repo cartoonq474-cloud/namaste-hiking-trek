@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const posterSrc = card.getAttribute('data-video-poster') || '';
     const title = card.getAttribute('data-video-title') || 'Trekker Story';
     const subtitle = card.getAttribute('data-video-subtitle') || '';
-    const trekUrl = card.getAttribute('data-trek-url') || 'nepal-trekking-packages/';
+    const trekUrl = card.getAttribute('data-trek-url') || 'nepal-trekking-packages';
 
     if (videoTitleEl) videoTitleEl.textContent = title;
     if (videoSubtitleEl) videoSubtitleEl.textContent = subtitle;
