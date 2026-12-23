@@ -57,6 +57,101 @@
     ]
   }
   </script>
+  <style>
+    #peak-climbing-hero {
+      min-height: calc(100vh - var(--header-height, 80px));
+      min-height: calc(100svh - var(--header-height, 80px));
+      padding: 120px 0;
+    }
+    @media (max-width: 768px) {
+      #peak-climbing-hero {
+        min-height: calc(100svh - var(--header-height, 80px));
+        padding: 80px 0;
+      }
+    }
+    #compare-peak-climbing-treks .compare-th-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #compare-peak-climbing-treks .compare-th-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--color-brand-emerald-light);
+      flex-shrink: 0;
+    }
+    #compare-peak-climbing-treks .compare-trek-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #compare-peak-climbing-treks .compare-trek-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--color-brand-emerald-soft);
+      border: 1px solid var(--color-brand-emerald-border);
+      color: var(--color-brand-emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #compare-peak-climbing-treks .compare-challenge-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #compare-peak-climbing-treks .compare-level-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    #peak-climbing-trust-band .region-trust-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    #peak-climbing-trust-band .trust-pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(110, 231, 183, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      color: var(--color-brand-emerald-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #peak-climbing-travel-logistics .region-travel-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #peak-climbing-faq .region-section-header {
+      margin-left: 150px;
+    }
+    #peak-climbing-faq .region-faq-grid {
+      align-items: stretch;
+    }
+    #peak-climbing-faq .faq-frame-container {
+      max-width: none;
+      margin: 0;
+    }
+    #peak-climbing-faq .region-planner-card {
+      position: sticky;
+      top: calc(var(--header-height, 80px) + 24px);
+    }
+    @media (max-width: 900px) {
+      #peak-climbing-faq .region-section-header {
+        margin-left: 0;
+      }
+      #peak-climbing-faq .region-planner-card {
+        position: static;
+      }
+    }
+  </style>
 </head>
 <body>
     <!-- Header Navigation -->
@@ -398,37 +493,14 @@
 
   <main id="main-content">
 
-    <section class="region-hero" style="--region-hero-image: url('../images/treks/mera-peak/mera-peak-climbers-sunrise-snowfield-10.jpg');">
+    <section id="peak-climbing-hero" class="region-hero" style="--region-hero-image: url('../images/treks/mera-peak/mera-peak-climbers-sunrise-snowfield-10.jpg');">
       <div class="container">
         <div class="region-hero-inner">
-          <nav aria-label="Breadcrumb" class="breadcrumb-nav breadcrumb-nav-dark">
-          <a href="../">Home</a><span class="breadcrumb-sep">›</span>
-          <a href="../trekking-regions-nepal/">Trekking Regions</a><span class="breadcrumb-sep">›</span>
-          <span class="breadcrumb-current">Peak Climbing in Nepal</span>
-        </nav>
           <h1 class="region-hero-title">Peak Climbing in Nepal</h1>
           <p class="region-hero-desc">Summit 6,000m Himalayan peaks with licensed Sherpa climbing guides. Combine classic trekking with non-technical to technical mountaineering summits in Khumbu and Annapurna.</p>
-          <div class="region-hero-actions">
+          <div class="region-hero-actions" style="margin-bottom: 0;">
             <a href="#best-treks" class="btn btn-primary">Explore Peak Climbing Treks ↓</a>
             <button type="button" class="btn btn-hero-ghost open-inquiry-btn">Plan Your Peak Climbing Trek</button>
-          </div>
-          <div class="region-quick-facts">
-          <div class="region-fact-item">
-            <span class="region-fact-label">Summit Range</span>
-            <span class="region-fact-value">5,800 m – 6,476 m</span>
-          </div>
-          <div class="region-fact-item">
-            <span class="region-fact-label">Best Seasons</span>
-            <span class="region-fact-value">Apr–May & Oct–Nov</span>
-          </div>
-          <div class="region-fact-item">
-            <span class="region-fact-label">Permits Required</span>
-            <span class="region-fact-value">NMA Climbing Permit + NP</span>
-          </div>
-          <div class="region-fact-item">
-            <span class="region-fact-label">Leadership</span>
-            <span class="region-fact-value">NMA-Certified Climbing Guides</span>
-          </div>
           </div>
         </div>
       </div>
@@ -436,26 +508,9 @@
 
     <section id="best-treks" class="section-padding region-section--snow">
       <div class="container">
-        <div class="region-section-header region-section-header--left">
+        <div class="region-section-header">
           <h2 class="region-section-title">Best Peak Climbing Expeditions in Nepal</h2>
-          <p class="region-section-subtitle"></svg><span>20 Days</span></span>
-                </div>
-          
-                <div class="trip-card-drawer" aria-hidden="true">
-                  <div class="drawer-content-stack">
-                    <div class="drawer-header">
-                      <div>
-                        <div class="drawer-title">Island Peak with Everest Base Camp</div>
-                        <div class="drawer-sub">Everest Region</div>
-                      </div>
-                      <button type="button" class="drawer-close-btn" aria-label="Close trip details"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-                    </div>
-          
-                    <div class="drawer-tags"><span class="drawer-tag-pill">PEAK CLIMBING</span><span class="drawer-tag-pill">EVEREST REGION</span><span class="drawer-tag-pill">MODERATE</span></div>
-          
-                    <div class="drawer-stats"><span>Max: <strong>5,545 m</strong></span><span>•</span><span>Level: <strong>Moderate</strong></span><span>•</span><span>Duration: <strong>20 Days</strong></span></div>
-          
-                    <p class="drawer-summary">Combine Everest Base Camp with a 6,189m summit climb facing Lhotse and Ama Dablam.</p>
+          <p class="region-section-subtitle">Guided peak-climbing expeditions led by NMA-certified local climbing experts.</p>
         </div>
 
         <div class="region-trip-grid">
@@ -698,17 +753,37 @@
       </div>
     </section>
 
-    <section class="section-padding region-section--white">
+    <section id="compare-peak-climbing-treks" class="section-padding region-section--white">
       <div class="container">
-        <div class="region-section-header region-section-header--left">
+        <div class="region-section-header">
           <h2 class="region-section-title">Compare Nepal Peak Climbing Routes</h2>
           <p class="region-section-subtitle"></p>
         </div>
 
         <div class="compare-table-wrapper">
               <table class="compare-table">
-                <thead><tr><th>Trek</th><th>Experience</th><th>Terrain</th><th>Highlights</th></tr></thead>
-                <tbody><tr><td><strong>Island Peak (6,189m)</strong></td><td>Glacier & Headwall</td><td>Strenuous / Semi-Technical</td><td>Fixed ropes, EBC combo, Lhotse view</td></tr><tr><td><strong>Mera Peak (6,476m)</strong></td><td>High Altitude Snow</td><td>Strenuous / Non-Technical</td><td>5 x 8,000m peak views, Hinku Valley</td></tr><tr><td><strong>Lobuche East (6,119m)</strong></td><td>Snow & Rock Ridge</td><td>Strenuous / Technical</td><td>Everest view, Pyramid base camp</td></tr></tbody>
+                <thead><tr>
+                    <th><span class="compare-th-inner"><svg class="compare-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Trek</span></span></th>
+                    <th><span class="compare-th-inner"><svg class="compare-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Experience</span></span></th>
+                    <th><span class="compare-th-inner"><svg class="compare-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Terrain / Challenge</span></span></th>
+                    <th><span class="compare-th-inner"><svg class="compare-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span>Main Highlights</span></span></th>
+                  </tr></thead>
+                <tbody><tr>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></span><strong>Island Peak (6,189m)</strong></div></td>
+                    <td>Glacier & Headwall</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#DC2626"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#DC2626"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#DC2626"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#DC2626"/></svg><span>Strenuous / Semi-Technical</span></span></td>
+                    <td>Fixed ropes, EBC combo, Lhotse view</td>
+                  </tr><tr>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></span><strong>Mera Peak (6,476m)</strong></div></td>
+                    <td>High Altitude Snow</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#DC2626"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#DC2626"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#DC2626"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#DC2626"/></svg><span>Strenuous / Non-Technical</span></span></td>
+                    <td>5 x 8,000m peak views, Hinku Valley</td>
+                  </tr><tr>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></span><strong>Lobuche East (6,119m)</strong></div></td>
+                    <td>Snow & Rock Ridge</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#DC2626"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#DC2626"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#DC2626"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#DC2626"/></svg><span>Strenuous / Technical</span></span></td>
+                    <td>Everest view, Pyramid base camp</td>
+                  </tr></tbody>
               </table>
             </div>
       </div>
@@ -716,7 +791,7 @@
 
     <section class="section-padding region-section--snow">
       <div class="container">
-        <div class="region-section-header region-section-header--left">
+        <div class="region-section-header">
           <h2 class="region-section-title">Choose Your Trek by Experience</h2>
           <p class="region-section-subtitle">Match your personal travel style, timeline, and physical goals.</p>
         </div>
@@ -751,7 +826,6 @@
             </div>
           </div>
         </div>
-        </div>
       </div>
     </section>
 
@@ -776,7 +850,22 @@
             <div>
               <h3 class="region-guide-heading"><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></span> <span>Best Time to Trek</span></h3>
               <div class="region-season-list">
-
+                <div class="region-season-row">
+                  <div><strong>Spring (Apr–May)</strong><br><span class="region-season-note">Prime summit weather & stable snowpack.</span></div>
+                  <span class="season-badge badge-excellent">Excellent</span>
+                </div>
+                <div class="region-season-row">
+                  <div><strong>Autumn (Oct–Nov)</strong><br><span class="region-season-note">Clear summit windows & crisp visibility.</span></div>
+                  <span class="season-badge badge-excellent">Excellent</span>
+                </div>
+                <div class="region-season-row">
+                  <div><strong>Winter (Dec–Feb)</strong><br><span class="region-season-note">High winds & extreme summit cold.</span></div>
+                  <span class="season-badge badge-good">Technical cold</span>
+                </div>
+                <div class="region-season-row">
+                  <div><strong>Monsoon (Jun–Sep)</strong><br><span class="region-season-note">Unstable snow & low visibility on ridges.</span></div>
+                  <span class="season-badge badge-rainy">Not advised</span>
+                </div>
               </div>
             </div>
             <div>
@@ -788,7 +877,11 @@
             <div>
               <h3 class="region-guide-heading"><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span> <span>Altitude & Safety</span></h3>
               <ul class="region-checklist">
-
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>Full base-camp acclimatization trek before summit push</span></li>
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>Fixed-rope & crampon skills refresher at base camp</span></li>
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>Gradual rotation from base camp to high camp</span></li>
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>Twice-daily pulse oximetry checks by climbing Sherpas</span></li>
+                <li><span class="region-bullet-dot" aria-hidden="true">•</span> <span>NMA-certified guides & comprehensive rescue backup</span></li>
               </ul>
             </div>
             <div>
@@ -799,43 +892,113 @@
       </div>
     </section>
 
-    <section class="region-trust-band">
+        <section id="peak-climbing-travel-logistics" class="section-padding region-section--snow">
       <div class="container">
-        <div class="region-trust-grid">
-          <div>
-            <span class="region-trust-eyebrow">TREK PEAK CLIMBING WITH NAMASTE HIKING TREK</span>
-            <h2 class="region-trust-title">Experienced Guides. Proven Support. Real Adventures.</h2>
-            <p class="region-trust-desc">From planning to the summit, we're with you every step of the way. Join our Peak Climbing treks and experience the Himalayas with confidence.</p>
-            <button type="button" class="btn btn-primary open-inquiry-btn">Request a Custom Itinerary →</button>
+        <div class="region-section-header">
+          <h2 class="region-section-title">Essential Travel Logistics</h2>
+          <p class="region-section-subtitle">Key permits, lodging &amp; camp support, access, and climbing equipment.</p>
+        </div>
+
+        <div class="region-travel-grid">
+          <div class="region-travel-card">
+            <div>
+              <h3><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m3 15 2 2 4-4"/></svg></span><span>Permits & Regulations</span></h3>
+              <ul>
+              <li>NMA Climbing Permit (seasonal fee)</li>
+              <li>National Park / Conservation Area entry</li>
+              <li>Registered climbing Sherpa &amp; deposit</li>
+            </ul>
+            </div>
+            <a href="../nepal-travel-guide/" class="region-text-link">View Permit Details →</a>
           </div>
 
-          <div class="region-trust-pillars">
-            <div class="region-trust-pillar">
-              <strong>Sherpa Guides</strong>
-              <span>Experienced local high-altitude experts.</span>
+          <div class="region-travel-card">
+            <div>
+              <h3><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Accommodation & Food</span></h3>
+              <ul>
+              <li>Mountain teahouses on approach trails</li>
+              <li>Base camp &amp; high camp tented service</li>
+              <li>High-energy hot expedition meals</li>
+            </ul>
             </div>
-            <div class="region-trust-pillar">
-              <strong>Safe Itineraries</strong>
-              <span>Safe & well-planned acclimatization.</span>
+            <a href="../nepal-travel-guide/" class="region-text-link">What to Expect →</a>
+          </div>
+
+          <div class="region-travel-card">
+            <div>
+              <h3><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span>Getting to the Peaks</span></h3>
+              <ul>
+              <li>Lukla flight for Island, Lobuche &amp; Mera</li>
+              <li>Road access to Syabrubesi for Yala Peak</li>
+              <li>Helicopter charter options available</li>
+            </ul>
             </div>
-            <div class="region-trust-pillar">
-              <strong>Emergency Support</strong>
-              <span>Full rescue & evacuation backing.</span>
+            <a href="../nepal-travel-guide/" class="region-text-link">Travel Guide →</a>
+          </div>
+
+          <div class="region-travel-card">
+            <div>
+              <h3><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg></span><span>Climbing Gear & Safety</span></h3>
+              <ul>
+              <li>Fixed ropes, harnesses &amp; group gear included</li>
+              <li>Boots, crampons &amp; down suit rental option</li>
+              <li>NMA-certified guide &amp; rescue support</li>
+            </ul>
             </div>
-            <div class="region-trust-pillar">
-              <strong>Authentic Experience</strong>
-              <span>100% locally operated agency.</span>
-            </div>
+            <a href="../equipment-checklist/" class="region-text-link">View Gear List →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section-padding region-section--white">
+    <section id="peak-climbing-trust-band" class="region-trust-band">
       <div class="container">
+        <div style="text-align: center; max-width: 780px; margin: 0 auto 32px;">
+          <h2 class="region-trust-title" style="margin-top: 0;">Experienced Guides. Proven Support. Real Adventures.</h2>
+          <p class="region-trust-desc">From planning to the summit, we're with you every step of the way. Join our Peak Climbing treks and experience the Himalayas with confidence.</p>
+          <button type="button" class="btn btn-primary open-inquiry-btn">Request a Custom Itinerary →</button>
+        </div>
+
+        <div class="region-trust-pillars" style="max-width: 820px; margin: 0 auto;">
+            <div class="region-trust-pillar">
+              <span class="trust-pillar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></span>
+              <div>
+                <strong>Sherpa Guides</strong>
+                <span>Experienced local high-altitude experts.</span>
+              </div>
+            </div>
+            <div class="region-trust-pillar">
+              <span class="trust-pillar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div>
+                <strong>Safe Itineraries</strong>
+                <span>Safe & well-planned acclimatization.</span>
+              </div>
+            </div>
+            <div class="region-trust-pillar">
+              <span class="trust-pillar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" x2="9.17" y1="4.93" y2="9.17"/><line x1="14.83" x2="19.07" y1="14.83" y2="19.07"/><line x1="14.83" x2="19.07" y1="9.17" y2="4.93"/><line x1="4.93" x2="9.17" y1="19.07" y2="14.83"/></svg></span>
+              <div>
+                <strong>Emergency Support</strong>
+                <span>Full rescue & evacuation backing.</span>
+              </div>
+            </div>
+            <div class="region-trust-pillar">
+              <span class="trust-pillar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+              <div>
+                <strong>Authentic Experience</strong>
+                <span>100% locally operated agency.</span>
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="peak-climbing-faq" class="section-padding region-section--white">
+      <div class="container">
+        <div class="region-section-header region-section-header--left">
+          <h2 class="region-section-title">Frequently Asked Questions</h2>
+        </div>
         <div class="region-faq-grid">
           <div>
-            <h2 class="region-section-title region-faq-title">Frequently Asked Questions</h2>
             <div class="faq-frame-container">
               <div class="faq-accordion-item active">
                 <button type="button" class="faq-accordion-header" aria-expanded="true">

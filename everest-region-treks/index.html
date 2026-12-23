@@ -134,6 +134,101 @@
     ]
   }
   </script>
+  <style>
+    #everest-hero {
+      min-height: calc(100vh - var(--header-height, 80px));
+      min-height: calc(100svh - var(--header-height, 80px));
+      padding: 120px 0;
+    }
+    @media (max-width: 768px) {
+      #everest-hero {
+        min-height: calc(100svh - var(--header-height, 80px));
+        padding: 80px 0;
+      }
+    }
+    #compare-everest-treks .compare-th-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #compare-everest-treks .compare-th-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--color-brand-emerald-light);
+      flex-shrink: 0;
+    }
+    #compare-everest-treks .compare-trek-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #compare-everest-treks .compare-trek-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--color-brand-emerald-soft);
+      border: 1px solid var(--color-brand-emerald-border);
+      color: var(--color-brand-emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #compare-everest-treks .compare-challenge-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #compare-everest-treks .compare-level-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    #everest-trust-band .region-trust-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    #everest-trust-band .trust-pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(110, 231, 183, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      color: var(--color-brand-emerald-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #everest-travel-logistics .region-travel-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #everest-faq .region-section-header {
+      margin-left: 150px;
+    }
+    #everest-faq .region-faq-grid {
+      align-items: stretch;
+    }
+    #everest-faq .faq-frame-container {
+      max-width: none;
+      margin: 0;
+    }
+    #everest-faq .region-planner-card {
+      position: sticky;
+      top: calc(var(--header-height, 80px) + 24px);
+    }
+    @media (max-width: 900px) {
+      #everest-faq .region-section-header {
+        margin-left: 0;
+      }
+      #everest-faq .region-planner-card {
+        position: static;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -477,37 +572,14 @@
 
   <main id="main-content">
 
-    <section class="region-hero" style="--region-hero-image: url('../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg');">
+    <section id="everest-hero" class="region-hero" style="--region-hero-image: url('../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg');">
       <div class="container">
         <div class="region-hero-inner">
-          <nav aria-label="Breadcrumb" class="breadcrumb-nav breadcrumb-nav-dark">
-          <a href="../">Home</a><span class="breadcrumb-sep">›</span>
-          <a href="../trekking-regions-nepal/">Trekking Regions</a><span class="breadcrumb-sep">›</span>
-          <span class="breadcrumb-current">Everest Region Treks</span>
-        </nav>
           <h1 class="region-hero-title">Everest Region Treks</h1>
           <p class="region-hero-desc">Explore the Everest region through classic base camp journeys, high-altitude passes, turquoise alpine lakes, Sherpa villages, luxury itineraries, short treks and peak-climbing adventures in the Khumbu.</p>
-          <div class="region-hero-actions">
+          <div class="region-hero-actions" style="margin-bottom: 0;">
             <a href="#best-treks" class="btn btn-primary">Explore Everest Treks ↓</a>
             <button type="button" class="btn btn-hero-ghost open-inquiry-btn">Plan Your Everest Trek</button>
-          </div>
-          <div class="region-quick-facts">
-          <div class="region-fact-item">
-            <span class="region-fact-label">Max Altitude</span>
-            <span class="region-fact-value">5,545 m (Kala Patthar)</span>
-          </div>
-          <div class="region-fact-item">
-            <span class="region-fact-label">Best Seasons</span>
-            <span class="region-fact-value">Mar–May & Sep–Nov</span>
-          </div>
-          <div class="region-fact-item">
-            <span class="region-fact-label">Permits Required</span>
-            <span class="region-fact-value">Sagarmatha NP + Khumbu</span>
-          </div>
-          <div class="region-fact-item">
-            <span class="region-fact-label">Access Method</span>
-            <span class="region-fact-value">Lukla Flight / Salleri Drive</span>
-          </div>
           </div>
         </div>
       </div>
@@ -515,7 +587,7 @@
 
     <section id="best-treks" class="section-padding region-section--snow">
       <div class="container">
-        <div class="region-section-header region-section-header--left">
+        <div class="region-section-header">
           <h2 class="region-section-title">Best Treks in the Everest Region</h2>
           <p class="region-section-subtitle">Handcrafted itineraries guided by licensed local Sherpa experts.</p>
         </div>
@@ -1291,9 +1363,9 @@
       </div>
     </section>
 
-    <section class="section-padding region-section--white">
+    <section id="compare-everest-treks" class="section-padding region-section--white">
       <div class="container">
-        <div class="region-section-header region-section-header--left">
+        <div class="region-section-header">
           <h2 class="region-section-title">Compare Everest Region Treks</h2>
           <p class="region-section-subtitle">See how each trek differs in terms of experience, terrain and highlights.</p>
         </div>
@@ -1302,59 +1374,59 @@
               <table class="compare-table">
                 <thead>
                   <tr>
-                    <th>Trek</th>
-                    <th>Experience</th>
-                    <th>Terrain / Challenge</th>
-                    <th>Main Highlights</th>
+                    <th><span class="compare-th-inner"><svg class="compare-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Trek</span></span></th>
+                    <th><span class="compare-th-inner"><svg class="compare-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Experience</span></span></th>
+                    <th><span class="compare-th-inner"><svg class="compare-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Terrain / Challenge</span></span></th>
+                    <th><span class="compare-th-inner"><svg class="compare-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span>Main Highlights</span></span></th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Everest Base Camp</strong></td>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg></span><strong>Everest Base Camp</strong></div></td>
                     <td>Classic</td>
-                    <td>Moderate to challenging</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#D97706"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#D97706"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#CBD5E1"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#CBD5E1"/></svg><span>Moderate to challenging</span></span></td>
                     <td>EBC, Kala Patthar, Sherpa culture</td>
                   </tr>
                   <tr>
-                    <td><strong>Gokyo Lakes</strong></td>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span><strong>Gokyo Lakes</strong></div></td>
                     <td>Scenic / alternative</td>
-                    <td>Moderate to challenging</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#D97706"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#D97706"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#CBD5E1"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#CBD5E1"/></svg><span>Moderate to challenging</span></span></td>
                     <td>Gokyo Ri, 6 lakes, Ngozumpa glacier</td>
                   </tr>
                   <tr>
-                    <td><strong>Three High Passes</strong></td>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 7 9l4 7 4-9 7 13H2z"/></svg></span><strong>Three High Passes</strong></div></td>
                     <td>Adventure</td>
-                    <td>Challenging</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#EA580C"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#EA580C"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#EA580C"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#CBD5E1"/></svg><span>Challenging</span></span></td>
                     <td>Kongma La, Cho La, Renjo La</td>
                   </tr>
                   <tr>
-                    <td><strong>Cho La Pass</strong></td>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg></span><strong>Cho La Pass</strong></div></td>
                     <td>Adventure</td>
-                    <td>Challenging</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#EA580C"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#EA580C"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#EA580C"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#CBD5E1"/></svg><span>Challenging</span></span></td>
                     <td>Cho La pass, high-altitude landscapes</td>
                   </tr>
                   <tr>
-                    <td><strong>Short EBC</strong></td>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><strong>Short EBC</strong></div></td>
                     <td>Time-efficient</td>
-                    <td>Challenging</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#EA580C"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#EA580C"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#EA580C"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#CBD5E1"/></svg><span>Challenging</span></span></td>
                     <td>EBC in a shorter itinerary</td>
                   </tr>
                   <tr>
-                    <td><strong>Luxury Everest</strong></td>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></span><strong>Luxury Everest</strong></div></td>
                     <td>Comfort-focused</td>
-                    <td>Moderate to challenging</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#D97706"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#D97706"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#CBD5E1"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#CBD5E1"/></svg><span>Moderate to challenging</span></span></td>
                     <td>Luxury lodges, scenic comfort</td>
                   </tr>
                   <tr>
-                    <td><strong>Jiri to EBC</strong></td>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span><strong>Jiri to EBC</strong></div></td>
                     <td>Classic / historic</td>
-                    <td>Challenging</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#EA580C"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#EA580C"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#EA580C"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#CBD5E1"/></svg><span>Challenging</span></span></td>
                     <td>Lowest altitude approach, traditional trail</td>
                   </tr>
                   <tr>
-                    <td><strong>Island Peak & EBC</strong></td>
+                    <td><div class="compare-trek-cell"><span class="compare-trek-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></span><strong>Island Peak & EBC</strong></div></td>
                     <td>Mountaineering</td>
-                    <td>High-altitude demanding</td>
+                    <td><span class="compare-challenge-cell"><svg class="compare-level-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="12" width="3" height="6" rx="1" fill="#DC2626"/><rect x="6" y="9" width="3" height="9" rx="1" fill="#DC2626"/><rect x="11" y="6" width="3" height="12" rx="1" fill="#DC2626"/><rect x="16" y="2" width="3" height="16" rx="1" fill="#DC2626"/></svg><span>High-altitude demanding</span></span></td>
                     <td>6,189m summit + Everest Base Camp</td>
                   </tr>
                 </tbody>
@@ -1365,7 +1437,7 @@
 
     <section class="section-padding region-section--snow">
       <div class="container">
-        <div class="region-section-header region-section-header--left">
+        <div class="region-section-header">
           <h2 class="region-section-title">Choose Your Trek by Experience</h2>
           <p class="region-section-subtitle">Match your personal travel style, timeline, and physical goals.</p>
         </div>
@@ -1442,7 +1514,6 @@
             </div>
           </div>
         </div>
-        </div>
       </div>
     </section>
 
@@ -1509,9 +1580,9 @@
       </div>
     </section>
 
-    <section class="section-padding region-section--snow">
+    <section id="everest-travel-logistics" class="section-padding region-section--snow">
       <div class="container">
-        <div class="region-section-header region-section-header--left">
+        <div class="region-section-header">
           <h2 class="region-section-title">Essential Travel Logistics</h2>
           <p class="region-section-subtitle">Key permits, food &amp; lodging, transport access, and climbing extensions.</p>
         </div>
@@ -1519,7 +1590,7 @@
         <div class="region-travel-grid">
           <div class="region-travel-card">
             <div>
-              <h3>Permits & Regulations</h3>
+              <h3><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m3 15 2 2 4-4"/></svg></span><span>Permits & Regulations</span></h3>
               <ul>
               <li>Sagarmatha National Park entry</li>
               <li>Khumbu Rural permit</li>
@@ -1531,7 +1602,7 @@
 
           <div class="region-travel-card">
             <div>
-              <h3>Accommodation & Food</h3>
+              <h3><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Accommodation & Food</span></h3>
               <ul>
               <li>Teahouses & mountain lodges</li>
               <li>Dal bhat, noodles, soup, rice</li>
@@ -1543,7 +1614,7 @@
 
           <div class="region-travel-card">
             <div>
-              <h3>Getting to the Everest Region</h3>
+              <h3><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span>Getting to the Everest Region</span></h3>
               <ul>
               <li>Mountain flight to Lukla (25 mins)</li>
               <li>Ramechhap flight option in peak season</li>
@@ -1555,7 +1626,7 @@
 
           <div class="region-travel-card">
             <div>
-              <h3>Peak Climbing</h3>
+              <h3><span class="region-guide-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg></span><span>Peak Climbing</span></h3>
               <ul>
               <li>Island Peak (6,189m)</li>
               <li>Lobuche East Peak (6,119m)</li>
@@ -1568,43 +1639,54 @@
       </div>
     </section>
 
-    <section class="region-trust-band">
+    <section id="everest-trust-band" class="region-trust-band">
       <div class="container">
-        <div class="region-trust-grid">
-          <div>
-            <span class="region-trust-eyebrow">TREK THE EVEREST REGION WITH NAMASTE HIKING TREK</span>
-            <h2 class="region-trust-title">Experienced Guides. Proven Support. Real Adventures.</h2>
-            <p class="region-trust-desc">From planning to the summit, we're with you every step of the way. Join our Everest region treks and experience the Himalayas with confidence.</p>
-            <button type="button" class="btn btn-primary open-inquiry-btn">Request a Custom Itinerary →</button>
-          </div>
+        <div style="text-align: center; max-width: 780px; margin: 0 auto 32px;">
+          <h2 class="region-trust-title" style="margin-top: 0;">Experienced Guides. Proven Support. Real Adventures.</h2>
+          <p class="region-trust-desc">From planning to the summit, we're with you every step of the way. Join our Everest region treks and experience the Himalayas with confidence.</p>
+          <button type="button" class="btn btn-primary open-inquiry-btn">Request a Custom Itinerary →</button>
+        </div>
 
-          <div class="region-trust-pillars">
+        <div class="region-trust-pillars" style="max-width: 820px; margin: 0 auto;">
             <div class="region-trust-pillar">
-              <strong>Sherpa Guides</strong>
-              <span>Experienced local high-altitude experts.</span>
+              <span class="trust-pillar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></span>
+              <div>
+                <strong>Sherpa Guides</strong>
+                <span>Experienced local high-altitude experts.</span>
+              </div>
             </div>
             <div class="region-trust-pillar">
-              <strong>Safe Itineraries</strong>
-              <span>Safe & well-planned acclimatization schedules.</span>
+              <span class="trust-pillar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div>
+                <strong>Safe Itineraries</strong>
+                <span>Safe & well-planned acclimatization schedules.</span>
+              </div>
             </div>
             <div class="region-trust-pillar">
-              <strong>Emergency Support</strong>
-              <span>Full safety monitoring & rescue backing.</span>
+              <span class="trust-pillar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" x2="9.17" y1="4.93" y2="9.17"/><line x1="14.83" x2="19.07" y1="14.83" y2="19.07"/><line x1="14.83" x2="19.07" y1="9.17" y2="4.93"/><line x1="4.93" x2="9.17" y1="19.07" y2="14.83"/></svg></span>
+              <div>
+                <strong>Emergency Support</strong>
+                <span>Full safety monitoring & rescue backing.</span>
+              </div>
             </div>
             <div class="region-trust-pillar">
-              <strong>Authentic Experience</strong>
-              <span>100% locally operated Nepal agency.</span>
+              <span class="trust-pillar-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+              <div>
+                <strong>Authentic Experience</strong>
+                <span>100% locally operated Nepal agency.</span>
+              </div>
             </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="section-padding region-section--white">
+    <section id="everest-faq" class="section-padding region-section--white">
       <div class="container">
+        <div class="region-section-header region-section-header--left">
+          <h2 class="region-section-title">Frequently Asked Questions</h2>
+        </div>
         <div class="region-faq-grid">
           <div>
-            <h2 class="region-section-title region-faq-title">Frequently Asked Questions</h2>
             <div class="faq-frame-container">
               <div class="faq-accordion-item active">
                 <button type="button" class="faq-accordion-header" aria-expanded="true">
