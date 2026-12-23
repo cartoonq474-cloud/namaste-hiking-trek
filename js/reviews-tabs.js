@@ -4,6 +4,134 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Review Card Carousel Controller (1 card per click, disabled states synced)
+  const reviewCarousels = Array.from(document.querySelectorAll('.nht-review-carousel'));
+  const carouselControllers = [];
+
+  function syncReadMoreVisibility(scope) {
+    if (!scope) return;
+    const cards = scope.querySelectorAll('.nht-review-card');
+    cards.forEach(card => {
+      const textEl = card.querySelector('.nht-review-text');
+      const btn = card.querySelector('.nht-read-more-btn');
+      if (!textEl || !btn) return;
+      if (card.classList.contains('is-expanded')) {
+        btn.hidden = false;
+        return;
+      }
+      if (textEl.clientHeight === 0) return;
+      btn.hidden = textEl.scrollHeight <= textEl.clientHeight + 2;
+    });
+  }
+
+  const sharedPrevBtn = document.getElementById('platform-carousel-prev');
+  const sharedNextBtn = document.getElementById('platform-carousel-next');
+
+  function getActivePlatformViewport() {
+    return document.querySelector('.platform-reviews-content.active .review-cards-viewport');
+  }
+
+  function getViewportStep(viewport) {
+    if (!viewport) return 320;
+    const track = viewport.querySelector('.review-cards-track');
+    const card = track ? track.querySelector('.nht-review-card') : null;
+    if (!card || !track) return viewport.clientWidth || 320;
+    const style = window.getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || style.gap) || 18;
+    return card.getBoundingClientRect().width + gap;
+  }
+
+  function updateSharedPlatformArrows() {
+    if (!sharedPrevBtn || !sharedNextBtn) return;
+    const viewport = getActivePlatformViewport();
+    if (!viewport) return;
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    sharedPrevBtn.disabled = viewport.scrollLeft <= 2;
+    sharedNextBtn.disabled = maxScroll <= 2 || viewport.scrollLeft >= maxScroll - 2;
+  }
+
+  if (sharedPrevBtn) {
+    sharedPrevBtn.addEventListener('click', () => {
+      const viewport = getActivePlatformViewport();
+      if (viewport) viewport.scrollBy({ left: -getViewportStep(viewport), behavior: 'smooth' });
+    });
+  }
+
+  if (sharedNextBtn) {
+    sharedNextBtn.addEventListener('click', () => {
+      const viewport = getActivePlatformViewport();
+      if (viewport) viewport.scrollBy({ left: getViewportStep(viewport), behavior: 'smooth' });
+    });
+  }
+
+  function setupReviewCarousel(carouselEl) {
+    const viewport = carouselEl.querySelector('.review-cards-viewport');
+    const track = carouselEl.querySelector('.review-cards-track');
+    const prevBtn = carouselEl.querySelector('[data-carousel-prev]');
+    const nextBtn = carouselEl.querySelector('[data-carousel-next]');
+    if (!viewport || !track) return null;
+
+    function updateNav() {
+      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      if (prevBtn) prevBtn.disabled = viewport.scrollLeft <= 2;
+      if (nextBtn) nextBtn.disabled = maxScroll <= 2 || viewport.scrollLeft >= maxScroll - 2;
+      updateSharedPlatformArrows();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        viewport.scrollBy({ left: -getViewportStep(viewport), behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        viewport.scrollBy({ left: getViewportStep(viewport), behavior: 'smooth' });
+      });
+    }
+
+    viewport.addEventListener('scroll', updateNav, { passive: true });
+
+    return {
+      el: carouselEl,
+      refresh() {
+        updateNav();
+        syncReadMoreVisibility(carouselEl);
+      }
+    };
+  }
+
+  reviewCarousels.forEach(carouselEl => {
+    const ctrl = setupReviewCarousel(carouselEl);
+    if (ctrl) carouselControllers.push(ctrl);
+  });
+
+  function refreshVisibleReviewCarousels(scope) {
+    const targetScope = scope || document;
+    requestAnimationFrame(() => {
+      carouselControllers.forEach(ctrl => {
+        if (targetScope === document || targetScope.contains(ctrl.el)) {
+          ctrl.refresh();
+        }
+      });
+      updateSharedPlatformArrows();
+    });
+  }
+
+  // Inline Read more / Read less toggle (delegated inside #reviews-section)
+  const reviewsSection = document.getElementById('reviews-section');
+  if (reviewsSection) {
+    reviewsSection.addEventListener('click', (e) => {
+      const btn = e.target.closest('.nht-read-more-btn');
+      if (!btn) return;
+      const card = btn.closest('.nht-review-card');
+      if (!card) return;
+      const expanded = card.classList.toggle('is-expanded');
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.textContent = expanded ? 'Read less' : 'Read more';
+    });
+  }
+
   // Main 3-Tab Switcher (.review-tab-btn)
   const tabBtns = document.querySelectorAll('.review-tab-btn');
   const tabPanels = document.querySelectorAll('.review-tab-panel');
@@ -19,6 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetPanel = document.getElementById(targetId);
       if (targetPanel) {
         targetPanel.classList.add('active');
+        refreshVisibleReviewCarousels(targetPanel);
       }
     });
   });
@@ -26,34 +155,76 @@ document.addEventListener('DOMContentLoaded', () => {
   // Platform Sub-Tabs Switcher (.platform-subtab-btn)
   const subtabBtns = document.querySelectorAll('.platform-subtab-btn');
   const platformContents = document.querySelectorAll('.platform-reviews-content');
-  const scoreText = document.getElementById('platform-score-text');
-  const countText = document.getElementById('platform-count-text');
+  const bannerLogo = document.getElementById('platform-banner-logo');
+  const bannerTitle = document.getElementById('platform-banner-title');
+  const bannerSubtitle = document.getElementById('platform-banner-subtitle');
 
   const platformMeta = {
-    google: { score: '5.0', count: '(150+ Verified Google Reviews • Rated 5.0/5)' },
-    tripadvisor: { score: '5.0', count: '(123+ Verified TripAdvisor Reviews • Best of the Best 2024 & 2025)' },
-    trustpilot: { score: '5.0', count: '(Rated 5.0/5 Excellent • 100% Verified)' }
+    google: {
+      icon: 'images/recommended/google_icon_official.svg',
+      alt: 'Google',
+      title: 'Google reviews',
+      subtitle: 'Rated 5.0/5 across 150+ verified Google reviews for Namaste Hiking Trek.'
+    },
+    tripadvisor: {
+      icon: 'images/recommended/tripadvisor_icon_official.svg',
+      alt: 'Tripadvisor',
+      title: 'Tripadvisor reviews',
+      subtitle: 'Rated 5.0/5 across 123+ verified reviews • Travelers’ Choice Best of the Best 2024 & 2025.'
+    },
+    trustpilot: {
+      icon: 'images/recommended/trustpilot_icon_official.svg',
+      alt: 'Trustpilot',
+      title: 'Trustpilot reviews',
+      subtitle: 'Rated 5.0/5 Excellent • 100% verified trekker reviews.'
+    }
   };
 
   subtabBtns.forEach(subBtn => {
     subBtn.addEventListener('click', () => {
       const platformKey = subBtn.getAttribute('data-platform');
 
-      subtabBtns.forEach(b => b.classList.remove('active'));
+      subtabBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       platformContents.forEach(c => c.classList.remove('active'));
 
       subBtn.classList.add('active');
+      subBtn.setAttribute('aria-selected', 'true');
       const targetContent = document.querySelector(`.platform-reviews-content[data-platform="${platformKey}"]`);
       if (targetContent) {
         targetContent.classList.add('active');
+        refreshVisibleReviewCarousels(targetContent);
       }
 
-      if (platformMeta[platformKey]) {
-        if (scoreText) scoreText.textContent = platformMeta[platformKey].score;
-        if (countText) countText.textContent = platformMeta[platformKey].count;
+      const meta = platformMeta[platformKey];
+      if (meta) {
+        if (bannerLogo) {
+          bannerLogo.src = meta.icon;
+          bannerLogo.alt = meta.alt;
+        }
+        if (bannerTitle) bannerTitle.textContent = meta.title;
+        if (bannerSubtitle) bannerSubtitle.textContent = meta.subtitle;
       }
     });
   });
+
+  // Debounced resize sync for visible review carousels & Read more buttons
+  let reviewResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(reviewResizeTimer);
+    reviewResizeTimer = setTimeout(() => {
+      refreshVisibleReviewCarousels(document);
+    }, 120);
+  });
+
+  // Initial sync (including after web fonts and full page load for default-active Platform Reviews)
+  refreshVisibleReviewCarousels(document);
+  window.addEventListener('load', () => refreshVisibleReviewCarousels(document));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => refreshVisibleReviewCarousels(document));
+  }
 
   // Resources Subtab Handler (Videos, Blogs, Checklists)
   const resTabBtns = document.querySelectorAll('.res-tab-btn');

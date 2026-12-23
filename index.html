@@ -293,7 +293,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="index.css?v=47">
+  <link rel="stylesheet" href="index.css?v=56">
 </head>
 
 <body>
@@ -2124,7 +2124,7 @@
 
         <!-- Interactive Trek Finder Box (Widget) -->
         <div class="trek-finder-box" style="margin-top: 0; margin-bottom: 50px;">
-          <h2 style="font-size: 1.4rem; color: white; margin-bottom: 20px;">Find Your Perfect Nepal Trek</h2>
+          <h3 class="trek-finder-title">Find Your Perfect Nepal Trek</h3>
           <div class="filter-grid">
             <div class="filter-group">
               <label for="filter-region">Select Region</label>
@@ -2174,7 +2174,7 @@
         <div class="section-header text-center" style="margin-bottom: 12px;">
           <h2 class="section-title" style="font-weight: 800; color: #0F172A;">Explore Nepal Trekking Regions & Routes</h2>
           <p class="section-desc"
-            style="max-width: 680px; margin: 12px auto 0 auto; color: #64748B; font-size: 1.05rem;">
+            style="max-width: 680px; margin: 12px auto 0 auto; color: #64748B;">
             Embark on a journey to far-flung mountain trails of the globe. From the iconic Sherpa villages of Everest to
             the serene lakes of Gokyo, our curated selection of Himalayan expeditions offers unforgettable adventure.
           </p>
@@ -3367,11 +3367,11 @@
     </section>
 
         <!-- Section 9: Verified Himalayan Trekkers' Experiences & Testimonials -->
-    <section id="reviews-section" class="review-section">
+    <section id="reviews-section" class="review-section reviews-one-frame">
       <div class="container">
 
         <!-- Section Header -->
-        <div class="section-header text-center" style="margin-bottom: 24px;">
+        <div class="section-header text-center">
           <h2 class="section-title">Nepal Trekking Reviews & Traveler Stories</h2>
           <p class="section-desc">Rated 5.0/5 by 1,200+ international adventurers across Everest, Annapurna, and Manaslu with a 100% summit &amp; pass success rate.</p>
         </div>
@@ -3379,12 +3379,12 @@
         <!-- 3-Segmented Pill Tab Bar -->
         <div class="review-tabs-container">
           <div class="segmented-tab-bar">
-            <button class="review-tab-btn active" data-tab="video-reviews">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
-                <polygon points="23 7 16 12 23 17 23 7" />
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-              </svg> Video Reviews
+            <button class="review-tab-btn active" data-tab="platform-reviews">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none"
+                style="vertical-align: middle; margin-right: 4px; color: #F59E0B;">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg> Platform Reviews
             </button>
             <button class="review-tab-btn" data-tab="customer-reviews">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -3392,18 +3392,747 @@
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg> Customer Reviews
             </button>
-            <button class="review-tab-btn" data-tab="platform-reviews">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none"
-                style="vertical-align: middle; margin-right: 4px; color: #F59E0B;">
-                <polygon
-                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg> Platform Reviews
+            <button class="review-tab-btn" data-tab="video-reviews">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg> Video Reviews
             </button>
           </div>
         </div>
 
-        <!-- TAB 1: VIDEO REVIEWS (Auto-Scrolling Right to Left) -->
-        <div id="video-reviews" class="review-tab-panel active">
+        <!-- TAB 1: PLATFORM REVIEWS (Default Active) -->
+        <div id="platform-reviews" class="review-tab-panel active">
+
+          <!-- Sub-tab buttons for platforms (Google, Tripadvisor, Trustpilot) -->
+          <div class="platform-subtabs-bar" role="tablist" aria-label="Review platforms">
+            <button type="button" class="platform-subtab-btn active" data-platform="google" role="tab" aria-selected="true">
+              <img src="images/recommended/google_icon_official.svg" alt="" width="20" height="20" aria-hidden="true">
+              <span>Google</span>
+            </button>
+
+            <button type="button" class="platform-subtab-btn" data-platform="tripadvisor" role="tab" aria-selected="false">
+              <img src="images/recommended/tripadvisor_icon_official.svg" alt="" width="22" height="22" aria-hidden="true">
+              <span>Tripadvisor</span>
+            </button>
+
+            <button type="button" class="platform-subtab-btn" data-platform="trustpilot" role="tab" aria-selected="false">
+              <img src="images/recommended/trustpilot_icon_official.svg" alt="" width="21" height="20" aria-hidden="true">
+              <span>Trustpilot</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Platform Rating Summary Banner -->
+          <div class="platform-summary-banner">
+            <div class="platform-banner-left">
+              <div class="platform-banner-icon-box">
+                <img id="platform-banner-logo" src="images/recommended/google_icon_official.svg" alt="Google" width="28" height="28">
+              </div>
+              <div class="platform-banner-copy">
+                <h3 id="platform-banner-title">Google reviews</h3>
+                <p id="platform-banner-subtitle">Rated 5.0/5 across 150+ verified Google reviews for Namaste Hiking Trek.</p>
+              </div>
+            </div>
+            <div class="platform-banner-actions">
+              <button type="button" class="nht-banner-cta open-inquiry-btn">
+                Leave a Review <span aria-hidden="true">↗</span>
+              </button>
+              <div class="platform-banner-arrows" aria-label="Platform review carousel controls">
+                <button type="button" id="platform-carousel-prev" class="review-carousel-btn" aria-label="Previous platform reviews" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button type="button" id="platform-carousel-next" class="review-carousel-btn" aria-label="Next platform reviews">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBTAB 1: GOOGLE REVIEWS (Active by Default) -->
+          <div class="platform-reviews-content active" data-platform="google">
+            <div class="nht-review-carousel" data-review-carousel="google">
+              <div class="review-cards-viewport">
+                <div class="review-cards-track">
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/google_icon_official.svg" alt="Google" class="nht-review-platform-logo nht-logo-google" width="26" height="26" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Unmatched Himalayan support</h3>
+                    <p class="nht-review-text">Namaste Hiking Trek made our Everest Base Camp trip completely stress-free from the moment we landed in Kathmandu. Airport pickups, pre-trek briefings, acclimatization days, and domestic flight rebookings were all handled calmly and proactively. Our lead guide checked our energy and comfort every morning and helped us reach Base Camp feeling strong.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">MC</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Marcus Chen</strong>
+                          <span class="nht-reviewer-date">Google • 2 weeks ago</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/google_icon_official.svg" alt="Google" class="nht-review-platform-logo nht-logo-google" width="26" height="26" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Authentic local care &amp; safety checks</h3>
+                    <p class="nht-review-text">Our guide was incredible with daily safety checks and pulse oximeter readings every evening in the teahouses. He explained altitude warning signs clearly without causing worry, knew the best warm lodges along the trail, and introduced us to local mountain culture. I would gladly recommend this authentic local agency in Kathmandu to anyone.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">ER</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Emma Roberts</strong>
+                          <span class="nht-reviewer-date">Google • 1 month ago</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/google_icon_official.svg" alt="Google" class="nht-review-platform-logo nht-logo-google" width="26" height="26" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Delivers on all safety promises</h3>
+                    <p class="nht-review-text">Trekking the Annapurna Circuit with Namaste Hiking Trek was pure magic from lower river valleys up to Thorong La Pass. Clean teahouses, warm hospitality, and ethical porter care stood out every single day. Seeing our porters properly equipped and respected made the journey even more meaningful for our whole group.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">DK</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">David Koenig</strong>
+                          <span class="nht-reviewer-date">Google • 2 months ago</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/google_icon_official.svg" alt="Google" class="nht-review-platform-logo nht-logo-google" width="26" height="26" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Seamless high-altitude logistics</h3>
+                    <p class="nht-review-text">They arranged all our trekking permits, domestic flights, Kathmandu transfers, and quality gear rentals without a single hitch. Every WhatsApp question before departure was answered quickly and thoroughly. You simply cannot find better value, honest local advice, or mountain logistics expertise in Kathmandu than Namaste Hiking Trek.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">SL</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Sarah Lindqvist</strong>
+                          <span class="nht-reviewer-date">Google • 3 months ago</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/google_icon_official.svg" alt="Google" class="nht-review-platform-logo nht-logo-google" width="26" height="26" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Thoughtful Langtang Valley team</h3>
+                    <p class="nht-review-text">Thanks to Lal Gurung and the whole field crew, our Langtang Valley trek went smoothly from day one through Kyanjin Gompa. Experienced guides and helpers looked after every detail on the trail—and kept evenings lively sharing mountain stories and teaching us card games around the warm teahouse stove.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">HM</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Harmonica</strong>
+                          <span class="nht-reviewer-date">Google • May 2025</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/google_icon_official.svg" alt="Google" class="nht-review-platform-logo nht-logo-google" width="26" height="26" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Honest communication &amp; great value</h3>
+                    <p class="nht-review-text">As a solo trekker choosing between dozens of operators, I appreciated how clear and transparent Namaste Hiking Trek was before I even booked. Every permit, meal option, and altitude day was explained honestly. My guide kept a comfortable rhythm and made my first Himalayan trek feel effortless and deeply rewarding.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">KS</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Kenji Sato</strong>
+                          <span class="nht-reviewer-date">Google • Jan 2026</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBTAB 2: TRIPADVISOR REVIEWS -->
+          <div class="platform-reviews-content" data-platform="tripadvisor">
+            <div class="nht-review-carousel" data-review-carousel="tripadvisor">
+              <div class="review-cards-viewport">
+                <div class="review-cards-track">
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/tripadvisor_official.svg" alt="Tripadvisor" class="nht-review-platform-logo nht-logo-tripadvisor" width="118" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Bucket-list EBC trip of a lifetime</h3>
+                    <p class="nht-review-text">Fourteen days of surreal Khumbu scenery with Namaste Hiking Trek. The team checked our oxygen saturation every single evening and made sure our acclimatization rest days at Namche and Dingboche were timed properly. Every lodge was welcoming and our porters always greeted us with warm smiles after long climbs.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">JT</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Julian T.</strong>
+                          <span class="nht-reviewer-date">Tripadvisor • Canada</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/tripadvisor_official.svg" alt="Tripadvisor" class="nht-review-platform-logo nht-logo-tripadvisor" width="118" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Learning the mountains &amp; culture</h3>
+                    <p class="nht-review-text">Kamal and Bir took wonderful care of everything we needed on the trail—safe drinking water, hearty meals, and warm lodges above 4,000 meters. Best of all, they shared Nepalese history and patiently named every peak we pointed to each morning, making the entire Everest and Gokyo journey feel deeply personal.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">WY</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Wing Yiu C.</strong>
+                          <span class="nht-reviewer-date">Tripadvisor • Hong Kong</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/tripadvisor_official.svg" alt="Tripadvisor" class="nht-review-platform-logo nht-logo-tripadvisor" width="118" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Everest Three Passes triumph</h3>
+                    <p class="nht-review-text">We crossed Kongma La, Cho La, and Renjo La without a single hitch thanks to Namaste Hiking Trek. Our mountain guides judged snow and weather conditions carefully every morning and kept our energy high through long pass days. It is rare to experience this blend of technical professionalism and genuine warmth.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">RA</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Robert Anders</strong>
+                          <span class="nht-reviewer-date">Tripadvisor • Germany</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/tripadvisor_official.svg" alt="Tripadvisor" class="nht-review-platform-logo nht-logo-tripadvisor" width="118" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Patient support for our 13-person group</h3>
+                    <p class="nht-review-text">Our group of thirteen trekked all the way through Upper Mustang to the walled city of Lo Manthang. Lal, Ganga, and the support crew kept our long formation together patiently and cheerfully across every ridge, greeting slower walkers with hot tea and warm smiles at every single teahouse arrival.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">CH</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Chiakiar</strong>
+                          <span class="nht-reviewer-date">Tripadvisor • Japan</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/tripadvisor_official.svg" alt="Tripadvisor" class="nht-review-platform-logo nht-logo-tripadvisor" width="118" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Quick action saved our summit climb</h3>
+                    <p class="nht-review-text">When the airline delayed the bag containing all my climbing layers, Lal met me late at night in Kathmandu and arranged for my gear to reach Lukla before we even stepped onto the trail. Because of that dedication, all four women on our team reached the Mera Peak summit safely and smiling.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">TN</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Tina N.</strong>
+                          <span class="nht-reviewer-date">Tripadvisor • USA</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/tripadvisor_official.svg" alt="Tripadvisor" class="nht-review-platform-logo nht-logo-tripadvisor" width="118" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Responsive planning across Manaslu</h3>
+                    <p class="nht-review-text">The Manaslu Circuit was an adventure we will never forget. We enjoyed crisp morning mountain views, welcomed warm hospitality in remote villages, and had responsive planning throughout the restricted area trek. Our guide Suman found practical solutions quickly whenever trail plans needed small adjustments and kept morale high every day.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">CB</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Cornelia B.</strong>
+                          <span class="nht-reviewer-date">Tripadvisor • Switzerland</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBTAB 3: TRUSTPILOT REVIEWS -->
+          <div class="platform-reviews-content" data-platform="trustpilot">
+            <div class="nht-review-carousel" data-review-carousel="trustpilot">
+              <div class="review-cards-viewport">
+                <div class="review-cards-track">
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/trustpilot_official.svg" alt="Trustpilot" class="nht-review-platform-logo nht-logo-trustpilot" width="100" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Pristine wilderness in Manaslu</h3>
+                    <p class="nht-review-text">Crossing Larkya La Pass at 5,106 meters was challenging, yet our Namaste Hiking Trek guide walked beside us patiently through every step. Unbeatable safety protocols, thoughtful acclimatization pacing, and warm smiles every morning made the remote Manaslu valley feel completely welcoming and unforgettable.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">FW</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Felix Weber</strong>
+                          <span class="nht-reviewer-date">Trustpilot • Switzerland</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/trustpilot_official.svg" alt="Trustpilot" class="nht-review-platform-logo nht-logo-trustpilot" width="100" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Transparent local agency in Nepal</h3>
+                    <p class="nht-review-text">There were no hidden extra fees or last-minute surprises. Everything we agreed on before arriving in Kathmandu was delivered one hundred percent, including permits, warm gear, and fair porter treatment. Namaste Hiking Trek is easily one of the most honest and trustworthy local teams we have traveled with.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">AL</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Anna Lindberg</strong>
+                          <span class="nht-reviewer-date">Trustpilot • Sweden</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/trustpilot_official.svg" alt="Trustpilot" class="nht-review-platform-logo nht-logo-trustpilot" width="100" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Family-friendly trekking experience</h3>
+                    <p class="nht-review-text">We trekked Ghorepani Poon Hill with our two teenage children and could not have asked for better company. The Namaste Hiking Trek team was patient, encouraging, and genuinely warm to our whole family—adjusting breaks around sunrise viewpoints and helping our kids connect with local village life along the stone steps.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">BM</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">The Miller Family</strong>
+                          <span class="nht-reviewer-date">Trustpilot • USA</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/trustpilot_official.svg" alt="Trustpilot" class="nht-review-platform-logo nht-logo-trustpilot" width="100" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Helicopter rescue peace of mind</h3>
+                    <p class="nht-review-text">Knowing Namaste Hiking Trek had clear emergency plans and direct helicopter insurance coordination gave us immense peace of mind at high altitude. Every teahouse stay was clean and well chosen, and we completed Gokyo Ri safely with views we will cherish for the rest of our lives.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">TK</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Thomas Kim</strong>
+                          <span class="nht-reviewer-date">Trustpilot • South Korea</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/trustpilot_official.svg" alt="Trustpilot" class="nht-review-platform-logo nht-logo-trustpilot" width="100" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Best decision we made in Nepal</h3>
+                    <p class="nht-review-text">Booking directly with a local company instead of an international middleman was completely the right call. Our sleeping bags kept us warm at Gorak Shep, meals were generous, and Namaste Hiking Trek gave us thoughtful daily briefings and real care for our porters from Lukla to Everest Base Camp.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">ST</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Sophie &amp; Liam Taylor</strong>
+                          <span class="nht-reviewer-date">Trustpilot • Australia</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                  <article class="nht-review-card">
+                    <div class="nht-review-card-top">
+                      <div class="nht-review-stars" aria-label="5 out of 5 stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+                      </div>
+                      <img src="images/recommended/trustpilot_official.svg" alt="Trustpilot" class="nht-review-platform-logo nht-logo-trustpilot" width="100" height="25" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="nht-review-title">Flawless restricted-area logistics</h3>
+                    <p class="nht-review-text">Arranging permits for the Manaslu Circuit and Tsum Valley can feel daunting from abroad, yet Namaste Hiking Trek managed every single document and checkpoint smoothly. Our guide knew Tibetan Buddhist monasteries and mountain weather inside out—truly a five-star local team from arrival to departure.</p>
+                    <button type="button" class="nht-read-more-btn" aria-expanded="false">Read more</button>
+                    <div class="nht-review-footer">
+                      <div class="nht-reviewer-left">
+                        <span class="nht-reviewer-avatar" aria-hidden="true">MD</span>
+                        <div class="nht-reviewer-meta">
+                          <strong class="nht-reviewer-name">Mark &amp; Claire Davies</strong>
+                          <span class="nht-reviewer-date">Trustpilot • United Kingdom</span>
+                        </div>
+                      </div>
+                      <span class="nht-verified-pill">Verified trekker</span>
+                    </div>
+                  </article>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TAB 2: CUSTOMER REVIEWS (Auto-Scrolling Right to Left) -->
+        <div id="customer-reviews" class="review-tab-panel">
+          <div class="customer-reviews-ticker-wrapper">
+            <div class="customer-reviews-ticker-track">
+
+              <!-- Set 1: Customer Cards -->
+              <div class="customer-card customer-card-brown">
+                <div class="customer-card-header">
+                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
+                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">4 September</span>
+                </div>
+                <div class="customer-card-body">
+                  <h3>Delivers on all promises!</h3>
+                  <p>The guidance and logistics provided by Namaste Hiking Trek were flawless. From hotel pickups to tea
+                    house bookings, our lead Sherpa guide kept us safe and comfortable on Kala Patthar!</p>
+                </div>
+                <div class="customer-card-footer">
+                  <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                    alt="Jack" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">Jack <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Illustrator (USA)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="customer-card customer-card-green">
+                <div class="customer-card-header">
+                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
+                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">23 June</span>
+                </div>
+                <div class="customer-card-body">
+                  <h3>Actually life-changing</h3>
+                  <p>Thanks to Namaste Hiking Trek, my Annapurna Sanctuary trek was a total dream! Their safety
+                    protocols and acclimatization pace made Thorong La Pass completely doable for my family.</p>
+                </div>
+                <div class="customer-card-footer">
+                  <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                    alt="Robin" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">Robin <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Photographer (UK)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="customer-card customer-card-brown">
+                <div class="customer-card-header">
+                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.8</span>
+                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">16 September</span>
+                </div>
+                <div class="customer-card-body">
+                  <h3>Excellent Service & Welfare</h3>
+                  <p>I appreciate their strong Porter Welfare policy. Our porters were provided warm gear and fair
+                    wages. The team's care and high-altitude pulse oximeter monitoring gave us total confidence.</p>
+                </div>
+                <div class="customer-card-footer">
+                  <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                    alt="James" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">James <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Musician (Canada)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="customer-card customer-card-green">
+                <div class="customer-card-header">
+                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
+                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">13 October</span>
+                </div>
+                <div class="customer-card-body">
+                  <h3>Best Himalayan Experience</h3>
+                  <p>Tailor-made itinerary was smooth and perfectly paced. Flight to Lukla was handled seamlessly by
+                    their Thamel team. Will definitely trek with them again for Gokyo Lakes next spring!</p>
+                </div>
+                <div class="customer-card-footer">
+                  <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=100&q=80"
+                    alt="Brandon" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">Brandon <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Athlete (Australia)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Set 2: Duplicate Set for Seamless Infinite Loop -->
+              <div class="customer-card customer-card-brown" aria-hidden="true">
+                <div class="customer-card-header">
+                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
+                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">4 September</span>
+                </div>
+                <div class="customer-card-body">
+                  <h3>Delivers on all promises!</h3>
+                  <p>The guidance and logistics provided by Namaste Hiking Trek were flawless. From hotel pickups to tea
+                    house bookings, our lead Sherpa guide kept us safe and comfortable on Kala Patthar!</p>
+                </div>
+                <div class="customer-card-footer">
+                  <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                    alt="Jack" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">Jack <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Illustrator (USA)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="customer-card customer-card-green" aria-hidden="true">
+                <div class="customer-card-header">
+                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
+                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">23 June</span>
+                </div>
+                <div class="customer-card-body">
+                  <h3>Actually life-changing</h3>
+                  <p>Thanks to Namaste Hiking Trek, my Annapurna Sanctuary trek was a total dream! Their safety
+                    protocols and acclimatization pace made Thorong La Pass completely doable for my family.</p>
+                </div>
+                <div class="customer-card-footer">
+                  <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                    alt="Robin" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">Robin <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Photographer (UK)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="customer-card customer-card-brown" aria-hidden="true">
+                <div class="customer-card-header">
+                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.8</span>
+                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">16 September</span>
+                </div>
+                <div class="customer-card-body">
+                  <h3>Excellent Service & Welfare</h3>
+                  <p>I appreciate their strong Porter Welfare policy. Our porters were provided warm gear and fair
+                    wages. The team's care and high-altitude pulse oximeter monitoring gave us total confidence.</p>
+                </div>
+                <div class="customer-card-footer">
+                  <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                    alt="James" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">James <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Musician (Canada)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="customer-card customer-card-green" aria-hidden="true">
+                <div class="customer-card-header">
+                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
+                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">13 October</span>
+                </div>
+                <div class="customer-card-body">
+                  <h3>Best Himalayan Experience</h3>
+                  <p>Tailor-made itinerary was smooth and perfectly paced. Flight to Lukla was handled seamlessly by
+                    their Thamel team. Will definitely trek with them again for Gokyo Lakes next spring!</p>
+                </div>
+                <div class="customer-card-footer">
+                  <img loading="lazy"
+                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=100&q=80"
+                    alt="Brandon" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">Brandon <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Athlete (Australia)</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: VIDEO REVIEWS (Auto-Scrolling Right to Left) -->
+        <div id="video-reviews" class="review-tab-panel">
           <div class="video-reviews-ticker-wrapper">
             <div class="video-reviews-ticker-track">
 
@@ -3571,687 +4300,327 @@
           </div>
         </div>
 
-        <!-- TAB 2: CUSTOMER REVIEWS (Auto-Scrolling Right to Left) -->
-        <div id="customer-reviews" class="review-tab-panel">
-          <div class="customer-reviews-ticker-wrapper">
-            <div class="customer-reviews-ticker-track">
-
-              <!-- Set 1: Customer Cards -->
-              <div class="customer-card customer-card-brown">
-                <div class="customer-card-header">
-                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
-                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">4 September</span>
-                </div>
-                <div class="customer-card-body">
-                  <h3>Delivers on all promises!</h3>
-                  <p>The guidance and logistics provided by Namaste Hiking Trek were flawless. From hotel pickups to tea
-                    house bookings, our lead Sherpa guide kept us safe and comfortable on Kala Patthar!</p>
-                </div>
-                <div class="customer-card-footer">
-                  <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
-                    alt="Jack" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700; font-size:0.9rem;">Jack <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
-                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Illustrator (USA)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="customer-card customer-card-green">
-                <div class="customer-card-header">
-                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
-                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">23 June</span>
-                </div>
-                <div class="customer-card-body">
-                  <h3>Actually life-changing</h3>
-                  <p>Thanks to Namaste Hiking Trek, my Annapurna Sanctuary trek was a total dream! Their safety
-                    protocols and acclimatization pace made Thorong La Pass completely doable for my family.</p>
-                </div>
-                <div class="customer-card-footer">
-                  <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
-                    alt="Robin" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700; font-size:0.9rem;">Robin <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
-                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Photographer (UK)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="customer-card customer-card-brown">
-                <div class="customer-card-header">
-                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.8</span>
-                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">16 September</span>
-                </div>
-                <div class="customer-card-body">
-                  <h3>Excellent Service & Welfare</h3>
-                  <p>I appreciate their strong Porter Welfare policy. Our porters were provided warm gear and fair
-                    wages. The team's care and high-altitude pulse oximeter monitoring gave us total confidence.</p>
-                </div>
-                <div class="customer-card-footer">
-                  <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
-                    alt="James" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700; font-size:0.9rem;">James <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
-                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Musician (Canada)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="customer-card customer-card-green">
-                <div class="customer-card-header">
-                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
-                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">13 October</span>
-                </div>
-                <div class="customer-card-body">
-                  <h3>Best Himalayan Experience</h3>
-                  <p>Tailor-made itinerary was smooth and perfectly paced. Flight to Lukla was handled seamlessly by
-                    their Thamel team. Will definitely trek with them again for Gokyo Lakes next spring!</p>
-                </div>
-                <div class="customer-card-footer">
-                  <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=100&q=80"
-                    alt="Brandon" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700; font-size:0.9rem;">Brandon <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
-                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Athlete (Australia)</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Set 2: Duplicate Set for Seamless Infinite Loop -->
-              <div class="customer-card customer-card-brown" aria-hidden="true">
-                <div class="customer-card-header">
-                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
-                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">4 September</span>
-                </div>
-                <div class="customer-card-body">
-                  <h3>Delivers on all promises!</h3>
-                  <p>The guidance and logistics provided by Namaste Hiking Trek were flawless. From hotel pickups to tea
-                    house bookings, our lead Sherpa guide kept us safe and comfortable on Kala Patthar!</p>
-                </div>
-                <div class="customer-card-footer">
-                  <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
-                    alt="Jack" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700; font-size:0.9rem;">Jack <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
-                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Illustrator (USA)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="customer-card customer-card-green" aria-hidden="true">
-                <div class="customer-card-header">
-                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
-                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">23 June</span>
-                </div>
-                <div class="customer-card-body">
-                  <h3>Actually life-changing</h3>
-                  <p>Thanks to Namaste Hiking Trek, my Annapurna Sanctuary trek was a total dream! Their safety
-                    protocols and acclimatization pace made Thorong La Pass completely doable for my family.</p>
-                </div>
-                <div class="customer-card-footer">
-                  <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
-                    alt="Robin" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700; font-size:0.9rem;">Robin <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
-                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Photographer (UK)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="customer-card customer-card-brown" aria-hidden="true">
-                <div class="customer-card-header">
-                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.8</span>
-                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">16 September</span>
-                </div>
-                <div class="customer-card-body">
-                  <h3>Excellent Service & Welfare</h3>
-                  <p>I appreciate their strong Porter Welfare policy. Our porters were provided warm gear and fair
-                    wages. The team's care and high-altitude pulse oximeter monitoring gave us total confidence.</p>
-                </div>
-                <div class="customer-card-footer">
-                  <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
-                    alt="James" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700; font-size:0.9rem;">James <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
-                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Musician (Canada)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="customer-card customer-card-green" aria-hidden="true">
-                <div class="customer-card-header">
-                  <span class="badge-rating-green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#10b981" stroke="none" style="display:inline-block; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span>
-                  <span style="font-size:0.8rem; color:rgba(255,255,255,0.75);">13 October</span>
-                </div>
-                <div class="customer-card-body">
-                  <h3>Best Himalayan Experience</h3>
-                  <p>Tailor-made itinerary was smooth and perfectly paced. Flight to Lukla was handled seamlessly by
-                    their Thamel team. Will definitely trek with them again for Gokyo Lakes next spring!</p>
-                </div>
-                <div class="customer-card-footer">
-                  <img loading="lazy"
-                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=100&q=80"
-                    alt="Brandon" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700; font-size:0.9rem;">Brandon <span style="color:#60A5FA;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><polyline points="20 6 9 17 4 12"/></svg></span></div>
-                    <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">Athlete (Australia)</div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 3: PLATFORM REVIEWS -->
-        <div id="platform-reviews" class="review-tab-panel">
-
-          <!-- Sub-tab buttons for platforms (Google, TripAdvisor, Trustpilot) -->
-          <div class="platform-subtabs-bar">
-            <button class="platform-subtab-btn active" data-platform="google">
-              <svg width="20" height="20" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 6px;">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.11 0-5.74-2.1-6.68-4.93H1.41v3.15C3.39 21.32 7.42 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.32 14.27c-.24-.72-.38-1.49-.38-2.27s.14-1.53.38-2.27V6.58H1.41C.51 8.37 0 10.13 0 12s.51 3.63 1.41 5.42l3.91-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.42 0 3.39 2.68 1.41 6.58l3.91 3.15c.94-2.83 3.57-4.98 6.68-4.98z"/>
-              </svg>
-              Google Reviews
-            </button>
-
-            <button class="platform-subtab-btn" data-platform="tripadvisor">
-              <svg width="22" height="22" viewBox="0 0 40 40" style="vertical-align: middle; margin-right: 6px;">
-                <circle cx="20" cy="20" r="19" fill="#34E0A1"/>
-                <path d="M 6,15 C 6,11 13,8 20,8 C 27,8 34,11 34,15 C 36,13 33,9 31,8 C 25,6 15,6 9,8 C 7,9 4,13 6,15 Z" fill="#000000"/>
-                <circle cx="13.5" cy="21.5" r="6.5" fill="#000000"/>
-                <circle cx="13.5" cy="21.5" r="4.5" fill="#34E0A1"/>
-                <circle cx="13.5" cy="21.5" r="2.2" fill="#000000"/>
-                <circle cx="26.5" cy="21.5" r="6.5" fill="#000000"/>
-                <circle cx="26.5" cy="21.5" r="4.5" fill="#34E0A1"/>
-                <circle cx="26.5" cy="21.5" r="2.2" fill="#000000"/>
-                <polygon points="20,26 17.2,20.5 22.8,20.5" fill="#000000"/>
-              </svg>
-              TripAdvisor
-            </button>
-
-            <button class="platform-subtab-btn" data-platform="trustpilot">
-              <svg width="20" height="20" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 6px;">
-                <rect width="24" height="24" rx="4" fill="#00B67A"/>
-                <polygon points="12 3.5 14.3 9.4 20.5 9.4 15.5 13.1 17.3 19 12 15.2 6.7 19 8.5 13.1 3.5 9.4 9.7 9.4" fill="#FFFFFF"/>
-                <polygon points="12 3.5 14.3 9.4 12 15.2" fill="#005128"/>
-              </svg>
-              Trustpilot
-            </button>
-          </div>
-
-          <!-- Dynamic Platform Rating Summary Banner -->
-          <div class="platform-summary-banner">
-            <div class="platform-rating-info" id="platform-banner-info">
-              <span class="stars-emerald" style="color: #10B981; font-size: 1.15rem; letter-spacing: 2px;">★★★★★</span>
-              <strong id="platform-score-text" style="font-size: 1.15rem; color: #0F172A; margin: 0 6px;">5.0</strong>
-              <span id="platform-count-text" style="color: #64748B; font-size: 0.92rem;">(1,240+ Verified Google Reviews)</span>
-            </div>
-            <button class="btn btn-primary open-inquiry-btn"
-              style="border-radius: var(--radius-full); padding: 8px 22px; font-weight: 700;">
-              Leave a Review
-            </button>
-          </div>
-
-          <!-- SUBTAB 1: GOOGLE REVIEWS (Active by Default) -->
-          <div class="platform-reviews-content active" data-platform="google">
-            <div class="platform-cards-row">
-              
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Unmatched Himalayan Support</h3>
-                  <p class="platform-card-body">"Namaste Hiking Trek made our Everest Base Camp trip completely stress-free. From airport pick-up to acclimatization pacing, everything was world-class."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #E8F5E9; color: #00AA6C;">MC</div>
-                  <div class="platform-user-info">
-                    <strong>Marcus Chen <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>Google Review • 2 weeks ago</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Quality & Authentic Local Service</h3>
-                  <p class="platform-card-body">"Our guide Pasang was incredible with safety checks and pulse oximeter readings every evening. Highly recommend this authentic local agency!"</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #EFF6FF; color: #1D4ED8;">ER</div>
-                  <div class="platform-user-info">
-                    <strong>Emma Roberts <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>Google Review • 1 month ago</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Delivers on All Safety Promises</h3>
-                  <p class="platform-card-body">"Trekking Annapurna Circuit with Namaste Hiking Trek was pure magic. Clean teahouses, warm hospitality, and ethical porter care throughout."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #FFFBEB; color: #B45309;">DK</div>
-                  <div class="platform-user-info">
-                    <strong>David Koenig <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>Google Review • 2 months ago</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Seamless High Altitude Logistics</h3>
-                  <p class="platform-card-body">"They arranged all permits, domestic flights, and gear rentals flawlessly. You cannot find better value or expertise in Kathmandu."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #FDF2F8; color: #BE185D;">SL</div>
-                  <div class="platform-user-info">
-                    <strong>Sarah Lindqvist <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>Google Review • 3 months ago</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- SUBTAB 2: TRIPADVISOR REVIEWS -->
-          <div class="platform-reviews-content" data-platform="tripadvisor">
-            <div class="platform-cards-row">
-              
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Bucket List EBC Trip of a Lifetime</h3>
-                  <p class="platform-card-body">"14 days of surreal views. The team checked our oxygen saturation every single day and made sure our acclimatization at Dingboche was perfect."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #E6FBF5; color: #00875A;">JT</div>
-                  <div class="platform-user-info">
-                    <strong>Julian T. <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>TripAdvisor • Canada</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Langtang Valley Magic</h3>
-                  <p class="platform-card-body">"Our guide Dorje was born in the Himalayas and knew every bird, peak, and Tamang tradition. Wonderful food and warm sleeping bags."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #E6FBF5; color: #00875A;">CW</div>
-                  <div class="platform-user-info">
-                    <strong>Claire Williams <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>TripAdvisor • UK</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Everest Three Passes Triumph</h3>
-                  <p class="platform-card-body">"Crossed Kongma La, Cho La, and Renjo La without a single hitch. Exceptional mountain guides and genuine Sherpa warmth."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #E6FBF5; color: #00875A;">RA</div>
-                  <div class="platform-user-info">
-                    <strong>Robert Anders <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>TripAdvisor • Germany</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Incredible Mardi Himal Ridge Views</h3>
-                  <p class="platform-card-body">"Short, scenic, and peaceful. Machapuchare sunrise from High Camp was breathtaking. Namaste Hiking Trek handled every single detail."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #E6FBF5; color: #00875A;">NH</div>
-                  <div class="platform-user-info">
-                    <strong>Nadia Hassan <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>TripAdvisor • UAE</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- SUBTAB 3: TRUSTPILOT REVIEWS -->
-          <div class="platform-reviews-content" data-platform="trustpilot">
-            <div class="platform-cards-row">
-              
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Pristine Wilderness in Manaslu</h3>
-                  <p class="platform-card-body">"Larkya La Pass at 5,106m was challenging, but our guide was with us every step. Unbeatable safety protocols and warm smiles."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #E8F5E9; color: #005128;">FW</div>
-                  <div class="platform-user-info">
-                    <strong>Felix Weber <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>Trustpilot • Switzerland</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Transparent Local Agency</h3>
-                  <p class="platform-card-body">"No hidden extra fees. What was agreed before the trek was delivered 100%. Highly honest and trustworthy team in Nepal."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #E8F5E9; color: #005128;">AL</div>
-                  <div class="platform-user-info">
-                    <strong>Anna Lindberg <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>Trustpilot • Sweden</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Family Friendly Trekking</h3>
-                  <p class="platform-card-body">"We trekked Ghorepani Poon Hill with our two teenage children. The team was so patient, encouraging, and warm to our whole family."</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #E8F5E9; color: #005128;">BM</div>
-                  <div class="platform-user-info">
-                    <strong>The Miller Family <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>Trustpilot • USA</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="platform-single-card">
-                <div>
-                  <div class="platform-card-stars" style="color: #10B981;">★★★★★</div>
-                  <h3 class="platform-card-headline">Helicopter Rescue Peace of Mind</h3>
-                  <p class="platform-card-body">"Knowing they had instant helicopter insurance coordination gave us immense peace of mind. We completed Gokyo Ri safely and comfortably!"</p>
-                </div>
-                <div class="platform-card-user">
-                  <div class="platform-user-initials" style="background: #E8F5E9; color: #005128;">TK</div>
-                  <div class="platform-user-info">
-                    <strong>Thomas Kim <span class="user-check-icon" style="color: #10B981;">✓</span></strong>
-                    <span>Trustpilot • South Korea</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          
-
+        <div class="nht-reviews-cta-wrap">
+          <a href="reviews.html" class="nht-reviews-all-cta">Explore all verified reviews <span aria-hidden="true">↗</span></a>
         </div>
 
       </div>
     </section>
 
-    
-
-        <!-- Section 3: Our Commitment & Social Responsibility Gallery -->
-    <section id="social-responsibility" class="trekking-gallery-section">
+    <!-- Section 3: Why Namaste Hiking Trek Redesign Section -->
+    <section id="trust-safety" class="why-namaste-redesign-section">
       <div class="container">
-        <div class="section-header text-center" style="max-width: 960px; margin: 0 auto 36px auto;">
-          <h2 class="section-title" style="margin-bottom: 16px;">Social Responsibility &amp; Community</h2>
-          <p class="section-desc" style="font-size: 1.05rem; line-height: 1.7; color: var(--color-neutral-700); margin-bottom: 24px;">
+        <div class="why-namaste-split">
+
+          <!-- Left Column: Sticky Editorial Office Photo Card -->
+          <div class="why-namaste-visual-col">
+            <div class="why-namaste-photo-wrap">
+              <div class="why-namaste-photo-frame">
+                <img src="images/namaste-kathmandu-office.jpg"
+                  alt="Namaste Hiking Trek Pvt. Ltd. licensed local office in Kathmandu, Nepal"
+                  class="why-namaste-photo-img" loading="lazy" decoding="async">
+                <div class="why-namaste-photo-scrim" aria-hidden="true"></div>
+                <div class="why-namaste-photo-stats">
+                  <div class="why-namaste-stat">
+                    <span class="why-namaste-stat-num">20+</span>
+                    <span class="why-namaste-stat-label">Years of Himalayan guiding</span>
+                  </div>
+                  <div class="why-namaste-stat-divider" aria-hidden="true"></div>
+                  <div class="why-namaste-stat">
+                    <span class="why-namaste-stat-num">5.0 ★</span>
+                    <span class="why-namaste-stat-label">TripAdvisor Best of the Best</span>
+                  </div>
+                </div>
+              </div>
+              <a href="why-us.html" class="why-namaste-corner-btn" aria-label="Discover why trekkers choose Namaste Hiking Trek">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Header, 8 Points Grid & CTA Bar -->
+          <div class="why-namaste-content-col">
+            <div class="why-namaste-header">
+              <h2 class="why-namaste-main-title">Why Choose<br>Namaste <span class="why-namaste-highlight">Hiking Trek?</span></h2>
+              <p class="why-namaste-description">
+                We have been helping adventurers explore the Himalayas with authentic local Sherpa expertise, uncompromised safety protocols, and sustainable eco-friendly tourism for your unforgettable mountain journey.
+              </p>
+            </div>
+
+            <!-- 8 Editorial Feature Points Grid (2 Columns x 4 Rows) -->
+            <div class="why-namaste-points-grid">
+
+              <!-- Point 1: Local Himalayan Experts -->
+              <div class="why-namaste-point">
+                <div class="why-namaste-point-icon-rail" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  <span class="why-namaste-icon-dash"></span>
+                </div>
+                <div class="why-namaste-point-body">
+                  <h3 class="why-namaste-point-title">Local Himalayan Experts</h3>
+                  <p class="why-namaste-point-desc">
+                    Dedicated local Sherpas and professional guides based in Nepal, offering authentic insider knowledge and deep cultural connection.
+                  </p>
+                  <a href="team.html" class="why-namaste-point-link">Meet our local guides <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+
+              <!-- Point 2: High Safety Standard -->
+              <div class="why-namaste-point">
+                <div class="why-namaste-point-icon-rail" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="6" width="18" height="15" rx="3" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    <path d="M12 10v6" />
+                    <path d="M9 13h6" />
+                  </svg>
+                  <span class="why-namaste-icon-dash"></span>
+                </div>
+                <div class="why-namaste-point-body">
+                  <h3 class="why-namaste-point-title">High Safety Standard</h3>
+                  <p class="why-namaste-point-desc">
+                    Your safe trip is our top priority. Fully health-trained wilderness guides, O2 kits, and medical monitoring care throughout your journey.
+                  </p>
+                  <a href="why-us.html#safety-care" class="why-namaste-point-link">Explore safety protocols <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+
+              <!-- Point 3: Unbeatable Value -->
+              <div class="why-namaste-point">
+                <div class="why-namaste-point-icon-rail" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 10v12" />
+                    <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z" />
+                  </svg>
+                  <span class="why-namaste-icon-dash"></span>
+                </div>
+                <div class="why-namaste-point-body">
+                  <h3 class="why-namaste-point-title">Unbeatable Value</h3>
+                  <p class="why-namaste-point-desc">
+                    Carefully curated itineraries with transparent pricing, best tea-house lodges, and premier equipment ensuring maximum value for money.
+                  </p>
+                  <a href="nepal-trekking-packages/" class="why-namaste-point-link">Browse trek packages <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+
+              <!-- Point 4: Top-Notch Service -->
+              <div class="why-namaste-point">
+                <div class="why-namaste-point-icon-rail" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  <span class="why-namaste-icon-dash"></span>
+                </div>
+                <div class="why-namaste-point-body">
+                  <h3 class="why-namaste-point-title">Top-Notch Service</h3>
+                  <p class="why-namaste-point-desc">
+                    Experienced mountain staff and personal concierges are at your service 24/7 to deliver a seamless, high-quality expedition experience.
+                  </p>
+                  <a href="reviews.html" class="why-namaste-point-link">Read 5.0★ guest reviews <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+
+              <!-- Point 5: Socially Responsible -->
+              <div class="why-namaste-point">
+                <div class="why-namaste-point-icon-rail" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                  </svg>
+                  <span class="why-namaste-icon-dash"></span>
+                </div>
+                <div class="why-namaste-point-body">
+                  <h3 class="why-namaste-point-title">Socially Responsible</h3>
+                  <p class="why-namaste-point-desc">
+                    Committed to zero-trace eco-trekking, supporting mountain schools, and giving back to local Himalayan trail communities.
+                  </p>
+                  <a href="csr.html" class="why-namaste-point-link">Explore our CSR impact <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+
+              <!-- Point 6: Guaranteed Departures -->
+              <div class="why-namaste-point">
+                <div class="why-namaste-point-icon-rail" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                    <line x1="16" x2="16" y1="2" y2="6" />
+                    <line x1="8" x2="8" y1="2" y2="6" />
+                    <line x1="3" x2="21" y1="10" y2="10" />
+                    <path d="m9 16 2 2 4-4" />
+                  </svg>
+                  <span class="why-namaste-icon-dash"></span>
+                </div>
+                <div class="why-namaste-point-body">
+                  <h3 class="why-namaste-point-title">Guaranteed Departures</h3>
+                  <p class="why-namaste-point-desc">
+                    Our trips feature 100% guaranteed departure dates. Once confirmed, your trek is guaranteed to run regardless of group size.
+                  </p>
+                  <button type="button" class="why-namaste-point-link open-inquiry-btn" data-trek-title="Guaranteed Departures">Check departure dates <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+
+              <!-- Point 7: Ethical Porter Welfare -->
+              <div class="why-namaste-point">
+                <div class="why-namaste-point-icon-rail" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span class="why-namaste-icon-dash"></span>
+                </div>
+                <div class="why-namaste-point-body">
+                  <h3 class="why-namaste-point-title">Ethical Porter Welfare</h3>
+                  <p class="why-namaste-point-desc">
+                    Strict 20kg weight limits, fair living wages, medical insurance, and warm high-altitude gear provided for all our hard-working porters.
+                  </p>
+                  <a href="why-us.html#porter-charter" class="why-namaste-point-link">Read our porter charter <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+
+              <!-- Point 8: 24/7 Emergency Support -->
+              <div class="why-namaste-point">
+                <div class="why-namaste-point-icon-rail" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                  </svg>
+                  <span class="why-namaste-icon-dash"></span>
+                </div>
+                <div class="why-namaste-point-body">
+                  <h3 class="why-namaste-point-title">24/7 Emergency Support</h3>
+                  <p class="why-namaste-point-desc">
+                    Round-the-clock satellite communication, instant high-altitude helicopter evacuation dispatch, and dedicated office assistance.
+                  </p>
+                  <button type="button" class="why-namaste-point-link open-inquiry-btn" data-trek-title="24/7 Emergency Support">Ask about rescue standby <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Bottom Divider & CTA Bar -->
+            <div class="why-namaste-cta-bar">
+              <button type="button" class="why-namaste-cta-btn open-inquiry-btn" data-trek-title="Plan Your Himalayan Trek">
+                <span>Plan Your Himalayan Trek</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <p class="why-namaste-cta-note">Direct local pricing, guaranteed departures &amp; 24/7 Kathmandu support.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Our Commitment & Social Responsibility Gallery -->
+    <section id="social-responsibility" class="trekking-gallery-section">
+      <div class="csr-frame-container">
+        <div class="section-header text-center csr-section-header">
+          <h2 class="section-title">Social Responsibility &amp; Community</h2>
+          <p class="section-desc">
             At Namaste Hiking Trek, we believe the world is a global family, and we treat each other accordingly. We believe in giving back more to society than taking—after all, we rise by lifting others. Through the <strong>Namaste Hiking Trek Outreach Fund</strong>, we allocate a dedicated percentage of business profit to rural development, school education, and crisis relief programs across remote Himalayan communities.
           </p>
 
           <!-- 3 Impact Pillars in 1 Horizontal Line -->
           <div class="csr-impact-row">
             <div class="csr-impact-card">
-              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.12); color: #10B981; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <div class="csr-impact-icon csr-impact-icon--emerald">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
               </div>
               <div>
-                <span style="font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #047857; display: block;">EMERGENCY RELIEF</span>
-                <strong style="font-size: 0.92rem; color: #0F172A; display: block; line-height: 1.3;">Rasuwa &amp; Nuwakot Floods</strong>
+                <span class="csr-impact-eyebrow csr-impact-eyebrow--emerald">EMERGENCY RELIEF</span>
+                <strong class="csr-impact-title">Rasuwa &amp; Nuwakot Floods</strong>
               </div>
             </div>
 
             <div class="csr-impact-card">
-              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(59, 130, 246, 0.12); color: #3B82F6; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <div class="csr-impact-icon csr-impact-icon--emerald">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
               </div>
               <div>
-                <span style="font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #3B82F6; display: block;">EDUCATION</span>
-                <strong style="font-size: 0.92rem; color: #0F172A; display: block; line-height: 1.3;">Students in Chalish, Dhading</strong>
+                <span class="csr-impact-eyebrow csr-impact-eyebrow--emerald">EDUCATION</span>
+                <strong class="csr-impact-title">Students in Chalish, Dhading</strong>
               </div>
             </div>
 
             <div class="csr-impact-card">
-              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(245, 158, 11, 0.12); color: #F59E0B; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <div class="csr-impact-icon csr-impact-icon--emerald">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               </div>
               <div>
-                <span style="font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #F59E0B; display: block;">COMMUNITY RELIEF</span>
-                <strong style="font-size: 0.92rem; color: #0F172A; display: block; line-height: 1.3;">Earthquake &amp; Ruby Valley</strong>
+                <span class="csr-impact-eyebrow csr-impact-eyebrow--emerald">COMMUNITY RELIEF</span>
+                <strong class="csr-impact-title">Earthquake &amp; Ruby Valley</strong>
               </div>
             </div>
           </div>
 
         </div>
-      </div>
 
-      <!-- Horizontal Scrollable Collage Container -->
-      <div class="trekking-gallery-container">
-        <div class="trekking-gallery-track">
+        <!-- 5-Card One-Frame Grid (Desktop) / Horizontal Scroll Collage (Tablet & Mobile) -->
+        <div class="trekking-gallery-container">
+          <div class="trekking-gallery-track">
 
-          <!-- Card 1: Tall Portrait (Sponsored Students Pair) -->
-          <div class="gallery-card card-tall" style="background-image: url('images/csr/csr-sponsored-students-pair.webp'); background-position: center 15%;">
-            <div class="gallery-card-overlay">
-              <span class="gallery-card-badge">STUDENT SPONSORSHIP</span>
-              <h3 class="gallery-card-title">Multi-Year Education Support</h3>
-              <p class="gallery-card-desc">Sponsoring rural Himalayan students across academic years with school uniforms, tuition assistance, and ongoing educational support.</p>
+            <!-- Card 1: Tall Portrait (Sponsored Students Pair) -->
+            <div class="gallery-card card-tall" style="background-image: url('images/csr/csr-sponsored-students-pair.webp'); background-position: center 15%;">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-badge">STUDENT SPONSORSHIP</span>
+                <h3 class="gallery-card-title">Multi-Year Education Support</h3>
+                <p class="gallery-card-desc">Sponsoring rural Himalayan students across academic years with school uniforms, tuition assistance, and ongoing educational support.</p>
+              </div>
             </div>
-          </div>
 
-          <!-- Card 2: Wide Landscape (Winter Jackets & Community Care) -->
-          <div class="gallery-card card-wide" style="background-image: url('images/csr/csr-winter-jackets-team.webp'); background-position: center 25%;">
-            <div class="gallery-card-overlay">
-              <span class="gallery-card-badge">WARMTH FOR LEARNING</span>
-              <h3 class="gallery-card-title">Winter Jackets &amp; Community Care</h3>
-              <p class="gallery-card-desc">Providing insulated winter fleece jackets and cold-weather clothing so mountain students can attend school comfortably through freezing winters.</p>
+            <!-- Card 2: Wide Landscape (Winter Jackets & Community Care) -->
+            <div class="gallery-card card-wide" style="background-image: url('images/csr/csr-winter-jackets-team.webp'); background-position: center 25%;">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-badge">WARMTH FOR LEARNING</span>
+                <h3 class="gallery-card-title">Winter Jackets &amp; Community Care</h3>
+                <p class="gallery-card-desc">Providing insulated winter fleece jackets and cold-weather clothing so mountain students can attend school comfortably through freezing winters.</p>
+              </div>
             </div>
-          </div>
 
-          <!-- Card 3: Tall Portrait (Classroom Stationery Distribution) -->
-          <div class="gallery-card card-tall" style="background-image: url('images/csr/csr-classroom-stationery-distribution.webp'); background-position: center 20%;">
-            <div class="gallery-card-overlay">
-              <span class="gallery-card-badge">CLASSROOM OUTREACH</span>
-              <h3 class="gallery-card-title">Stationery &amp; Learning Supplies</h3>
-              <p class="gallery-card-desc">Delivering notebooks, textbooks, and essential stationery kits directly to young students in rural Himalayan classrooms.</p>
+            <!-- Card 3: Tall Portrait (Classroom Stationery Distribution) -->
+            <div class="gallery-card card-tall" style="background-image: url('images/csr/csr-classroom-stationery-distribution.webp'); background-position: 35% 65%;">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-badge">CLASSROOM OUTREACH</span>
+                <h3 class="gallery-card-title">Stationery &amp; Learning Supplies</h3>
+                <p class="gallery-card-desc">Delivering notebooks, textbooks, and essential stationery kits directly to young students in rural Himalayan classrooms.</p>
+              </div>
             </div>
-          </div>
 
-          <!-- Card 4: Tall Portrait (Complete School Uniforms) -->
-          <div class="gallery-card card-tall" style="background-image: url('images/csr/csr-student-portrait-1.webp'); background-position: center 12%;">
-            <div class="gallery-card-overlay">
-              <span class="gallery-card-badge">YOUTH EMPOWERMENT</span>
-              <h3 class="gallery-card-title">Complete School Uniforms</h3>
-              <p class="gallery-card-desc">Equipping sponsored students with complete school uniforms, bags, and academic supplies so financial barriers never interrupt their studies.</p>
+            <!-- Card 4: Tall Portrait (Complete School Uniforms) -->
+            <div class="gallery-card card-tall" style="background-image: url('images/csr/csr-student-portrait-1.webp'); background-position: center 12%;">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-badge">YOUTH EMPOWERMENT</span>
+                <h3 class="gallery-card-title">Complete School Uniforms</h3>
+                <p class="gallery-card-desc">Equipping sponsored students with complete school uniforms, bags, and academic supplies so financial barriers never interrupt their studies.</p>
+              </div>
             </div>
-          </div>
 
-          <!-- Card 5: Tall Portrait (Every Trek Gives Back) -->
-          <div class="gallery-card card-tall" style="background-image: url('images/csr/csr-student-portrait-2.webp'); background-position: center 12%;">
-            <div class="gallery-card-overlay">
-              <span class="gallery-card-badge">COMMUNITY IMPACT</span>
-              <h3 class="gallery-card-title">Every Trek Gives Back</h3>
-              <p class="gallery-card-desc">A dedicated portion of every Namaste Hiking Trek booking directly funds rural student sponsorships and mountain school programs in Nepal.</p>
+            <!-- Card 5: Tall Portrait (Every Trek Gives Back) -->
+            <div class="gallery-card card-tall" style="background-image: url('images/csr/csr-student-portrait-2.webp'); background-position: center 12%;">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-badge">COMMUNITY IMPACT</span>
+                <h3 class="gallery-card-title">Every Trek Gives Back</h3>
+                <p class="gallery-card-desc">A dedicated portion of every Namaste Hiking Trek booking directly funds rural student sponsorships and mountain school programs in Nepal.</p>
+              </div>
             </div>
+
           </div>
-
-        </div>
-      </div>
-
-      <!-- Centered CSR CTA Button Below Gallery Images -->
-      <div class="container text-center" style="margin-top: 24px; margin-bottom: 8px;">
-        <a href="csr.html" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 700; border-radius: 9999px; padding: 14px 36px; font-size: 1rem; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease;">
-          <span>Explore Our 10-Year CSR Record &amp; Timeline</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- Section 4: Why Namaste Hiking Trek Redesign Section -->
-    <section id="trust-safety" class="why-namaste-redesign-section">
-      <div class="container">
-        
-        <!-- Section Header -->
-        <div class="why-namaste-title-wrapper">
-          <h2 class="why-namaste-main-title">Why Choose Namaste Hiking Trek?</h2>
-          <p class="why-namaste-description">
-            We have been helping adventurers explore the Himalayas with authentic local Sherpa expertise, uncompromised safety protocols, and sustainable eco-friendly tourism for your unforgettable mountain journey.
-          </p>
         </div>
 
-        <!-- 8 Interactive Glassmorphism Cards Grid -->
-        <div class="why-namaste-card-grid">
-
-          <!-- Card 1: Local Himalayan Experts -->
-          <div class="why-namaste-card open-inquiry-btn" data-trek-title="Local Himalayan Experts">
-            <div class="why-namaste-icon-wrapper">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </div>
-            <h3 class="why-namaste-card-title">Local Himalayan Experts</h3>
-            <p class="why-namaste-card-desc">
-              Dedicated local Sherpas and professional guides based in Nepal, offering authentic insider knowledge and deep cultural connection.
-            </p>
-          </div>
-
-          <!-- Card 2: High Standard of Safety Prioritized -->
-          <div class="why-namaste-card open-inquiry-btn" data-trek-title="High Standard of Safety Prioritized">
-            <div class="why-namaste-icon-wrapper">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="6" width="18" height="15" rx="3" />
-                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                <path d="M12 10v6" />
-                <path d="M9 13h6" />
-              </svg>
-            </div>
-            <h3 class="why-namaste-card-title">High Safety Standard</h3>
-            <p class="why-namaste-card-desc">
-              Your safe trip is our top priority. Fully health-trained wilderness guides, O2 kits, and medical monitoring care throughout your journey.
-            </p>
-          </div>
-
-          <!-- Card 3: Unbeatable Value -->
-          <div class="why-namaste-card open-inquiry-btn" data-trek-title="Unbeatable Value">
-            <div class="why-namaste-icon-wrapper">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 10v12" />
-                <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z" />
-              </svg>
-            </div>
-            <h3 class="why-namaste-card-title">Unbeatable Value</h3>
-            <p class="why-namaste-card-desc">
-              Carefully curated itineraries with transparent pricing, best tea-house lodges, and premier equipment ensuring maximum value for money.
-            </p>
-          </div>
-
-          <!-- Card 4: Top-Notch Service -->
-          <div class="why-namaste-card open-inquiry-btn" data-trek-title="Top-Notch Service">
-            <div class="why-namaste-icon-wrapper">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
-            </div>
-            <h3 class="why-namaste-card-title">Top-Notch Service</h3>
-            <p class="why-namaste-card-desc">
-              Experienced mountain staff and personal concierges are at your service 24/7 to deliver a seamless, high-quality expedition experience.
-            </p>
-          </div>
-
-          <!-- Card 5: Socially Responsible -->
-          <div class="why-namaste-card open-inquiry-btn" data-trek-title="Socially Responsible & Eco-Friendly">
-            <div class="why-namaste-icon-wrapper">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-              </svg>
-            </div>
-            <h3 class="why-namaste-card-title">Socially Responsible</h3>
-            <p class="why-namaste-card-desc">
-              Committed to zero-trace eco-trekking, supporting mountain schools, and giving back to local Himalayan trail communities.
-            </p>
-          </div>
-
-          <!-- Card 6: Guaranteed Departures -->
-          <div class="why-namaste-card open-inquiry-btn" data-trek-title="Guaranteed Departures">
-            <div class="why-namaste-icon-wrapper">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-                <line x1="16" x2="16" y1="2" y2="6" />
-                <line x1="8" x2="8" y1="2" y2="6" />
-                <line x1="3" x2="21" y1="10" y2="10" />
-                <path d="m9 16 2 2 4-4" />
-              </svg>
-            </div>
-            <h3 class="why-namaste-card-title">Guaranteed Departures</h3>
-            <p class="why-namaste-card-desc">
-              Our trips feature 100% guaranteed departure dates. Once confirmed, your trek is guaranteed to run regardless of group size.
-            </p>
-          </div>
-
-          <!-- Card 7: Ethical Porter Welfare -->
-          <div class="why-namaste-card open-inquiry-btn" data-trek-title="Ethical Porter Welfare">
-            <div class="why-namaste-icon-wrapper">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </div>
-            <h3 class="why-namaste-card-title">Ethical Porter Welfare</h3>
-            <p class="why-namaste-card-desc">
-              Strict 20kg weight limits, fair living wages, medical insurance, and warm high-altitude gear provided for all our hard-working porters.
-            </p>
-          </div>
-
-          <!-- Card 8: 24/7 Emergency Support -->
-          <div class="why-namaste-card open-inquiry-btn" data-trek-title="24/7 Emergency Support">
-            <div class="why-namaste-icon-wrapper">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-              </svg>
-            </div>
-            <h3 class="why-namaste-card-title">24/7 Emergency Support</h3>
-            <p class="why-namaste-card-desc">
-              Round-the-clock satellite communication, instant high-altitude helicopter evacuation dispatch, and dedicated office assistance.
-            </p>
-          </div>
-
+        <!-- Centered CSR CTA Button Below Gallery Images -->
+        <div class="csr-cta-wrap text-center">
+          <a href="csr.html" class="btn btn-primary csr-cta-btn">
+            <span>Explore Our 10-Year CSR Record &amp; Timeline</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -4925,7 +5294,7 @@
     <div class="modal-card">
       <button id="modal-close-btn" class="modal-close" aria-label="Close Modal">&times;</button>
       <h3 id="modal-trek-title" style="font-size: 1.5rem; margin-bottom: 6px;">Request a Custom Trek Quote</h3>
-      <p style="color: var(--color-neutral-600); margin-bottom: 24px; font-size: 0.95rem;">Tell us your preferences, and
+      <p style="color: var(--color-neutral-600); margin-bottom: 24px; font-size: var(--text-sm);">Tell us your preferences, and
         our senior trip planner will craft a detailed day-by-day itinerary and pricing options for you.</p>
 
       <form id="custom-inquiry-form">
