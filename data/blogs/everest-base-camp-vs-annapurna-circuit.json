@@ -1,0 +1,622 @@
+{
+  "slug": "everest-base-camp-vs-annapurna-circuit",
+  "category": "Route Comparison",
+  "title": "Everest Base Camp vs. Annapurna Circuit: Which Trek Should You Choose?",
+  "seoTitle": "Everest Base Camp vs. Annapurna Circuit: Which Trek Should You Choose? — Namaste Hiking Trek",
+  "seoDescription": "Compare Everest Base Camp and the Annapurna Circuit side by side: routes, day-by-day itineraries, altitude nights, difficulty, costs, seasons, permits, and comfort.",
+  "author": {
+    "name": "Lal Gurung",
+    "shortName": "Lal",
+    "role": "Founder & Head of Trekking Operations",
+    "badge": "NATHM Licensed Guide",
+    "credentials": [
+      "20+ Years Experience",
+      "100+ Everest Treks",
+      "80+ Annapurna Treks"
+    ],
+    "avatar": "../images/team/lal-gurung.avif",
+    "profileUrl": "../team/lal-gurung",
+    "bio": "Born in Dhading, Lal Gurung began his mountain career over two decades ago and has led 100+ Everest and 80+ Annapurna expeditions. As a NATHM-licensed guide and founder of Namaste Hiking Trek, he oversees route planning, safety briefings, and high-altitude logistics across Nepal."
+  },
+  "updatedDate": "24 December 2026",
+  "isoDate": "2026-12-24",
+  "coverImage": "../images/treks/everest-base-camp/everest-base-camp-trekking-group-mountain-panorama-11.jpg",
+  "coverAlt": "Trekkers walking beneath panoramic snow peaks in the Everest region of Nepal",
+  "intro": [
+    "Choose Everest Base Camp if seeing Everest is the reason you’re going to Nepal. Choose the Annapurna Circuit if you want a different view out of your teahouse window almost every morning. On the first trek, you follow the Khumbu Valley toward the world’s highest mountain and walk back through familiar villages. On the second, you climb out of a river valley, cross Thorong La and descend into the dry hills of Mustang.",
+    "If both sound equally tempting, consider how you’d prefer to spend your hardest days. On a typical Everest Base Camp (EBC) itinerary, you sleep above 4,000 meters for several nights in a row. On the Annapurna Circuit, the biggest test often comes in a single long day, with more than 1,600 meters of descent after you reach the pass."
+  ],
+  "keyTakeaways": {
+    "title": "Key Takeaways",
+    "items": [
+      "<strong>Choose Everest Base Camp</strong> if seeing Mount Everest, visiting Sherpa villages, and walking beneath the Khumbu Icefall is your main goal.",
+      "<strong>Choose the Annapurna Circuit</strong> if you want dramatic daily landscape variety — from river valleys and pine forests to Thorong La and dry Mustang hills.",
+      "<strong>Altitude vs. single big day:</strong> EBC keeps you sleeping above 4,000 m for five nights in a row; the Circuit concentrates its toughest test on the 9–12 hour Thorong La crossing with a ~1,616 m descent.",
+      "<strong>Budget &amp; access:</strong> Road access typically makes the Annapurna Circuit lower cost, while Lukla flights add expense and weather-delay risk to EBC."
+    ]
+  },
+  "sections": [
+    {
+      "id": "at-a-glance",
+      "title": "Everest Base Camp vs. Annapurna Circuit at a glance",
+      "tocTitle": "At a glance comparison",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["What matters", "Everest Base Camp", "Annapurna Circuit"],
+          "rows": [
+            ["Region", "Khumbu, eastern Nepal", "Manang and Mustang, central Nepal"],
+            ["Example trip length", "14 days, including arrival and departure", "15 days, ending back in Kathmandu"],
+            ["Walking distance", "About 130 km (81 mi) round trip", "About 109–118 km (68–73 mi) in the example below"],
+            ["Main objective", "Base camp at 5,364 m (17,598 ft)", "Thorong La at 5,416 m (17,769 ft)"],
+            ["Highest hike", "Kala Patthar, ~5,545 m (18,192 ft)", "Thorong La, 5,416 m (17,769 ft)"],
+            ["Highest overnight stop", "Gorak Shep, about 5,180 m", "Thorong Phedi, about 4,525 m"],
+            ["Nights above 4,000 m", "Five", "Two"],
+            ["Route shape", "Out and back from Lukla", "Point to point, Jagat to Jomsom"],
+            ["Best months to consider", "March–May and October–November", "March–May and October–November"],
+            ["Typical access", "Flight to Lukla", "Road via Besisahar"],
+            ["Example price per person", "US$1,499 for 2–4 trekkers", "US$1,279 for 2–4 trekkers"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "These figures use Heaven Himalaya’s <a href=\"https://heavenhimalaya.com/packages/everest-base-camp-trekking/\" target=\"_blank\" rel=\"noopener noreferrer\">14-day Everest trek</a> and <a href=\"https://heavenhimalaya.com/packages/annapurna-circuit-trek/\" target=\"_blank\" rel=\"noopener noreferrer\">15-day Annapurna Circuit</a> as examples. The Circuit distance adds up the listed walking stages, including a hike from Manang. A longer route on foot can easily reverse the distance comparison."
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "title": "Where do the two trekking routes take you?",
+      "tocTitle": "Routes & day-by-day",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "The <a href=\"https://ntb.gov.np/everest-base-camp\" target=\"_blank\" rel=\"noopener noreferrer\">Everest Base Camp route</a> begins with a surprise. After landing at Lukla, you walk downhill to Phakding. The first sustained climb comes the following day, when the trail leaves the Dudh Koshi River and zigzags up to Namche Bazaar. Beyond Namche, you cross a succession of ridges and river valleys before reaching the rock and ice of the upper Khumbu."
+        },
+        {
+          "type": "paragraph",
+          "html": "The Annapurna Circuit follows the Marsyangdi upstream, crosses the mountains into the Kali Gandaki Valley and gives you several choices about where to finish. The traditional route from Besisahar toward Nayapul can take around three weeks. A jeep to Jagat, Dharapani or Chame and a return from Jomsom can cut several days."
+        },
+        {
+          "type": "h3",
+          "text": "Day by day on the Everest and Annapurna trails"
+        },
+        {
+          "type": "paragraph",
+          "html": "Elevations show where you sleep, including on days when you climb higher. Walking times exclude transfers. All figures are approximate. Local hikes on acclimatization days are optional."
+        },
+        {
+          "type": "table",
+          "headers": ["Day", "Everest Base Camp itinerary", "Annapurna Circuit itinerary"],
+          "rows": [
+            ["1", "Arrive in Kathmandu · 1,400 m", "Arrive in Kathmandu · 1,400 m"],
+            ["2", "Lukla to Phakding · 3–4 hr · 2,610 m", "Drive to Besisahar · 760 m"],
+            ["3", "Namche Bazaar · 6 hr · 3,440 m", "Drive to Jagat · 1,300 m"],
+            ["4", "Namche, local hike · 3–4 hr · 3,440 m", "Dharapani · 5–6 hr · 1,860 m"],
+            ["5", "Tengboche · 5 hr · 3,860 m", "Chame · 5–6 hr · 2,670 m"],
+            ["6", "Dingboche · 5 hr · 4,410 m", "Upper Pisang · 4–5 hr · 3,300 m"],
+            ["7", "Dingboche, local hike · 4–5 hr · 4,410 m", "Manang via Ngawal · 6–7 hr · 3,540 m"],
+            ["8", "Lobuche · 5 hr · 4,910 m", "Manang, local hike · 2–6 hr · 3,540 m"],
+            ["9", "Gorak Shep via EBC · 8 hr · 5,180 m", "Yak Kharka · 4–5 hr · 4,050 m"],
+            ["10", "Pheriche via Kala Patthar · 7 hr · 4,240 m", "Thorong Phedi · 4–5 hr · 4,525 m"],
+            ["11", "Namche Bazaar · 7 hr · 3,440 m", "Muktinath via Thorong La · 9–12 hr · 3,800 m"],
+            ["12", "Lukla · 7 hr · 2,840 m", "Kagbeni · 4–5 hr · 2,810 m"],
+            ["13", "Fly out, return to Kathmandu · 1,400 m", "Jomsom · 3–4 hr · 2,720 m"],
+            ["14", "Departure day", "Fly or drive to Pokhara · 910 m"],
+            ["15", "Trip complete", "Return to Kathmandu · 1,400 m"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "Compare the last day carefully. The Everest example includes departure day. The Annapurna example ends with a journey to Kathmandu, so you still need to allow time for your flight home."
+        }
+      ]
+    },
+    {
+      "id": "difficulty",
+      "title": "Which trek is harder?",
+      "tocTitle": "Difficulty & training",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "Everest Base Camp usually demands more sustained effort at high altitude. The Annapurna Circuit has the tougher single day in these two itineraries. Both follow trekking trails in normal, dry conditions. Snow and ice can change the difficulty considerably, especially on Thorong La."
+        },
+        {
+          "type": "h3",
+          "text": "What makes the last few days on Everest so tiring?"
+        },
+        {
+          "type": "paragraph",
+          "html": "From Lobuche, you walk over uneven ground beside the Khumbu Glacier to Gorak Shep. You leave your overnight bag there, continue to base camp and pick your way back across the moraine, the loose rock carried and deposited by the glacier. By dinner you may have walked for eight hours."
+        },
+        {
+          "type": "paragraph",
+          "html": "The next morning, you can climb Kala Patthar for a view of Everest. Then comes the descent to Pheriche. You still have two substantial walking days left, including the final uphill stretch back into Lukla. Save some energy for that return. The itinerary looks easier on paper once the altitude figures start falling."
+        },
+        {
+          "type": "h3",
+          "text": "Why Thorong La can feel harder than Kala Patthar"
+        },
+        {
+          "type": "paragraph",
+          "html": "From Thorong Phedi, the climb to Thorong La gains about 890 meters (2,920 feet). After the prayer flags at the pass, the trail drops around 1,616 meters (5,300 feet) to Muktinath. If you’ve ever finished a hike with shaky legs on the downhill steps, this is the day to train for."
+        },
+        {
+          "type": "paragraph",
+          "html": "Sleeping at High Camp shortens the climb the next morning but puts you roughly 400 meters higher overnight. That trade-off matters if you’re still adjusting to the elevation. Ask your guide how they decide where to sleep and what they’ll do if the pass is unsafe."
+        },
+        {
+          "type": "h3",
+          "text": "Which trek is better for beginners?"
+        },
+        {
+          "type": "paragraph",
+          "html": "A first-time Himalayan trekker who already enjoys long hill walks can consider either route with a gradual itinerary. If you’re comfortable with repeated walking days but struggle on steep descents, Everest may suit you better. If you prefer a lower starting point, choose a Circuit itinerary that begins walking near Jagat."
+        },
+        {
+          "type": "paragraph",
+          "html": "Build up to back-to-back walks over several weeks. Include long climbs, controlled downhill steps and some practice with the weight you’ll carry. If most of your training happens in a city, stairs can help prepare your legs, but try to get out on uneven ground too."
+        },
+        {
+          "type": "paragraph",
+          "html": "A useful rehearsal is to walk for five or six hours on hilly terrain with your daypack, then hike again the following morning. Pay attention to your feet and knees on day two. That tells you more about your preparation for a teahouse trek than a fast run on flat ground. It cannot predict how you’ll respond to altitude."
+        }
+      ]
+    },
+    {
+      "id": "altitude",
+      "title": "Altitude and acclimatization on both treks",
+      "tocTitle": "Altitude & safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "Thorong La is just 52 meters higher than Everest Base Camp. Add the optional Kala Patthar hike and Everest becomes the higher trek. For planning purposes, where you sleep each night tells you more than either high point."
+        },
+        {
+          "type": "h3",
+          "text": "How many nights will you spend at high altitude?"
+        },
+        {
+          "type": "table",
+          "headers": ["Overnight stays on the example trips", "Everest Base Camp", "Annapurna Circuit"],
+          "rows": [
+            ["Above 3,000 m", "9 nights", "6 nights"],
+            ["Above 4,000 m", "5 nights in a row", "2 nights in a row"],
+            ["Above 5,000 m", "1 night", "None"],
+            ["Two nights at the same stop on the ascent", "Namche Bazaar and Dingboche", "Manang"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "On Everest, the five high nights are two in Dingboche, one in Lobuche, one in Gorak Shep and one in Pheriche on the way down. On the Circuit, you sleep above 4,000 meters at Yak Kharka and Thorong Phedi. By the evening after the pass you’re back at about 3,800 meters."
+        },
+        {
+          "type": "h3",
+          "text": "Which trek carries a greater risk of altitude sickness?"
+        },
+        {
+          "type": "paragraph",
+          "html": "Everest involves longer exposure to very high elevations. A rushed Circuit can also put you at risk, particularly if you drive far up the valley and begin walking high. Fitness helps with the work of climbing. Even very fit hikers can develop acute mountain sickness."
+        },
+        {
+          "type": "paragraph",
+          "html": "The <a href=\"https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html\" target=\"_blank\" rel=\"noopener noreferrer\">CDC Yellow Book</a> advises limiting increases in sleeping elevation above 3,000 meters to about 500 meters a night and allowing an extra acclimatization night for every 1,000 meters gained. Some commercial itineraries exceed those figures. The move from Tengboche to Dingboche in this example gains about 550 meters. Ask about slower options before paying a deposit."
+        },
+        {
+          "type": "h3",
+          "text": "What if you feel unwell on the trail?"
+        },
+        {
+          "type": "paragraph",
+          "html": "A new headache after ascending, especially with nausea, dizziness or unusual fatigue, can indicate altitude illness. Tell your guide and do not ascend with symptoms. Descend if symptoms worsen at the same altitude. Confusion, difficulty walking straight or breathlessness at rest are emergencies. Get help immediately and arrange urgent assisted descent."
+        },
+        {
+          "type": "paragraph",
+          "html": "The <a href=\"https://www.himalayanrescue.org/\" target=\"_blank\" rel=\"noopener noreferrer\">Himalayan Rescue Association</a> has seasonal aid posts at Pheriche and Manang. Confirm opening dates and discuss your route with a travel medicine clinician before departure, especially if you’ve had altitude illness before."
+        }
+      ]
+    },
+    {
+      "id": "views-and-culture",
+      "title": "Which trek has better mountain views?",
+      "tocTitle": "Views & culture",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "For a close view of Everest and the Khumbu Glacier, choose the Everest trek. For photography that takes you from pine forest and terraced fields to wind-carved cliffs, I’d pick the Annapurna Circuit. On the Everest trail, the pleasure is watching a peak you first saw in the distance fill more of the sky each day."
+        },
+        {
+          "type": "figurePair",
+          "items": [
+            {
+              "src": "../images/treks/everest-base-camp/everest-base-camp-ama-dablam-view-pangboche-33.jpg",
+              "alt": "View of Ama Dablam from Pangboche on the Everest Base Camp trail"
+            },
+            {
+              "src": "../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-high-mountain-valley-trail-17.jpg",
+              "alt": "High mountain valley trail on the Annapurna Circuit"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Where to see Mount Everest on the EBC trek"
+        },
+        {
+          "type": "paragraph",
+          "html": "Above Namche Bazaar, the trail opens onto a long view toward Everest and Lhotse. Farther along, Ama Dablam draws the eye. Its slanting ridges rise behind <a href=\"https://ntb.gov.np/tengboche\" target=\"_blank\" rel=\"noopener noreferrer\">Tengboche Monastery</a>, and its shape changes as you walk toward Pangboche and Dingboche. Near Gorak Shep, the ground is so stony that it can take a moment to recognize the glacier beneath the rubble."
+        },
+        {
+          "type": "paragraph",
+          "html": "Can you see Everest from Everest Base Camp itself? The summit is <a href=\"https://www.treknepalhimalayas.com/what-you-see-at-everest-base-camp/\" target=\"_blank\" rel=\"noopener noreferrer\">generally hidden</a> from the usual trekker stopping point. Go to base camp for the Khumbu Icefall, the glacier and a sense of where climbing expeditions begin. Save time for Kala Patthar if the photograph you want has Everest rising above the surrounding peaks."
+        },
+        {
+          "type": "h3",
+          "text": "The stretch of the Annapurna Circuit worth walking"
+        },
+        {
+          "type": "paragraph",
+          "html": "Between Pisang and Manang, you can follow the valley or climb through Ghyaru and Ngawal. If the weather is clear and you’re acclimatizing well, the <a href=\"https://mountainworldtreks.com/annapurna/annapurna-circuit-trek-after-roads/\" target=\"_blank\" rel=\"noopener noreferrer\">higher village trail</a> is worth the extra effort. You look across the valley at the north side of the Annapurna range, with stone houses and fields in the foreground."
+        },
+        {
+          "type": "paragraph",
+          "html": "From Manang, the trees thin out as you approach Thorong La. On the other side, the contrast is sudden. The trail falls toward Muktinath through bare slopes, then carries on toward the broad riverbed below Kagbeni. Leave time for that walk if the landscape of Mustang is part of the appeal."
+        },
+        {
+          "type": "h3",
+          "text": "Sherpa villages or the cultures of Manang and Mustang?"
+        },
+        {
+          "type": "paragraph",
+          "html": "The Everest route gives you time in Sherpa communities, from the trading center of Namche to smaller settlements along the Imja Khola. Spend part of your second day in Namche exploring nearby Khumjung if you feel well."
+        },
+        {
+          "type": "paragraph",
+          "html": "On the Circuit, visit the old monastery at Braga near Manang, then see how Hindu and Buddhist pilgrims share Muktinath. Farther down the Kali Gandaki, look for Thakali cooking in local lodges. Ask before photographing worshippers or entering religious buildings."
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "title": "Everest Base Camp vs. Annapurna Circuit cost",
+      "tocTitle": "Cost & budgeting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "The Annapurna Circuit is usually cheaper when you travel by road. Flights into and out of Lukla account for a substantial part of the Everest budget. On the Circuit, you can choose between shared transport and a private jeep, and decide whether a flight out of Jomsom is worth the extra cost."
+        },
+        {
+          "type": "h3",
+          "text": "What does a guided trek cost per person?"
+        },
+        {
+          "type": "paragraph",
+          "html": "The examples below use one operator’s published rates, checked in December 2026. They give you a way to compare similar group sizes. Your dates, starting village, lodge standard and transport choices can all change the quote."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Booking size",
+            "<a href=\"https://heavenhimalaya.com/packages/everest-base-camp-trekking/\" target=\"_blank\" rel=\"noopener noreferrer\">Everest Base Camp</a>",
+            "<a href=\"https://heavenhimalaya.com/packages/annapurna-circuit-trek/\" target=\"_blank\" rel=\"noopener noreferrer\">Annapurna Circuit</a>"
+          ],
+          "rows": [
+            ["One traveler", "US$1,580", "US$1,400"],
+            ["Two to four travelers", "US$1,499 each", "US$1,279 each"],
+            ["Total for two people", "US$2,998", "US$2,558"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "For a couple, that’s a US$440 difference. Both examples list a licensed guide, porter support, trekking meals, permits and accommodation. Confirm whether your price includes the Lukla airport transfer or your preferred way out of Jomsom. A cheap quote can lose its advantage once you add transport and meals."
+        },
+        {
+          "type": "h3",
+          "text": "What should you budget beyond the package?"
+        },
+        {
+          "type": "paragraph",
+          "html": "Ask which meals are covered in Kathmandu and Pokhara. On the trail, allow for drinking water, extra tea, snacks, charging, Wi-Fi and hot showers. For example, setting aside US$15 a day for ten trail days gives you US$150 for extras. That’s a budgeting example, and your actual spending may differ."
+        },
+        {
+          "type": "paragraph",
+          "html": "Price your international flights, visa, personal gear, insurance and tips separately. Keep emergency funds available for extra lodge nights or a change of transport. Find out who pays if a delayed flight means another night in Lukla or if snow forces your group to turn back from Thorong Phedi."
+        },
+        {
+          "type": "h3",
+          "text": "Where is it worth spending a little more?"
+        },
+        {
+          "type": "paragraph",
+          "html": "If you have money for one upgrade, consider an extra day. In the Khumbu, a spare day can protect your international connection. On the Circuit, a night in Kagbeni gives you an afternoon among the narrow lanes and orchards before you head down the valley. Either can be more valuable than a private bathroom for one night."
+        }
+      ]
+    },
+    {
+      "id": "best-months",
+      "title": "Best months to trek in Everest and Annapurna",
+      "tocTitle": "Best months & weather",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "For a first trek on either route, April or October is a good starting point. Spring brings longer days and flowering rhododendrons on lower trails. Autumn often brings clearer mountain views after the monsoon. Both seasons attract plenty of walkers, and a clear morning in the valley tells you little about the weather on a high pass."
+        },
+        {
+          "type": "h3",
+          "text": "Month by month in the Everest and Annapurna regions"
+        },
+        {
+          "type": "table",
+          "headers": ["Month", "Everest Base Camp", "Annapurna Circuit"],
+          "rows": [
+            ["January", "Very cold nights in the upper Khumbu", "Deep snow can block Thorong La"],
+            ["February", "Cold and quieter, with possible snow", "Winter conditions can persist on the pass"],
+            ["March", "Spring trekking picks up", "Check for lingering snow and ice"],
+            ["April", "Long days and busier lodges", "Good spring window for the full route"],
+            ["May", "Climbing season, more afternoon cloud", "Warm lower valleys, possible haze"],
+            ["June", "Monsoon clouds can disrupt flights", "Wet approaches as the monsoon arrives"],
+            ["July", "Rain and unreliable visibility", "Drier upper valleys, vulnerable access roads"],
+            ["August", "Cloud and flight delays remain a concern", "Landslides can disrupt road transfers"],
+            ["September", "Clearer spells as the monsoon retreats", "Allow for wet roads early in the month"],
+            ["October", "Popular for clear mountain views", "Busy trails and high demand near the pass"],
+            ["November", "Often clear, with colder mornings", "Cold starts and shorter days"],
+            ["December", "Quiet trails and freezing nights", "Fresh snow can change crossing plans"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "These are seasonal tendencies. Check <a href=\"https://ntb.gov.np/plan-your-trip/about-nepal/climate\" target=\"_blank\" rel=\"noopener noreferrer\">Nepal’s climate guidance</a> and get local trail reports close to departure."
+        },
+        {
+          "type": "h3",
+          "text": "Which trek is better during the monsoon?"
+        },
+        {
+          "type": "paragraph",
+          "html": "Parts of <a href=\"https://ntb.gov.np/annapurnaregion\" target=\"_blank\" rel=\"noopener noreferrer\">Manang and Mustang</a> lie in the rain shadow of the Annapurna range. That makes the upper Circuit worth considering in summer. Getting there is the complication. Heavy rain can close the approach road long before you reach the drier villages. A trip focused on one valley may work better than committing to the entire crossing."
+        },
+        {
+          "type": "h3",
+          "text": "Where can you avoid peak season crowds?"
+        },
+        {
+          "type": "paragraph",
+          "html": "Everest walkers pass through many of the same villages in both directions. On the Circuit, the options spread out near Pisang and narrow again at the lodges below Thorong La. For quieter walking in either region, ask about late November departures and check how the colder nights will affect your plans."
+        }
+      ]
+    },
+    {
+      "id": "access-and-delays",
+      "title": "How to reach the trail and plan for delays",
+      "tocTitle": "Access & delays",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "Getting to Lukla is usually faster than driving to the start of the Annapurna Circuit. The trade-off is uncertainty about when you’ll fly. The Circuit gives you more choice over ground transport, although rough roads and long jeep rides can take up a surprising share of the trip."
+        },
+        {
+          "type": "figure",
+          "src": "../images/treks/everest-base-camp/everest-base-camp-lukla-flight-27.jpg",
+          "alt": "Trekkers arriving by Tara Air mountain flight at Lukla Airport, the gateway to the Everest Base Camp trail"
+        },
+        {
+          "type": "h3",
+          "text": "Flights from Kathmandu or Ramechhap to Lukla"
+        },
+        {
+          "type": "paragraph",
+          "html": "In busy months, some Lukla flights leave from Manthali Airport in Ramechhap. This can mean leaving Kathmandu well before dawn. Check which airport appears on your ticket and who arranges the road transfer. Bad weather can delay the flight in either direction."
+        },
+        {
+          "type": "paragraph",
+          "html": "If your flight home is expensive to change, aim to return to Kathmandu at least two full days before departure. Even that leaves some risk. An overland approach to the lower Khumbu is possible with extra time, but it takes longer to reach the usual trail from Lukla."
+        },
+        {
+          "type": "h3",
+          "text": "Road access to the Annapurna Circuit"
+        },
+        {
+          "type": "paragraph",
+          "html": "Besisahar is the gateway to the Marsyangdi Valley. A shared jeep can take you farther up the road, but some sections are slow and bumpy. Ask for the name of the village where you’ll start walking. A trek sold as a full circuit might include a substantial drive at each end."
+        },
+        {
+          "type": "paragraph",
+          "html": "From Jomsom, you can continue by road to Pokhara or take a weather-dependent flight. For a longer finish, walk farther down the Kali Gandaki toward Tatopani and continue via Ghorepani and Poon Hill. Check which stretches follow vehicle tracks."
+        },
+        {
+          "type": "h3",
+          "text": "Can you do either trek in two weeks?"
+        },
+        {
+          "type": "paragraph",
+          "html": "With 14 days from landing to takeoff, the standard Everest schedule leaves little room for a canceled flight. A shorter Circuit can work if you trim lower road sections and keep the nights needed for acclimatization. With only 12 days including international travel, consider a shorter route such as an Everest View trek or Ghorepani Poon Hill."
+        },
+        {
+          "type": "paragraph",
+          "html": "With 16 days, either example becomes easier to fit around flights. With three weeks, you can walk more of the traditional Circuit or explore an additional Khumbu valley. <a href=\"https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security\" target=\"_blank\" rel=\"noopener noreferrer\">Travel guidance for Nepal</a> explains how poor weather can disrupt both domestic flights and road journeys. Leave room to change the plan."
+        }
+      ]
+    },
+    {
+      "id": "permits",
+      "title": "Permits and guide requirements for both treks",
+      "tocTitle": "Permits & rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "Foreign visitors planning either trek should check the <a href=\"https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card\" target=\"_blank\" rel=\"noopener noreferrer\">Nepal Tourism Board’s TIMS rules</a>. The board lists both Everest Base Camp and the Annapurna Circuit under its licensed guide and agency-issued Trekkers’ Information Management System (TIMS) card requirements."
+        },
+        {
+          "type": "h3",
+          "text": "Which permits do you need?"
+        },
+        {
+          "type": "paragraph",
+          "html": "The figures below are published fees in Nepali rupees for adult visitors from outside SAARC countries. China has a separate rate for the Khumbu Trek Card. Confirm the rates for your passport and travel dates before you pay."
+        },
+        {
+          "type": "table",
+          "headers": ["Permit or registration", "Everest Base Camp", "Annapurna Circuit"],
+          "rows": [
+            ["Protected area entry", "<a href=\"https://ntb.gov.np/en/plan-your-trip/before-you-come/park-entry-fees\" target=\"_blank\" rel=\"noopener noreferrer\">Sagarmatha National Park</a> · NPR 3,000", "<a href=\"https://epermit.ntnc.org.np/\" target=\"_blank\" rel=\"noopener noreferrer\">Annapurna Conservation Area</a> · NPR 3,000"],
+            ["Local registration", "<a href=\"https://khumbupasanglhamumun.gov.np/node/614\" target=\"_blank\" rel=\"noopener noreferrer\">Khumbu Trek Card</a> · NPR 3,000 for most visitors in this category", "No Khumbu card required"],
+            ["TIMS under national guidance", "NPR 2,000", "NPR 2,000"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "The Khumbu municipality publishes its own Trek Card arrangements, which explains why some Everest quotes list different paperwork. Ask your agency to confirm current checkpoint requirements in writing and identify every permit included in your package. Have your passport details and a recent photo ready."
+        },
+        {
+          "type": "h3",
+          "text": "Can you trek solo?"
+        },
+        {
+          "type": "paragraph",
+          "html": "You can book as a solo traveler, hire a licensed guide privately or join a group. If you’re considering going without a guide, check the current national and local requirements directly. A report from someone who walked through a checkpoint last season is a poor basis for planning this year’s trip."
+        },
+        {
+          "type": "h3",
+          "text": "What happens if you have to turn back?"
+        },
+        {
+          "type": "paragraph",
+          "html": "On Everest, the standard retreat follows the valley back toward lower villages. On the Circuit, someone who becomes ill below Thorong La on the Manang side may need to descend toward Manang. Going higher to reach the road at Muktinath can be dangerous."
+        },
+        {
+          "type": "paragraph",
+          "html": "Before departure, ask who accompanies a trekker down if the rest of the group continues. Confirm that your travel insurance covers trekking up to your highest planned elevation, emergency treatment and helicopter evacuation. A policy capped at 5,000 meters falls short on both routes. Weather can prevent a helicopter from flying, so your guide needs a ground evacuation plan too."
+        }
+      ]
+    },
+    {
+      "id": "teahouses-and-packing",
+      "title": "Teahouses, food and packing for the trek",
+      "tocTitle": "Teahouses & packing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "A teahouse is a mountain lodge where you can eat dinner, spend the night and order breakfast before setting off. Expect the dining room to be the social center. Bedrooms are often simple twin rooms, and the walk down a cold hallway to a shared bathroom may be your least favorite part of the night."
+        },
+        {
+          "type": "h3",
+          "text": "Which route offers more comfort?"
+        },
+        {
+          "type": "paragraph",
+          "html": "The lower Everest trail has a good selection of upgraded lodges, especially around Lukla and Namche. The Circuit offers comfortable stops in places such as Manang and Jomsom. At Gorak Shep and Thorong Phedi, your options narrow. If a private bathroom matters, ask for a village-by-village list of where you’ll actually have one."
+        },
+        {
+          "type": "paragraph",
+          "html": "Hot showers, Wi-Fi and battery charging can cost extra. Carry a power bank, download maps before leaving town and tell people at home when you might be out of contact. Keep enough Nepali rupees for several days of expenses."
+        },
+        {
+          "type": "h3",
+          "text": "What will you eat and drink?"
+        },
+        {
+          "type": "paragraph",
+          "html": "Dal bhat brings rice, lentil soup, vegetables and often a sharp pickle to the table. Other common choices include noodle soup, fried rice, potatoes, eggs and porridge. If you have a food allergy, explain it to your guide before leaving Kathmandu so you can discuss ingredients and shared cooking equipment."
+        },
+        {
+          "type": "paragraph",
+          "html": "Carry refillable bottles. Ask for boiled drinking water or bring a reliable treatment method. The <a href=\"https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html\" target=\"_blank\" rel=\"noopener noreferrer\">CDC’s water treatment guide</a> explains why clear mountain water can still carry germs and when to combine filtration with disinfection."
+        },
+        {
+          "type": "h3",
+          "text": "What should you pack differently?"
+        },
+        {
+          "type": "paragraph",
+          "html": "For either trek, bring broken-in footwear, warm layers, a waterproof shell, gloves, sunglasses, sun protection and a headlamp. Check whether your operator supplies a suitable sleeping bag. Keep essential medication, water and a warm layer in your own daypack even if you hire a porter."
+        },
+        {
+          "type": "paragraph",
+          "html": "On Everest, check the airline’s baggage allowance before deciding what to pack. For the Circuit, practice using trekking poles on long descents before you reach Thorong La. Ask your guide whether current snow and ice conditions call for traction equipment and whether the route is suitable for your experience."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "tocTitle": "Frequently asked questions",
+      "blocks": [
+        {
+          "type": "faq",
+          "items": [
+            {
+              "question": "Is the Annapurna Circuit the same as Annapurna Base Camp?",
+              "answerHtml": "No. The Circuit travels around the Annapurna massif and crosses Thorong La. The Annapurna Base Camp trek goes into the Annapurna Sanctuary and returns down the valley. If an itinerary lists Machhapuchhre Base Camp as the stop before Annapurna Base Camp, you’re looking at the Sanctuary trek.",
+              "answerText": "No. The Circuit travels around the Annapurna massif and crosses Thorong La. The Annapurna Base Camp trek goes into the Annapurna Sanctuary and returns down the valley. If an itinerary lists Machhapuchhre Base Camp as the stop before Annapurna Base Camp, you’re looking at the Sanctuary trek."
+            },
+            {
+              "question": "Can you see Everest from the Annapurna Circuit?",
+              "answerHtml": "No. Everest lies far to the east of the standard Circuit route. On the Circuit, look for Annapurna II, Gangapurna and, on the Mustang side, views toward Dhaulagiri. Choose the Khumbu if seeing Everest is essential.",
+              "answerText": "No. Everest lies far to the east of the standard Circuit route. On the Circuit, look for Annapurna II, Gangapurna and, on the Mustang side, views toward Dhaulagiri. Choose the Khumbu if seeing Everest is essential."
+            },
+            {
+              "question": "Is the Annapurna Circuit still worth doing after road construction?",
+              "answerHtml": "Yes, particularly if you pick your walking stages carefully. Ask how much of the trip follows a jeep road, whether you’ll walk through Ghyaru and Ngawal and how much time you’ll have beyond Muktinath. Two packages with the same number of days can feel very different.",
+              "answerText": "Yes, particularly if you pick your walking stages carefully. Ask how much of the trip follows a jeep road, whether you’ll walk through Ghyaru and Ngawal and how much time you’ll have beyond Muktinath. Two packages with the same number of days can feel very different."
+            },
+            {
+              "question": "Can you add Gokyo Lakes or Tilicho Lake?",
+              "answerHtml": "Yes. You can extend an Everest itinerary into the <a href=\"https://ntb.gov.np/en/gokyo\" target=\"_blank\" rel=\"noopener noreferrer\">Gokyo Valley</a>. A route linking it to base camp via Cho La adds another demanding pass. On the Circuit, Tilicho Lake is a high-altitude detour from the Manang side. Allow additional days for either extension and keep the existing acclimatization stops.",
+              "answerText": "Yes. You can extend an Everest itinerary into the Gokyo Valley. A route linking it to base camp via Cho La adds another demanding pass. On the Circuit, Tilicho Lake is a high-altitude detour from the Manang side. Allow additional days for either extension and keep the existing acclimatization stops."
+            },
+            {
+              "question": "Can you do both treks in one trip to Nepal?",
+              "answerHtml": "Yes, if you have roughly a month or more. The two trips add up to 29 days. You can combine some city days, but you’ll also want time to recover and a cushion for weather delays. With three weeks, you’ll have a better chance of enjoying one extended route.",
+              "answerText": "Yes, if you have roughly a month or more. The two trips add up to 29 days. You can combine some city days, but you’ll also want time to recover and a cushion for weather delays. With three weeks, you’ll have a better chance of enjoying one extended route."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "which-to-choose",
+      "title": "Which trek should you choose?",
+      "tocTitle": "Final verdict",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "Imagine you’ve reached the halfway point. Would you rather spend tomorrow walking toward the Khumbu Icefall or climbing out of Manang toward a pass that opens into Mustang?"
+        },
+        {
+          "type": "paragraph",
+          "html": "If you’ve pictured Everest for years, choose Everest Base Camp and give yourself enough time for Kala Patthar. If you’d be just as happy seeing a different Himalayan skyline, choose the Annapurna Circuit. The walk through the villages above Pisang and the descent into Mustang make a strong case for taking the longer way around."
+        },
+        {
+          "type": "paragraph",
+          "html": "When you request a trek quote, share your travel dates, longest recent hike, highest previous overnight stay and budget. Ask for the overnight elevations and a plan for losing a day to weather. Those details will help you choose between two itineraries that look equally good in photographs."
+        }
+      ]
+    }
+  ],
+  "relatedGuides": [
+    {
+      "category": "Travel Planning",
+      "title": "Nepal Travel Guide: Seasons, Permits & Essentials",
+      "description": "Everything to prepare before landing in Kathmandu — best trekking windows, transport tips, visas, and cultural etiquette.",
+      "image": "../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-manang-gate-15.jpg",
+      "alt": "Trekking group at the Manang welcome gateway along the Annapurna Circuit",
+      "href": "../nepal-travel-guide"
+    },
+    {
+      "category": "Gear & Packing",
+      "title": "Himalayan Trekking Equipment Checklist",
+      "description": "Layering systems, down jackets, boots, poles, and daypack essentials built for teahouse routes above 5,000 meters.",
+      "image": "../images/treks/everest-base-camp/everest-base-camp-mountain-trail-view-12.jpg",
+      "alt": "Scenic mountain trail view on the Everest Base Camp trek",
+      "href": "../equipment-checklist"
+    },
+    {
+      "category": "High Altitude Safety",
+      "title": "Recommended Medical Kit & Altitude Prep",
+      "description": "First-aid essentials, AMS prevention guidelines, hydration tips, and emergency readiness advice from our local guides.",
+      "image": "../images/treks/everest-base-camp/everest-base-camp-high-mountain-sunrise-13.jpg",
+      "alt": "Golden sunrise over high Himalayan peaks in the Everest region",
+      "href": "../recommended-medical-kit"
+    }
+  ]
+}
