@@ -246,6 +246,107 @@ function buildHeadStyleBlock() {
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+    .hub-treks-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .hub-treks-header h2 {
+      grid-column: 2;
+      text-align: center;
+      margin: 0;
+    }
+    .hub-treks-header > span {
+      grid-column: 3;
+      justify-self: end;
+    }
+    @media (max-width: 768px) {
+      .hub-treks-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hub-treks-header h2,
+      .hub-treks-header > span {
+        grid-column: 1;
+        justify-self: center;
+      }
+    }
+    main .ebc-highlights-header,
+    main .why-book-title-wrapper {
+      border-left: none;
+      padding-left: 0;
+      text-align: center;
+    }
+    main .ebc-highlights-intro-p {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 24px auto;
+    }
+    .hub-th-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .hub-th-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: #5EEAD4;
+    }
+    .hub-region-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hub-region-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hub-region-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+    .hub-guide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #047857;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+    .hub-guide-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+    .hub-guide-link:hover svg {
+      transform: translateX(2px);
+    }
+    .hub-season-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: 4px;
+    }
+    .hub-season-icon svg {
+      width: 22px;
+      height: 22px;
+    }
   </style>`;
 }
 
@@ -391,8 +492,7 @@ ${qHtml}
     <!-- Section A: Regional Comparison Guide -->
     <section class="section-padding" style="background: #F8FAFC; border-top: 1px solid var(--color-neutral-200);">
       <div class="container">
-        <div style="max-width: 780px; margin-bottom: 32px;">
-          <span class="pill pill-copper" style="margin-bottom: 10px; display: inline-block;">NEPAL TREK PLANNER</span>
+        <div style="max-width: 780px; margin: 0 auto 32px auto; text-align: center;">
           <h2 class="section-title" style="margin-bottom: 12px; font-size: 2.1rem; color: var(--color-primary-navy);">How to Choose the Right Himalayan Trek in Nepal</h2>
           <p style="color: var(--color-neutral-600); font-size: 1.02rem; line-height: 1.7;">
             With 39 established itineraries across Nepal's highest massifs, matching the right region to your timeline, altitude tolerance, and cultural interests makes all the difference. Compare our primary trekking corridors side by side below:
@@ -403,62 +503,62 @@ ${qHtml}
           <table class="hub-compare-table">
             <thead>
               <tr>
-                <th>Trekking Region</th>
-                <th>Duration Range</th>
-                <th>Max Altitude</th>
-                <th>Key Highlights</th>
-                <th>Trail &amp; Access</th>
-                <th>Region Guide</th>
+                <th><span class="hub-th-inner"><svg class="hub-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Trekking Region</span></th>
+                <th><span class="hub-th-inner"><svg class="hub-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Duration Range</span></th>
+                <th><span class="hub-th-inner"><svg class="hub-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Max Altitude</span></th>
+                <th><span class="hub-th-inner"><svg class="hub-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Key Highlights</span></th>
+                <th><span class="hub-th-inner"><svg class="hub-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>Trail &amp; Access</span></th>
+                <th><span class="hub-th-inner"><svg class="hub-th-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Region Guide</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Everest / Khumbu</strong></td>
+                <td><div class="hub-region-cell"><span class="hub-region-icon" style="background: #ECFDF5; color: #047857;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg></span><strong>Everest / Khumbu</strong></div></td>
                 <td>7 – 22 Days</td>
                 <td>5,545 m – 6,476 m</td>
                 <td>Mt. Everest views, Sherpa monasteries, Gokyo Lakes &amp; Cho La</td>
                 <td>Lukla flight or Phaplu drive; comfort teahouses</td>
-                <td><a href="${prefix}everest-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Everest →</a></td>
+                <td><a href="${prefix}everest-region-treks" class="hub-guide-link">Explore Everest<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></td>
               </tr>
               <tr>
-                <td><strong>Annapurna Region</strong></td>
+                <td><div class="hub-region-cell"><span class="hub-region-icon" style="background: #FFF7ED; color: #B45309;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span><strong>Annapurna Region</strong></div></td>
                 <td>4 – 18 Days</td>
                 <td>3,210 m – 5,416 m</td>
                 <td>Annapurna Sanctuary, Thorong La Pass, Tilicho Lake, Poon Hill</td>
                 <td>Pokhara highway or 25-min flight; varied lodges</td>
-                <td><a href="${prefix}annapurna-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Annapurna →</a></td>
+                <td><a href="${prefix}annapurna-region-treks" class="hub-guide-link">Explore Annapurna<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></td>
               </tr>
               <tr>
-                <td><strong>Langtang &amp; Helambu</strong></td>
+                <td><div class="hub-region-cell"><span class="hub-region-icon" style="background: #F0FDFA; color: #0F766E;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 12h4l-3 6h12l-3-6h4L12 3z"/><line x1="12" y1="18" x2="12" y2="21"/></svg></span><strong>Langtang &amp; Helambu</strong></div></td>
                 <td>6 – 16 Days</td>
                 <td>3,870 m – 4,984 m</td>
                 <td>Tamang heritage, alpine glacier valleys, sacred Gosaikunda Lake</td>
                 <td>Overland drive north of Kathmandu (no domestic flight)</td>
-                <td><a href="${prefix}langtang-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Langtang →</a></td>
+                <td><a href="${prefix}langtang-region-treks" class="hub-guide-link">Explore Langtang<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></td>
               </tr>
               <tr>
-                <td><strong>Manaslu &amp; Tsum Valley</strong></td>
+                <td><div class="hub-region-cell"><span class="hub-region-icon" style="background: #EFF6FF; color: #1D4ED8;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><strong>Manaslu &amp; Tsum Valley</strong></div></td>
                 <td>12 – 22 Days</td>
                 <td>5,106 m (Larke La)</td>
                 <td>Tibetan-border monasteries, quiet trails, 8th highest peak circuit</td>
                 <td>Restricted Area Permit (min 2 trekkers) + private jeep</td>
-                <td><a href="${prefix}manaslu-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Manaslu →</a></td>
+                <td><a href="${prefix}manaslu-region-treks" class="hub-guide-link">Explore Manaslu<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></td>
               </tr>
               <tr>
-                <td><strong>Upper &amp; Lower Mustang</strong></td>
+                <td><div class="hub-region-cell"><span class="hub-region-icon" style="background: #FFF1F2; color: #BE123C;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><strong>Upper &amp; Lower Mustang</strong></div></td>
                 <td>8 – 14 Days</td>
                 <td>3,840 m – 4,230 m</td>
                 <td>Walled kingdom Lo Manthang, red canyons, sky caves, monsoon-dry</td>
                 <td>Jomsom flight or Kali Gandaki jeep; rain-shadow climate</td>
-                <td><a href="${prefix}mustang-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Explore Mustang →</a></td>
+                <td><a href="${prefix}mustang-region-treks" class="hub-guide-link">Explore Mustang<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></td>
               </tr>
               <tr>
-                <td><strong>Eastern &amp; Far-West Wilds</strong></td>
+                <td><div class="hub-region-cell"><span class="hub-region-icon" style="background: #F5F3FF; color: #6D28D9;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg></span><strong>Eastern &amp; Far-West Wilds</strong></div></td>
                 <td>15 – 24 Days</td>
                 <td>4,039 m – 5,755 m</td>
                 <td>Kanchenjunga, Makalu, Dhaulagiri &amp; Rara alpine wilderness</td>
                 <td>Teahouse &amp; supported camping expeditions</td>
-                <td><a href="${prefix}kanchenjunga-region-treks" style="color: #047857; font-weight: 700; text-decoration: underline;">Remote Hubs →</a></td>
+                <td><a href="${prefix}kanchenjunga-region-treks" class="hub-guide-link">Remote Hubs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></td>
               </tr>
             </tbody>
           </table>
@@ -469,8 +569,7 @@ ${qHtml}
     <!-- Section B: Best Time to Trek in Nepal (4 Seasons) -->
     <section class="section-padding" style="background: #ffffff;">
       <div class="container">
-        <div style="max-width: 780px; margin-bottom: 32px;">
-          <span class="pill pill-copper" style="margin-bottom: 10px; display: inline-block;">SEASONAL VISIBILITY &amp; WEATHER</span>
+        <div style="max-width: 780px; margin: 0 auto 32px auto; text-align: center;">
           <h2 class="section-title" style="margin-bottom: 12px; font-size: 2.1rem; color: var(--color-primary-navy);">Best Seasons for Trekking in the Nepal Himalayas</h2>
           <p style="color: var(--color-neutral-600); font-size: 1.02rem; line-height: 1.7;">
             Nepal welcomes trekkers twelve months of the year when you match the elevation band and geography to the seasonal calendar:
@@ -479,6 +578,7 @@ ${qHtml}
 
         <div class="hub-seasons-grid">
           <div class="hub-season-card">
+            <span class="hub-season-icon" style="background: #ECFDF5; color: #047857;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
             <span class="hub-season-badge" style="background: #ECFDF5; color: #047857;">Autumn (Sep – Nov)</span>
             <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); margin: 4px 0;">Peak Crisp Clarity</h3>
             <p style="font-size: 0.9rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">
@@ -487,6 +587,7 @@ ${qHtml}
           </div>
 
           <div class="hub-season-card">
+            <span class="hub-season-icon" style="background: #FFF7ED; color: #B45309;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5V9"/><path d="M7.5 12H9"/><path d="M16.5 12H15"/><path d="M12 16.5V15"/><path d="m8 8 1.88 1.88"/><path d="M14.12 9.88 16 8"/><path d="m8 16 1.88-1.88"/><path d="M14.12 14.12 16 16"/></svg></span>
             <span class="hub-season-badge" style="background: #FFF7ED; color: #B45309;">Spring (Mar – May)</span>
             <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); margin: 4px 0;">Blooming Rhododendrons</h3>
             <p style="font-size: 0.9rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">
@@ -495,6 +596,7 @@ ${qHtml}
           </div>
 
           <div class="hub-season-card">
+            <span class="hub-season-icon" style="background: #EFF6FF; color: #1D4ED8;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg></span>
             <span class="hub-season-badge" style="background: #EFF6FF; color: #1D4ED8;">Winter (Dec – Feb)</span>
             <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); margin: 4px 0;">Quiet Trails &amp; Cobalt Skies</h3>
             <p style="font-size: 0.9rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">
@@ -503,6 +605,7 @@ ${qHtml}
           </div>
 
           <div class="hub-season-card">
+            <span class="hub-season-icon" style="background: #F5F3FF; color: #6D28D9;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg></span>
             <span class="hub-season-badge" style="background: #F5F3FF; color: #6D28D9;">Summer / Monsoon (Jun – Aug)</span>
             <h3 style="font-size: 1.15rem; color: var(--color-primary-navy); margin: 4px 0;">Rain-Shadow Kingdoms</h3>
             <p style="font-size: 0.9rem; color: var(--color-neutral-600); line-height: 1.6; margin: 0;">
@@ -572,7 +675,7 @@ ${qHtml}
           <div class="why-book-title-wrapper">
             <h2 class="why-book-title">Why Book Your Nepal Trek with Namaste Hiking Trek?</h2>
           </div>
-          <p style="color: var(--color-neutral-600); font-size: 1.02rem; margin-bottom: 24px; line-height: 1.65; max-width: 860px;">
+          <p style="color: var(--color-neutral-600); font-size: 1.02rem; margin: 0 auto 24px auto; line-height: 1.65; max-width: 780px; text-align: center;">
             Booking directly with an accredited Kathmandu mountain operator puts real local experience on the trail beside you — without offshore middlemen or padded commissions.
           </p>
           <div class="why-book-grid">

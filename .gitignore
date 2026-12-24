@@ -4,4 +4,14 @@ Thumbs.db
 scratch/
 scratch_ace.html
 
+# Node / Build / Env
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+.env.*.local
+*.log
+npm-debug.log*
+
 

@@ -149,9 +149,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const infoBox = document.createElement('div');
       infoBox.style.cssText = 'position:relative;z-index:2;text-align:center;padding:24px;max-width:440px;color:#FFFFFF;';
       infoBox.innerHTML = `
-        <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(16,185,129,0.22);border:1px solid rgba(52,211,153,0.45);color:#A7F3D0;font-size:0.78rem;font-weight:700;margin-bottom:10px;">Video Clip Coming Soon</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,0.22);border:1px solid rgba(52,211,153,0.45);color:#A7F3D0;font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          <span>Video Clip Coming Soon</span>
+        </span>
         <p style="margin:0 0 16px 0;font-size:0.96rem;line-height:1.55;color:#E2E8F0;">We are editing this trail video clip with our trekking team. In the meantime, explore the full itinerary and route details.</p>
-        <a href="${trekUrl}" class="btn btn-primary" style="padding:10px 20px;font-size:0.88rem;">View Trek Details</a>
+        <a href="${trekUrl}" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:10px 20px;font-size:0.88rem;">
+          <span>View Trek Details</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
       `;
       placeholderWrap.appendChild(infoBox);
       videoContainerEl.appendChild(placeholderWrap);
@@ -162,6 +168,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   videoStoryCards.forEach(card => {
+    const hasVideo = (card.getAttribute('data-video-src') || '').trim().length > 0;
+    const actionLabel = card.querySelector('.video-story-action span');
+    if (actionLabel) {
+      actionLabel.textContent = hasVideo ? 'Watch' : 'Preview';
+    }
+
     card.addEventListener('click', () => openVideoStory(card));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {

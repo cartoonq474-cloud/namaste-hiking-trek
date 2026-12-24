@@ -26,7 +26,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="index.css?v=43">
+  <link rel="stylesheet" href="index.css?v=61">
 
   <!-- Open Graph / Meta -->
   <meta property="og:title" content="Why Namaste Hiking Trek? The Himalayan Standard of Excellence">
@@ -248,9 +248,31 @@
     .why-metric-item {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 16px 14px;
+      padding: 18px 14px;
       border-radius: var(--radius-md, 12px);
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .why-metric-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--color-neutral-200, #E2E8F0);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .why-metric-icon--highlight {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.32);
+      color: var(--color-copper-orange, #10B981);
     }
     .why-metric-val {
       font-size: 1.45rem;
@@ -267,47 +289,6 @@
       font-size: 0.78rem;
       color: var(--color-neutral-300, #CBD5E1);
       font-weight: 500;
-    }
-
-    /* In-Page Sticky Jump Menu */
-    .why-jump-nav {
-      position: sticky;
-      top: var(--header-height, 80px);
-      z-index: 95;
-      background: var(--color-white, #FFFFFF);
-      border-bottom: 1px solid var(--color-neutral-200, #E2E8F0);
-      box-shadow: var(--shadow-sm);
-      padding: 0;
-      transition: top 0.3s ease;
-    }
-    .why-jump-list {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 12px 0;
-      margin: 0;
-      list-style: none;
-      scrollbar-width: none;
-      white-space: nowrap;
-    }
-    .why-jump-list::-webkit-scrollbar {
-      display: none;
-    }
-    .why-jump-link {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--color-neutral-600, #475569);
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: var(--radius-full, 9999px);
-      background: var(--color-neutral-100, #F1F5F9);
-      transition: all var(--transition-fast);
-      display: inline-block;
-    }
-    .why-jump-link:hover,
-    .why-jump-link.active {
-      background: var(--color-primary-navy, #0C2B4E);
-      color: var(--color-white, #FFFFFF);
     }
 
     /* Founder Message Editorial Box */
@@ -332,6 +313,9 @@
       }
       .founder-quote-mark {
         margin: 0 auto 14px auto;
+      }
+      .founder-meta {
+        justify-content: center;
       }
     }
     .founder-thumb-wrap {
@@ -373,9 +357,22 @@
       font-family: var(--font-heading);
     }
     .founder-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
       font-size: 0.88rem;
       color: var(--color-neutral-400, #94A3B8);
-      margin-top: 2px;
+      margin-top: 8px;
+    }
+    .founder-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .founder-meta-item svg {
+      color: var(--color-copper-orange, #10B981);
+      flex-shrink: 0;
     }
 
     /* Comparison Table Styling */
@@ -417,6 +414,33 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+    }
+    .comp-head-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .comp-head-inner svg {
+      flex-shrink: 0;
+      color: var(--color-neutral-500, #64748B);
+    }
+    .comp-factor-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--color-primary-navy, #0C2B4E);
+    }
+    .comp-factor-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--color-glacier-bg, #EEF6FC);
+      border: 1px solid #DBEAFE;
+      color: var(--color-alpine-blue, #2C82C9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     .comp-table td.brand-col-cell {
       background: #ECFDF5;
@@ -550,6 +574,23 @@
     }
     .safety-step-card:nth-child(odd) {
       border-top-color: var(--color-copper-orange, #10B981);
+    }
+    .safety-step-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--color-glacier-bg, #EEF6FC);
+      border: 1px solid #BFDBFE;
+      color: var(--color-alpine-blue, #2C82C9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .safety-step-card:nth-child(odd) .safety-step-icon {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: var(--color-copper-hover, #059669);
     }
     .safety-step-time {
       display: block;
@@ -731,10 +772,16 @@
       flex-grow: 1;
     }
     .guide-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--color-alpine-blue, #2C82C9);
       margin-bottom: 4px;
+    }
+    .guide-role svg {
+      flex-shrink: 0;
     }
     .guide-name {
       font-size: 1.22rem;
@@ -751,10 +798,19 @@
       flex-grow: 1;
     }
     .guide-specialties {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
       font-size: 0.82rem;
       color: var(--color-neutral-500, #64748B);
       padding-top: 10px;
       border-top: 1px solid var(--color-neutral-100, #F1F5F9);
+      line-height: 1.5;
+    }
+    .guide-specialties svg {
+      color: var(--color-copper-hover, #059669);
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     /* Interactive Reviews Section Styles */
@@ -1371,45 +1427,43 @@
 
         <div class="why-hero-metrics">
           <div class="why-metric-item">
+            <div class="why-metric-icon why-metric-icon--highlight" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </div>
             <div class="why-metric-val highlight">2024 &amp; 2025</div>
             <div class="why-metric-label">TripAdvisor Best of Best</div>
           </div>
           <div class="why-metric-item">
+            <div class="why-metric-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            </div>
             <div class="why-metric-val">20+ Years</div>
             <div class="why-metric-label">Founder Trail Experience</div>
           </div>
           <div class="why-metric-item">
+            <div class="why-metric-icon why-metric-icon--highlight" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+            </div>
             <div class="why-metric-val highlight">20–22 kg</div>
             <div class="why-metric-label">Strict Porter Load Cap</div>
           </div>
           <div class="why-metric-item">
+            <div class="why-metric-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
             <div class="why-metric-val">100%</div>
             <div class="why-metric-label">Guaranteed Departures</div>
           </div>
           <div class="why-metric-item">
+            <div class="why-metric-icon why-metric-icon--highlight" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            </div>
             <div class="why-metric-val highlight">10% Only</div>
             <div class="why-metric-label">Flexible Booking Deposit</div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- In-Page Sticky Jump Navigation -->
-    <nav class="why-jump-nav" aria-label="Why Us Section Navigation">
-      <div class="container">
-        <ul class="why-jump-list">
-          <li><a href="#comparison" class="why-jump-link active">Comparison Matrix</a></li>
-          <li><a href="#pillars" class="why-jump-link">12 Brand Pillars</a></li>
-          <li><a href="#safety-care" class="why-jump-link">360° Mountain Care</a></li>
-          <li><a href="#porter-charter" class="why-jump-link">Ethical Porter Charter</a></li>
-          <li><a href="#gear-kit" class="why-jump-link">Free Expedition Gear</a></li>
-          <li><a href="#our-guides" class="why-jump-link">Our Degreed Guides</a></li>
-          <li><a href="#reviews" class="why-jump-link">Verified Reviews</a></li>
-          <li><a href="#legal-bonded" class="why-jump-link">Licensed &amp; Bonded</a></li>
-          <li><a href="#faq" class="why-jump-link">Trekker FAQs</a></li>
-        </ul>
-      </div>
-    </nav>
 
     <!-- Section 2: Founder's Message -->
     <section class="section-padding why-section-light">
@@ -1426,7 +1480,20 @@
               "Trekking in Nepal has grown crowded with middleman platforms and budget brokers who cut corners on high-altitude medical checks, rush acclimatization, and overload porters. We built Namaste Hiking Trek on a clear promise: treat every guest as family, protect every porter with fair limits and proper gear, and run every high-altitude itinerary with disciplined safety."
             </blockquote>
             <div class="founder-name">Lal Gurung</div>
-            <div class="founder-meta">Founder &amp; Head of Trekking Operations • Dhading Native • 20+ Years Himalayan Guiding</div>
+            <div class="founder-meta">
+              <span class="founder-meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                <span>Founder &amp; Head of Trekking Operations</span>
+              </span>
+              <span class="founder-meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Dhading Native</span>
+              </span>
+              <span class="founder-meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                <span>20+ Years Himalayan Guiding</span>
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -1446,9 +1513,24 @@
           <table class="comp-table">
             <thead>
               <tr>
-                <th style="width: 22%;">Key Decision Factor</th>
-                <th style="width: 26%;">Overseas Booking Agencies (US / UK / AUS)</th>
-                <th style="width: 25%;">Low-Cost Budget Operators</th>
+                <th style="width: 22%;">
+                  <span class="comp-head-inner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    <span>Key Decision Factor</span>
+                  </span>
+                </th>
+                <th style="width: 26%;">
+                  <span class="comp-head-inner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>Overseas Booking Agencies (US / UK / AUS)</span>
+                  </span>
+                </th>
+                <th style="width: 25%;">
+                  <span class="comp-head-inner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>Low-Cost Budget Operators</span>
+                  </span>
+                </th>
                 <th class="brand-col-head" style="width: 27%;">
                   <span class="brand-head-inner">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
@@ -1459,61 +1541,61 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Direct Local Operator</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><strong>Direct Local Operator</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>No. Adds 30–40% markup and subcontracts to third parties.</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--warn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span>Local broker; cuts corners on food, lodges &amp; guides.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>100% Direct Kathmandu Operator. Zero middleman markups.</strong></span></div></td>
               </tr>
               <tr>
-                <td><strong>Founder Leadership</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><strong>Founder Leadership</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Overseas sales team with no daily presence on Nepal trails.</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Office manager with limited high-altitude technical knowledge.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Founder Lal Gurung (20+ yrs on trail, Mera Peak summit) directs operations daily.</strong></span></div></td>
               </tr>
               <tr>
-                <td><strong>High-Altitude Safety</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><strong>High-Altitude Safety</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--warn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span>Distant emergency protocols; slower ground escalation.</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Often carries no pulse oximeter or high-altitude first-aid kit.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Twice-daily SpO2 logs, NMA rescue certified, 24/7 direct heli dispatch.</strong></span></div></td>
               </tr>
               <tr>
-                <td><strong>Ethical Porter Welfare</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><strong>Ethical Porter Welfare</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--warn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span>Unmonitored subcontractor standards; loads often exceed 30 kg.</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Overloads porters (30–35 kg) to reduce staff costs.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Strict 20–22 kg Cap (10–11 kg per client). Full 4-season gear &amp; insurance.</strong></span></div></td>
               </tr>
               <tr>
-                <td><strong>TripAdvisor Standing</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span><strong>TripAdvisor Standing</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--warn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span>Mixed reviews averaged across unrelated global destinations.</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--warn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span>Inconsistent feedback or short operational track record.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>TripAdvisor Best of the Best 2024 &amp; 2025 (Top 1% Worldwide).</strong></span></div></td>
               </tr>
               <tr>
-                <td><strong>Complimentary Gear Loan</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><strong>Complimentary Gear Loan</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Daily rental charges ($5–$10/day for jackets and bags).</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Worn-out gear or none provided.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Free 800-fill down jacket, -15°C bag, 70L duffel &amp; microspikes ($350+ value).</strong></span></div></td>
               </tr>
               <tr>
-                <td><strong>Hydration &amp; Plastic Waste</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span><strong>Hydration &amp; Plastic Waste</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Trekkers buy bottled water ($100–$200 extra on trail).</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Reliance on single-use plastic bottles along trails.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Complimentary Katadyn micro-filtration &amp; purification. Zero plastic waste.</strong></span></div></td>
               </tr>
               <tr>
-                <td><strong>Trail Soundscape Ethics</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></span><strong>Trail Soundscape Ethics</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>No policy on trail noise or wildlife disturbance.</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Allows disruptive Bluetooth speakers on quiet paths.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Strict Silent Trail Policy. No loud speakers to preserve mountain quiet.</strong></span></div></td>
               </tr>
               <tr>
-                <td><strong>Booking Deposit</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><strong>Booking Deposit</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>25% to 50% non-refundable upfront deposit.</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--warn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span>Unsecured cash or wire transfers with strict forfeit terms.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Only 10% flexible deposit. Balance in Kathmandu. Free 30-day rescheduling.</strong></span></div></td>
               </tr>
               <tr>
-                <td><strong>Departure Guarantee</strong></td>
+                <td><div class="comp-factor-inner"><span class="comp-factor-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg></span><strong>Departure Guarantee</strong></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Cancels or merges groups if minimum quotas are missed.</span></div></td>
                 <td><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--no" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>Cancels solo travelers last-minute without compensation.</span></div></td>
                 <td class="brand-col-cell"><div class="comp-cell-inner"><span class="comp-status-icon comp-status-icon--yes" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>100% Guaranteed Departures. Never cancelled due to group size.</strong></span></div></td>
@@ -1731,6 +1813,9 @@
         <div class="safety-timeline-grid">
           <!-- Step 1 -->
           <div class="safety-step-card">
+            <div class="safety-step-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
             <span class="safety-step-time">07:00 AM • Morning</span>
             <h4 class="safety-step-title">Vitals &amp; SpO2 Check</h4>
             <p class="safety-step-desc">
@@ -1740,6 +1825,9 @@
 
           <!-- Step 2 -->
           <div class="safety-step-card">
+            <div class="safety-step-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
             <span class="safety-step-time">During Trek • Pacing</span>
             <h4 class="safety-step-title">Controlled Ascent Pacing</h4>
             <p class="safety-step-desc">
@@ -1749,6 +1837,9 @@
 
           <!-- Step 3 -->
           <div class="safety-step-card">
+            <div class="safety-step-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
             <span class="safety-step-time">Midday • Nutrition</span>
             <h4 class="safety-step-title">Kitchen &amp; Water Audit</h4>
             <p class="safety-step-desc">
@@ -1758,6 +1849,9 @@
 
           <!-- Step 4 -->
           <div class="safety-step-card">
+            <div class="safety-step-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="m9 14 2 2 4-4"/></svg>
+            </div>
             <span class="safety-step-time">07:00 PM • Evening</span>
             <h4 class="safety-step-title">Lake Louise Scorecard</h4>
             <p class="safety-step-desc">
@@ -1768,7 +1862,7 @@
 
         <div class="safety-rescue-callout">
           <div class="pillar-icon-box" style="margin-bottom: 0;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="12" y1="6" x2="12" y2="10"/><path d="M10 10h6a4 4 0 0 1 4 4v2a1 1 0 0 1-1 1h-7a3 3 0 0 1-3-3v-3a1 1 0 0 1 1-1z"/><path d="M9 12H4l-2-2"/><line x1="2" y1="8.5" x2="2" y2="12.5"/><path d="M10 20h9a2 2 0 0 0 2-1.2"/><line x1="12" y1="17" x2="12" y2="20"/><line x1="17" y1="17" x2="17" y2="20"/></svg>
           </div>
           <div>
             <div class="safety-step-title" style="margin-bottom: 4px;">Zero-Delay Emergency Airborne Rescue Protocol</div>
@@ -1967,12 +2061,18 @@
               <img src="team images/lal-gurunng.avif" alt="Lal Gurung" loading="lazy">
             </div>
             <div class="guide-card-body">
-              <div class="guide-role">Founder &amp; Head of Trekking Operations</div>
+              <div class="guide-role">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                <span>Founder &amp; Head of Trekking Operations</span>
+              </div>
               <h3 class="guide-name">Lal Gurung</h3>
               <p class="guide-bio">
                 20+ years of high-altitude guiding. Mera Peak summit certificate; 100+ Everest, 80+ Annapurna, 80+ Mustang, and 70+ Manaslu trips.
               </p>
-              <div class="guide-specialties"><strong>Specialties:</strong> High-altitude risk logistics, expedition planning &amp; remote passes.</div>
+              <div class="guide-specialties">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span><strong>Specialties:</strong> High-altitude risk logistics, expedition planning &amp; remote passes.</span>
+              </div>
             </div>
           </div>
 
@@ -1982,12 +2082,18 @@
               <img src="team images/bhagawan-kumal.avif" alt="Bhagawan Kumal" loading="lazy">
             </div>
             <div class="guide-card-body">
-              <div class="guide-role">Senior Trekking Leader</div>
+              <div class="guide-role">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                <span>Senior Trekking Leader</span>
+              </div>
               <h3 class="guide-name">Bhagawan Kumal</h3>
               <p class="guide-bio">
                 22 years on trail. Bachelor's degree holder. Fluent in English, Nepali, Hindi, and Korean. 150+ Everest and 200+ Annapurna expeditions.
               </p>
-              <div class="guide-specialties"><strong>Specialties:</strong> High-altitude navigation, client pacing &amp; cultural interpretation.</div>
+              <div class="guide-specialties">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span><strong>Specialties:</strong> High-altitude navigation, client pacing &amp; cultural interpretation.</span>
+              </div>
             </div>
           </div>
 
@@ -1997,12 +2103,18 @@
               <img src="team images/bir-gurung-prince.avif" alt="Bir Gurung" loading="lazy">
             </div>
             <div class="guide-card-body">
-              <div class="guide-role">Trekking &amp; Mountain Guide</div>
+              <div class="guide-role">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                <span>Trekking &amp; Mountain Guide</span>
+              </div>
               <h3 class="guide-name">Bir Gurung (Prince)</h3>
               <p class="guide-bio">
                 12+ years experience. Bachelor's degree holder. 100+ Everest, 200+ Annapurna, 30+ Manaslu, and 5 Kanchenjunga expeditions.
               </p>
-              <div class="guide-specialties"><strong>Specialties:</strong> Weather forecasting, client wellness &amp; remote high passes.</div>
+              <div class="guide-specialties">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                <span><strong>Specialties:</strong> Weather forecasting, client wellness &amp; remote high passes.</span>
+              </div>
             </div>
           </div>
 
@@ -2012,12 +2124,18 @@
               <img src="team images/david-gurung.avif" alt="David Gurung" loading="lazy">
             </div>
             <div class="guide-card-body">
-              <div class="guide-role">Adventure Trekking Guide</div>
+              <div class="guide-role">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Adventure Trekking Guide</span>
+              </div>
               <h3 class="guide-name">David Gurung</h3>
               <p class="guide-bio">
                 7 years on trail. Bachelor's in Tourism Studies. Everest Base Camp, Annapurna Circuit, and Ghorepani Poon Hill specialist.
               </p>
-              <div class="guide-specialties"><strong>Specialties:</strong> First-time trekkers, solo travelers &amp; gentle acclimatization.</div>
+              <div class="guide-specialties">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span><strong>Specialties:</strong> First-time trekkers, solo travelers &amp; gentle acclimatization.</span>
+              </div>
             </div>
           </div>
         </div>
@@ -2590,7 +2708,7 @@
     <!-- Layer 0 / Pre-Footer: Associations Bar (Authentic Industry & Regulatory Accreditations) -->
     <div class="footer-associations-bar">
       <div class="container">
-        <h3 class="associations-title">WE'RE ASSOCIATED WITH</h3>
+        <h2 class="associations-title">We're Associated With</h2>
         <p class="associations-subtitle">Officially licensed, accredited, and affiliated with national tourism boards and global sustainable adventure alliances • <a href="legal-documents" style="color: #047857; font-weight: 700; text-decoration: underline; margin-left: 4px;">View Legal Certificates & Licenses ↗</a></p>
         <div class="associations-grid">
 
@@ -3101,32 +3219,6 @@
         this.classList.add('active');
         currentTrek = this.getAttribute('data-trek');
         filterReviews();
-      });
-    });
-
-    // In-page Jump Navigation Active State on Scroll
-    const jumpLinks = document.querySelectorAll('.why-jump-link');
-    const sections = Array.from(jumpLinks).map(link => {
-      const id = link.getAttribute('href').replace('#', '');
-      return document.getElementById(id);
-    }).filter(Boolean);
-
-    window.addEventListener('scroll', () => {
-      let currentId = '';
-      const scrollPos = window.scrollY + 130;
-
-      sections.forEach(sec => {
-        if (sec.offsetTop <= scrollPos && sec.offsetTop + sec.offsetHeight > scrollPos) {
-          currentId = sec.getAttribute('id');
-        }
-      });
-
-      jumpLinks.forEach(link => {
-        if (link.getAttribute('href') === '#' + currentId) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
-        }
       });
     });
   </script>

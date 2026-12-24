@@ -26,35 +26,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-<link rel="stylesheet" href="index.css?v=43">
+<link rel="stylesheet" href="index.css?v=61">
 
   <style>
     /* Team Page Specific Styles */
-    .team-filter-bar {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 30px 0 10px 0;
-    }
-    .filter-btn {
-      padding: 9px 22px;
-      border-radius: var(--radius-full, 9999px);
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #475569;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--color-primary-navy, #0f172a);
-      color: #ffffff;
-      border-color: var(--color-primary-navy, #0f172a);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-    }
-
     .leadership-card-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -113,6 +88,9 @@
       position: absolute;
       top: 12px;
       right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       background: rgba(15, 23, 42, 0.85);
       backdrop-filter: blur(4px);
       color: #ffffff;
@@ -120,6 +98,12 @@
       border-radius: 6px;
       font-size: 0.75rem;
       font-weight: 600;
+    }
+    .guide-region-tag svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      color: var(--color-brand-emerald-light, #34d399);
     }
     .guide-card-body {
       padding: 20px 22px;
@@ -146,6 +130,23 @@
       color: #475569;
       line-height: 1.6;
       margin-bottom: 12px;
+    }
+    .guide-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 7px;
+      line-height: 1.5;
+    }
+    .guide-info-item:last-child {
+      margin-bottom: 0;
+    }
+    .guide-info-icon {
+      width: 15px;
+      height: 15px;
+      color: #059669;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
     .guide-quote {
       font-size: 0.85rem;
@@ -174,6 +175,194 @@
     }
     @media (max-width: 768px) {
       .leadership-card { flex-direction: column; text-align: center; }
+    }
+
+    /* Guide Certifications & Safety Standards Cards */
+    .cert-section {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 1080px) {
+      .cert-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .cert-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+    .cert-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      padding: 26px 24px 20px;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(12, 43, 78, 0.04);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.25s ease;
+    }
+    .cert-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #047857 0%, #10b981 60%, #6ee7b7 100%);
+      opacity: 0.75;
+      transition: opacity 0.25s ease, height 0.25s ease;
+    }
+    .cert-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-brand-emerald-border, #a7f3d0);
+      box-shadow: 0 16px 32px -10px rgba(12, 43, 78, 0.12),
+                  0 4px 12px -4px rgba(4, 120, 87, 0.08);
+    }
+    .cert-card:hover::before {
+      opacity: 1;
+      height: 4px;
+    }
+    .cert-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .cert-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid #a7f3d0;
+      color: var(--color-brand-emerald, #047857);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .cert-card:hover .cert-icon-wrap {
+      transform: scale(1.06);
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border-color: #047857;
+      color: #ffffff;
+    }
+    .cert-code {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--color-brand-emerald, #047857);
+      margin-bottom: 6px;
+    }
+    .cert-title {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--color-primary-navy, #0c2b4e);
+      margin: 0 0 8px 0;
+    }
+    .cert-desc {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #475569;
+      margin: 0 0 20px 0;
+    }
+    .cert-footer {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .cert-footer svg {
+      color: var(--color-brand-emerald, #047857);
+      flex-shrink: 0;
+    }
+
+    /* Hero Key Trust Metrics */
+    .hero-trust-grid {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-trust-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 14px 20px;
+      min-width: 185px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .hero-trust-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(110, 231, 183, 0.45);
+    }
+    .hero-trust-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(110, 231, 183, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      color: var(--color-brand-emerald-light, #6ee7b7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+    .hero-trust-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+    .hero-trust-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--color-brand-emerald-light, #6ee7b7);
+    }
+    .hero-trust-label {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+    @media (max-width: 640px) {
+      .hero-trust-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .hero-trust-card {
+        min-width: 0;
+        padding: 12px 10px;
+      }
+      .hero-trust-value {
+        font-size: 1.18rem;
+      }
     }
   </style>
 </head>
@@ -526,35 +715,53 @@
       </p>
 
       <!-- Key Trust Metrics -->
-      <div style="display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;">
-        <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px 20px; text-align: center;">
-          <div style="font-size: 1.45rem; font-weight: 800; color: #f59e0b;">20+ Years</div>
-          <div style="font-size: 0.78rem; color: #e2e8f0;">Operating Longevity</div>
+      <div class="hero-trust-grid">
+        <div class="hero-trust-card">
+          <div class="hero-trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+              <line x1="16" x2="16" y1="2" y2="6"></line>
+              <line x1="8" x2="8" y1="2" y2="6"></line>
+              <line x1="3" x2="21" y1="10" y2="10"></line>
+              <path d="m9 16 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="hero-trust-value">20+ Years</div>
+          <div class="hero-trust-label">Operating Longevity</div>
         </div>
-        <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px 20px; text-align: center;">
-          <div style="font-size: 1.45rem; font-weight: 800; color: #10b981;">100% Licensed</div>
-          <div style="font-size: 0.78rem; color: #e2e8f0;">Govt of Nepal &amp; NATHM</div>
+        <div class="hero-trust-card">
+          <div class="hero-trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              <path d="m9.5 8 1.7 1.7 3.3-3.4"></path>
+            </svg>
+          </div>
+          <div class="hero-trust-value">100% Licensed</div>
+          <div class="hero-trust-label">Govt of Nepal &amp; NATHM</div>
         </div>
-        <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px 20px; text-align: center;">
-          <div style="font-size: 1.45rem; font-weight: 800; color: #38bdf8;">13 Core Leaders</div>
-          <div style="font-size: 0.78rem; color: #e2e8f0;">Permanent Field Staff</div>
+        <div class="hero-trust-card">
+          <div class="hero-trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div class="hero-trust-value">13 Core Leaders</div>
+          <div class="hero-trust-label">Permanent Field Staff</div>
         </div>
-        <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px 20px; text-align: center;">
-          <div style="font-size: 1.45rem; font-weight: 800; color: #f59e0b;">100% Insured</div>
-          <div style="font-size: 0.78rem; color: #e2e8f0;">Ethical Porter Welfare</div>
+        <div class="hero-trust-card">
+          <div class="hero-trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="hero-trust-value">100% Insured</div>
+          <div class="hero-trust-label">Ethical Porter Welfare</div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Filter Bar -->
-  <section style="background: #ffffff; padding: 24px 0 10px 0; border-bottom: 1px solid #e2e8f0;">
-    <div class="container">
-      <div class="team-filter-bar">
-        <button class="filter-btn active" data-filter="all">All Team Members (13)</button>
-        <button class="filter-btn" data-filter="leadership">Expedition Leadership (4)</button>
-        <button class="filter-btn" data-filter="guides">Senior Mountain Guides (6)</button>
-        <button class="filter-btn" data-filter="support">Logistics &amp; Cultural Specialists (3)</button>
       </div>
     </div>
   </section>
@@ -575,17 +782,32 @@
         <div class="guide-profile-card team-card-item leadership">
           <div class="guide-img-box">
             <img src="images/team/lal-gurung.avif" alt="Lal Gurung" style="object-position: center 15%;">
-            <span class="guide-region-tag">Dhading Native</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Dhading Native</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">Lal Gurung</div>
               <div class="guide-role">Founder &amp; Head of Trekking Operations</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 20+ Years (100+ EBC, 80+ ABC, 80+ Mustang)<br>
-                <strong>Certifications:</strong> NATHM &amp; NMA Certified, Mountain Safety<br>
-                <strong>Specialties:</strong> Guiding Standards, Route Planning, Mera Peak<br>
-                <strong>Languages:</strong> English, Nepali, Hindi, Gurung
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 20+ Years (100+ EBC, 80+ ABC, 80+ Mustang)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                  <span><strong>Certifications:</strong> NATHM &amp; NMA Certified, Mountain Safety</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> Guiding Standards, Route Planning, Mera Peak</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> English, Nepali, Hindi, Gurung</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"Every Himalayan expedition begins with meticulous preparation and honest guidance from our home roots in Dhading."</div>
@@ -600,17 +822,32 @@
         <div class="guide-profile-card team-card-item leadership">
           <div class="guide-img-box">
             <img src="images/team/kamal-gurung.avif" alt="Kamal Gurung" style="object-position: center 25%;">
-            <span class="guide-region-tag">Dhading Native</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Dhading Native</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">Kamal Gurung</div>
               <div class="guide-role">Managing Director &amp; Lead Guide</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 12+ Years (100+ EBC, 80+ Annapurna)<br>
-                <strong>Certifications:</strong> NATHM Licensed, Wilderness First Aid<br>
-                <strong>Specialties:</strong> Company Governance, Custom Itineraries, Lead Guiding<br>
-                <strong>Languages:</strong> English, Nepali, Hindi
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 12+ Years (100+ EBC, 80+ Annapurna)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                  <span><strong>Certifications:</strong> NATHM Licensed, Wilderness First Aid</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> Company Governance, Custom Itineraries, Lead Guiding</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"We craft journeys that respect the mountain tempo and create lifelong connections with Nepal's local communities."</div>
@@ -625,17 +862,32 @@
         <div class="guide-profile-card team-card-item leadership">
           <div class="guide-img-box">
             <img src="images/team/bhagawan-kumal.avif" alt="Bhagawan Kumal" style="object-position: center 15%;">
-            <span class="guide-region-tag">22+ Yrs Veteran</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
+              <span>22+ Yrs Veteran</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">Bhagawan Kumal</div>
               <div class="guide-role">Senior Trekking Guide &amp; Team Leader</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 22+ Years (150+ EBC, 200+ ABC)<br>
-                <strong>Education:</strong> Bachelor's Degree in Humanities<br>
-                <strong>Specialties:</strong> High Himalayan Passes, Group Dynamics<br>
-                <strong>Languages:</strong> English, Nepali, Hindi, Korean
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 22+ Years (150+ EBC, 200+ ABC)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path></svg>
+                  <span><strong>Education:</strong> Bachelor's Degree in Humanities</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> High Himalayan Passes, Group Dynamics</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> English, Nepali, Hindi, Korean</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"Two decades on the trails taught me that patient leadership and unwavering safety are the keys to every summit."</div>
@@ -650,17 +902,32 @@
         <div class="guide-profile-card team-card-item leadership">
           <div class="guide-img-box">
             <img src="images/team/bir-gurung.avif" alt="Bir Gurung" style="object-position: center 20%;">
-            <span class="guide-region-tag">Dhading Native</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Dhading Native</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">Bir Gurung ("Prince")</div>
               <div class="guide-role">Mountain Guide &amp; Trek Leader</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 12+ Years (100+ EBC, 200+ Annapurna)<br>
-                <strong>Education:</strong> Bachelor's Degree, NATHM Licensed<br>
-                <strong>Specialties:</strong> Thorong La, Cho La, Mountain Triage<br>
-                <strong>Languages:</strong> English, Nepali, Hindi
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 12+ Years (100+ EBC, 200+ Annapurna)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path></svg>
+                  <span><strong>Education:</strong> Bachelor's Degree, NATHM Licensed</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> Thorong La, Cho La, Mountain Triage</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"True mountain leadership is staying calm when conditions change and guiding every trekker safely across the pass."</div>
@@ -691,17 +958,32 @@
         <div class="guide-profile-card team-card-item guides">
           <div class="guide-img-box">
             <img src="images/team/david-gurung.avif" alt="David Gurung">
-            <span class="guide-region-tag">B.A. Tourism Graduate</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path></svg>
+              <span>B.A. Tourism Graduate</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">David Gurung</div>
               <div class="guide-role">Adventure Trekking Guide</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 7 Years (Everest, ABC, Poon Hill)<br>
-                <strong>Certifications:</strong> NATHM, B.A. in Tourism<br>
-                <strong>Specialties:</strong> Solo Trekkers, Pacing, Photography<br>
-                <strong>Languages:</strong> English, Nepali, Hindi
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 7 Years (Everest, ABC, Poon Hill)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                  <span><strong>Certifications:</strong> NATHM, B.A. in Tourism</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> Solo Trekkers, Pacing, Photography</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"Trekking should feel inspiring, never rushed. I focus on comfortable pacing."</div>
@@ -713,17 +995,32 @@
         <div class="guide-profile-card team-card-item guides">
           <div class="guide-img-box">
             <img src="images/team/hemlal-gurung.avif" alt="Hemlal Gurung">
-            <span class="guide-region-tag">Top-Rated Leader</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span>Top-Rated Leader</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">Hemlal Gurung</div>
               <div class="guide-role">Adventure Mountain Guide</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 9 Years (25+ EBC, 15+ Annapurna)<br>
-                <strong>Education:</strong> +2 in Business Studies<br>
-                <strong>Specialties:</strong> Teahouse Logistics, Crisis Calm<br>
-                <strong>Languages:</strong> English, Nepali, Hindi
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 9 Years (25+ EBC, 15+ Annapurna)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path></svg>
+                  <span><strong>Education:</strong> +2 in Business Studies</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> Teahouse Logistics, Crisis Calm</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"When flight delays hit, staying calm and caring for our guests makes all the difference."</div>
@@ -735,17 +1032,32 @@
         <div class="guide-profile-card team-card-item guides">
           <div class="guide-img-box">
             <img src="images/team/ganga-gurung.avif" alt="Ganga Gurung">
-            <span class="guide-region-tag">Dhading Native</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Dhading Native</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">Ganga Gurung</div>
               <div class="guide-role">Mountain Trekking Guide</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 8+ Years (30+ EBC, 15+ ABC)<br>
-                <strong>Certifications:</strong> Wilderness First Aid, NATHM<br>
-                <strong>Specialties:</strong> Client Comfort, Pacing Support<br>
-                <strong>Languages:</strong> English, Nepali, Hindi
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 8+ Years (30+ EBC, 15+ ABC)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                  <span><strong>Certifications:</strong> Wilderness First Aid, NATHM</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> Client Comfort, Pacing Support</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> English, Nepali, Hindi</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"True hospitality in the Himalayas means listening to every trekker's needs."</div>
@@ -757,17 +1069,32 @@
         <div class="guide-profile-card team-card-item guides">
           <div class="guide-img-box">
             <img src="images/team/surya-bahadur-kumal.avif" alt="Surya Bahadur Kumal">
-            <span class="guide-region-tag">Korean Specialist</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+              <span>Korean Specialist</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">Surya Bahadur Kumal</div>
               <div class="guide-role">Adventure Mountain Guide</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 8+ Years (20+ EBC, 15+ ABC)<br>
-                <strong>Education:</strong> +2 Education<br>
-                <strong>Specialties:</strong> Korean Clients, Porter Coordination<br>
-                <strong>Languages:</strong> English, Korean, Nepali, Hindi
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 8+ Years (20+ EBC, 15+ ABC)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path></svg>
+                  <span><strong>Education:</strong> +2 Education</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> Korean Clients, Porter Coordination</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> English, Korean, Nepali, Hindi</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"Clear communication across cultures ensures everyone feels respected on the trail."</div>
@@ -779,17 +1106,32 @@
         <div class="guide-profile-card team-card-item guides">
           <div class="guide-img-box">
             <img src="images/team/suman-gurung.avif" alt="Suman Gurung">
-            <span class="guide-region-tag">Remote Route Expert</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              <span>Remote Route Expert</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">Suman Gurung</div>
               <div class="guide-role">Adventure Trekking Guide</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 7 Years (Kanchenjunga, Manaslu)<br>
-                <strong>Certifications:</strong> High-Altitude Safety<br>
-                <strong>Specialties:</strong> Remote Camping, Wild Pass Crossings<br>
-                <strong>Languages:</strong> Nepali, English, Hindi
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 7 Years (Kanchenjunga, Manaslu)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                  <span><strong>Certifications:</strong> High-Altitude Safety</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> Remote Camping, Wild Pass Crossings</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> Nepali, English, Hindi</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"On rugged trails like Kanchenjunga, meticulous preparation is everything."</div>
@@ -801,16 +1143,28 @@
         <div class="guide-profile-card team-card-item guides">
           <div class="guide-img-box">
             <img src="images/team/ram-gurung.avif" alt="Ram Gurung">
-            <span class="guide-region-tag">Dhading Native</span>
+            <span class="guide-region-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Dhading Native</span>
+            </span>
           </div>
           <div class="guide-card-body">
             <div>
               <div class="guide-name">Ram Gurung</div>
               <div class="guide-role">Mountain Trekking Guide</div>
               <div class="guide-info-list">
-                <strong>Experience:</strong> 6+ Years (Everest, Annapurna)<br>
-                <strong>Specialties:</strong> High Alpine Pacing, Safety Checks<br>
-                <strong>Languages:</strong> Nepali, English, Hindi
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+                  <span><strong>Experience:</strong> 6+ Years (Everest, Annapurna)</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                  <span><strong>Specialties:</strong> High Alpine Pacing, Safety Checks</span>
+                </div>
+                <div class="guide-info-item">
+                  <svg class="guide-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                  <span><strong>Languages:</strong> Nepali, English, Hindi</span>
+                </div>
               </div>
             </div>
             <div class="guide-quote">"The safety of every guest and porter is our shared responsibility every single day."</div>
@@ -990,37 +1344,99 @@
   </section>
 
   <!-- Section 7: Guide Certifications & Safety Standards -->
-  <section class="section-padding" style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+  <section class="section-padding cert-section">
     <div class="container">
-      <div class="text-center" style="margin-bottom: 36px;">
+      <div class="text-center" style="margin-bottom: 38px;">
         <h2 class="section-title">Guide Certifications &amp; Safety Standards</h2>
         <p style="color: #64748b; max-width: 600px; margin: 8px auto 0 auto; font-size: 0.95rem;">Every guide on our team holds verified government licenses and wilderness medical certifications.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
-        <div style="background: #ffffff; padding: 24px; border-radius: 14px; border: 1px solid #e2e8f0; text-align: center;">
-          <div style="font-size: 1.7rem; color: #059669; font-weight: 800; margin-bottom: 6px;">NATHM</div>
-          <h4 style="font-size: 0.98rem; color: #0f172a; margin: 0 0 4px 0;">Licensed Trekking Guide</h4>
-          <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Certified by National Academy of Tourism and Hotel Management (Govt of Nepal).</p>
-        </div>
+      <div class="cert-grid">
+        <article class="cert-card">
+          <div class="cert-card-top">
+            <div class="cert-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                <path d="m9.5 8 1.7 1.7 3.3-3.4"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="cert-code">NATHM</div>
+          <h3 class="cert-title">Licensed Trekking Guide</h3>
+          <p class="cert-desc">Certified by National Academy of Tourism and Hotel Management (Govt of Nepal).</p>
+          <div class="cert-footer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Govt. of Nepal Certified</span>
+          </div>
+        </article>
 
-        <div style="background: #ffffff; padding: 24px; border-radius: 14px; border: 1px solid #e2e8f0; text-align: center;">
-          <div style="font-size: 1.7rem; color: #d97706; font-weight: 800; margin-bottom: 6px;">WFR</div>
-          <h4 style="font-size: 0.98rem; color: #0f172a; margin: 0 0 4px 0;">Wilderness First Responder</h4>
-          <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Trained in mountain medical emergencies, acute altitude sickness triage, and hypothermia care.</p>
-        </div>
+        <article class="cert-card">
+          <div class="cert-card-top">
+            <div class="cert-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M12 8v8"></path>
+                <path d="M8 12h8"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="cert-code">WFR</div>
+          <h3 class="cert-title">Wilderness First Responder</h3>
+          <p class="cert-desc">Trained in mountain medical emergencies, acute altitude sickness triage, and hypothermia care.</p>
+          <div class="cert-footer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Altitude &amp; Trauma Triage</span>
+          </div>
+        </article>
 
-        <div style="background: #ffffff; padding: 24px; border-radius: 14px; border: 1px solid #e2e8f0; text-align: center;">
-          <div style="font-size: 1.7rem; color: #0284c7; font-weight: 800; margin-bottom: 6px;">NMA</div>
-          <h4 style="font-size: 0.98rem; color: #0f172a; margin: 0 0 4px 0;">Alpine Mountain Rescue</h4>
-          <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Trained by Nepal Mountaineering Association in rope rescue and alpine evacuation techniques.</p>
-        </div>
+        <article class="cert-card">
+          <div class="cert-card-top">
+            <div class="cert-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+                <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="cert-code">NMA</div>
+          <h3 class="cert-title">Alpine Mountain Rescue</h3>
+          <p class="cert-desc">Trained by Nepal Mountaineering Association in rope rescue and alpine evacuation techniques.</p>
+          <div class="cert-footer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Nepal Mountaineering Assoc.</span>
+          </div>
+        </article>
 
-        <div style="background: #ffffff; padding: 24px; border-radius: 14px; border: 1px solid #e2e8f0; text-align: center;">
-          <div style="font-size: 1.7rem; color: #10b981; font-weight: 800; margin-bottom: 6px;">TAAN</div>
-          <h4 style="font-size: 0.98rem; color: #0f172a; margin: 0 0 4px 0;">Responsible Tourism</h4>
-          <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Certified environmental stewardship, Leave No Trace practices, and trail cultural ethics.</p>
-        </div>
+        <article class="cert-card">
+          <div class="cert-card-top">
+            <div class="cert-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="cert-code">TAAN</div>
+          <h3 class="cert-title">Responsible Tourism</h3>
+          <p class="cert-desc">Certified environmental stewardship, Leave No Trace practices, and trail cultural ethics.</p>
+          <div class="cert-footer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Leave No Trace Standard</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1102,7 +1518,7 @@
     <!-- Layer 0 / Pre-Footer: Associations Bar (Authentic Industry & Regulatory Accreditations) -->
     <div class="footer-associations-bar">
       <div class="container">
-        <h3 class="associations-title">WE'RE ASSOCIATED WITH</h3>
+        <h2 class="associations-title">We're Associated With</h2>
         <p class="associations-subtitle">Officially licensed, accredited, and affiliated with national tourism boards and global sustainable adventure alliances • <a href="legal-documents" style="color: #047857; font-weight: 700; text-decoration: underline; margin-left: 4px;">View Legal Certificates & Licenses ↗</a></p>
         <div class="associations-grid">
 
@@ -1546,44 +1962,6 @@
 
 
   <!-- Scripts -->
-  <script>
-    // Team Category Filter Tabs
-    document.querySelectorAll('.filter-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var filter = this.getAttribute('data-filter');
-        document.querySelectorAll('.filter-btn').forEach(function(b) {
-          b.classList.remove('active');
-        });
-        this.classList.add('active');
-
-        document.querySelectorAll('.team-card-item').forEach(function(card) {
-          if (filter === 'all' || card.classList.contains(filter)) {
-            card.style.display = '';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-
-        // Show/hide sections dynamically
-        var sectionMap = {
-          'leadership': 'leadership-section',
-          'guides': 'guides-section',
-          'support': 'support-section'
-        };
-
-        Object.keys(sectionMap).forEach(function(key) {
-          var sec = document.getElementById(sectionMap[key]);
-          if (sec) {
-            if (filter === 'all' || filter === key) {
-              sec.style.display = '';
-            } else {
-              sec.style.display = 'none';
-            }
-          }
-        });
-      });
-    });
-  </script>
   <script src="js/form-delivery.js"></script>
   <script type="module" src="js/inquiry-modal.js"></script>
   <script src="js/header-scroll.js"></script>
