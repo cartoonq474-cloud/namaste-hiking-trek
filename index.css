@@ -1162,7 +1162,6 @@ textarea {
 .trekking-gallery-section {
   padding: 85px 0 90px 0;
   background-color: #F8FAFC;
-  border-top: 1px solid #E2E8F0;
   overflow: hidden;
 }
 
@@ -1332,14 +1331,13 @@ textarea {
 
 /* ==================== Homepage #social-responsibility One-Frame Showcase (Option 1) ==================== */
 #social-responsibility.trekking-gallery-section {
-  padding: 72px 0;
-  min-height: min(calc(100vh - var(--header-height, 80px)), 860px);
-  min-height: min(calc(100svh - var(--header-height, 80px)), 860px);
+  padding: 40px 0;
+  min-height: auto;
   scroll-margin-top: var(--header-height, 80px);
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 #social-responsibility .csr-frame-container {
@@ -3837,7 +3835,7 @@ textarea {
    ========================================================================== */
 
 .cta-banner-section {
-  padding: 40px 0 90px 0;
+  padding: 16px 0 72px 0;
   background-color: #FFFFFF;
 }
 
@@ -4157,7 +4155,6 @@ textarea {
   padding: 85px 0;
   overflow-x: clip;
   color: #0F172A;
-  border-top: 1px solid #E2E8F0;
 }
 
 .resources-badge-pill {
@@ -4989,8 +4986,6 @@ textarea {
   background-repeat: no-repeat;
   padding: 60px 0 80px 0;
   overflow: hidden;
-  border-top: 1px solid #E2E8F0;
-  border-bottom: 1px solid #E2E8F0;
 }
 
 .newsletter-card {
@@ -5403,9 +5398,8 @@ textarea {
 
 /* ==================== Best Himalayan Expedition & Trekking Specialists ==================== */
 .team-specialists-section {
-  background-color: #FAFCFF;
+  background-color: var(--surface-snow);
   padding: 90px 0 85px 0;
-  border-top: 1px solid #E2E8F0;
 }
 
 .team-title-main {
@@ -5622,10 +5616,8 @@ textarea {
 
 /* ==================== Activity Packages & Pricing Panel (Screenshot Design) ==================== */
 .activity-packages-section {
-  background: linear-gradient(180deg, #F8FAFC 0%, #EEF6FC 100%);
+  background: var(--surface-snow);
   padding: 85px 0 90px 0;
-  border-top: 1px solid #E2E8F0;
-  border-bottom: 1px solid #E2E8F0;
 }
 
 .act-title-main {
@@ -6824,7 +6816,7 @@ textarea {
   background: #F8FAFC;
   position: relative;
   overflow: hidden;
-  padding: 72px 0 !important;
+  padding: 40px 0;
 }
 
 .founder-split-frame {
@@ -6836,7 +6828,7 @@ textarea {
   overflow: hidden;
   max-width: 100%;
   margin: 0 auto;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+  box-shadow: none;
   font-family: var(--font-body);
 }
 
@@ -7322,7 +7314,7 @@ textarea {
 /* ==================== WHY NAMASTE HIKING TREK REDESIGN ==================== */
 .why-namaste-redesign-section {
   position: relative;
-  background: #FFFFFF;
+  background: var(--surface-snow);
   padding: 88px 0;
   overflow-x: clip;
   color: #0F172A;
@@ -7428,7 +7420,7 @@ textarea {
   border-radius: 16px;
   background: var(--cta-primary-bg);
   color: #FFFFFF;
-  border: 5px solid #FFFFFF;
+  border: 5px solid var(--surface-snow);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8748,7 +8740,7 @@ textarea {
   background: #FFFFFF;
   border-radius: 24px;
   border: 1px solid #E2E8F0;
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+  box-shadow: none;
   overflow: hidden;
   display: grid;
   grid-template-columns: 440px 1fr;
@@ -18604,13 +18596,14 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
    Fits heading, tabs, banner + arrows, 3 cards & bottom CTA in one desktop screen
    ========================================================================== */
 #reviews-section.reviews-one-frame {
-  padding: 72px 0;
-  min-height: calc(100vh - var(--header-height, 80px));
-  min-height: calc(100svh - var(--header-height, 80px));
+  background-color: var(--surface-snow);
+  border-top: none;
+  padding: 36px 0 40px 0;
+  min-height: auto;
   scroll-margin-top: var(--header-height, 80px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 #reviews-section.reviews-one-frame .section-header {
@@ -18831,7 +18824,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 @media (max-width: 1000px) {
   #reviews-section.reviews-one-frame {
     min-height: auto;
-    padding: 60px 0;
+    padding: 32px 0 32px 0;
   }
 
   #reviews-section.reviews-one-frame .nht-review-card {
@@ -18850,7 +18843,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 
 @media (max-width: 640px) {
   #reviews-section.reviews-one-frame {
-    padding: 48px 0;
+    padding: 24px 0 24px 0;
   }
 
   #reviews-section.reviews-one-frame .nht-review-card {
@@ -18874,41 +18867,468 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
 }
 
 /* ==========================================================================
-   Homepage Unified Section Vertical Spacing (72px desktop / 60px tablet / 48px mobile)
+   Trusted Partner Showcase Section (Clean Light Theme + Brand Navy & Emerald)
    ========================================================================== */
-#activity-packages.activity-packages-section,
-#popular-treks.section-padding,
-#peak-climbing.peak-climbing-section,
-#tour-packages.peak-climbing-section,
-#how-it-works.how-it-works-section,
-#team-specialists.team-specialists-section,
-#resources-section.resources-section,
-#faq.faq-section {
-  padding: 72px 0;
+.trusted-partner-section {
+  background-color: var(--surface-snow);
+  border-top: none;
+  border-bottom: none;
+  color: var(--color-neutral-800);
+}
+
+.trusted-partner-section .trusted-partner-title {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  color: var(--color-primary-navy);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 auto 36px auto;
+}
+
+.trusted-partner-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: none;
+}
+
+.trusted-partner-top {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.trusted-partner-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--color-neutral-100);
+  border: 1px solid rgba(12, 43, 78, 0.08);
+}
+
+.trusted-partner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trusted-partner-media:hover img {
+  transform: scale(1.03);
+}
+
+.trusted-partner-video-pill {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  color: var(--color-primary-navy);
+  border: none;
+  border-radius: 9999px;
+  padding: 7px 18px 7px 7px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(7, 29, 54, 0.35);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.trusted-partner-video-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(7, 29, 54, 0.48);
+}
+
+.trusted-partner-video-pill:hover .trusted-partner-play-circle {
+  background: #059669;
+}
+
+.trusted-partner-video-pill:focus-visible {
+  outline: 2px solid #10B981;
+  outline-offset: 2px;
+}
+
+.trusted-partner-play-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #10B981;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.trusted-partner-play-circle svg {
+  margin-left: 1px;
+}
+
+.trusted-partner-story {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.trusted-partner-copy-wrap {
+  position: relative;
+  overflow: hidden;
+  max-height: 205px;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trusted-partner-copy-wrap p {
+  font-size: 0.975rem;
+  line-height: 1.68;
+  color: var(--color-neutral-600);
+  margin: 0 0 14px 0;
+}
+
+.trusted-partner-copy-wrap p:last-child {
+  margin-bottom: 0;
+}
+
+.trusted-partner-copy-wrap strong {
+  color: var(--color-primary-navy);
+  font-weight: 700;
+}
+
+.trusted-partner-copy-wrap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 78px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #FFFFFF 86%);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.trusted-partner-copy-wrap.is-expanded {
+  max-height: 600px;
+}
+
+.trusted-partner-copy-wrap.is-expanded::after {
+  opacity: 0;
+}
+
+.trusted-partner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.trusted-partner-link-btn,
+.trusted-partner-link {
+  background: none;
+  border: none;
+  padding: 0 0 4px 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-primary-navy);
+  border-bottom: 2px solid #10B981;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.trusted-partner-link-btn:hover,
+.trusted-partner-link:hover {
+  color: var(--color-brand-emerald);
+  border-bottom-color: var(--color-brand-emerald);
+}
+
+.trusted-partner-link-btn:focus-visible,
+.trusted-partner-link:focus-visible {
+  outline: 2px solid #10B981;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.trusted-partner-chevron {
+  transition: transform 0.28s ease;
+}
+
+.trusted-partner-link-btn[aria-expanded="true"] .trusted-partner-chevron {
+  transform: rotate(180deg);
+}
+
+.trusted-partner-badges {
+  margin-top: 32px;
+  background: var(--surface-snow);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.trusted-partner-badge-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 26px;
+  position: relative;
+}
+
+.trusted-partner-badge-item + .trusted-partner-badge-item {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.trusted-partner-badge-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.trusted-partner-badge-content h3 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary-navy);
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.trusted-partner-badge-content p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--color-neutral-600);
+  margin: 0;
 }
 
 @media (max-width: 1024px) {
-  #activity-packages.activity-packages-section,
-  #popular-treks.section-padding,
-  #peak-climbing.peak-climbing-section,
-  #tour-packages.peak-climbing-section,
-  #how-it-works.how-it-works-section,
-  #team-specialists.team-specialists-section,
-  #resources-section.resources-section,
-  #faq.faq-section {
-    padding: 60px 0;
+  .trusted-partner-card {
+    padding: 28px;
+  }
+
+  .trusted-partner-top {
+    gap: 28px;
+  }
+
+  .trusted-partner-badge-item {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .trusted-partner-top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .trusted-partner-badges {
+    grid-template-columns: 1fr;
+  }
+
+  .trusted-partner-badge-item + .trusted-partner-badge-item {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
   }
 }
 
 @media (max-width: 640px) {
+  .trusted-partner-section .trusted-partner-title {
+    margin-bottom: 24px;
+  }
+
+  .trusted-partner-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .trusted-partner-video-pill {
+    left: 12px;
+    bottom: 12px;
+    padding: 6px 14px 6px 6px;
+    font-size: 0.84rem;
+  }
+
+  .trusted-partner-play-circle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .trusted-partner-copy-wrap {
+    max-height: 195px;
+  }
+
+  .trusted-partner-badge-item {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+}
+
+/* ==========================================================================
+   Homepage Unified Section Vertical Spacing (Seamless Same-BG Rhythm)
+   Outer band transitions: 72px desktop / 60px tablet / 48px mobile
+   Shared same-background edges: 36–40px desktop / 32px tablet / 24px mobile
+   ========================================================================== */
+#regions.section-padding {
+  padding: 64px 0 40px 0;
+}
+
+#activity-packages.activity-packages-section,
+#popular-treks.section-padding,
+#peak-climbing.peak-climbing-section {
+  padding: 40px 0;
+}
+
+#tour-packages.peak-climbing-section {
+  padding: 40px 0 72px 0;
+}
+
+#how-it-works.how-it-works-section {
+  padding: 72px 0;
+}
+
+#trusted-partner.trusted-partner-section {
+  padding: 72px 0 36px 0;
+}
+
+#trust-safety.why-namaste-redesign-section,
+#social-responsibility.trekking-gallery-section,
+#founder-message.founder-message-section {
+  padding: 40px 0;
+}
+
+#team-specialists.team-specialists-section {
+  padding: 40px 0 72px 0;
+}
+
+#resources-section.resources-section {
+  padding: 72px 0 32px 0;
+}
+
+#newsletter-cta.newsletter-cta-section {
+  padding: 24px 0 72px 0;
+}
+
+#faq.faq-section {
+  padding: 72px 0 36px 0;
+}
+
+.cta-banner-section {
+  padding: 16px 0 72px 0;
+}
+
+@media (max-width: 1024px) {
+  #regions.section-padding {
+    padding: 56px 0 32px 0;
+  }
+
   #activity-packages.activity-packages-section,
   #popular-treks.section-padding,
-  #peak-climbing.peak-climbing-section,
-  #tour-packages.peak-climbing-section,
-  #how-it-works.how-it-works-section,
-  #team-specialists.team-specialists-section,
-  #resources-section.resources-section,
+  #peak-climbing.peak-climbing-section {
+    padding: 32px 0;
+  }
+
+  #tour-packages.peak-climbing-section {
+    padding: 32px 0 60px 0;
+  }
+
+  #how-it-works.how-it-works-section {
+    padding: 60px 0;
+  }
+
+  #trusted-partner.trusted-partner-section {
+    padding: 60px 0 32px 0;
+  }
+
+  #trust-safety.why-namaste-redesign-section,
+  #social-responsibility.trekking-gallery-section,
+  #founder-message.founder-message-section {
+    padding: 32px 0;
+  }
+
+  #team-specialists.team-specialists-section {
+    padding: 32px 0 60px 0;
+  }
+
+  #resources-section.resources-section {
+    padding: 60px 0 24px 0;
+  }
+
+  #newsletter-cta.newsletter-cta-section {
+    padding: 20px 0 60px 0;
+  }
+
   #faq.faq-section {
+    padding: 60px 0 32px 0;
+  }
+
+  .cta-banner-section {
+    padding: 12px 0 60px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  #regions.section-padding {
+    padding: 48px 0 24px 0;
+  }
+
+  #activity-packages.activity-packages-section,
+  #popular-treks.section-padding,
+  #peak-climbing.peak-climbing-section {
+    padding: 24px 0;
+  }
+
+  #tour-packages.peak-climbing-section {
+    padding: 24px 0 48px 0;
+  }
+
+  #how-it-works.how-it-works-section {
     padding: 48px 0;
+  }
+
+  #trusted-partner.trusted-partner-section {
+    padding: 48px 0 24px 0;
+  }
+
+  #trust-safety.why-namaste-redesign-section,
+  #social-responsibility.trekking-gallery-section,
+  #founder-message.founder-message-section {
+    padding: 24px 0;
+  }
+
+  #team-specialists.team-specialists-section {
+    padding: 24px 0 48px 0;
+  }
+
+  #resources-section.resources-section {
+    padding: 48px 0 20px 0;
+  }
+
+  #newsletter-cta.newsletter-cta-section {
+    padding: 16px 0 48px 0;
+  }
+
+  #faq.faq-section {
+    padding: 48px 0 24px 0;
+  }
+
+  .cta-banner-section {
+    padding: 8px 0 48px 0;
   }
 }
