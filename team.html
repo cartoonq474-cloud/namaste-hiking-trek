@@ -177,6 +177,25 @@
       .leadership-card { flex-direction: column; text-align: center; }
     }
 
+    /* Team Hero Section */
+    .team-hero-section {
+      background: linear-gradient(rgba(7, 29, 54, 0.88), rgba(7, 29, 54, 0.94)), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: #ffffff;
+      padding: 85px 0;
+      text-align: center;
+    }
+    @media (min-width: 1024px) {
+      .team-hero-section {
+        min-height: calc(100vh - var(--header-height, 80px));
+        min-height: calc(100svh - var(--header-height, 80px));
+        min-height: calc(100dvh - var(--header-height, 80px));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 64px 0;
+      }
+    }
+
     /* Guide Certifications & Safety Standards Cards */
     .cert-section {
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
@@ -209,26 +228,11 @@
                   box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
                   border-color 0.25s ease;
     }
-    .cert-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #047857 0%, #10b981 60%, #6ee7b7 100%);
-      opacity: 0.75;
-      transition: opacity 0.25s ease, height 0.25s ease;
-    }
     .cert-card:hover {
       transform: translateY(-4px);
       border-color: var(--color-brand-emerald-border, #a7f3d0);
       box-shadow: 0 16px 32px -10px rgba(12, 43, 78, 0.12),
                   0 4px 12px -4px rgba(4, 120, 87, 0.08);
-    }
-    .cert-card:hover::before {
-      opacity: 1;
-      height: 4px;
     }
     .cert-card-top {
       display: flex;
@@ -683,7 +687,7 @@
   <!-- SITE_HEADER_END -->
 
   <!-- Hero Section -->
-  <section style="background: linear-gradient(rgba(7, 29, 54, 0.88), rgba(7, 29, 54, 0.94)), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; color: white; padding: 85px 0; text-align: center;">
+  <section class="team-hero-section">
     <div class="container">
       <h1 style="font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 800; margin-bottom: 12px; color: #ffffff;">
         Meet the Mountain Professionals Behind Namaste Hiking Trek

@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tailor-Made Himalayan Trip Builder — Namaste Hiking Trek</title>
+  <title>Plan Your Himalayan Adventure | Custom Trek Inquiry — Namaste Hiking Trek</title>
   <link rel="canonical" href="https://www.namastehikingtrek.com/custom-plan">
 
   <!-- Favicon & Touch Icons -->
@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="description" content="Design your custom trek in Nepal. Tailor-made itineraries for Everest, Annapurna, Manaslu, and Langtang with private guides, custom pace, and luxury options.">
+  <meta name="description" content="Plan your Himalayan adventure with Namaste Hiking Trek. Share your travel dates, destination, group size, and budget to receive a tailored Nepal trek itinerary.">
   <!-- SITE_FONTS_START -->
   <!-- Brand Typography: Outfit (Display & Headings) & Inter (UI & Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,1271 @@
   </noscript>
   <!-- SITE_FONTS_END -->
   <link rel="stylesheet" href="index.css?v=65">
+  <style>
+    /* ==========================================================================
+       Plan Your Himalayan Adventure — Scoped Inquiry Page Layout
+       ========================================================================== */
+    .inquiry-page-body {
+      background-color: #F4F8FC;
+    }
+
+    .inquiry-page-body .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 980;
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid rgba(12, 43, 78, 0.08);
+    }
+
+    .inquiry-hero-stage {
+      position: relative;
+      overflow: hidden;
+      background-color: #F3F8FC;
+      padding: 48px 0 72px;
+      isolation: isolate;
+    }
+
+    /* Soft misty snowy mountain backdrop framing left and right peaks */
+    .inquiry-mountain-backdrop {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 540px;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #DCEDF8;
+    }
+
+    .inquiry-mountain-backdrop::before {
+      content: '';
+      position: absolute;
+      inset: -10px -2% 0 -2%;
+      background-image: url('images/hero-himalayas.jpg');
+      background-size: cover;
+      background-position: center 34%;
+      background-repeat: no-repeat;
+      opacity: 0.72;
+      filter: brightness(1.32) contrast(0.9) saturate(0.45);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 58%, transparent 98%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 58%, transparent 98%);
+    }
+
+    .inquiry-backdrop-mist {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 56% 42% at 50% 24%, rgba(236, 246, 253, 0.84) 0%, rgba(236, 246, 253, 0.35) 60%, transparent 100%),
+        linear-gradient(180deg, rgba(215, 236, 250, 0.22) 0%, rgba(236, 245, 252, 0.56) 52%, #F4F8FC 96%);
+    }
+
+    .inquiry-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Centered Header Block */
+    .inquiry-heading-wrap {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+
+    .inquiry-main-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0E2944;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+
+    .inquiry-main-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+      color: #2A4056;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .inquiry-title-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 310px;
+      margin: 14px auto 0;
+    }
+
+    .inquiry-title-line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(71, 122, 124, 0.25), rgba(45, 108, 110, 0.85));
+    }
+
+    .inquiry-title-line.is-right {
+      background: linear-gradient(90deg, rgba(45, 108, 110, 0.85), rgba(71, 122, 124, 0.25));
+    }
+
+    .inquiry-divider-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .inquiry-divider-logo {
+      width: 36px;
+      height: 36px;
+      display: block;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    /* Two-Column Workspace */
+    .inquiry-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.98fr) minmax(295px, 0.92fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    /* Left White Form Card */
+    .inquiry-form-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #DFEAEF;
+      box-shadow: 0 14px 36px rgba(14, 41, 68, 0.08);
+      padding: 26px 30px 22px;
+    }
+
+    .inquiry-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 22px;
+      margin-bottom: 16px;
+    }
+
+    .inquiry-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inquiry-field-full {
+      margin-bottom: 18px;
+    }
+
+    .inquiry-label {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0F2942;
+      line-height: 1.3;
+    }
+
+    .inquiry-control,
+    .inquiry-code-select {
+      width: 100%;
+      height: 43px;
+      min-height: 43px;
+      padding: 9px 14px;
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      line-height: 1.4;
+      color: #0F2942;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .inquiry-control::placeholder {
+      color: #7C8B9B;
+      opacity: 1;
+    }
+
+    .inquiry-control:focus,
+    .inquiry-code-select:focus {
+      border-color: #164070;
+      box-shadow: 0 0 0 3px rgba(22, 64, 112, 0.11);
+    }
+
+    .inquiry-form-card select.inquiry-select {
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      height: 43px;
+      max-height: 43px;
+      padding: 9px 36px 9px 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230F2942' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+      background-size: 14px;
+    }
+
+    .inquiry-form-card select.inquiry-select::-ms-expand,
+    .inquiry-form-card select.inquiry-code-select::-ms-expand {
+      display: none;
+    }
+
+    .inquiry-form-card select.inquiry-select::picker-icon,
+    .inquiry-form-card select.inquiry-code-select::picker-icon {
+      display: none;
+    }
+
+    .inquiry-select.is-placeholder {
+      color: #5C6B7A;
+    }
+
+    .inquiry-phone-wrap {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .inquiry-code-picker {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .inquiry-code-trigger {
+      width: 104px;
+      height: 43px;
+      padding: 0 9px 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: #0F2942;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .inquiry-code-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .inquiry-code-trigger:hover {
+      background-color: #F8FAFC;
+    }
+
+    .inquiry-code-trigger:focus,
+    .inquiry-code-trigger[aria-expanded="true"] {
+      border-color: #164070;
+      box-shadow: 0 0 0 3px rgba(22, 64, 112, 0.11);
+      z-index: 2;
+    }
+
+    .inquiry-code-chevron {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      color: #0F2942;
+      transition: transform 0.16s ease;
+    }
+
+    .inquiry-code-trigger[aria-expanded="true"] .inquiry-code-chevron,
+    .inquiry-country-trigger[aria-expanded="true"] .inquiry-country-chevron {
+      transform: rotate(180deg);
+    }
+
+    .inquiry-code-menu,
+    .inquiry-country-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 290px;
+      max-width: calc(100vw - 48px);
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      box-shadow: 0 16px 36px rgba(14, 41, 68, 0.16);
+      z-index: 60;
+      display: none;
+      overflow: hidden;
+    }
+
+    .inquiry-country-menu {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .inquiry-code-menu.is-open,
+    .inquiry-country-menu.is-open {
+      display: block;
+    }
+
+    .inquiry-code-search-wrap {
+      padding: 8px;
+      border-bottom: 1px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+
+    .inquiry-code-search {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: #0F2942;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .inquiry-code-search:focus {
+      border-color: #164070;
+    }
+
+    .inquiry-code-list {
+      list-style: none;
+      margin: 0;
+      padding: 4px 0;
+      max-height: 235px;
+      overflow-y: auto;
+    }
+
+    .inquiry-code-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: #0F2942;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .inquiry-code-option:hover {
+      background: #F1F5F9;
+    }
+
+    .inquiry-code-option.is-selected {
+      background: #E8F2FA;
+      color: #0F375D;
+      font-weight: 600;
+    }
+
+    .inquiry-code-option-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .inquiry-flag-slot {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 15px;
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #E2E8F0;
+      box-shadow: 0 0 0 1px rgba(15, 41, 66, 0.12);
+    }
+
+    .inquiry-flag-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .inquiry-flag-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      color: #334155;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .inquiry-flag-slot.is-fallback .inquiry-flag-fallback {
+      display: inline-flex;
+    }
+
+    .inquiry-flag-globe {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 15px;
+      color: #475569;
+      flex-shrink: 0;
+    }
+
+    .inquiry-code-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .inquiry-code-dial {
+      color: #475569;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .inquiry-code-empty {
+      padding: 12px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #64748B;
+    }
+
+    .inquiry-country-picker {
+      position: relative;
+      width: 100%;
+    }
+
+    .inquiry-sr-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .inquiry-country-trigger {
+      width: 100%;
+      height: 43px;
+      padding: 0 13px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      color: #0F2942;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .inquiry-country-trigger.is-placeholder {
+      color: #5C6B7A;
+    }
+
+    .inquiry-country-trigger:focus,
+    .inquiry-country-trigger[aria-expanded="true"] {
+      border-color: #164070;
+      box-shadow: 0 0 0 3px rgba(22, 64, 112, 0.11);
+    }
+
+    .inquiry-country-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .inquiry-country-chevron,
+    .inquiry-dest-chevron {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: #0F2942;
+      transition: transform 0.16s ease;
+    }
+
+    .inquiry-dest-picker {
+      position: relative;
+      width: 100%;
+    }
+
+    .inquiry-dest-trigger {
+      width: 100%;
+      height: 43px;
+      padding: 0 13px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      color: #0F2942;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      cursor: pointer;
+      outline: none;
+      text-align: left;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .inquiry-dest-trigger.is-placeholder {
+      color: #5C6B7A;
+    }
+
+    .inquiry-dest-trigger:focus,
+    .inquiry-dest-trigger[aria-expanded="true"] {
+      border-color: #164070;
+      box-shadow: 0 0 0 3px rgba(22, 64, 112, 0.11);
+    }
+
+    .inquiry-dest-trigger[aria-expanded="true"] .inquiry-dest-chevron {
+      transform: rotate(180deg);
+    }
+
+    .inquiry-dest-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .inquiry-dest-trigger-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .inquiry-dest-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      box-shadow: 0 18px 40px rgba(14, 41, 68, 0.16);
+      z-index: 65;
+      display: none;
+      overflow: hidden;
+    }
+
+    .inquiry-dest-menu.is-open {
+      display: block;
+    }
+
+    .inquiry-dest-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+
+    .inquiry-dest-tab {
+      padding: 4px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #334155;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .inquiry-dest-tab:hover {
+      border-color: #164070;
+      color: #0F375D;
+    }
+
+    .inquiry-dest-tab.is-active {
+      background: #0F375D;
+      border-color: #0F375D;
+      color: #FFFFFF;
+    }
+
+    .inquiry-dest-list {
+      list-style: none;
+      margin: 0;
+      padding: 4px 0 6px;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .inquiry-dest-group {
+      padding: 8px 12px 4px;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #186766;
+      background: #F8FBFD;
+      border-top: 1px solid #EDF2F7;
+    }
+
+    .inquiry-dest-group:first-child {
+      border-top: none;
+    }
+
+    .inquiry-dest-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: #0F2942;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .inquiry-dest-option:hover {
+      background: #F1F5F9;
+    }
+
+    .inquiry-dest-option.is-selected {
+      background: #E8F2FA;
+      color: #0F375D;
+      font-weight: 600;
+    }
+
+    .inquiry-dest-days {
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: #E6F4F1;
+      color: #155E5D;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .inquiry-dest-option.is-selected .inquiry-dest-days {
+      background: #0F375D;
+      color: #FFFFFF;
+    }
+
+    .inquiry-opt-picker {
+      position: relative;
+      width: 100%;
+    }
+
+    .inquiry-opt-trigger {
+      width: 100%;
+      height: 43px;
+      padding: 0 13px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      color: #0F2942;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      cursor: pointer;
+      outline: none;
+      text-align: left;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .inquiry-opt-trigger.is-placeholder {
+      color: #5C6B7A;
+    }
+
+    .inquiry-opt-trigger:focus,
+    .inquiry-opt-trigger[aria-expanded="true"] {
+      border-color: #164070;
+      box-shadow: 0 0 0 3px rgba(22, 64, 112, 0.11);
+    }
+
+    .inquiry-opt-trigger[aria-expanded="true"] .inquiry-dest-chevron {
+      transform: rotate(180deg);
+    }
+
+    .inquiry-opt-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      box-shadow: 0 18px 40px rgba(14, 41, 68, 0.16);
+      z-index: 65;
+      display: none;
+      overflow: hidden;
+    }
+
+    .inquiry-opt-menu.is-open {
+      display: block;
+    }
+
+    .inquiry-opt-list {
+      list-style: none;
+      margin: 0;
+      padding: 5px 0;
+      max-height: 255px;
+      overflow-y: auto;
+    }
+
+    .inquiry-opt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 13px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.89rem;
+      color: #0F2942;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .inquiry-opt-item:hover {
+      background: #F1F5F9;
+    }
+
+    .inquiry-opt-item.is-selected {
+      background: #E8F2FA;
+      color: #0F375D;
+      font-weight: 600;
+    }
+
+    .inquiry-opt-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748B;
+      background: #F1F5F9;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .inquiry-opt-item.is-selected .inquiry-opt-tag {
+      background: #0F375D;
+      color: #FFFFFF;
+    }
+
+    .inquiry-trav-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-top: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .inquiry-trav-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inquiry-trav-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: #0F2942;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .inquiry-trav-btn:hover {
+      background: #EAF4FC;
+      border-color: #164070;
+    }
+
+    .inquiry-trav-num {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      color: #0F2942;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inquiry-trav-apply {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 6px;
+      background: #0F375D;
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .inquiry-trav-apply:hover {
+      background: #0A2947;
+    }
+
+    .inquiry-phone-wrap .inquiry-control {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .inquiry-date-picker {
+      position: relative;
+      width: 100%;
+    }
+
+    .inquiry-date-trigger {
+      width: 100%;
+      height: 43px;
+      padding: 0 38px 0 14px;
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      color: #0F2942;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      outline: none;
+      text-align: left;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .inquiry-date-trigger::placeholder {
+      color: #7C8B9B;
+      opacity: 1;
+    }
+
+    .inquiry-date-trigger:focus,
+    .inquiry-date-trigger[aria-expanded="true"] {
+      border-color: #164070;
+      box-shadow: 0 0 0 3px rgba(22, 64, 112, 0.11);
+    }
+
+    .inquiry-date-icon-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: #1E293B;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .inquiry-date-icon-btn:hover {
+      background: #F1F5F9;
+    }
+
+    .inquiry-date-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 308px;
+      max-width: calc(100vw - 40px);
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(14, 41, 68, 0.16);
+      padding: 14px;
+      z-index: 65;
+      display: none;
+    }
+
+    .inquiry-date-menu.is-open {
+      display: block;
+    }
+
+    .inquiry-cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .inquiry-cal-nav {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #E2E8F0;
+      border-radius: 50%;
+      background: #F8FAFC;
+      color: #0F2942;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .inquiry-cal-nav:hover:not(:disabled) {
+      background: #EAF4FC;
+      border-color: #BFD7E6;
+    }
+
+    .inquiry-cal-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .inquiry-cal-selects {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inquiry-form-card select.inquiry-cal-select {
+      height: 30px;
+      padding: 4px 22px 4px 8px;
+      font-family: var(--font-heading);
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #0F2942;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%230F2942' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      background-size: 11px;
+    }
+
+    .inquiry-form-card select.inquiry-cal-select::-ms-expand {
+      display: none;
+    }
+
+    .inquiry-form-card select.inquiry-cal-select::picker-icon {
+      display: none;
+    }
+
+    .inquiry-cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #186766;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .inquiry-cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .inquiry-cal-day {
+      height: 34px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #0F2942;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .inquiry-cal-day:hover:not(:disabled):not(.is-selected) {
+      background: #E8F2FA;
+      color: #0F375D;
+    }
+
+    .inquiry-cal-day.is-today:not(.is-selected) {
+      box-shadow: inset 0 0 0 1.5px #186766;
+      font-weight: 700;
+      color: #186766;
+    }
+
+    .inquiry-cal-day.is-selected {
+      background: #0F375D;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .inquiry-cal-day:disabled {
+      color: #CBD5E1;
+      cursor: not-allowed;
+    }
+
+    .inquiry-cal-day.is-empty {
+      pointer-events: none;
+    }
+
+    .inquiry-cal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .inquiry-cal-action {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .inquiry-cal-action.is-clear {
+      color: #64748B;
+    }
+
+    .inquiry-cal-action.is-clear:hover {
+      background: #F1F5F9;
+      color: #0F2942;
+    }
+
+    .inquiry-cal-action.is-today {
+      color: #186766;
+    }
+
+    .inquiry-cal-action.is-today:hover {
+      background: #E6F4F1;
+    }
+
+    .inquiry-textarea {
+      height: auto;
+      min-height: 88px;
+      padding: 11px 14px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .inquiry-submit-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 6px;
+      background: #0F375D;
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .inquiry-submit-btn:hover {
+      background: #0A2947;
+      box-shadow: 0 8px 20px rgba(15, 55, 93, 0.22);
+    }
+
+    .inquiry-submit-btn:active {
+      transform: translateY(1px);
+    }
+
+    .inquiry-submit-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .inquiry-privacy-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 13px 0 0;
+      font-size: 0.83rem;
+      color: #2A3F54;
+    }
+
+    .inquiry-privacy-note svg {
+      flex-shrink: 0;
+      color: #0F2942;
+    }
+
+    /* Right Ice-Blue Journey Guide Card */
+    .inquiry-guide-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #EAF4FC 0%, #E0EFFA 72%, #DAEBF8 100%);
+      border-radius: 12px;
+      border: 1px solid #D3E5F2;
+      box-shadow: 0 14px 36px rgba(14, 41, 68, 0.06);
+      padding: 30px 28px 185px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .inquiry-guide-title {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0E2944;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .inquiry-guide-underline {
+      width: 44px;
+      height: 2.5px;
+      background: #1B6B6A;
+      border-radius: 2px;
+      margin: 10px 0 26px;
+    }
+
+    .inquiry-steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .inquiry-step-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.99rem;
+      font-weight: 500;
+      color: #163047;
+      line-height: 1.4;
+    }
+
+    .inquiry-step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #186766;
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .inquiry-guide-divider {
+      height: 1px;
+      background: #C1D7E7;
+      margin: 26px 0 22px;
+    }
+
+    .inquiry-guide-helper {
+      text-align: center;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #1B3852;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .inquiry-guide-artwork {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 165px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .inquiry-guide-artwork svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .inquiry-layout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .inquiry-guide-card {
+        padding-bottom: 165px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .inquiry-hero-stage {
+        padding: 34px 0 52px;
+      }
+
+      .inquiry-form-card {
+        padding: 22px 18px 20px;
+      }
+
+      .inquiry-fields-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="inquiry-page-body">
 
   <!-- Header Navigation -->
   <!-- SITE_HEADER_START -->
@@ -345,149 +1608,296 @@
   <!-- SITE_HEADER_END -->
 
   <main>
-    <!-- Page Header Banner -->
-    <section style="background: linear-gradient(rgba(7, 29, 54, 0.8), rgba(7, 29, 54, 0.9)), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; color: white; padding: 70px 0; text-align: center;">
-      <div class="container">
-        <span class="pill pill-copper">Custom Itinerary Builder</span>
-        <h1 style="font-size: 2.8rem; color: white; margin-top: 10px;">Design Your Dream Himalayan Expedition</h1>
-        <p style="font-size: 1.1rem; color: var(--color-neutral-300); max-width: 700px; margin: 15px auto 0 auto;">
-          Whether you prefer a relaxed pace, private group departure, luxury mountain lodge upgrades, or a helicopter return from Everest Base Camp—we customize every detail.
-        </p>
+    <section class="inquiry-hero-stage" aria-labelledby="inquiry-page-title">
+      <!-- Misty Snowy Himalayan Peaks Backdrop -->
+      <div class="inquiry-mountain-backdrop" aria-hidden="true">
+        <div class="inquiry-backdrop-mist"></div>
       </div>
-    </section>
 
-    <!-- Tailor Made Customizer Section -->
-    <section class="section-padding">
-      <div class="container" style="display: grid; grid-template-columns: 1.8fr 1fr; gap: 40px;">
+      <div class="inquiry-shell">
+        <!-- Centered Header & Brand Logo Divider -->
+        <header class="inquiry-heading-wrap">
+          <h1 id="inquiry-page-title" class="inquiry-main-title">Plan Your Himalayan Adventure</h1>
+          <p class="inquiry-main-subtitle">Tell us a little about your trip. Our team will help you plan the right journey.</p>
+          <div class="inquiry-title-divider" aria-hidden="true">
+            <span class="inquiry-title-line"></span>
+            <span class="inquiry-divider-icon">
+              <img src="images/favicon-96x96.png" alt="" class="inquiry-divider-logo" width="36" height="36" decoding="async">
+            </span>
+            <span class="inquiry-title-line is-right"></span>
+          </div>
+        </header>
 
-        <!-- Custom Plan Form -->
-        <div class="card" style="padding: 36px; background: white;">
-          <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 8px;">Step-by-Step Custom Trip Builder</h2>
-          <p style="color: var(--color-neutral-600); font-size: 0.95rem; margin-bottom: 24px;">
-            Fill out your trip preferences below. Our lead Sherpa planner will design a day-by-day route tailored to your exact dates and budget.
-          </p>
+        <!-- Two-Column Inquiry Workspace -->
+        <div class="inquiry-layout-grid">
 
-          <form id="custom-trip-form">
-            <!-- Step 1: Destination & Route -->
-            <div style="margin-bottom: 24px;">
-              <h4 style="font-size: 1.1rem; color: var(--color-primary-navy); margin-bottom: 12px; border-bottom: 2px solid var(--color-glacier-bg); padding-bottom: 6px;">
-                1. Target Region & Route
-              </h4>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                <div class="form-group">
-                  <label class="form-label" for="custom-region">Preferred Region *</label>
-                  <select id="custom-region" class="filter-select" required>
-                    <option value="everest">Everest (Khumbu) Region</option>
-                    <option value="annapurna">Annapurna Massif</option>
-                    <option value="langtang">Langtang Valley</option>
-                    <option value="manaslu">Manaslu Restricted Circuit</option>
-                    <option value="mustang">Upper Mustang Kingdom</option>
-                    <option value="custom">Not sure / Open to advice</option>
-                  </select>
+          <!-- Left Column: White Inquiry Form Card -->
+          <div class="inquiry-form-card">
+            <form id="custom-trip-form" novalidate>
+              <div class="inquiry-fields-grid">
+
+                <!-- 1. Full Name -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="cust-name">Full Name</label>
+                  <input type="text" id="cust-name" name="full_name" class="inquiry-control" autocomplete="name" data-field-label="Full Name" placeholder="Enter your full name" required>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="custom-duration">Ideal Trip Length</label>
-                  <select id="custom-duration" class="filter-select">
-                    <option value="1-7">Short (1 - 7 Days)</option>
-                    <option value="8-12">Medium (8 - 12 Days)</option>
-                    <option value="13-16">Classic (13 - 16 Days)</option>
-                    <option value="17+">Long Expedition (17+ Days)</option>
-                  </select>
+
+                <!-- 2. Email Address -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="cust-email">Email Address</label>
+                  <input type="email" id="cust-email" name="email" class="inquiry-control" autocomplete="email" data-field-label="Email Address" placeholder="Enter your email address" required>
                 </div>
+
+                <!-- 3. WhatsApp / Phone Number -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="cust-phone">WhatsApp / Phone Number</label>
+                  <div class="inquiry-phone-wrap">
+                    <div class="inquiry-code-picker" id="cust-code-picker">
+                      <input type="hidden" id="cust-country-code" name="country_code" data-field-label="Country Code" value="+977">
+                      <button type="button" class="inquiry-code-trigger" id="cust-code-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select country calling code">
+                        <span class="inquiry-code-trigger-left">
+                          <span class="inquiry-flag-slot" id="cust-code-flag">
+                            <img class="inquiry-flag-img" src="https://flagcdn.com/w40/np.png" srcset="https://flagcdn.com/w80/np.png 2x" width="22" height="15" alt="" onerror="this.style.display='none';this.parentNode.classList.add('is-fallback');">
+                            <span class="inquiry-flag-fallback">NP</span>
+                          </span>
+                          <span id="cust-code-label">+977</span>
+                        </span>
+                        <svg class="inquiry-code-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                      </button>
+                      <div class="inquiry-code-menu" id="cust-code-menu" role="dialog" aria-label="Country calling codes">
+                        <div class="inquiry-code-search-wrap">
+                          <input type="search" id="cust-code-search" class="inquiry-code-search" placeholder="Search country or code..." autocomplete="off" data-no-submit>
+                        </div>
+                        <ul class="inquiry-code-list" id="cust-code-list" role="listbox" aria-label="Country calling code options"></ul>
+                      </div>
+                    </div>
+                    <input type="tel" id="cust-phone" name="phone" class="inquiry-control" autocomplete="tel-national" data-field-label="WhatsApp / Phone Number" placeholder="Enter phone number" required>
+                  </div>
+                </div>
+
+                <!-- 4. Country -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="cust-country-trigger">Country</label>
+                  <div class="inquiry-country-picker" id="cust-country-picker">
+                    <input type="text" id="cust-country" name="country" class="inquiry-sr-input" tabindex="-1" aria-hidden="true" data-field-label="Country" required>
+                    <button type="button" class="inquiry-country-trigger is-placeholder" id="cust-country-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="inquiry-country-trigger-left" id="cust-country-display">
+                        <span>Select your country</span>
+                      </span>
+                      <svg class="inquiry-country-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="inquiry-country-menu" id="cust-country-menu" role="dialog" aria-label="Countries">
+                      <div class="inquiry-code-search-wrap">
+                        <input type="search" id="cust-country-search" class="inquiry-code-search" placeholder="Search country..." autocomplete="off" data-no-submit>
+                      </div>
+                      <ul class="inquiry-code-list" id="cust-country-list" role="listbox" aria-label="Country options"></ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. Destination / Trek -->
+                <div class="inquiry-field" style="grid-column: 1 / -1;">
+                  <label class="inquiry-label" for="cust-dest-trigger">Destination / Trek</label>
+                  <div class="inquiry-dest-picker" id="cust-dest-picker">
+                    <input type="text" id="cust-destination" name="destination" class="inquiry-sr-input" tabindex="-1" aria-hidden="true" data-field-label="Destination / Trek" required>
+                    <button type="button" class="inquiry-dest-trigger is-placeholder" id="cust-dest-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="inquiry-dest-trigger-left" id="cust-dest-display">
+                        <span class="inquiry-dest-trigger-text">Select your destination</span>
+                      </span>
+                      <svg class="inquiry-dest-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="inquiry-dest-menu" id="cust-dest-menu" role="dialog" aria-label="Destinations, treks and tours">
+                      <div class="inquiry-code-search-wrap">
+                        <input type="search" id="cust-dest-search" class="inquiry-code-search" placeholder="Search all treks, peak climbs &amp; tours..." autocomplete="off" data-no-submit>
+                      </div>
+                      <div class="inquiry-dest-tabs" role="tablist" aria-label="Package categories">
+                        <button type="button" class="inquiry-dest-tab is-active" data-dest-cat="all" role="tab" aria-selected="true">All</button>
+                        <button type="button" class="inquiry-dest-tab" data-dest-cat="trek" role="tab" aria-selected="false">Treks</button>
+                        <button type="button" class="inquiry-dest-tab" data-dest-cat="tour" role="tab" aria-selected="false">Tours</button>
+                        <button type="button" class="inquiry-dest-tab" data-dest-cat="peak" role="tab" aria-selected="false">Peak Climbing</button>
+                      </div>
+                      <ul class="inquiry-dest-list" id="cust-dest-list" role="listbox" aria-label="Destination options"></ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. Preferred Start Date -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="cust-date-trigger">Preferred Start Date</label>
+                  <div class="inquiry-date-picker" id="cust-date-picker">
+                    <input type="hidden" id="cust-start-date" name="preferred_start_date" data-field-label="Preferred Start Date" value="">
+                    <input type="text" id="cust-date-trigger" class="inquiry-date-trigger" placeholder="Select date" autocomplete="off" aria-haspopup="dialog" aria-expanded="false" data-no-submit>
+                    <button type="button" id="cust-date-icon-btn" class="inquiry-date-icon-btn" aria-label="Toggle date calendar">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1.5A2.5 2.5 0 0 1 22 6.5v13A2.5 2.5 0 0 1 19.5 22h-15A2.5 2.5 0 0 1 2 19.5v-13A2.5 2.5 0 0 1 4.5 4H6V3a1 1 0 0 1 1-1zm12.5 7H4.5v10.5a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V9zM8 12h3v3H8v-3z"/>
+                      </svg>
+                    </button>
+                    <div class="inquiry-date-menu" id="cust-date-menu" role="dialog" aria-label="Choose preferred start date">
+                      <div class="inquiry-cal-header">
+                        <button type="button" class="inquiry-cal-nav" id="cust-cal-prev" aria-label="Previous month">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                        <div class="inquiry-cal-selects">
+                          <select id="cust-cal-month" class="inquiry-cal-select" aria-label="Select month" data-no-submit></select>
+                          <select id="cust-cal-year" class="inquiry-cal-select" aria-label="Select year" data-no-submit></select>
+                        </div>
+                        <button type="button" class="inquiry-cal-nav" id="cust-cal-next" aria-label="Next month">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                      </div>
+                      <div class="inquiry-cal-weekdays" aria-hidden="true">
+                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                      </div>
+                      <div class="inquiry-cal-days" id="cust-cal-days"></div>
+                      <div class="inquiry-cal-footer">
+                        <button type="button" class="inquiry-cal-action is-clear" id="cust-cal-clear">Clear</button>
+                        <button type="button" class="inquiry-cal-action is-today" id="cust-cal-today">Today</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6. Number of Travelers -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="cust-travelers-trigger">Number of Travelers</label>
+                  <div class="inquiry-opt-picker" id="cust-travelers-picker">
+                    <input type="hidden" id="cust-travelers" name="travelers" data-field-label="Number of Travelers" value="">
+                    <button type="button" class="inquiry-opt-trigger is-placeholder" id="cust-travelers-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="inquiry-dest-trigger-text" id="cust-travelers-display">Select number</span>
+                      <svg class="inquiry-dest-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="inquiry-opt-menu" id="cust-travelers-menu" role="dialog" aria-label="Number of travelers">
+                      <ul class="inquiry-opt-list" id="cust-travelers-list" role="listbox" aria-label="Traveler count presets"></ul>
+                      <div class="inquiry-trav-stepper">
+                        <span>Exact size</span>
+                        <div class="inquiry-trav-controls">
+                          <button type="button" class="inquiry-trav-btn" id="cust-trav-minus" aria-label="Decrease travelers">&minus;</button>
+                          <span class="inquiry-trav-num" id="cust-trav-count">2</span>
+                          <button type="button" class="inquiry-trav-btn" id="cust-trav-plus" aria-label="Increase travelers">+</button>
+                          <button type="button" class="inquiry-trav-apply" id="cust-trav-apply">Set</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 7. Trip Duration -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="cust-duration-trigger">Trip Duration</label>
+                  <div class="inquiry-opt-picker" id="cust-duration-picker">
+                    <input type="hidden" id="cust-duration" name="trip_duration" data-field-label="Trip Duration" value="">
+                    <button type="button" class="inquiry-opt-trigger is-placeholder" id="cust-duration-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="inquiry-dest-trigger-text" id="cust-duration-display">Select duration</span>
+                      <svg class="inquiry-dest-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="inquiry-opt-menu" id="cust-duration-menu" role="dialog" aria-label="Trip duration">
+                      <ul class="inquiry-opt-list" id="cust-duration-list" role="listbox" aria-label="Trip duration options"></ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 8. Budget per Person -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="cust-budget-trigger">Budget per Person</label>
+                  <div class="inquiry-opt-picker" id="cust-budget-picker">
+                    <input type="hidden" id="cust-budget" name="budget_per_person" data-field-label="Budget per Person" value="">
+                    <button type="button" class="inquiry-opt-trigger is-placeholder" id="cust-budget-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="inquiry-dest-trigger-text" id="cust-budget-display">Select budget range</span>
+                      <svg class="inquiry-dest-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="inquiry-opt-menu" id="cust-budget-menu" role="dialog" aria-label="Budget per person">
+                      <ul class="inquiry-opt-list" id="cust-budget-list" role="listbox" aria-label="Budget range options"></ul>
+                    </div>
+                  </div>
+                </div>
+
               </div>
-            </div>
 
-            <!-- Step 2: Trip Options & Add-ons -->
-            <div style="margin-bottom: 24px;">
-              <h4 style="font-size: 1.1rem; color: var(--color-primary-navy); margin-bottom: 12px; border-bottom: 2px solid var(--color-glacier-bg); padding-bottom: 6px;">
-                2. Style & Preferences
-              </h4>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px;">
-                <div class="form-group">
-                  <label class="form-label" for="custom-acc">Accommodation Style</label>
-                  <select id="custom-acc" class="filter-select">
-                    <option value="standard">Standard Mountain Teahouse Lodges</option>
-                    <option value="luxury">Luxury Lodges (Yeti Mountain Home / Everest Summit Lodge)</option>
-                    <option value="mix">Budget / Backpacker friendly</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="custom-heli">Helicopter Options</label>
-                  <select id="custom-heli" class="filter-select">
-                    <option value="none">Standard Flight / Overland Trek</option>
-                    <option value="heli-return">Everest Base Camp Heli Flyback Upgrade</option>
-                    <option value="full-heli">Full Heli Tour Package</option>
-                  </select>
-                </div>
+              <!-- 9. Message / Special Requirements -->
+              <div class="inquiry-field inquiry-field-full">
+                <label class="inquiry-label" for="cust-notes">Message / Special Requirements</label>
+                <textarea id="cust-notes" name="message" class="inquiry-control inquiry-textarea" rows="3" data-field-label="Message / Special Requirements" placeholder="Tell us more about your trip..."></textarea>
               </div>
 
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                <div class="form-group">
-                  <label class="form-label" for="custom-pace">Preferred Trekking Pace</label>
-                  <select id="custom-pace" class="filter-select">
-                    <option value="relaxed">Relaxed (Extra Acclimatization Days)</option>
-                    <option value="standard">Standard Recommended Pace</option>
-                    <option value="fast">Challenging / Rapid Pace</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="custom-travelers">Group Size</label>
-                  <input type="number" id="custom-travelers" class="form-input" min="1" max="25" value="2">
-                </div>
-              </div>
-            </div>
+              <!-- 10. Submit Button -->
+              <button type="submit" class="inquiry-submit-btn">SEND MY INQUIRY</button>
 
-            <!-- Step 3: Contact Details -->
-            <div style="margin-bottom: 24px;">
-              <h4 style="font-size: 1.1rem; color: var(--color-primary-navy); margin-bottom: 12px; border-bottom: 2px solid var(--color-glacier-bg); padding-bottom: 6px;">
-                3. Contact Information
-              </h4>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px;">
-                <div class="form-group">
-                  <label class="form-label" for="cust-name">Full Name *</label>
-                  <input type="text" id="cust-name" class="form-input" required placeholder="e.g. Michael Thorne">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cust-email">Email Address *</label>
-                  <input type="email" id="cust-email" class="form-input" required placeholder="e.g. michael@example.com">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cust-notes">Specific Requests / Dates / Medical Considerations</label>
-                <textarea id="cust-notes" class="form-textarea" rows="4" placeholder="Let us know your estimated travel month, specific side trips (e.g., Gokyo Lakes), dietary needs, or physical fitness background..."></textarea>
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;">
-              Request Custom Itinerary & Proposal
-            </button>
-          </form>
-        </div>
-
-        <!-- Sidebar Why Choose Custom -->
-        <div>
-          <div style="background: white; border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-md); margin-bottom: 24px;">
-            <h3 style="font-size: 1.3rem; margin-bottom: 16px;">Why Tailor-Make Your Trek?</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 0.9rem; color: var(--color-neutral-700);">
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-right:6px;"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><strong>Custom Acclimatization Schedules:</strong> Added buffer days to ensure high-altitude safety and comfort.</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-right:6px;"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.7 5.2c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/></svg><strong>Heli-Return Upgrades:</strong> Fly back to Kathmandu directly from Gorak Shep or Annapurna Base Camp to save time.</li>
-            </ul>
+              <!-- 11. Privacy Note -->
+              <p class="inquiry-privacy-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2zm-7-3a2 2 0 1 1 4 0v3h-4V7z"/>
+                </svg>
+                <span>Your details are only used to respond to your inquiry.</span>
+              </p>
+            </form>
           </div>
 
-          <div style="background: var(--color-primary-navy); color: white; border-radius: var(--radius-md); padding: 28px; text-align: center;">
-            <h4 style="font-size: 1.2rem; color: white; margin-bottom: 8px;">Prefer Direct Consultation?</h4>
-            <p style="font-size: 0.85rem; color: var(--color-neutral-300); margin-bottom: 16px;">
-              Connect directly with our lead itinerary planner in Kathmandu via WhatsApp or email for instant trip advice.
+          <!-- Right Column: "Let's plan your journey" Soft Blue Card -->
+          <aside class="inquiry-guide-card" aria-label="How planning works">
+            <h2 class="inquiry-guide-title">Let&rsquo;s plan your journey</h2>
+            <div class="inquiry-guide-underline" aria-hidden="true"></div>
+
+            <ol class="inquiry-steps-list">
+              <li class="inquiry-step-item">
+                <span class="inquiry-step-badge">1</span>
+                <span>Share your travel plans</span>
+              </li>
+              <li class="inquiry-step-item">
+                <span class="inquiry-step-badge">2</span>
+                <span>Our trek expert contacts you</span>
+              </li>
+              <li class="inquiry-step-item">
+                <span class="inquiry-step-badge">3</span>
+                <span>Receive a tailored itinerary</span>
+              </li>
+            </ol>
+
+            <div class="inquiry-guide-divider" aria-hidden="true"></div>
+
+            <p class="inquiry-guide-helper">
+              Need help choosing a trek?<br>
+              Our team can guide you.
             </p>
-            <a href="https://wa.me/9779849009919" target="_blank" rel="noopener" class="btn" style="display: block; background: #25D366; color: #FFFFFF; border-color: #25D366; margin-bottom: 10px;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-right:6px;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Chat via WhatsApp (+977-984-9009919)
-            </a>
-            <a href="mailto:info@namastehikingtrek.com" class="btn btn-outline" style="display: block; border: 1px solid rgba(255,255,255,0.35); color: #ffffff; background: rgba(255,255,255,0.08); text-decoration: none;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-right:6px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email: info@namastehikingtrek.com
-            </a>
-          </div>
-        </div>
 
+            <!-- Subtle Misty Mountain & Pine Silhouette Illustration -->
+            <div class="inquiry-guide-artwork" aria-hidden="true">
+              <svg viewBox="0 0 400 180" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="mtnBack" x1="200" y1="40" x2="200" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#9EBBD1" stop-opacity="0.62"/>
+                    <stop offset="100%" stop-color="#C6DCEB" stop-opacity="0.18"/>
+                  </linearGradient>
+                  <linearGradient id="mtnMid" x1="200" y1="75" x2="200" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#89AAC4" stop-opacity="0.58"/>
+                    <stop offset="100%" stop-color="#BBD3E5" stop-opacity="0.28"/>
+                  </linearGradient>
+                </defs>
+                <!-- Distant Peaks -->
+                <path d="M-10 142L45 92L92 126L154 58L208 110L272 44L334 102L380 68L410 98V180H-10V142Z" fill="url(#mtnBack)"/>
+                <!-- Snow Highlights -->
+                <path d="M154 58L182 104L154 92L134 106L154 58Z" fill="#FFFFFF" fill-opacity="0.55"/>
+                <path d="M272 44L304 96L274 82L250 96L272 44Z" fill="#FFFFFF" fill-opacity="0.6"/>
+                <!-- Mid Ridge -->
+                <path d="M-10 156L54 118L118 148L188 108L254 144L324 100L410 142V180H-10V156Z" fill="url(#mtnMid)"/>
+                <!-- Layered Pine Forest Silhouette -->
+                <path d="M0 180V162L12 142L24 162L36 132L48 160L58 144L70 164L84 128L98 162L112 146L124 166L138 138L152 166L168 152L180 170L202 158L224 170L248 150L264 166L278 140L292 164L308 134L324 162L338 144L352 164L368 126L384 160L400 142V180H0Z" fill="#7D9FB9" fill-opacity="0.52"/>
+              </svg>
+            </div>
+          </aside>
+
+        </div>
       </div>
     </section>
   </main>
@@ -980,5 +2390,1026 @@
   <!-- Luxury Footer Interactions (Mobile Accordion & Newsletter Toast) -->
   <script src="js/footer-interactions.js"></script>
   <script src="js/faq-accordion.js"></script>
+  <script>
+    (function () {
+      var datePicker = document.getElementById('cust-date-picker');
+      var dateInput = document.getElementById('cust-start-date');
+      var dateTrigger = document.getElementById('cust-date-trigger');
+      var dateIconBtn = document.getElementById('cust-date-icon-btn');
+      var dateMenu = document.getElementById('cust-date-menu');
+      var calPrev = document.getElementById('cust-cal-prev');
+      var calNext = document.getElementById('cust-cal-next');
+      var calMonth = document.getElementById('cust-cal-month');
+      var calYear = document.getElementById('cust-cal-year');
+      var calDays = document.getElementById('cust-cal-days');
+      var calClear = document.getElementById('cust-cal-clear');
+      var calToday = document.getElementById('cust-cal-today');
+
+      var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      var MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var now = new Date();
+      var todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var minYear = todayMidnight.getFullYear();
+      var maxYear = minYear + 3;
+      var viewYear = minYear;
+      var viewMonth = todayMidnight.getMonth();
+      var selectedDateObj = null;
+
+      function formatDisplayDate(d) {
+        return MONTH_SHORT[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+      }
+
+      function formatISODate(d) {
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + day;
+      }
+
+      function parseTypedDate(raw) {
+        var s = (raw || '').trim();
+        if (!s) return null;
+
+        var isoMatch = /^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/.exec(s);
+        if (isoMatch) {
+          var y = Number(isoMatch[1]);
+          var m = Number(isoMatch[2]) - 1;
+          var d = Number(isoMatch[3]);
+          var dt = new Date(y, m, d);
+          if (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) return dt;
+        }
+
+        var slashMatch = /^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/.exec(s);
+        if (slashMatch) {
+          var a = Number(slashMatch[1]);
+          var b = Number(slashMatch[2]);
+          var yr = Number(slashMatch[3]);
+          var mo = a > 12 ? b - 1 : a - 1;
+          var dy = a > 12 ? a : b;
+          var dt2 = new Date(yr, mo, dy);
+          if (dt2.getFullYear() === yr && dt2.getMonth() === mo && dt2.getDate() === dy) return dt2;
+        }
+
+        if (/[a-zA-Z]{3}/.test(s) && /\d{4}/.test(s)) {
+          var parsed = new Date(s);
+          if (!Number.isNaN(parsed.getTime())) {
+            return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+          }
+        }
+        return null;
+      }
+
+      function initCalendarSelects() {
+        if (calMonth) {
+          calMonth.innerHTML = '';
+          MONTH_NAMES.forEach(function (name, idx) {
+            var opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = name;
+            calMonth.appendChild(opt);
+          });
+        }
+        if (calYear) {
+          calYear.innerHTML = '';
+          for (var y = minYear; y <= maxYear; y += 1) {
+            var opt = document.createElement('option');
+            opt.value = String(y);
+            opt.textContent = String(y);
+            calYear.appendChild(opt);
+          }
+        }
+      }
+
+      function renderCalendar() {
+        if (!calDays) return;
+        if (calMonth) calMonth.value = String(viewMonth);
+        if (calYear) calYear.value = String(viewYear);
+        if (calPrev) {
+          calPrev.disabled = (viewYear === minYear && viewMonth <= todayMidnight.getMonth());
+        }
+        if (calNext) {
+          calNext.disabled = (viewYear === maxYear && viewMonth >= 11);
+        }
+
+        calDays.innerHTML = '';
+        var firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+        for (var blank = 0; blank < firstDay; blank += 1) {
+          var emptySpan = document.createElement('span');
+          emptySpan.className = 'inquiry-cal-day is-empty';
+          calDays.appendChild(emptySpan);
+        }
+
+        for (var d = 1; d <= daysInMonth; d += 1) {
+          var cellDate = new Date(viewYear, viewMonth, d);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inquiry-cal-day';
+          btn.textContent = String(d);
+          btn.setAttribute('aria-label', formatDisplayDate(cellDate));
+
+          if (cellDate < todayMidnight) {
+            btn.disabled = true;
+          }
+          if (cellDate.getTime() === todayMidnight.getTime()) {
+            btn.classList.add('is-today');
+          }
+          if (selectedDateObj && cellDate.getTime() === selectedDateObj.getTime()) {
+            btn.classList.add('is-selected');
+          }
+
+          (function (pickedDate) {
+            btn.addEventListener('click', function () {
+              setSelectedDate(pickedDate);
+              closeDateMenu();
+            });
+          })(cellDate);
+
+          calDays.appendChild(btn);
+        }
+      }
+
+      function setSelectedDate(d) {
+        selectedDateObj = d;
+        if (d) {
+          if (dateInput) dateInput.value = formatDisplayDate(d) + ' (' + formatISODate(d) + ')';
+          if (dateTrigger) dateTrigger.value = formatDisplayDate(d);
+        } else {
+          if (dateInput) dateInput.value = '';
+          if (dateTrigger) dateTrigger.value = '';
+        }
+      }
+
+      function closeAllMenus(except) {
+        if (except !== 'code') closeCodeMenu();
+        if (except !== 'country') closeCountryMenu();
+        if (except !== 'date') closeDateMenu();
+        if (except !== 'dest') closeDestMenu();
+        if (typeof closeAllOptionPickers === 'function') closeAllOptionPickers(except);
+      }
+
+      function openDateMenu() {
+        if (!dateMenu || !dateTrigger) return;
+        closeAllMenus('date');
+        if (selectedDateObj) {
+          viewYear = selectedDateObj.getFullYear();
+          viewMonth = selectedDateObj.getMonth();
+        }
+        renderCalendar();
+        dateMenu.classList.add('is-open');
+        dateTrigger.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDateMenu() {
+        if (!dateMenu || !dateTrigger) return;
+        dateMenu.classList.remove('is-open');
+        dateTrigger.setAttribute('aria-expanded', 'false');
+      }
+
+      if (dateTrigger && dateMenu) {
+        initCalendarSelects();
+        dateTrigger.addEventListener('focus', function () {
+          if (!dateMenu.classList.contains('is-open')) openDateMenu();
+        });
+        dateTrigger.addEventListener('click', function () {
+          if (!dateMenu.classList.contains('is-open')) openDateMenu();
+        });
+        dateTrigger.addEventListener('input', function () {
+          var raw = this.value.trim();
+          var parsed = parseTypedDate(raw);
+          if (parsed && parsed.getFullYear() >= minYear && parsed.getFullYear() <= maxYear) {
+            selectedDateObj = parsed;
+            viewYear = parsed.getFullYear();
+            viewMonth = parsed.getMonth();
+            if (dateInput) dateInput.value = formatDisplayDate(parsed) + ' (' + formatISODate(parsed) + ')';
+            if (dateMenu.classList.contains('is-open')) renderCalendar();
+          } else {
+            selectedDateObj = null;
+            if (dateInput) dateInput.value = raw;
+            if (dateMenu.classList.contains('is-open')) renderCalendar();
+          }
+        });
+        dateTrigger.addEventListener('blur', function () {
+          var parsed = parseTypedDate(this.value);
+          if (parsed && parsed.getFullYear() >= minYear && parsed.getFullYear() <= maxYear) {
+            setSelectedDate(parsed);
+          }
+        });
+        dateTrigger.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            var parsed = parseTypedDate(this.value);
+            if (parsed && parsed.getFullYear() >= minYear && parsed.getFullYear() <= maxYear) {
+              setSelectedDate(parsed);
+            }
+            closeDateMenu();
+          }
+        });
+        if (dateIconBtn) {
+          dateIconBtn.addEventListener('click', function () {
+            if (dateMenu.classList.contains('is-open')) closeDateMenu();
+            else {
+              openDateMenu();
+              dateTrigger.focus();
+            }
+          });
+        }
+        if (calPrev) {
+          calPrev.addEventListener('click', function () {
+            if (viewMonth === 0) { viewMonth = 11; viewYear -= 1; }
+            else { viewMonth -= 1; }
+            renderCalendar();
+          });
+        }
+        if (calNext) {
+          calNext.addEventListener('click', function () {
+            if (viewMonth === 11) { viewMonth = 0; viewYear += 1; }
+            else { viewMonth += 1; }
+            renderCalendar();
+          });
+        }
+        if (calMonth) {
+          calMonth.addEventListener('change', function () {
+            viewMonth = Number(this.value);
+            if (viewYear === minYear && viewMonth < todayMidnight.getMonth()) {
+              viewMonth = todayMidnight.getMonth();
+            }
+            renderCalendar();
+          });
+        }
+        if (calYear) {
+          calYear.addEventListener('change', function () {
+            viewYear = Number(this.value);
+            if (viewYear === minYear && viewMonth < todayMidnight.getMonth()) {
+              viewMonth = todayMidnight.getMonth();
+            }
+            renderCalendar();
+          });
+        }
+        if (calClear) {
+          calClear.addEventListener('click', function () {
+            setSelectedDate(null);
+            closeDateMenu();
+          });
+        }
+        if (calToday) {
+          calToday.addEventListener('click', function () {
+            viewYear = todayMidnight.getFullYear();
+            viewMonth = todayMidnight.getMonth();
+            setSelectedDate(todayMidnight);
+            closeDateMenu();
+          });
+        }
+      }
+
+      document.querySelectorAll('.inquiry-select').forEach(function (sel) {
+        var syncPlaceholder = function () {
+          sel.classList.toggle('is-placeholder', !sel.value);
+        };
+        sel.addEventListener('change', syncPlaceholder);
+        syncPlaceholder();
+      });
+
+      var DIAL_CODES = [
+        { iso: 'NP', name: 'Nepal', code: '+977' },
+        { iso: 'US', name: 'United States', code: '+1' },
+        { iso: 'GB', name: 'United Kingdom', code: '+44' },
+        { iso: 'AU', name: 'Australia', code: '+61' },
+        { iso: 'CA', name: 'Canada', code: '+1' },
+        { iso: 'DE', name: 'Germany', code: '+49' },
+        { iso: 'FR', name: 'France', code: '+33' },
+        { iso: 'IN', name: 'India', code: '+91' },
+        { iso: 'AF', name: 'Afghanistan', code: '+93' },
+        { iso: 'AL', name: 'Albania', code: '+355' },
+        { iso: 'DZ', name: 'Algeria', code: '+213' },
+        { iso: 'AD', name: 'Andorra', code: '+376' },
+        { iso: 'AR', name: 'Argentina', code: '+54' },
+        { iso: 'AM', name: 'Armenia', code: '+374' },
+        { iso: 'AT', name: 'Austria', code: '+43' },
+        { iso: 'AZ', name: 'Azerbaijan', code: '+994' },
+        { iso: 'BH', name: 'Bahrain', code: '+973' },
+        { iso: 'BD', name: 'Bangladesh', code: '+880' },
+        { iso: 'BE', name: 'Belgium', code: '+32' },
+        { iso: 'BT', name: 'Bhutan', code: '+975' },
+        { iso: 'BO', name: 'Bolivia', code: '+591' },
+        { iso: 'BA', name: 'Bosnia and Herzegovina', code: '+387' },
+        { iso: 'BR', name: 'Brazil', code: '+55' },
+        { iso: 'BN', name: 'Brunei', code: '+673' },
+        { iso: 'BG', name: 'Bulgaria', code: '+359' },
+        { iso: 'KH', name: 'Cambodia', code: '+855' },
+        { iso: 'CL', name: 'Chile', code: '+56' },
+        { iso: 'CN', name: 'China', code: '+86' },
+        { iso: 'CO', name: 'Colombia', code: '+57' },
+        { iso: 'CR', name: 'Costa Rica', code: '+506' },
+        { iso: 'HR', name: 'Croatia', code: '+385' },
+        { iso: 'CY', name: 'Cyprus', code: '+357' },
+        { iso: 'CZ', name: 'Czech Republic', code: '+420' },
+        { iso: 'DK', name: 'Denmark', code: '+45' },
+        { iso: 'EC', name: 'Ecuador', code: '+593' },
+        { iso: 'EG', name: 'Egypt', code: '+20' },
+        { iso: 'EE', name: 'Estonia', code: '+372' },
+        { iso: 'ET', name: 'Ethiopia', code: '+251' },
+        { iso: 'FI', name: 'Finland', code: '+358' },
+        { iso: 'GE', name: 'Georgia', code: '+995' },
+        { iso: 'GR', name: 'Greece', code: '+30' },
+        { iso: 'HK', name: 'Hong Kong', code: '+852' },
+        { iso: 'HU', name: 'Hungary', code: '+36' },
+        { iso: 'IS', name: 'Iceland', code: '+354' },
+        { iso: 'ID', name: 'Indonesia', code: '+62' },
+        { iso: 'IE', name: 'Ireland', code: '+353' },
+        { iso: 'IL', name: 'Israel', code: '+972' },
+        { iso: 'IT', name: 'Italy', code: '+39' },
+        { iso: 'JP', name: 'Japan', code: '+81' },
+        { iso: 'JO', name: 'Jordan', code: '+962' },
+        { iso: 'KZ', name: 'Kazakhstan', code: '+7' },
+        { iso: 'KE', name: 'Kenya', code: '+254' },
+        { iso: 'KW', name: 'Kuwait', code: '+965' },
+        { iso: 'KG', name: 'Kyrgyzstan', code: '+996' },
+        { iso: 'LA', name: 'Laos', code: '+856' },
+        { iso: 'LV', name: 'Latvia', code: '+371' },
+        { iso: 'LB', name: 'Lebanon', code: '+961' },
+        { iso: 'LT', name: 'Lithuania', code: '+370' },
+        { iso: 'LU', name: 'Luxembourg', code: '+352' },
+        { iso: 'MY', name: 'Malaysia', code: '+60' },
+        { iso: 'MV', name: 'Maldives', code: '+960' },
+        { iso: 'MT', name: 'Malta', code: '+356' },
+        { iso: 'MX', name: 'Mexico', code: '+52' },
+        { iso: 'MN', name: 'Mongolia', code: '+976' },
+        { iso: 'MA', name: 'Morocco', code: '+212' },
+        { iso: 'MM', name: 'Myanmar', code: '+95' },
+        { iso: 'NL', name: 'Netherlands', code: '+31' },
+        { iso: 'NZ', name: 'New Zealand', code: '+64' },
+        { iso: 'NO', name: 'Norway', code: '+47' },
+        { iso: 'OM', name: 'Oman', code: '+968' },
+        { iso: 'PK', name: 'Pakistan', code: '+92' },
+        { iso: 'PA', name: 'Panama', code: '+507' },
+        { iso: 'PE', name: 'Peru', code: '+51' },
+        { iso: 'PH', name: 'Philippines', code: '+63' },
+        { iso: 'PL', name: 'Poland', code: '+48' },
+        { iso: 'PT', name: 'Portugal', code: '+351' },
+        { iso: 'QA', name: 'Qatar', code: '+974' },
+        { iso: 'RO', name: 'Romania', code: '+40' },
+        { iso: 'RU', name: 'Russia', code: '+7' },
+        { iso: 'SA', name: 'Saudi Arabia', code: '+966' },
+        { iso: 'RS', name: 'Serbia', code: '+381' },
+        { iso: 'SG', name: 'Singapore', code: '+65' },
+        { iso: 'SK', name: 'Slovakia', code: '+421' },
+        { iso: 'SI', name: 'Slovenia', code: '+386' },
+        { iso: 'ZA', name: 'South Africa', code: '+27' },
+        { iso: 'KR', name: 'South Korea', code: '+82' },
+        { iso: 'ES', name: 'Spain', code: '+34' },
+        { iso: 'LK', name: 'Sri Lanka', code: '+94' },
+        { iso: 'SE', name: 'Sweden', code: '+46' },
+        { iso: 'CH', name: 'Switzerland', code: '+41' },
+        { iso: 'TW', name: 'Taiwan', code: '+886' },
+        { iso: 'TH', name: 'Thailand', code: '+66' },
+        { iso: 'TR', name: 'Turkey', code: '+90' },
+        { iso: 'UA', name: 'Ukraine', code: '+380' },
+        { iso: 'AE', name: 'United Arab Emirates', code: '+971' },
+        { iso: 'UY', name: 'Uruguay', code: '+598' },
+        { iso: 'UZ', name: 'Uzbekistan', code: '+998' },
+        { iso: 'VN', name: 'Vietnam', code: '+84' }
+      ];
+
+      var picker = document.getElementById('cust-code-picker');
+      var codeInput = document.getElementById('cust-country-code');
+      var codeTrigger = document.getElementById('cust-code-trigger');
+      var codeFlag = document.getElementById('cust-code-flag');
+      var codeLabel = document.getElementById('cust-code-label');
+      var codeMenu = document.getElementById('cust-code-menu');
+      var codeSearch = document.getElementById('cust-code-search');
+      var codeList = document.getElementById('cust-code-list');
+
+      var countryPicker = document.getElementById('cust-country-picker');
+      var countryInput = document.getElementById('cust-country');
+      var countryTrigger = document.getElementById('cust-country-trigger');
+      var countryDisplay = document.getElementById('cust-country-display');
+      var countryMenu = document.getElementById('cust-country-menu');
+      var countrySearch = document.getElementById('cust-country-search');
+      var countryList = document.getElementById('cust-country-list');
+
+      var selectedCountryName = 'Nepal';
+      var userPickedCodeManually = false;
+
+      var COUNTRY_ALPHA_LIST = DIAL_CODES.slice().sort(function (a, b) {
+        return a.name.localeCompare(b.name);
+      });
+      COUNTRY_ALPHA_LIST.push({ iso: 'OTHER', name: 'Other', code: '' });
+
+      function buildFlagHTML(iso) {
+        if (!iso || iso === 'OTHER') {
+          return (
+            '<span class="inquiry-flag-globe" aria-hidden="true">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="12" cy="12" r="10"></circle>' +
+                '<line x1="2" y1="12" x2="22" y2="12"></line>' +
+                '<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>' +
+              '</svg>' +
+            '</span>'
+          );
+        }
+        var lower = iso.toLowerCase();
+        return (
+          '<span class="inquiry-flag-slot">' +
+            '<img class="inquiry-flag-img" src="https://flagcdn.com/w40/' + lower + '.png" srcset="https://flagcdn.com/w80/' + lower + '.png 2x" width="22" height="15" alt="" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'is-fallback\');">' +
+            '<span class="inquiry-flag-fallback">' + iso + '</span>' +
+          '</span>'
+        );
+      }
+
+      function updateCodeTrigger(item) {
+        if (codeInput) codeInput.value = item.code;
+        if (codeLabel) codeLabel.textContent = item.code;
+        if (codeFlag) {
+          var lower = item.iso.toLowerCase();
+          codeFlag.classList.remove('is-fallback');
+          codeFlag.innerHTML =
+            '<img class="inquiry-flag-img" src="https://flagcdn.com/w40/' + lower + '.png" srcset="https://flagcdn.com/w80/' + lower + '.png 2x" width="22" height="15" alt="" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'is-fallback\');">' +
+            '<span class="inquiry-flag-fallback">' + item.iso + '</span>';
+        }
+      }
+
+      function setSelectedCountry(item, syncCode) {
+        if (!countryInput || !countryDisplay || !countryTrigger) return;
+        countryInput.value = item.name;
+        countryTrigger.classList.remove('is-placeholder');
+        countryDisplay.innerHTML = buildFlagHTML(item.iso) + '<span class="inquiry-code-name">' + item.name + '</span>';
+        if (syncCode && !userPickedCodeManually && item.code) {
+          selectedCountryName = item.name;
+          updateCodeTrigger(item);
+        }
+      }
+
+      function renderDialList(query) {
+        if (!codeList) return;
+        var q = (query || '').trim().toLowerCase();
+        var matches = DIAL_CODES.filter(function (item) {
+          if (!q) return true;
+          return item.name.toLowerCase().indexOf(q) !== -1 ||
+                 item.code.indexOf(q) !== -1 ||
+                 item.iso.toLowerCase().indexOf(q) !== -1;
+        });
+
+        codeList.innerHTML = '';
+        if (!matches.length) {
+          var emptyLi = document.createElement('li');
+          emptyLi.className = 'inquiry-code-empty';
+          emptyLi.textContent = 'No matching country found';
+          codeList.appendChild(emptyLi);
+          return;
+        }
+
+        matches.forEach(function (item) {
+          var li = document.createElement('li');
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inquiry-code-option';
+          btn.setAttribute('role', 'option');
+          var isSelected = codeInput && codeInput.value === item.code && selectedCountryName === item.name;
+          if (isSelected) btn.classList.add('is-selected');
+
+          btn.innerHTML =
+            '<span class="inquiry-code-option-left">' +
+              buildFlagHTML(item.iso) +
+              '<span class="inquiry-code-name">' + item.name + '</span>' +
+            '</span>' +
+            '<span class="inquiry-code-dial">' + item.code + '</span>';
+
+          btn.addEventListener('click', function () {
+            userPickedCodeManually = true;
+            selectedCountryName = item.name;
+            updateCodeTrigger(item);
+            if (countryInput && !countryInput.value) {
+              setSelectedCountry(item, false);
+            }
+            closeCodeMenu();
+          });
+
+          li.appendChild(btn);
+          codeList.appendChild(li);
+        });
+      }
+
+      function renderCountryList(query) {
+        if (!countryList) return;
+        var q = (query || '').trim().toLowerCase();
+        var matches = COUNTRY_ALPHA_LIST.filter(function (item) {
+          if (!q) return true;
+          return item.name.toLowerCase().indexOf(q) !== -1 ||
+                 (item.iso !== 'OTHER' && item.iso.toLowerCase().indexOf(q) !== -1);
+        });
+
+        countryList.innerHTML = '';
+        if (!matches.length) {
+          var emptyLi = document.createElement('li');
+          emptyLi.className = 'inquiry-code-empty';
+          emptyLi.textContent = 'No matching country found';
+          countryList.appendChild(emptyLi);
+          return;
+        }
+
+        matches.forEach(function (item) {
+          var li = document.createElement('li');
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inquiry-code-option';
+          btn.setAttribute('role', 'option');
+          if (countryInput && countryInput.value === item.name) {
+            btn.classList.add('is-selected');
+          }
+
+          btn.innerHTML =
+            '<span class="inquiry-code-option-left">' +
+              buildFlagHTML(item.iso) +
+              '<span class="inquiry-code-name">' + item.name + '</span>' +
+            '</span>';
+
+          btn.addEventListener('click', function () {
+            setSelectedCountry(item, true);
+            closeCountryMenu();
+          });
+
+          li.appendChild(btn);
+          countryList.appendChild(li);
+        });
+      }
+
+      function openCodeMenu() {
+        if (!codeMenu || !codeTrigger) return;
+        closeAllMenus('code');
+        renderDialList('');
+        codeMenu.classList.add('is-open');
+        codeTrigger.setAttribute('aria-expanded', 'true');
+        if (codeSearch) {
+          codeSearch.value = '';
+          setTimeout(function () { codeSearch.focus(); }, 10);
+        }
+      }
+
+      function closeCodeMenu() {
+        if (!codeMenu || !codeTrigger) return;
+        codeMenu.classList.remove('is-open');
+        codeTrigger.setAttribute('aria-expanded', 'false');
+        if (codeSearch) codeSearch.value = '';
+      }
+
+      function openCountryMenu() {
+        if (!countryMenu || !countryTrigger) return;
+        closeAllMenus('country');
+        renderCountryList('');
+        countryMenu.classList.add('is-open');
+        countryTrigger.setAttribute('aria-expanded', 'true');
+        if (countrySearch) {
+          countrySearch.value = '';
+          setTimeout(function () { countrySearch.focus(); }, 10);
+        }
+      }
+
+      function closeCountryMenu() {
+        if (!countryMenu || !countryTrigger) return;
+        countryMenu.classList.remove('is-open');
+        countryTrigger.setAttribute('aria-expanded', 'false');
+        if (countrySearch) countrySearch.value = '';
+      }
+
+      if (codeTrigger && codeMenu) {
+        codeTrigger.addEventListener('click', function () {
+          if (codeMenu.classList.contains('is-open')) closeCodeMenu();
+          else openCodeMenu();
+        });
+        if (codeSearch) {
+          codeSearch.addEventListener('input', function () {
+            renderDialList(this.value);
+          });
+        }
+      }
+
+      if (countryTrigger && countryMenu) {
+        countryTrigger.addEventListener('click', function () {
+          if (countryMenu.classList.contains('is-open')) closeCountryMenu();
+          else openCountryMenu();
+        });
+        if (countrySearch) {
+          countrySearch.addEventListener('input', function () {
+            renderCountryList(this.value);
+          });
+        }
+      }
+
+      var DESTINATIONS = [
+        // Everest Region Treks
+        { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Base Camp Trek', days: '14 Days' },
+        { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Base Camp Luxury Trek', days: '12 Days' },
+        { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Base Camp with Cho La Pass Trek', days: '19 Days' },
+        { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Base Camp via Gokyo Lakes Trek', days: '18 Days' },
+        { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Three High Passes Trek', days: '21 Days' },
+        { group: 'Everest Region Treks', cat: 'trek', name: 'Gokyo Lake Trek', days: '15 Days' },
+        { group: 'Everest Region Treks', cat: 'trek', name: 'Gokyo Lakes & Cho La Pass Trek', days: '19 Days' },
+        { group: 'Everest Region Treks', cat: 'trek', name: 'Everest View Trek', days: '7 Days' },
+        { group: 'Everest Region Treks', cat: 'trek', name: 'Pikey Peak Trek', days: '9 Days' },
+
+        // Annapurna Region Treks
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Base Camp Trek', days: '12 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Base Camp Luxury Trek', days: '15 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Sanctuary Trek', days: '11 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Circuit Trek', days: '16 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Circuit Trek with Tilicho Lake', days: '16 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Poon Hill & ABC Trek', days: '14 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Ghorepani Poon Hill Trek', days: '5 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Mardi Himal Trek', days: '8 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Khopra Ridge Trek', days: '15 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Mohare Danda Trek', days: '6 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Panchase Trek', days: '5 Days' },
+        { group: 'Annapurna Region Treks', cat: 'trek', name: 'Nar Phu Valley Trek', days: '16 Days' },
+
+        // Manaslu & Langtang Region Treks
+        { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Manaslu Circuit Trek', days: '14 Days' },
+        { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Manaslu Tsum Valley Trek', days: '21 Days' },
+        { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Tsum Valley Trek', days: '16 Days' },
+        { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Langtang Valley Trek', days: '11 Days' },
+        { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Langtang Gosaikunda Trek', days: '15 Days' },
+        { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Gosaikunda Lake Trek', days: '8 Days' },
+        { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Tamang Heritage Trail Trek', days: '9 Days' },
+        { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Helambu Trek', days: '6 Days' },
+        { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Ruby Valley Trek (Ganesh Himal)', days: '10 Days' },
+
+        // Mustang, Dolpo & Remote Wilderness
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Upper Mustang Trek', days: '17 Days' },
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Lower Mustang Trek', days: '8 Days' },
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Kanchenjunga Circuit Trek', days: '26 Days' },
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Makalu Base Camp Trek', days: '18 Days' },
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Dhaulagiri Circuit Trek', days: '20 Days' },
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Rolwaling Valley Trek', days: '19 Days' },
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Rara Lake Trek', days: '10 Days' },
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Upper Dolpo & Shey Gompa Trek', days: '24 Days' },
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Lower Dolpo Circuit Trek', days: '15 Days' },
+        { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Shey Phoksundo Lake Short Trek', days: '10 Days' },
+
+        // Peak Climbing Expeditions
+        { group: 'Peak Climbing Expeditions', cat: 'peak', name: 'Mera Peak Climbing', days: '18 Days' },
+        { group: 'Peak Climbing Expeditions', cat: 'peak', name: 'Island Peak with Everest Base Camp', days: '19 Days' },
+        { group: 'Peak Climbing Expeditions', cat: 'peak', name: 'Lobuche East Peak & EBC', days: '18 Days' },
+        { group: 'Peak Climbing Expeditions', cat: 'peak', name: 'Yala Peak Climbing (Langtang)', days: '14 Days' },
+
+        // Nepal Tour Packages
+        { group: 'Nepal Tour Packages', cat: 'tour', name: 'Best of Nepal: Kathmandu, Pokhara & Chitwan Wildlife Tour', days: '8 Days' },
+        { group: 'Nepal Tour Packages', cat: 'tour', name: 'Kathmandu Valley UNESCO World Heritage Cultural Tour', days: '4 Days' },
+        { group: 'Nepal Tour Packages', cat: 'tour', name: 'Pokhara Lakes, Caves & Sarangkot Himalayan Sunrise Tour', days: '4 Days' },
+        { group: 'Nepal Tour Packages', cat: 'tour', name: 'Chitwan National Park Jungle Safari & Tharu Cultural Tour', days: '3 Days' },
+        { group: 'Nepal Tour Packages', cat: 'tour', name: 'Nagarkot Himalayan Sunrise & Bhaktapur Ancient City Tour', days: '3 Days' },
+        { group: 'Nepal Tour Packages', cat: 'tour', name: 'Lumbini Birthplace of Buddha Sacred Tour', days: '4 Days' },
+        { group: 'Nepal Tour Packages', cat: 'tour', name: 'Nepal Everest & Annapurna Luxury Helicopter Sightseeing Tour', days: '5 Days' },
+
+        // Custom / Tailor-Made
+        { group: 'Custom Trip', cat: 'all', name: 'Not sure yet — help me choose', days: 'Custom' }
+      ];
+
+      var destPicker = document.getElementById('cust-dest-picker');
+      var destInput = document.getElementById('cust-destination');
+      var destTrigger = document.getElementById('cust-dest-trigger');
+      var destDisplay = document.getElementById('cust-dest-display');
+      var destMenu = document.getElementById('cust-dest-menu');
+      var destSearch = document.getElementById('cust-dest-search');
+      var destList = document.getElementById('cust-dest-list');
+      var destTabs = document.querySelectorAll('.inquiry-dest-tab');
+      var activeDestCat = 'all';
+
+      function setSelectedDest(item) {
+        if (!destInput || !destTrigger || !destDisplay) return;
+        if (item) {
+          destInput.value = item.name + (item.days && item.days !== 'Custom' ? ' (' + item.days + ')' : '');
+          destTrigger.classList.remove('is-placeholder');
+          destDisplay.innerHTML =
+            '<span class="inquiry-dest-trigger-text">' + item.name + '</span>' +
+            (item.days ? '<span class="inquiry-dest-days">' + item.days + '</span>' : '');
+        } else {
+          destInput.value = '';
+          destTrigger.classList.add('is-placeholder');
+          destDisplay.innerHTML = '<span class="inquiry-dest-trigger-text">Select your destination</span>';
+        }
+      }
+
+      function renderDestList(query) {
+        if (!destList) return;
+        var q = (query || '').trim().toLowerCase();
+        var matches = DESTINATIONS.filter(function (item) {
+          if (activeDestCat !== 'all' && item.cat !== activeDestCat) return false;
+          if (!q) return true;
+          return item.name.toLowerCase().indexOf(q) !== -1 ||
+                 item.group.toLowerCase().indexOf(q) !== -1 ||
+                 item.days.toLowerCase().indexOf(q) !== -1;
+        });
+
+        destList.innerHTML = '';
+        if (!matches.length) {
+          var emptyLi = document.createElement('li');
+          emptyLi.className = 'inquiry-code-empty';
+          emptyLi.textContent = 'No matching trek or tour package found';
+          destList.appendChild(emptyLi);
+          return;
+        }
+
+        var lastGroup = '';
+        matches.forEach(function (item) {
+          if (item.group !== lastGroup) {
+            lastGroup = item.group;
+            var grpLi = document.createElement('li');
+            grpLi.className = 'inquiry-dest-group';
+            grpLi.textContent = item.group;
+            destList.appendChild(grpLi);
+          }
+
+          var li = document.createElement('li');
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inquiry-dest-option';
+          btn.setAttribute('role', 'option');
+          if (destInput && destInput.value && destInput.value.indexOf(item.name) === 0) {
+            btn.classList.add('is-selected');
+          }
+
+          btn.innerHTML =
+            '<span class="inquiry-dest-trigger-text">' + item.name + '</span>' +
+            '<span class="inquiry-dest-days">' + item.days + '</span>';
+
+          btn.addEventListener('click', function () {
+            setSelectedDest(item);
+            closeDestMenu();
+          });
+
+          li.appendChild(btn);
+          destList.appendChild(li);
+        });
+      }
+
+      function openDestMenu() {
+        if (!destMenu || !destTrigger) return;
+        closeAllMenus('dest');
+        renderDestList(destSearch ? destSearch.value : '');
+        destMenu.classList.add('is-open');
+        destTrigger.setAttribute('aria-expanded', 'true');
+        if (destSearch) {
+          setTimeout(function () { destSearch.focus(); }, 10);
+        }
+      }
+
+      function closeDestMenu() {
+        if (!destMenu || !destTrigger) return;
+        destMenu.classList.remove('is-open');
+        destTrigger.setAttribute('aria-expanded', 'false');
+        if (destSearch) destSearch.value = '';
+      }
+
+      if (destTrigger && destMenu) {
+        destTrigger.addEventListener('click', function () {
+          if (destMenu.classList.contains('is-open')) closeDestMenu();
+          else openDestMenu();
+        });
+        if (destSearch) {
+          destSearch.addEventListener('input', function () {
+            renderDestList(this.value);
+          });
+        }
+        destTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            activeDestCat = this.getAttribute('data-dest-cat') || 'all';
+            destTabs.forEach(function (t) {
+              var active = t === tab;
+              t.classList.toggle('is-active', active);
+              t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            renderDestList(destSearch ? destSearch.value : '');
+          });
+        });
+      }
+
+      var optionPickers = [];
+
+      function closeAllOptionPickers(exceptId) {
+        optionPickers.forEach(function (ctrl) {
+          if (ctrl.id !== exceptId) ctrl.close();
+        });
+      }
+
+      function setupOptionPicker(cfg) {
+        var wrap = document.getElementById(cfg.pickerId);
+        var hidden = document.getElementById(cfg.inputId);
+        var trigger = document.getElementById(cfg.triggerId);
+        var display = document.getElementById(cfg.displayId);
+        var menu = document.getElementById(cfg.menuId);
+        var list = document.getElementById(cfg.listId);
+        if (!wrap || !hidden || !trigger || !display || !menu || !list) return null;
+
+        function setValue(val, labelText) {
+          hidden.value = val || '';
+          if (val) {
+            display.textContent = labelText || val;
+            trigger.classList.remove('is-placeholder');
+          } else {
+            display.textContent = cfg.placeholder;
+            trigger.classList.add('is-placeholder');
+          }
+        }
+
+        function renderOptions() {
+          list.innerHTML = '';
+          cfg.options.forEach(function (opt) {
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'inquiry-opt-item';
+            btn.setAttribute('role', 'option');
+            if (hidden.value === opt.value) btn.classList.add('is-selected');
+
+            btn.innerHTML =
+              '<span>' + opt.label + '</span>' +
+              (opt.tag ? '<span class="inquiry-opt-tag">' + opt.tag + '</span>' : '');
+
+            btn.addEventListener('click', function () {
+              setValue(opt.value, opt.display || opt.label);
+              close();
+            });
+
+            li.appendChild(btn);
+            list.appendChild(li);
+          });
+        }
+
+        function open() {
+          closeAllMenus(cfg.id);
+          renderOptions();
+          menu.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+
+        function close() {
+          menu.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        trigger.addEventListener('click', function () {
+          if (menu.classList.contains('is-open')) close();
+          else open();
+        });
+
+        var ctrl = { id: cfg.id, wrap: wrap, menu: menu, trigger: trigger, close: close, setValue: setValue };
+        optionPickers.push(ctrl);
+        return ctrl;
+      }
+
+      var travelersPicker = setupOptionPicker({
+        id: 'travelers',
+        pickerId: 'cust-travelers-picker',
+        inputId: 'cust-travelers',
+        triggerId: 'cust-travelers-trigger',
+        displayId: 'cust-travelers-display',
+        menuId: 'cust-travelers-menu',
+        listId: 'cust-travelers-list',
+        placeholder: 'Select number',
+        options: [
+          { value: '1 Traveler (Solo)', label: '1 Traveler (Solo)', tag: 'Solo' },
+          { value: '2 Travelers', label: '2 Travelers', tag: 'Pair / Couple' },
+          { value: '3-4 Travelers', label: '3 – 4 Travelers', tag: 'Small Group' },
+          { value: '5-8 Travelers', label: '5 – 8 Travelers', tag: 'Group Discount' },
+          { value: '9-12 Travelers', label: '9 – 12 Travelers', tag: 'Large Group' },
+          { value: '13+ Travelers', label: '13+ Travelers (Custom Group)', tag: 'Expedition' }
+        ]
+      });
+
+      var travMinus = document.getElementById('cust-trav-minus');
+      var travPlus = document.getElementById('cust-trav-plus');
+      var travCountEl = document.getElementById('cust-trav-count');
+      var travApply = document.getElementById('cust-trav-apply');
+      var exactTravelers = 2;
+
+      if (travMinus && travPlus && travCountEl && travApply && travelersPicker) {
+        travMinus.addEventListener('click', function () {
+          if (exactTravelers > 1) {
+            exactTravelers -= 1;
+            travCountEl.textContent = String(exactTravelers);
+          }
+        });
+        travPlus.addEventListener('click', function () {
+          if (exactTravelers < 50) {
+            exactTravelers += 1;
+            travCountEl.textContent = String(exactTravelers);
+          }
+        });
+        travApply.addEventListener('click', function () {
+          var label = exactTravelers === 1 ? '1 Traveler (Solo)' : exactTravelers + ' Travelers';
+          travelersPicker.setValue(label, label);
+          travelersPicker.close();
+        });
+      }
+
+      var durationPicker = setupOptionPicker({
+        id: 'duration',
+        pickerId: 'cust-duration-picker',
+        inputId: 'cust-duration',
+        triggerId: 'cust-duration-trigger',
+        displayId: 'cust-duration-display',
+        menuId: 'cust-duration-menu',
+        listId: 'cust-duration-list',
+        placeholder: 'Select duration',
+        options: [
+          { value: '1-5 Days', label: '1 – 5 Days (Short Trek / Tour)', tag: 'Short' },
+          { value: '6-9 Days', label: '6 – 9 Days (1 Week Trek)', tag: '1 Week' },
+          { value: '10-14 Days', label: '10 – 14 Days (Classic 2-Week Trek)', tag: 'Classic' },
+          { value: '15-20 Days', label: '15 – 20 Days (High Pass / Expedition)', tag: 'Extended' },
+          { value: '21+ Days', label: '21+ Days (Remote Wilderness)', tag: 'Expedition' },
+          { value: 'Flexible', label: 'Flexible Duration', tag: 'Open' }
+        ]
+      });
+
+      var budgetPicker = setupOptionPicker({
+        id: 'budget',
+        pickerId: 'cust-budget-picker',
+        inputId: 'cust-budget',
+        triggerId: 'cust-budget-trigger',
+        displayId: 'cust-budget-display',
+        menuId: 'cust-budget-menu',
+        listId: 'cust-budget-list',
+        placeholder: 'Select budget range',
+        options: [
+          { value: 'Under $600 USD', label: 'Under $600 USD', tag: 'Short / Budget' },
+          { value: '$600 - $1,000 USD', label: '$600 – $1,000 USD', tag: 'Standard' },
+          { value: '$1,000 - $1,600 USD', label: '$1,000 – $1,600 USD', tag: 'Popular' },
+          { value: '$1,600 - $2,500 USD', label: '$1,600 – $2,500 USD', tag: 'Comfort / Peak' },
+          { value: '$2,500+ USD (Luxury / Heli)', label: '$2,500+ USD (Luxury / Helicopter)', tag: 'Luxury' },
+          { value: 'Flexible / Need Quote', label: 'Flexible / Need Quote', tag: 'Custom' }
+        ]
+      });
+
+      document.addEventListener('click', function (e) {
+        if (picker && !picker.contains(e.target)) closeCodeMenu();
+        if (countryPicker && !countryPicker.contains(e.target)) closeCountryMenu();
+        if (datePicker && !datePicker.contains(e.target)) closeDateMenu();
+        if (destPicker && !destPicker.contains(e.target)) closeDestMenu();
+        optionPickers.forEach(function (ctrl) {
+          if (!ctrl.wrap.contains(e.target)) ctrl.close();
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (codeMenu && codeMenu.classList.contains('is-open')) {
+            closeCodeMenu();
+            codeTrigger.focus();
+          }
+          if (countryMenu && countryMenu.classList.contains('is-open')) {
+            closeCountryMenu();
+            countryTrigger.focus();
+          }
+          if (dateMenu && dateMenu.classList.contains('is-open')) {
+            closeDateMenu();
+            dateTrigger.focus();
+          }
+          if (destMenu && destMenu.classList.contains('is-open')) {
+            closeDestMenu();
+            destTrigger.focus();
+          }
+          optionPickers.forEach(function (ctrl) {
+            if (ctrl.menu.classList.contains('is-open')) {
+              ctrl.close();
+              ctrl.trigger.focus();
+            }
+          });
+        }
+      });
+
+      var inquiryForm = document.getElementById('custom-trip-form');
+      if (inquiryForm) {
+        inquiryForm.addEventListener('reset', function () {
+          userPickedCodeManually = false;
+          selectedCountryName = 'Nepal';
+          updateCodeTrigger({ iso: 'NP', name: 'Nepal', code: '+977' });
+          if (countryInput && countryDisplay && countryTrigger) {
+            countryInput.value = '';
+            countryTrigger.classList.add('is-placeholder');
+            countryDisplay.innerHTML = '<span>Select your country</span>';
+          }
+          setSelectedDate(null);
+          setSelectedDest(null);
+          exactTravelers = 2;
+          if (travCountEl) travCountEl.textContent = '2';
+          if (travelersPicker) travelersPicker.setValue('');
+          if (durationPicker) durationPicker.setValue('');
+          if (budgetPicker) budgetPicker.setValue('');
+        });
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var preTrek = params.get('trek') || params.get('destination');
+      if (preTrek) {
+        var needle = preTrek.toLowerCase();
+        for (var i = 0; i < DESTINATIONS.length; i += 1) {
+          if (DESTINATIONS[i].name.toLowerCase() === needle || DESTINATIONS[i].name.toLowerCase().indexOf(needle) !== -1) {
+            setSelectedDest(DESTINATIONS[i]);
+            break;
+          }
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
