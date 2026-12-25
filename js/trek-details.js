@@ -633,8 +633,99 @@ function setupDatesAndAvailability() {
   const modeBtns = document.querySelectorAll('.dates-mode-btn');
   const groupView = document.getElementById('dates-group-view');
   const privateView = document.getElementById('dates-private-view');
-  
+
   if (!groupView || !privateView) return;
+
+  const MONTH_CODES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONTH_NAMES = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  const PEAK_MONTH_INDICES = new Set([2, 3, 4, 8, 9, 10]); // Mar-May, Sep-Nov
+  const PEAK_DAYS = [3, 8, 13, 18, 23, 28];
+  const OFFPEAK_DAYS = [5, 15, 25];
+  const YEARS_TO_SHOW = 4;
+  const INITIAL_VISIBLE = 4;
+
+  const escapeAttr = (str) => String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  const getTodayMidnight = () => {
+    const testVal = typeof window.__NAMASTE_TEST_TODAY__ === 'string' ? window.__NAMASTE_TEST_TODAY__.trim() : '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(testVal)) {
+      const [y, m, d] = testVal.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  };
+
+  const toDateKey = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+
+  // Extract trek metadata cleanly from the existing page DOM so this upgrades all trek pages automatically
+  const calendarMount = document.getElementById('dual-calendar-mount');
+  const durationDays = Math.max(1, parseInt((calendarMount && calendarMount.getAttribute('data-duration')) || '14', 10) || 14);
+  const heroTitleEl = document.querySelector('.trek-hero-title, h1');
+  const trekTitle = (heroTitleEl && heroTitleEl.textContent.trim()) || 'Himalayan Trek';
+  const existingPriceEl = groupView.querySelector('.departure-price .price-val') ||
+    document.querySelector('.sidebar-price-value, .booking-price-amount');
+  const priceText = (existingPriceEl && existingPriceEl.textContent.trim()) || '$1,345';
+
+  const buildUpcomingSchedule = (todayMidnight) => {
+    const todayTime = todayMidnight.getTime();
+    const startYear = todayMidnight.getFullYear();
+    const years = [];
+
+    for (let y = startYear; years.length < YEARS_TO_SHOW && y <= startYear + 10; y++) {
+      const months = [];
+      for (let m = 0; m < 12; m++) {
+        const candidateDays = PEAK_MONTH_INDICES.has(m) ? PEAK_DAYS : OFFPEAK_DAYS;
+        const departures = [];
+        for (const day of candidateDays) {
+          const startDate = new Date(y, m, day);
+          // Strictly future dates only: auto-remove expired dates (today or earlier)
+          if (startDate.getTime() <= todayTime) continue;
+
+          const endDate = new Date(y, m, day + durationDays - 1);
+          const sameYear = endDate.getFullYear() === y;
+          const rangeLabel = sameYear
+            ? `${MONTH_SHORT[m]} ${day} – ${MONTH_SHORT[endDate.getMonth()]} ${endDate.getDate()}, ${y}`
+            : `${MONTH_SHORT[m]} ${day}, ${y} – ${MONTH_SHORT[endDate.getMonth()]} ${endDate.getDate()}, ${endDate.getFullYear()}`;
+          const inquiryRange = rangeLabel.replace('–', '-');
+
+          departures.push({
+            year: y,
+            monthIndex: m,
+            monthCode: MONTH_CODES[m],
+            dayPadded: String(day).padStart(2, '0'),
+            rangeLabel,
+            inquiryTitle: `${trekTitle} (${inquiryRange})`
+          });
+        }
+
+        // Only keep months with at least one non-expired departure
+        if (departures.length > 0) {
+          months.push({
+            monthIndex: m,
+            monthCode: MONTH_CODES[m],
+            monthShort: MONTH_SHORT[m],
+            departures
+          });
+        }
+      }
+
+      // Only keep years with at least one active month
+      if (months.length > 0) {
+        years.push({ year: y, months });
+      }
+    }
+
+    return years;
+  };
 
   // 1. Toggle between Group Joining & Private Date mode
   modeBtns.forEach(btn => {
@@ -653,72 +744,182 @@ function setupDatesAndAvailability() {
     });
   });
 
-  // 2. Group Joining Month Tabs Filter
-  const monthTabs = document.querySelectorAll('.dates-month-tab');
-  const departureRows = document.querySelectorAll('.departure-item-row');
+  // 2. Group Joining: Rolling 4-Year Filter Pills + Auto-Expiring Months & Departures
+  const topbar = groupView.querySelector('.dates-group-topbar');
+  const legacyYearBadge = groupView.querySelector('.dates-year-badge');
+  if (legacyYearBadge) legacyYearBadge.remove();
 
-  monthTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      monthTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+  let yearTabsContainer = groupView.querySelector('.dates-year-tabs');
+  if (!yearTabsContainer) {
+    yearTabsContainer = document.createElement('div');
+    yearTabsContainer.className = 'dates-year-tabs';
+    yearTabsContainer.setAttribute('role', 'tablist');
+    yearTabsContainer.setAttribute('aria-label', 'Select departure year');
+    if (topbar && topbar.parentNode) {
+      topbar.parentNode.insertBefore(yearTabsContainer, topbar);
+    } else {
+      groupView.prepend(yearTabsContainer);
+    }
+  }
 
-      const targetMonth = tab.getAttribute('data-month');
-      departureRows.forEach(row => {
-        const rowMonth = row.getAttribute('data-month');
-        if (rowMonth === targetMonth) {
-          if (row.classList.contains('extra-date')) {
-            row.style.display = 'none'; // Keep extra dates hidden until load more is clicked
-          } else {
-            row.style.display = 'flex';
-          }
-        } else {
-          row.style.display = 'none';
-        }
+  let monthTabsContainer = groupView.querySelector('.dates-month-tabs');
+  if (!monthTabsContainer && topbar) {
+    monthTabsContainer = document.createElement('div');
+    monthTabsContainer.className = 'dates-month-tabs';
+    topbar.appendChild(monthTabsContainer);
+  }
+
+  let summaryEl = groupView.querySelector('.dates-upcoming-summary');
+  if (!summaryEl && topbar) {
+    summaryEl = document.createElement('span');
+    summaryEl.className = 'dates-upcoming-summary';
+    topbar.appendChild(summaryEl);
+  }
+
+  const departureListEl = groupView.querySelector('.dates-departure-list');
+  const loadMoreWrapper = groupView.querySelector('.dates-load-more-wrapper');
+  const loadMoreBtn = document.getElementById('btn-load-more-dates');
+
+  let lastDateKey = '';
+  let schedule = [];
+  let activeYear = null;
+  let activeMonthCode = null;
+  let expanded = false;
+
+  function renderGroupSchedule() {
+    if (!schedule.length) {
+      yearTabsContainer.innerHTML = '';
+      if (monthTabsContainer) monthTabsContainer.innerHTML = '';
+      if (summaryEl) summaryEl.textContent = '';
+      if (departureListEl) {
+        departureListEl.innerHTML = '<div style="text-align:center; padding: 28px 16px; color: var(--color-neutral-500);">No upcoming group departures found. Switch to Private Date to pick your own dates.</div>';
+      }
+      if (loadMoreWrapper) loadMoreWrapper.style.display = 'none';
+      return;
+    }
+
+    let yearObj = schedule.find(y => y.year === activeYear);
+    if (!yearObj) {
+      yearObj = schedule[0];
+      activeYear = yearObj.year;
+    }
+
+    let monthObj = yearObj.months.find(m => m.monthCode === activeMonthCode);
+    if (!monthObj) {
+      monthObj = yearObj.months[0];
+      activeMonthCode = monthObj.monthCode;
+    }
+
+    // Render year filter pills
+    yearTabsContainer.innerHTML = schedule.map(y => {
+      const isActive = y.year === activeYear;
+      return `<button type="button" class="dates-year-btn${isActive ? ' active' : ''}" role="tab" aria-selected="${isActive}" aria-pressed="${isActive}" data-year="${y.year}">${y.year}</button>`;
+    }).join('');
+
+    yearTabsContainer.querySelectorAll('.dates-year-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pickedYear = parseInt(btn.getAttribute('data-year'), 10);
+        if (pickedYear === activeYear) return;
+        activeYear = pickedYear;
+        const nextYearObj = schedule.find(y => y.year === activeYear);
+        activeMonthCode = nextYearObj && nextYearObj.months[0] ? nextYearObj.months[0].monthCode : null;
+        expanded = false;
+        renderGroupSchedule();
       });
     });
-  });
 
-  // 3. Load More Dates Expander
-  const loadMoreBtn = document.getElementById('btn-load-more-dates');
+    // Render non-expired month tabs for active year
+    if (monthTabsContainer) {
+      monthTabsContainer.innerHTML = yearObj.months.map(m => {
+        const isActive = m.monthCode === activeMonthCode;
+        return `<button type="button" class="dates-month-tab${isActive ? ' active' : ''}" data-month="${m.monthCode}">${m.monthCode}</button>`;
+      }).join('');
+
+      monthTabsContainer.querySelectorAll('.dates-month-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const pickedMonth = tab.getAttribute('data-month');
+          if (pickedMonth === activeMonthCode) return;
+          activeMonthCode = pickedMonth;
+          expanded = false;
+          renderGroupSchedule();
+        });
+      });
+    }
+
+    const totalCount = monthObj.departures.length;
+    if (summaryEl) {
+      summaryEl.textContent = `${totalCount} upcoming departure${totalCount === 1 ? '' : 's'} · ${monthObj.monthShort} ${activeYear}`;
+    }
+
+    // Render departure rows (first INITIAL_VISIBLE shown unless expanded)
+    if (departureListEl) {
+      departureListEl.innerHTML = monthObj.departures.map((dep, idx) => {
+        const isExtra = idx >= INITIAL_VISIBLE;
+        const hideAttr = isExtra && !expanded ? ' style="display: none;"' : '';
+        return `
+                  <div class="departure-item-row${isExtra ? ' extra-date' : ''}" data-year="${dep.year}" data-month="${dep.monthCode}"${hideAttr}>
+                    <div class="departure-date-badge">
+                      <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
+                      <div class="calendar-day-num">${dep.dayPadded}</div>
+                      <div class="calendar-month-txt">${dep.monthCode}</div>
+                    </div>
+                    <div class="departure-info">
+                      <div class="departure-title">${escapeAttr(dep.rangeLabel)}</div>
+                      <span class="departure-status-pill">AVAILABLE</span>
+                    </div>
+                    <div class="departure-action">
+                      <div class="departure-price"><span class="price-val">${escapeAttr(priceText)}</span> <span class="price-unit">pp</span></div>
+                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="${escapeAttr(dep.inquiryTitle)}">Book Now</button>
+                    </div>
+                  </div>`;
+      }).join('');
+    }
+
+    // Smart Load More visibility & copy
+    if (loadMoreBtn && loadMoreWrapper) {
+      if (totalCount > INITIAL_VISIBLE) {
+        loadMoreWrapper.style.display = '';
+        const hiddenCount = totalCount - INITIAL_VISIBLE;
+        loadMoreBtn.textContent = expanded ? 'Show fewer dates' : `Load more dates (${hiddenCount} more)`;
+      } else {
+        loadMoreWrapper.style.display = 'none';
+      }
+    }
+  }
+
   if (loadMoreBtn) {
-    let expanded = false;
     loadMoreBtn.addEventListener('click', () => {
       expanded = !expanded;
-      const activeMonthTab = document.querySelector('.dates-month-tab.active');
-      const activeMonth = activeMonthTab ? activeMonthTab.getAttribute('data-month') : 'AUG';
-
-      const extraRows = document.querySelectorAll(`.departure-item-row.extra-date[data-month="${activeMonth}"]`);
-      extraRows.forEach(row => {
-        row.style.display = expanded ? 'flex' : 'none';
-      });
-
-      loadMoreBtn.textContent = expanded ? 'Show fewer dates' : 'Load more dates';
+      renderGroupSchedule();
     });
   }
 
-  // 4. Private Date Interactive Dual Calendar Widget
-  const calendarMount = document.getElementById('dual-calendar-mount');
+  // 3. Private Date Interactive Dual Calendar Widget (auto-synced to today with expired dates blocked)
   const selectedText = document.getElementById('private-selected-date-text');
   const selectBtn = document.getElementById('btn-select-private-date');
 
-  if (!calendarMount) return;
-
-  let currentYear = 2026;
-  let currentMonth = 7; // August (0-indexed: 7 = Aug)
+  let todayMidnight = getTodayMidnight();
+  let currentYear = todayMidnight.getFullYear();
+  let currentMonth = todayMidnight.getMonth();
   let selectedStartDate = null;
 
-  const monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-  ];
-
-  // Specific sold out dates for demonstration matching mockup
-  const soldOutDates = [
-    '2026-08-01', '2026-08-10', '2026-08-11', '2026-08-12', '2026-08-14',
-    '2026-08-15', '2026-08-16', '2026-09-01', '2026-09-18'
-  ];
-
   function renderCalendar() {
+    if (!calendarMount) return;
+
+    const minYear = todayMidnight.getFullYear();
+    const minMonth = todayMidnight.getMonth();
+    const maxTotalMonths = (minYear + YEARS_TO_SHOW) * 12 + minMonth;
+    const currentTotalMonths = currentYear * 12 + currentMonth;
+    const minTotalMonths = minYear * 12 + minMonth;
+
+    if (currentTotalMonths < minTotalMonths) {
+      currentYear = minYear;
+      currentMonth = minMonth;
+    }
+
+    const disablePrev = (currentYear === minYear && currentMonth === minMonth);
+    const disableNext = (currentYear * 12 + currentMonth + 1) >= maxTotalMonths;
+
     let html = '';
 
     // Render 2 side-by-side consecutive months
@@ -726,18 +927,18 @@ function setupDatesAndAvailability() {
       const mDate = new Date(currentYear, currentMonth + i, 1);
       const year = mDate.getFullYear();
       const month = mDate.getMonth();
-      const monthName = monthNames[month];
+      const monthName = MONTH_NAMES[month];
 
       const firstDayIndex = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
       const prevNavBtn = (i === 0) ? `
-        <button type="button" class="calendar-nav-btn prev-month-btn">
+        <button type="button" class="calendar-nav-btn prev-month-btn" aria-label="Previous month"${disablePrev ? ' disabled' : ''}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
         </button>` : '<span></span>';
 
       const nextNavBtn = (i === 1) ? `
-        <button type="button" class="calendar-nav-btn next-month-btn">
+        <button type="button" class="calendar-nav-btn next-month-btn" aria-label="Next month"${disableNext ? ' disabled' : ''}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </button>` : '<span></span>';
 
@@ -746,8 +947,7 @@ function setupDatesAndAvailability() {
           <div class="calendar-header-nav">
             ${prevNavBtn}
             <div class="calendar-month-title">
-              ${monthName} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              ${year} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              ${monthName} ${year}
             </div>
             ${nextNavBtn}
           </div>
@@ -757,30 +957,27 @@ function setupDatesAndAvailability() {
           <div class="calendar-days-grid">
       `;
 
-      // Empty lead cells
       for (let e = 0; e < firstDayIndex; e++) {
         html += `<div class="cal-day-cell empty"></div>`;
       }
 
-      // Day numbers
+      const todayTime = todayMidnight.getTime();
+      const offsetDays = durationDays - 1;
+
       for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const isSoldOut = soldOutDates.includes(dateStr);
         const thisDate = new Date(year, month, day);
+        const thisTime = thisDate.getTime();
+        const isPast = thisTime <= todayTime;
 
-        let cellClasses = ['cal-day-cell'];
-        if (isSoldOut) {
+        const cellClasses = ['cal-day-cell'];
+        if (isPast) {
           cellClasses.push('disabled');
         }
 
-        const durationDays = parseInt(calendarMount.getAttribute('data-duration') || '14', 10);
-        const offsetDays = durationDays - 1;
-
-        if (selectedStartDate) {
+        if (selectedStartDate && !isPast) {
           const startTime = selectedStartDate.getTime();
           const endTime = startTime + offsetDays * 86400000;
-          const thisTime = thisDate.getTime();
-
           if (thisTime === startTime) {
             cellClasses.push('selected');
           } else if (thisTime > startTime && thisTime <= endTime) {
@@ -789,7 +986,7 @@ function setupDatesAndAvailability() {
         }
 
         html += `
-          <div class="${cellClasses.join(' ')}" data-date="${dateStr}" ${isSoldOut ? 'title="Sold out date"' : ''}>
+          <div class="${cellClasses.join(' ')}" data-date="${dateStr}" ${isPast ? 'title="Past date unavailable"' : ''}>
             ${day}
           </div>
         `;
@@ -803,40 +1000,42 @@ function setupDatesAndAvailability() {
 
     calendarMount.innerHTML = html;
 
-    // Attach month navigation event listeners
     const prevBtn = calendarMount.querySelector('.prev-month-btn');
     const nextBtn = calendarMount.querySelector('.next-month-btn');
 
-    if (prevBtn) {
+    if (prevBtn && !prevBtn.disabled) {
       prevBtn.addEventListener('click', () => {
         currentMonth--;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear--;
+        }
         renderCalendar();
       });
     }
 
-    if (nextBtn) {
+    if (nextBtn && !nextBtn.disabled) {
       nextBtn.addEventListener('click', () => {
         currentMonth++;
+        if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear++;
+        }
         renderCalendar();
       });
     }
 
-    // Attach day cell click listeners
-    const dayCells = calendarMount.querySelectorAll('.cal-day-cell:not(.disabled):not(.empty)');
-    dayCells.forEach(cell => {
+    calendarMount.querySelectorAll('.cal-day-cell:not(.disabled):not(.empty)').forEach(cell => {
       cell.addEventListener('click', () => {
         const dateVal = cell.getAttribute('data-date');
         const [y, m, d] = dateVal.split('-').map(Number);
         selectedStartDate = new Date(y, m - 1, d);
 
-        const durationDays = parseInt(calendarMount.getAttribute('data-duration') || '14', 10);
-        const offsetDays = durationDays - 1;
-
         const endDate = new Date(selectedStartDate);
-        endDate.setDate(endDate.getDate() + offsetDays);
+        endDate.setDate(endDate.getDate() + durationDays - 1);
 
-        const startTxt = `${monthNames[selectedStartDate.getMonth()].slice(0, 3)} ${selectedStartDate.getDate()}`;
-        const endTxt = `${monthNames[endDate.getMonth()].slice(0, 3)} ${endDate.getDate()}, ${endDate.getFullYear()}`;
+        const startTxt = `${MONTH_SHORT[selectedStartDate.getMonth()]} ${selectedStartDate.getDate()}`;
+        const endTxt = `${MONTH_SHORT[endDate.getMonth()]} ${endDate.getDate()}, ${endDate.getFullYear()}`;
         const rangeString = `${startTxt} – ${endTxt}`;
 
         if (selectedText) {
@@ -845,7 +1044,7 @@ function setupDatesAndAvailability() {
 
         if (selectBtn) {
           selectBtn.removeAttribute('disabled');
-          const baseTitle = selectBtn.getAttribute('data-base-title') || 'Everest Base Camp Private Trek';
+          const baseTitle = selectBtn.getAttribute('data-base-title') || `${trekTitle} Private Trek`;
           selectBtn.setAttribute('data-trek-title', `${baseTitle} (${rangeString})`);
         }
 
@@ -854,7 +1053,43 @@ function setupDatesAndAvailability() {
     });
   }
 
-  renderCalendar();
+  function refreshIfDateChanged(force = false) {
+    const freshToday = getTodayMidnight();
+    const freshKey = toDateKey(freshToday);
+    if (!force && freshKey === lastDateKey) return;
+
+    todayMidnight = freshToday;
+    lastDateKey = freshKey;
+    schedule = buildUpcomingSchedule(todayMidnight);
+    renderGroupSchedule();
+
+    if (selectedStartDate && selectedStartDate.getTime() <= todayMidnight.getTime()) {
+      selectedStartDate = null;
+      if (selectedText) {
+        selectedText.textContent = 'Select a start date from the calendar.';
+      }
+      if (selectBtn) {
+        selectBtn.setAttribute('disabled', '');
+      }
+    }
+    if (calendarMount) {
+      const minTotal = todayMidnight.getFullYear() * 12 + todayMidnight.getMonth();
+      if (currentYear * 12 + currentMonth < minTotal) {
+        currentYear = todayMidnight.getFullYear();
+        currentMonth = todayMidnight.getMonth();
+      }
+      renderCalendar();
+    }
+  }
+
+  refreshIfDateChanged(true);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      refreshIfDateChanged(false);
+    }
+  });
+  setInterval(() => refreshIfDateChanged(false), 60000);
 }
 
 // Setup Best Himalayan Trekking Reviews Section

@@ -1856,7 +1856,7 @@ textarea {
 .rec-logo-item:hover {
   opacity: 1;
   transform: translateY(-2px);
-  filter: brightness(1.15) drop-shadow(0 4px 10px rgba(0, 229, 153, 0.2));
+  filter: none;
 }
 
 .rec-logo-img {
@@ -2276,7 +2276,7 @@ textarea {
 
 .footer-news-input:focus {
   border-color: var(--footer-forest-green);
-  box-shadow: 0 0 0 3px rgba(0, 122, 94, 0.15);
+  box-shadow: none;
 }
 
 .footer-news-btn {
@@ -2738,7 +2738,7 @@ textarea {
   font-weight: inherit;
   line-height: inherit;
   vertical-align: middle;
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  box-shadow: none;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 }
 
@@ -2897,7 +2897,7 @@ textarea {
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+  box-shadow: none;
 }
 
 .proof-cta-pill {
@@ -3094,7 +3094,7 @@ textarea {
 .review-tab-btn.active {
   background: #008060;
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(0, 128, 96, 0.25);
+  box-shadow: none;
 }
 
 /* Tab Panels */
@@ -3687,7 +3687,7 @@ textarea {
 .faq-accordion-item.active,
 .faq-accordion-item.open {
   border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08);
+  box-shadow: none;
 }
 
 .faq-accordion-header {
@@ -4292,7 +4292,7 @@ textarea {
 
 .resource-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.25);
+  box-shadow: none;
 }
 
 .resource-thumb-wrapper {
@@ -5472,7 +5472,7 @@ textarea {
 
 .team-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+  box-shadow: none;
 }
 
 .team-card-overlay {
@@ -5522,7 +5522,7 @@ textarea {
   background: #10B981;
   border-radius: 6px;
   flex-shrink: 0;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  box-shadow: none;
 }
 
 .team-name-role h3,
@@ -6575,7 +6575,7 @@ textarea {
 
 .video-preview-thumb:hover {
   transform: scale(1.06);
-  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25);
+  box-shadow: none;
   border-color: #10B981;
 }
 
@@ -6597,7 +6597,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.3);
+  box-shadow: none;
   transition: transform 0.3s ease, background 0.3s ease;
 }
 
@@ -6646,7 +6646,7 @@ textarea {
   transform: translateY(-8px) scale(1.02);
   background: #FFFFFF;
   border-color: #10B981;
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(16, 185, 129, 0.3);
+  box-shadow: none;
 }
 
 .grid-5 .how-step-icon-bg {
@@ -6660,7 +6660,7 @@ textarea {
   justify-content: center;
   margin-bottom: 18px;
   color: #10B981;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+  box-shadow: none;
   transition: all 0.35s ease;
   flex-shrink: 0;
 }
@@ -6670,7 +6670,7 @@ textarea {
   background: rgba(16, 185, 129, 0.18);
   border-color: #10B981;
   color: #059669;
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+  box-shadow: none;
 }
 
 .how-step-badge {
@@ -7221,7 +7221,7 @@ textarea {
   background: #10B981;
   border-color: #10B981;
   color: #FFFFFF;
-  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.35);
+  box-shadow: none;
   transform: translateY(-50%) scale(1.1);
 }
 
@@ -7714,7 +7714,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  box-shadow: none;
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   text-decoration: none;
@@ -7724,7 +7724,7 @@ textarea {
 .association-card:hover {
   transform: translateY(-4px);
   border-color: #10B981;
-  box-shadow: 0 10px 22px rgba(16, 185, 129, 0.15);
+  box-shadow: none;
 }
 
 .assoc-logo-img {
@@ -7842,7 +7842,7 @@ textarea {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   grid-template-rows: 1fr 1fr;
-  gap: 12px;
+  gap: 4px;
   height: 480px;
   margin-bottom: 24px;
 }
@@ -7853,7 +7853,7 @@ textarea {
   position: relative;
   border-radius: var(--radius-md) 0 0 var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -7923,7 +7923,7 @@ textarea {
 .trek-gallery-sub {
   position: relative;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   height: 100%;
   cursor: pointer;
 }
@@ -7994,7 +7994,7 @@ textarea {
   background: var(--color-white);
   border: 1px solid var(--color-neutral-100);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   padding: 20px 24px;
   margin-bottom: 30px;
   display: grid;
@@ -8212,7 +8212,7 @@ textarea {
   background: var(--color-white);
   border: 1px solid var(--color-neutral-100);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   transition: all var(--transition-fast);
   overflow: hidden;
   position: relative;
@@ -8234,11 +8234,11 @@ textarea {
 
 .itinerary-card.active::before {
   background: var(--color-alpine-blue);
-  box-shadow: 0 0 0 4px rgba(44, 130, 201, 0.2);
+  box-shadow: none;
 }
 
 .itinerary-card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
   border-color: var(--color-neutral-300);
 }
 
@@ -9054,13 +9054,13 @@ textarea {
   border: 1px solid #e2e8f0 !important;
   border-radius: 16px !important;
   background: #ffffff !important;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+  box-shadow: none !important;
   margin-bottom: 20px !important;
   transition: all var(--transition-fast) !important;
 }
 
 .itinerary-card:hover {
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.04) !important;
+  box-shadow: none !important;
   border-color: #10B981 !important;
 }
 
@@ -9070,7 +9070,7 @@ textarea {
 
 .itinerary-card.active::before {
   background: #10B981 !important;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2) !important;
+  box-shadow: none !important;
 }
 
 .itinerary-day-title-new {
@@ -9264,7 +9264,7 @@ textarea {
   border: 1px solid #e2e8f0;
   border-radius: 40px;
   padding: 10px 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-shadow: none;
 }
 
 .details-progress-ring-box {
@@ -9328,7 +9328,7 @@ textarea {
 
 .detail-accordion-card:hover {
   border-color: #10B981;
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.04);
+  box-shadow: none;
 }
 
 .detail-accordion-header {
@@ -9476,7 +9476,7 @@ textarea {
 .guides-bulk-toggle-btn:hover {
   border-color: #047857;
   color: #047857;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+  box-shadow: none;
 }
 
 .guides-bulk-toggle-btn.expanded svg {
@@ -9529,7 +9529,7 @@ textarea {
   background: var(--color-primary-navy) !important;
   color: #ffffff !important;
   border-color: var(--color-primary-navy) !important;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  box-shadow: none;
 }
 
 .guide-pill-count {
@@ -9590,7 +9590,7 @@ textarea {
 
 .guide-search-input:focus {
   border-color: #10B981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  box-shadow: none;
 }
 
 .guide-search-clear {
@@ -9863,7 +9863,7 @@ textarea {
   background: #f0fdf4 !important;
   color: #064e3b !important;
   font-weight: 800; /* Brand green */
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.08);
+  box-shadow: none;
 }
 
 .altitude-download-btn {
@@ -9911,7 +9911,7 @@ textarea {
   background: #047857 !important;
   border-color: #047857 !important;
   color: white !important;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+  box-shadow: none;
 }
 
 .weather-unit-btn {
@@ -9930,7 +9930,7 @@ textarea {
   background: #f0fdf4 !important;
   color: #064e3b !important;
   font-weight: 800; /* Brand green */
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.08);
+  box-shadow: none;
 }
 
 .weather-scroll-container {
@@ -10185,7 +10185,7 @@ textarea {
 .dates-mode-btn.active {
   background: var(--cta-primary-bg);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+  box-shadow: none;
 }
 
 .dates-card-container {
@@ -10193,16 +10193,75 @@ textarea {
   border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 32px;
-  box-shadow: 0 10px 30px rgba(12, 43, 78, 0.05);
+  box-shadow: none;
 }
 
 /* Group Joining View */
+.dates-year-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.dates-year-btn {
+  position: relative;
+  min-width: 88px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #047857;
+  border: 1.5px solid #047857;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dates-year-btn:hover:not(.active) {
+  background: #ecfdf5;
+  border-color: #065f46;
+  color: #065f46;
+  transform: translateY(-1px);
+}
+
+.dates-year-btn:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+.dates-year-btn.active {
+  background: #047857;
+  color: #ffffff;
+  border-color: #047857;
+  box-shadow: none;
+}
+
+.dates-year-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid #047857;
+}
+
 .dates-group-topbar {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 16px;
+  padding-bottom: 0;
   margin-bottom: 24px;
 }
 
@@ -10218,36 +10277,49 @@ textarea {
 
 .dates-month-tabs {
   display: flex;
-  gap: 24px;
+  gap: 20px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: 0;
+  scrollbar-width: none;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.dates-month-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .dates-month-tab {
   background: none;
   border: none;
+  border-bottom: 3px solid transparent;
   font-weight: 700;
   font-size: 0.9rem;
   color: var(--color-neutral-600);
   cursor: pointer;
-  padding: 6px 0;
+  padding: 6px 0 12px 0;
+  margin-bottom: -1px;
   position: relative;
-  transition: color 0.2s ease;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.dates-month-tab:hover {
+  color: #047857;
 }
 
 .dates-month-tab.active {
-  color: #008060;
+  color: #047857;
+  border-bottom-color: #047857;
 }
 
-.dates-month-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -17px;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: #008060;
-  border-radius: 3px 3px 0 0;
+.dates-upcoming-summary {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-neutral-500);
+  white-space: nowrap;
+  padding-bottom: 12px;
 }
 
 /* Departure Rows */
@@ -10485,9 +10557,15 @@ textarea {
   transition: all 0.2s ease;
 }
 
-.calendar-nav-btn:hover {
+.calendar-nav-btn:hover:not(:disabled) {
   background: #e2e8f0;
   color: #0c2b4e;
+}
+
+.calendar-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .calendar-weekdays-grid {
@@ -10622,6 +10700,27 @@ textarea {
 }
 
 @media (max-width: 768px) {
+  .dates-year-tabs {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .dates-year-btn {
+    min-width: 72px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+  .dates-group-topbar {
+    gap: 6px 14px;
+    padding-bottom: 0;
+    margin-bottom: 18px;
+  }
+  .dates-month-tabs {
+    gap: 16px;
+    width: 100%;
+  }
+  .dates-upcoming-summary {
+    padding-bottom: 10px;
+  }
   .dual-calendar-mount {
     grid-template-columns: 1fr;
   }
@@ -10672,7 +10771,7 @@ textarea {
 .review-tab-btn.active {
   background: #008060;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 128, 96, 0.25);
+  box-shadow: none;
 }
 
 @media (max-width: 640px) {
@@ -11035,12 +11134,12 @@ textarea {
   border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 28px;
-  box-shadow: 0 8px 24px rgba(12, 43, 78, 0.04);
+  box-shadow: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .customer-review-card:hover {
-  box-shadow: 0 12px 32px rgba(12, 43, 78, 0.08);
+  box-shadow: none;
 }
 
 .customer-review-header {
@@ -11204,7 +11303,7 @@ textarea {
 
 .review-photo-thumb:hover {
   transform: translateY(-4px) scale(1.05) !important;
-  box-shadow: 0 10px 22px rgba(16, 185, 129, 0.2) !important;
+  box-shadow: none !important;
   border-color: #10B981 !important;
 }
 
@@ -11319,7 +11418,7 @@ textarea {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 32px;
-  box-shadow: 0 6px 20px rgba(12, 43, 78, 0.04);
+  box-shadow: none;
   flex-wrap: wrap;
   gap: 16px;
 }
@@ -11404,7 +11503,7 @@ textarea {
   border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 6px 20px rgba(12, 43, 78, 0.04);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -11413,7 +11512,7 @@ textarea {
 
 .platform-review-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(12, 43, 78, 0.1);
+  box-shadow: none;
 }
 
 .card-stars {
@@ -11530,7 +11629,7 @@ textarea {
   background: #ffffff;
   border-radius: 16px;
   padding: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
   border: 1px solid #eef2f6;
 }
 
@@ -11581,7 +11680,7 @@ textarea {
   background: #ffffff;
   border-radius: 16px;
   border: 1px solid #eef2f6;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -11718,7 +11817,7 @@ textarea {
   margin-top: 12px;
   margin-bottom: 32px;
   border: 1px solid #eef2f6;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  box-shadow: none;
   gap: 20px;
 }
 
@@ -12625,7 +12724,7 @@ textarea {
 .finder-option-card:hover {
   border-color: var(--color-brand-emerald);
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(4, 120, 87, 0.12);
+  box-shadow: none;
 }
 
 .finder-label-sub {
@@ -13785,7 +13884,7 @@ textarea {
 .careers-value-card:hover {
   transform: translateY(-4px);
   border-color: #10B981;
-  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.12);
+  box-shadow: none;
 }
 
 .careers-value-icon {
@@ -13823,7 +13922,7 @@ textarea {
 
 .job-card:hover {
   border-color: #10B981;
-  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.1);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
@@ -14055,7 +14154,7 @@ textarea {
 .platform-badge-card:hover {
   transform: translateY(-5px);
   border-color: #10B981;
-  box-shadow: 0 16px 36px rgba(16, 185, 129, 0.12);
+  box-shadow: none;
 }
 
 .platform-logo-icon {
@@ -14122,7 +14221,7 @@ textarea {
 
 .review-search-input:focus {
   border-color: #10B981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  box-shadow: none;
 }
 
 .search-icon-inside {
@@ -14158,7 +14257,7 @@ textarea {
   background: #10B981;
   color: #FFFFFF;
   border-color: #10B981;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  box-shadow: none;
 }
 
 /* Standalone Review Cards */
@@ -14459,7 +14558,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.28), 0 10px 24px rgba(15, 23, 42, 0.32);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.3s ease;
 }
 
@@ -14470,7 +14569,7 @@ textarea {
 .video-story-card:hover .video-play-btn-circle {
   transform: translate(-50%, -50%) scale(1.1);
   background: #10B981;
-  box-shadow: 0 0 0 14px rgba(16, 185, 129, 0.24), 0 14px 30px rgba(15, 23, 42, 0.38);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.34);
 }
 
 .video-story-body {
@@ -14597,7 +14696,7 @@ textarea {
 .guide-leaderboard-card:hover {
   transform: translateY(-5px);
   border-color: #10B981;
-  box-shadow: 0 16px 36px rgba(16, 185, 129, 0.1);
+  box-shadow: none;
 }
 
 .guide-leaderboard-img {
@@ -14665,7 +14764,7 @@ textarea {
 .review-tab-btn.active {
   background: #047857;
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(4, 120, 87, 0.25);
+  box-shadow: none;
 }
 
 /* Main Tab Panels Visibility */
@@ -14808,7 +14907,7 @@ textarea {
 .platform-single-card:hover {
   transform: translateY(-5px);
   border-color: #10B981;
-  box-shadow: 0 16px 32px rgba(16, 185, 129, 0.1);
+  box-shadow: none;
 }
 
 .platform-card-stars {
@@ -14886,7 +14985,7 @@ textarea {
   border: 1px solid #E2E8F0;
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
+  box-shadow: none;
   will-change: transform, top;
 }
 
@@ -15674,7 +15773,7 @@ textarea {
 }
 .why-book-card:hover {
   border-color: var(--color-copper-orange);
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.08);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 .why-book-icon-box {
@@ -15736,7 +15835,7 @@ textarea {
   background: var(--cta-primary-bg) !important;
   color: #ffffff !important;
   border-color: #059669 !important;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+  box-shadow: none;
 }
 
 .gear-checklist-item.packed span,
@@ -15905,7 +16004,7 @@ textarea {
 .official-doc-card:hover {
   transform: translateY(-4px);
   border-color: #10b981;
-  box-shadow: 0 14px 30px rgba(16, 185, 129, 0.08);
+  box-shadow: none;
 }
 
 .doc-card-header {
@@ -16288,7 +16387,7 @@ textarea {
 
 .doc-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(16, 185, 129, 0.08);
+  box-shadow: none;
   border-color: #10b981;
 }
 
@@ -16808,13 +16907,13 @@ textarea {
   display: flex;
   flex-direction: column;
   transition: all var(--transition-fast, 0.25s ease);
-  box-shadow: 0 2px 8px rgba(12, 43, 78, 0.03);
+  box-shadow: none;
 }
 .ebc-highlight-card:hover,
 .trek-highlight-card:hover,
 .dhaulagiri-highlight-card:hover {
   border-color: var(--color-copper-orange);
-  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.09);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 .ebc-highlight-top,
@@ -16893,7 +16992,7 @@ textarea {
   padding: 28px 30px;
   margin-top: 10px;
   margin-bottom: 25px;
-  box-shadow: 0 4px 14px rgba(12, 43, 78, 0.03);
+  box-shadow: none;
 }
 .ebc-glance-header,
 .trek-glance-header,
@@ -17034,12 +17133,12 @@ textarea {
 }
 .inc-exc-card:hover {
   border-color: var(--color-copper-orange);
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.05);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 .inc-exc-card.exclude-card:hover {
   border-color: #ef4444;
-  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.05);
+  box-shadow: none;
 }
 .inc-exc-icon-box {
   flex-shrink: 0;
@@ -17536,7 +17635,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   gap: 16px;
   align-items: flex-start;
   margin-bottom: 16px;
-  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.06);
+  box-shadow: none;
 }
 
 .ins-checklist-grid {
@@ -17955,7 +18054,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   border-color: #10B981;
   color: #047857;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.14);
+  box-shadow: none;
 }
 
 .region-strip-pill.region-strip-pill-primary {
@@ -19778,4 +19877,10 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   .cta-banner-section {
     padding: 8px 0 48px 0;
   }
+}
+
+/* Trek Pages — Crisp Flat 1px Borders (No Drop-Shadow Glow/Haze on Content Cards) */
+article[itemtype*="TouristTrip"] [style*="box-shadow: var(--shadow-sm)"] {
+  box-shadow: none !important;
+  border-color: #e2e8f0 !important;
 }

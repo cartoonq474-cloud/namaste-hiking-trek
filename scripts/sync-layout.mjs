@@ -15,7 +15,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const CSS_VERSION = '61';
+const CSS_VERSION = '62';
 
 const FONTS_START = '<!-- SITE_FONTS_START -->';
 const FONTS_END = '<!-- SITE_FONTS_END -->';
@@ -150,8 +150,12 @@ function main() {
   const fontsTemplate = fs
     .readFileSync(path.join(ROOT_DIR, 'partials', 'fonts.html'), 'utf8')
     .replace(/\r\n/g, '\n');
-  const headerTemplate = fs.readFileSync(path.join(ROOT_DIR, 'partials', 'header.html'), 'utf8');
-  const footerTemplate = fs.readFileSync(path.join(ROOT_DIR, 'partials', 'footer.html'), 'utf8');
+  const headerTemplate = fs
+    .readFileSync(path.join(ROOT_DIR, 'partials', 'header.html'), 'utf8')
+    .replace(/\r\n/g, '\n');
+  const footerTemplate = fs
+    .readFileSync(path.join(ROOT_DIR, 'partials', 'footer.html'), 'utf8')
+    .replace(/\r\n/g, '\n');
 
   const htmlFiles = collectHtmlFiles(ROOT_DIR).sort();
   let scanned = 0;
@@ -169,7 +173,7 @@ function main() {
 
     scanned++;
     const usesCRLF = raw.includes('\r\n');
-    const normalized = usesCRLF ? raw.replace(/\r\n/g, '\n') : raw;
+    const normalized = usesCRLF ? raw.replace(/\r+\n/g, '\n') : raw;
     const rootPrefix = getRootPrefix(filePath);
 
     const renderedHeader = headerTemplate.replace(/\{\{ROOT\}\}/g, rootPrefix);
