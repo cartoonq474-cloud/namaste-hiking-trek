@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nht-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev_only
+      POSTGRES_DB: namaste_hiking_trek
+    ports:
+      - "5432:5432"
+    volumes:
+      - nht_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d namaste_hiking_trek"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  nht_pgdata:

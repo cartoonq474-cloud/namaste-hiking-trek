@@ -1,8 +1,15 @@
 /**
  * Custom Itinerary & Inquiry Modal Handler
- * Auto-injects inquiry modal DOM if missing, attaches single delegated trigger listener,
- * and delivers all modal inquiries to info@namastehikingtrek.com via NamasteFormDelivery.
+ * Renders the unified "Plan Your Himalayan Adventure" inquiry form inside #inquiry-modal
+ * on every page, auto-preselects the clicked trek/tour when applicable, and delivers
+ * all modal inquiries to info@namastehikingtrek.com via NamasteFormDelivery.
  */
+
+import {
+  injectInquiryWidgetStyles,
+  buildInquiryFormFieldsHTML,
+  initInquiryFormWidget
+} from './inquiry-form-widget.js';
 
 let currentTrekTitle = '';
 let globalDelegationAttached = false;
@@ -13,14 +20,40 @@ function getActiveTrekTitle(triggerBtn) {
     : '';
   if (explicit) return explicit;
 
+  const isDetailPage = /\/(treks?|tour)\//i.test(window.location.pathname);
   const pageH1 = document.querySelector('h1');
-  if (pageH1 && pageH1.textContent.trim()) {
+  if (isDetailPage && pageH1 && pageH1.textContent.trim()) {
     return pageH1.textContent.trim();
   }
   return 'Custom Himalayan Trip';
 }
 
-function bindModalForm(formEl, closeModalFn) {
+function renderModalContents(modalOverlay, closeModalFn) {
+  injectInquiryWidgetStyles();
+  modalOverlay.innerHTML = `
+    <div class="modal-card nht-inquiry-modal-card">
+      <button id="modal-close-btn" class="modal-close" aria-label="Close Modal">&times;</button>
+      <div class="nht-modal-header">
+        <h3 id="modal-trek-title" class="nht-modal-title">Plan Your Himalayan Adventure</h3>
+        <p class="nht-modal-subtitle">Tell us a little about your trip. Our team will help you plan the right journey.</p>
+      </div>
+      <form id="custom-inquiry-form" novalidate>
+        ${buildInquiryFormFieldsHTML('modal-inq')}
+      </form>
+    </div>
+  `;
+
+  const closeBtn = modalOverlay.querySelector('#modal-close-btn');
+  if (closeBtn) closeBtn.addEventListener('click', closeModalFn);
+
+  const formEl = modalOverlay.querySelector('#custom-inquiry-form');
+  const widgetApi = initInquiryFormWidget('modal-inq', formEl);
+  bindModalForm(formEl, closeModalFn, () => renderModalContents(modalOverlay, closeModalFn));
+
+  return widgetApi;
+}
+
+function bindModalForm(formEl, closeModalFn, restoreFn) {
   if (!formEl) return;
   const delivery = window.NamasteFormDelivery;
   if (!delivery) return;
@@ -31,15 +64,15 @@ function bindModalForm(formEl, closeModalFn) {
     sourceName: 'Website Inquiry Modal (' + formEl.id + ')',
     subjectPrefix: 'Trip Inquiry',
     getContext: () => {
+      const destField = formEl.querySelector('#modal-inq-destination');
+      const selectedDest = destField && destField.value ? destField.value.trim() : '';
       const modalTitleEl = document.getElementById('modal-trek-title');
       const rawModalTitle = modalTitleEl ? modalTitleEl.textContent.trim() : '';
       const explicitModalTitle = /^Inquire about:\s*/i.test(rawModalTitle)
         ? rawModalTitle.replace(/^Inquire about:\s*/i, '').trim()
         : '';
-      const h1El = document.querySelector('h1');
-      const h1Title = h1El ? h1El.textContent.trim() : '';
       return {
-        trekTitle: currentTrekTitle || explicitModalTitle || h1Title || 'Custom Himalayan Trip'
+        trekTitle: selectedDest || currentTrekTitle || explicitModalTitle || 'Custom Himalayan Trip'
       };
     },
     onSuccess: (ctx) => {
@@ -53,7 +86,6 @@ function bindModalForm(formEl, closeModalFn) {
         return;
       }
 
-      const originalHTML = card.innerHTML;
       const safeName = ctx.visitorName ? `, ${ctx.visitorName.replace(/[<>&"]/g, '')}` : '';
 
       card.innerHTML = `
@@ -63,7 +95,7 @@ function bindModalForm(formEl, closeModalFn) {
           <p style="color: var(--color-neutral-600); margin-bottom: 28px; font-size: 1.05rem; line-height: 1.6;">
             Thank you${safeName}! Your inquiry has been delivered to <strong>${delivery.TARGET_EMAIL}</strong>. A Senior Travel Expert from <strong>Namaste Hiking Trek</strong> will contact you within 4 hours.
           </p>
-          <button class="btn btn-primary" id="success-done-btn" style="padding: 12px 36px; border-radius: var(--radius-full); width: auto; font-weight: 600;">Back to Page</button>
+          <button type="button" class="btn btn-primary" id="success-done-btn" style="padding: 12px 36px; border-radius: var(--radius-full); width: auto; font-weight: 600;">Back to Page</button>
         </div>
       `;
 
@@ -72,17 +104,8 @@ function bindModalForm(formEl, closeModalFn) {
         doneBtn.addEventListener('click', () => {
           closeModalFn();
           setTimeout(() => {
-            card.innerHTML = originalHTML;
-            const restoredForm = card.querySelector('form');
-            if (restoredForm) {
-              restoredForm.dataset.nhtBound = '';
-              bindModalForm(restoredForm, closeModalFn);
-            }
-            const restoredClose = card.querySelector('#modal-close-btn, .modal-close');
-            if (restoredClose) {
-              restoredClose.addEventListener('click', closeModalFn);
-            }
-          }, 400);
+            if (typeof restoreFn === 'function') restoreFn();
+          }, 350);
         });
       }
     }
@@ -90,81 +113,45 @@ function bindModalForm(formEl, closeModalFn) {
 }
 
 export function setupInquiryModal() {
-  // 1. Auto-inject modal HTML into document.body if it doesn't exist yet
-  if (!document.getElementById('inquiry-modal')) {
-    const modalDiv = document.createElement('div');
-    modalDiv.id = 'inquiry-modal';
-    modalDiv.className = 'modal-overlay';
-    modalDiv.innerHTML = `
-      <div class="modal-card">
-        <button id="modal-close-btn" class="modal-close" aria-label="Close Modal">&times;</button>
-        <h3 id="modal-trek-title" style="font-size: 1.5rem; margin-bottom: 6px;">Request a Custom Trip Quote</h3>
-        <p style="color: var(--color-neutral-600); margin-bottom: 24px; font-size: 0.95rem;">Tell us your preferences, and our senior trip planner will craft a detailed day-by-day itinerary and pricing options for you.</p>
-
-        <form id="custom-inquiry-form">
-          <div class="form-group">
-            <label class="form-label" for="modal-inq-name">Full Name *</label>
-            <input type="text" id="modal-inq-name" name="full_name" class="form-input" placeholder="e.g. Alex Smith" required>
-          </div>
-
-          <div class="grid grid-2">
-            <div class="form-group">
-              <label class="form-label" for="modal-inq-email">Email Address *</label>
-              <input type="email" id="modal-inq-email" name="email" class="form-input" placeholder="alex@example.com" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="modal-inq-phone">WhatsApp / Phone *</label>
-              <input type="tel" id="modal-inq-phone" name="phone" class="form-input" placeholder="+1 (555) 000-0000" required>
-            </div>
-          </div>
-
-          <div class="grid grid-2">
-            <div class="form-group">
-              <label class="form-label" for="modal-inq-trekkers">Number of Travellers</label>
-              <input type="number" id="modal-inq-trekkers" name="travelers" class="form-input" min="1" value="2">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="modal-inq-month">Expected Travel Month</label>
-              <select id="modal-inq-month" name="travel_month" class="form-select">
-                <option value="autumn">Autumn (Sep - Nov)</option>
-                <option value="spring">Spring (Mar - May)</option>
-                <option value="winter">Winter (Dec - Feb)</option>
-                <option value="monsoon">Monsoon (Jun - Aug)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="modal-inq-notes">Custom Requirements / Questions</label>
-            <textarea id="modal-inq-notes" name="notes" class="form-textarea" rows="4" placeholder="Tell us your preferred itinerary, travel dates, hotel grade, or special requests..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Send Custom Inquiry Request</button>
-        </form>
-      </div>
-    `;
-    document.body.appendChild(modalDiv);
+  let modalOverlay = document.getElementById('inquiry-modal');
+  if (!modalOverlay) {
+    modalOverlay = document.createElement('div');
+    modalOverlay.id = 'inquiry-modal';
+    modalOverlay.className = 'modal-overlay';
+    document.body.appendChild(modalOverlay);
+  } else {
+    modalOverlay.classList.add('modal-overlay');
   }
 
-  const modalOverlay = document.getElementById('inquiry-modal');
-  const closeBtn = document.getElementById('modal-close-btn');
-  const modalTitle = document.getElementById('modal-trek-title');
-
-  const openModal = (title = 'Custom Himalayan Trip') => {
-    currentTrekTitle = title;
-    if (modalTitle) modalTitle.textContent = `Inquire about: ${title}`;
-    if (modalOverlay) modalOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  };
+  let widgetApi = null;
 
   const closeModal = () => {
     currentTrekTitle = '';
-    if (modalOverlay) modalOverlay.classList.remove('active');
+    if (widgetApi) widgetApi.closeAllMenus();
+    modalOverlay.classList.remove('active');
     document.body.style.overflow = 'auto';
+  };
+
+  widgetApi = renderModalContents(modalOverlay, closeModal);
+
+  const openModal = (title = 'Custom Himalayan Trip') => {
+    currentTrekTitle = title;
+    const modalTitleEl = modalOverlay.querySelector('#modal-trek-title');
+    if (modalTitleEl) {
+      modalTitleEl.textContent = title && title !== 'Custom Himalayan Trip'
+        ? `Inquire about: ${title}`
+        : 'Plan Your Himalayan Adventure';
+    }
+    if (widgetApi && title && title !== 'Custom Himalayan Trip') {
+      widgetApi.setDestinationByTitle(title);
+    }
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
   };
 
   if (!globalDelegationAttached) {
     globalDelegationAttached = true;
+
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.open-inquiry-btn, .open-inquiry-modal-btn, .open-inquiry-modal-trigger, .btn-journey-pill, [data-inquiry-type]');
       if (btn) {
@@ -172,19 +159,18 @@ export function setupInquiryModal() {
         openModal(getActiveTrekTitle(btn));
       }
     });
-  }
 
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (modalOverlay) {
     modalOverlay.addEventListener('click', (e) => {
       if (e.target === modalOverlay) closeModal();
     });
-  }
 
-  // Bind all modal inquiry form variants (including legacy #inquiryForm on legal-documents)
-  document.querySelectorAll('#custom-inquiry-form, #inquiry-form, #inquiryForm').forEach((formEl) => {
-    bindModalForm(formEl, closeModal);
-  });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+        if (widgetApi && widgetApi.hasOpenMenu()) return;
+        closeModal();
+      }
+    });
+  }
 }
 
 if (document.readyState === 'loading') {

@@ -1,0 +1,381 @@
+import { Prisma, PublicationStatus, SeoEntityType } from '@prisma/client';
+import { prisma } from '../../config/prisma';
+import { recordActivityLog } from '../../utils/audit';
+import { BadRequestError, ConflictError, NotFoundError } from '../../utils/httpError';
+import { buildPaginationMeta, getPaginationOffsets } from '../../utils/pagination';
+import { estimateReadingTimeMinutes, sanitizeRichHtml } from '../../utils/sanitize';
+import { toSlug } from '../../utils/slug';
+
+function buildPublishedWhere(now: Date): Prisma.BlogPostWhereInput {
+  return {
+    deletedAt: null,
+    OR: [
+      { status: PublicationStatus.PUBLISHED },
+      { status: PublicationStatus.SCHEDULED, scheduledAt: { lte: now } },
+    ],
+  };
+}
+
+export async function listPublicBlogs(filter: {
+  page: number;
+  limit: number;
+  category?: string;
+  tag?: string;
+  featured?: boolean;
+  q?: string;
+}) {
+  const now = new Date();
+  const { skip, take } = getPaginationOffsets(filter.page, filter.limit);
+
+  const where: Prisma.BlogPostWhereInput = {
+    ...buildPublishedWhere(now),
+    ...(filter.category ? { category: { slug: filter.category } } : {}),
+    ...(filter.tag ? { postTags: { some: { blogTag: { slug: filter.tag } } } } : {}),
+    ...(filter.featured !== undefined ? { isFeatured: filter.featured } : {}),
+    ...(filter.q
+      ? {
+          AND: [
+            {
+              OR: [
+                { title: { contains: filter.q, mode: 'insensitive' } },
+                { excerpt: { contains: filter.q, mode: 'insensitive' } },
+              ],
+            },
+          ],
+        }
+      : {}),
+  };
+
+  const [rows, total] = await Promise.all([
+    prisma.blogPost.findMany({
+      where,
+      skip,
+      take,
+      orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        excerpt: true,
+        readingTimeMin: true,
+        isFeatured: true,
+        publishedAt: true,
+        author: { select: { id: true, fullName: true, avatarUrl: true } },
+        category: { select: { id: true, name: true, slug: true } },
+        featuredImage: { select: { id: true, secureUrl: true, altText: true } },
+        postTags: { include: { blogTag: { select: { id: true, name: true, slug: true } } } },
+      },
+    }),
+    prisma.blogPost.count({ where }),
+  ]);
+
+  return { data: rows, meta: buildPaginationMeta(filter.page, filter.limit, total) };
+}
+
+export async function getPublicBlogBySlug(slug: string) {
+  const now = new Date();
+  const post = await prisma.blogPost.findFirst({
+    where: { slug, ...buildPublishedWhere(now) },
+    include: {
+      author: { select: { id: true, fullName: true, avatarUrl: true } },
+      category: { select: { id: true, name: true, slug: true } },
+      featuredImage: true,
+      postTags: { include: { blogTag: true } },
+      galleryImages: { orderBy: { sortOrder: 'asc' }, include: { mediaAsset: true } },
+      relatedPosts: {
+        orderBy: { sortOrder: 'asc' },
+        include: {
+          relatedPost: {
+            select: {
+              id: true,
+              title: true,
+              slug: true,
+              excerpt: true,
+              status: true,
+              deletedAt: true,
+              publishedAt: true,
+              featuredImage: { select: { secureUrl: true, altText: true } },
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!post) {
+    throw new NotFoundError(`Published blog article '${slug}' not found`, 'BLOG_NOT_FOUND');
+  }
+
+  const seo = await prisma.seoMetadata.findUnique({
+    where: { entityType_entityId: { entityType: SeoEntityType.BLOG_POST, entityId: post.id } },
+  });
+
+  return {
+    ...post,
+    relatedPosts: post.relatedPosts
+      .map((r) => r.relatedPost)
+      .filter((p) => p && p.status === PublicationStatus.PUBLISHED && !p.deletedAt),
+    seo,
+  };
+}
+
+export async function listAdminBlogs(filter: {
+  page: number;
+  limit: number;
+  status?: PublicationStatus;
+  q?: string;
+}) {
+  const { skip, take } = getPaginationOffsets(filter.page, filter.limit);
+  const where: Prisma.BlogPostWhereInput = {
+    deletedAt: null,
+    ...(filter.status ? { status: filter.status } : {}),
+    ...(filter.q
+      ? {
+          OR: [
+            { title: { contains: filter.q, mode: 'insensitive' } },
+            { slug: { contains: filter.q, mode: 'insensitive' } },
+          ],
+        }
+      : {}),
+  };
+
+  const [rows, total] = await Promise.all([
+    prisma.blogPost.findMany({
+      where,
+      skip,
+      take,
+      orderBy: { createdAt: 'desc' },
+      include: {
+        author: { select: { id: true, fullName: true } },
+        category: { select: { id: true, name: true, slug: true } },
+      },
+    }),
+    prisma.blogPost.count({ where }),
+  ]);
+
+  return { data: rows, meta: buildPaginationMeta(filter.page, filter.limit, total) };
+}
+
+export async function createBlogPost(
+  input: any,
+  actor: { actorId: string; ipAddress?: string; userAgent?: string }
+) {
+  const slug = input.slug || toSlug(input.title);
+  if (!slug) throw new BadRequestError('Unable to derive a valid slug', 'INVALID_SLUG');
+
+  const existing = await prisma.blogPost.findUnique({ where: { slug } });
+  if (existing) throw new ConflictError(`Blog slug '${slug}' already exists`, 'SLUG_EXISTS');
+
+  if (input.status === PublicationStatus.SCHEDULED && !input.scheduledAt) {
+    throw new BadRequestError('scheduledAt is required when scheduling a blog post', 'SCHEDULED_AT_REQUIRED');
+  }
+
+  const sanitizedHtml = sanitizeRichHtml(input.contentHtml);
+  const readingTimeMin = estimateReadingTimeMinutes(sanitizedHtml);
+  const now = new Date();
+
+  const created = await prisma.$transaction(async (tx) => {
+    const post = await tx.blogPost.create({
+      data: {
+        title: input.title,
+        slug,
+        excerpt: input.excerpt ?? null,
+        contentJson: input.contentJson ?? { type: 'doc', content: [] },
+        contentHtmlSanitized: sanitizedHtml,
+        readingTimeMin,
+        authorId: actor.actorId,
+        categoryId: input.categoryId ?? null,
+        featuredImageId: input.featuredImageId ?? null,
+        isFeatured: input.isFeatured ?? false,
+        status: input.status ?? PublicationStatus.DRAFT,
+        publishedAt: input.status === PublicationStatus.PUBLISHED ? now : null,
+        scheduledAt: input.scheduledAt ? new Date(input.scheduledAt) : null,
+      },
+    });
+
+    if (input.tagIds?.length) {
+      await tx.blogPostTag.createMany({
+        data: input.tagIds.map((blogTagId: string) => ({ blogPostId: post.id, blogTagId })),
+      });
+    }
+    if (input.relatedPostIds?.length) {
+      await tx.blogRelatedPost.createMany({
+        data: input.relatedPostIds
+          .filter((rid: string) => rid !== post.id)
+          .map((relatedPostId: string, idx: number) => ({
+            blogPostId: post.id,
+            relatedPostId,
+            sortOrder: idx,
+          })),
+      });
+    }
+    if (input.seo) {
+      await tx.seoMetadata.create({
+        data: { entityType: SeoEntityType.BLOG_POST, entityId: post.id, ...input.seo },
+      });
+    }
+
+    return post;
+  });
+
+  await recordActivityLog({
+    actorId: actor.actorId,
+    action: 'blogs.create',
+    entityType: 'blog_post',
+    entityId: created.id,
+    summary: `Created blog article "${created.title}" (${created.slug})`,
+    ipAddress: actor.ipAddress,
+    userAgent: actor.userAgent,
+  });
+
+  return created;
+}
+
+export async function updateBlogStatus(
+  id: string,
+  status: PublicationStatus,
+  scheduledAt: string | null | undefined,
+  actor: { actorId: string; ipAddress?: string; userAgent?: string }
+) {
+  const existing = await prisma.blogPost.findFirst({ where: { id, deletedAt: null } });
+  if (!existing) throw new NotFoundError('Blog post not found', 'BLOG_NOT_FOUND');
+
+  if (status === PublicationStatus.SCHEDULED && !scheduledAt) {
+    throw new BadRequestError('scheduledAt is required when scheduling a blog post', 'SCHEDULED_AT_REQUIRED');
+  }
+
+  const updated = await prisma.blogPost.update({
+    where: { id },
+    data: {
+      status,
+      publishedAt: status === PublicationStatus.PUBLISHED ? existing.publishedAt ?? new Date() : existing.publishedAt,
+      scheduledAt: status === PublicationStatus.SCHEDULED && scheduledAt ? new Date(scheduledAt) : null,
+    },
+  });
+
+  await recordActivityLog({
+    actorId: actor.actorId,
+    action: 'blogs.status_change',
+    entityType: 'blog_post',
+    entityId: updated.id,
+    summary: `Changed blog "${updated.title}" status to ${status}`,
+    ipAddress: actor.ipAddress,
+    userAgent: actor.userAgent,
+  });
+
+  return updated;
+}
+
+export async function softDeleteBlogPost(
+  id: string,
+  actor: { actorId: string; ipAddress?: string; userAgent?: string }
+) {
+  const existing = await prisma.blogPost.findFirst({ where: { id, deletedAt: null } });
+  if (!existing) throw new NotFoundError('Blog post not found', 'BLOG_NOT_FOUND');
+
+  await prisma.blogPost.update({
+    where: { id },
+    data: { deletedAt: new Date(), status: PublicationStatus.ARCHIVED },
+  });
+
+  await recordActivityLog({
+    actorId: actor.actorId,
+    action: 'blogs.delete',
+    entityType: 'blog_post',
+    entityId: existing.id,
+    summary: `Archived & soft-deleted blog article "${existing.title}"`,
+    ipAddress: actor.ipAddress,
+    userAgent: actor.userAgent,
+  });
+}
+
+export async function getAdminBlogById(id: string) {
+  const post = await prisma.blogPost.findFirst({
+    where: { id, deletedAt: null },
+    include: {
+      author: { select: { id: true, fullName: true } },
+      category: { select: { id: true, name: true, slug: true } },
+      postTags: { include: { blogTag: true } },
+    },
+  });
+  if (!post) throw new NotFoundError('Blog post not found', 'BLOG_NOT_FOUND');
+
+  const seo = await prisma.seoMetadata.findUnique({
+    where: { entityType_entityId: { entityType: SeoEntityType.BLOG_POST, entityId: post.id } },
+  });
+
+  return { ...post, seo };
+}
+
+export async function updateBlogPost(
+  id: string,
+  input: any,
+  actor: { actorId: string; ipAddress?: string; userAgent?: string }
+) {
+  const existing = await prisma.blogPost.findFirst({ where: { id, deletedAt: null } });
+  if (!existing) throw new NotFoundError('Blog post not found', 'BLOG_NOT_FOUND');
+
+  if (input.slug && input.slug !== existing.slug) {
+    const conflict = await prisma.blogPost.findUnique({ where: { slug: input.slug } });
+    if (conflict) throw new ConflictError(`Blog slug '${input.slug}' already exists`, 'SLUG_EXISTS');
+  }
+
+  const sanitizedHtml =
+    input.contentHtml !== undefined ? sanitizeRichHtml(input.contentHtml) : undefined;
+  const readingTimeMin =
+    sanitizedHtml !== undefined ? estimateReadingTimeMinutes(sanitizedHtml) : undefined;
+
+  const updated = await prisma.$transaction(async (tx) => {
+    const post = await tx.blogPost.update({
+      where: { id },
+      data: {
+        ...(input.title !== undefined ? { title: input.title } : {}),
+        ...(input.slug !== undefined ? { slug: input.slug } : {}),
+        ...(input.excerpt !== undefined ? { excerpt: input.excerpt } : {}),
+        ...(input.contentJson !== undefined ? { contentJson: input.contentJson } : {}),
+        ...(sanitizedHtml !== undefined ? { contentHtmlSanitized: sanitizedHtml } : {}),
+        ...(readingTimeMin !== undefined ? { readingTimeMin } : {}),
+        ...(input.categoryId !== undefined ? { categoryId: input.categoryId } : {}),
+        ...(input.featuredImageId !== undefined ? { featuredImageId: input.featuredImageId } : {}),
+        ...(input.isFeatured !== undefined ? { isFeatured: input.isFeatured } : {}),
+        ...(input.status !== undefined
+          ? {
+              status: input.status,
+              publishedAt:
+                input.status === PublicationStatus.PUBLISHED ? existing.publishedAt ?? new Date() : existing.publishedAt,
+            }
+          : {}),
+      },
+    });
+
+    if (input.tagIds) {
+      await tx.blogPostTag.deleteMany({ where: { blogPostId: id } });
+      if (input.tagIds.length) {
+        await tx.blogPostTag.createMany({
+          data: input.tagIds.map((blogTagId: string) => ({ blogPostId: id, blogTagId })),
+        });
+      }
+    }
+    if (input.seo) {
+      await tx.seoMetadata.upsert({
+        where: { entityType_entityId: { entityType: SeoEntityType.BLOG_POST, entityId: id } },
+        update: input.seo,
+        create: { entityType: SeoEntityType.BLOG_POST, entityId: id, ...input.seo },
+      });
+    }
+
+    return post;
+  });
+
+  await recordActivityLog({
+    actorId: actor.actorId,
+    action: 'blogs.update',
+    entityType: 'blog_post',
+    entityId: updated.id,
+    summary: `Updated blog article "${updated.title}"`,
+    ipAddress: actor.ipAddress,
+    userAgent: actor.userAgent,
+  });
+
+  return updated;
+}

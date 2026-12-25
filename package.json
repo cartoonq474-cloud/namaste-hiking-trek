@@ -1,0 +1,25 @@
+{
+  "name": "namaste-hiking-trek-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Namaste Hiking Trek — Decoupled Website, Production Express API, and Custom CMS",
+  "workspaces": [
+    "apps/api",
+    "apps/admin"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "node scripts/serve-public.mjs",
+    "dev:api": "npm --workspace @nht/api run dev",
+    "build:api": "npm --workspace @nht/api run build",
+    "typecheck:api": "npm --workspace @nht/api run typecheck",
+    "test:api": "npm --workspace @nht/api run test",
+    "dev:admin": "npm --workspace @nht/admin run dev",
+    "build:admin": "npm --workspace @nht/admin run build",
+    "typecheck:admin": "npm --workspace @nht/admin run typecheck",
+    "sync:layout": "node scripts/sync-layout.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

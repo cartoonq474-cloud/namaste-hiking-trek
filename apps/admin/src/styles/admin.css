@@ -1,0 +1,7366 @@
+:root {
+  --nht-navy: #071d36;
+  --nht-navy-soft: #0f2c4d;
+  --nht-emerald: #059669;
+  --nht-emerald-hover: #047857;
+  --nht-copper: #d97706;
+  --nht-bg: #f8fafc;
+  --nht-card: #ffffff;
+  --nht-border: #e2e8f0;
+  --nht-text: #0f172a;
+  --nht-muted: #64748b;
+  --nht-danger: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--nht-bg);
+  color: var(--nht-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cms-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.cms-sidebar {
+  width: 260px;
+  background: var(--nht-navy);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cms-brand {
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cms-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cms-brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.cms-brand-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.cms-brand-sub {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #34d399;
+  margin-top: 2px;
+}
+
+.login-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.login-brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: contain;
+  border: 1px solid var(--nht-border);
+  background: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.cms-nav {
+  flex: 1;
+  padding: 12px 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cms-nav-section {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  padding: 12px 12px 4px;
+  font-weight: 700;
+}
+
+.cms-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  transition: background 0.15s, color 0.15s;
+}
+
+.cms-nav-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.cms-nav-link.active {
+  background: var(--nht-emerald);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cms-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cms-topbar {
+  height: 60px;
+  background: var(--nht-card);
+  border-bottom: 1px solid var(--nht-border);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cms-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+.cms-role-pill {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.cms-content {
+  padding: 28px;
+  max-width: 1360px;
+  width: 100%;
+}
+
+.cms-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.cms-page-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+}
+
+.cms-page-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--nht-muted);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.kpi-card {
+  background: var(--nht-card);
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--nht-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  margin-top: 6px;
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--nht-muted);
+  margin-top: 4px;
+}
+
+.cms-card {
+  background: var(--nht-card);
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+.cms-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.cms-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nht-muted);
+  border-bottom: 1px solid var(--nht-border);
+}
+
+.cms-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-primary {
+  background: var(--nht-emerald);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--nht-emerald-hover);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--nht-text);
+  border-color: var(--nht-border);
+}
+
+.btn-secondary:hover {
+  background: #f1f5f9;
+}
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #071d36 0%, #0f2c4d 60%, #064e3b 100%);
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--nht-text);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--nht-border);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+.alert-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.alert-success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.badge-active {
+  background: #ecfdf5;
+  color: #065f46;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-inactive {
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+}
+
+.cms-actions-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cms-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.cms-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 29, 54, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.cms-modal {
+  background: #ffffff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.cms-modal-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--nht-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cms-modal-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+}
+
+.cms-modal-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+}
+
+.cms-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--nht-border);
+}
+
+/* Section-by-Section Trek Page Studio (modeled after /treks/langtang-valley-trek/) */
+.trek-studio-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--nht-navy);
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  box-shadow: 0 10px 25px rgba(7, 29, 54, 0.22);
+}
+
+.trek-studio-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .trek-studio-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trek-studio-nav {
+  background: #ffffff;
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  padding: 12px;
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trek-studio-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--nht-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.trek-studio-nav-btn:hover {
+  background: #f1f5f9;
+}
+
+.trek-studio-nav-btn.active {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.trek-studio-nav-count {
+  font-size: 0.72rem;
+  background: #f1f5f9;
+  color: var(--nht-muted);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.trek-studio-nav-btn.active .trek-studio-nav-count {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.trek-studio-section {
+  background: #ffffff;
+  border: 1px solid var(--nht-border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.trek-studio-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.trek-studio-section-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+}
+
+.trek-studio-accent-bar {
+  width: 44px;
+  height: 3.5px;
+  background: var(--nht-copper);
+  border-radius: 2px;
+  margin-top: 6px;
+}
+
+.trek-studio-section-sub {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--nht-muted);
+}
+
+.trek-studio-repeater-card {
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  margin-bottom: 12px;
+}
+
+.trek-studio-repeater-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.trek-studio-split-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.trek-studio-panel-inc {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.trek-studio-panel-exc {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Section 3: Sticky Sidebar Booking Card & Group Discount Tiers matching /treks/langtang-valley-trek/ */
+.trek-sidebar-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 365px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .trek-sidebar-studio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trek-sidebar-editor-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.trek-sidebar-panel {
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.trek-sidebar-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.trek-sidebar-panel-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trek-sidebar-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.trek-sidebar-form-grid .form-field {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .trek-sidebar-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trek-tier-head-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 98px 96px;
+  gap: 8px;
+  padding: 0 10px 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nht-muted);
+}
+
+.trek-tier-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 98px 96px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-tier-row:last-child {
+  margin-bottom: 0;
+}
+
+.trek-tier-row.is-best {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.trek-tier-input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--nht-border);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--nht-text);
+}
+
+.trek-tier-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-tier-best-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--nht-border);
+  background: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.trek-tier-row.is-best .trek-tier-best-pill {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.trek-tier-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.trek-tier-icon-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--nht-border);
+  background: #ffffff;
+  color: #475569;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.trek-tier-icon-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: var(--nht-navy);
+}
+
+.trek-tier-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.trek-tier-icon-btn.danger {
+  color: var(--nht-danger);
+}
+
+.trek-tier-icon-btn.danger:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+@media (max-width: 640px) {
+  .trek-tier-head-row {
+    display: none;
+  }
+  .trek-tier-row {
+    grid-template-columns: 1fr;
+  }
+  .trek-tier-actions {
+    justify-content: flex-start;
+  }
+}
+
+.trek-sidebar-preview-sticky {
+  position: sticky;
+  top: 96px;
+}
+
+@media (max-width: 1080px) {
+  .trek-sidebar-preview-sticky {
+    position: static;
+  }
+}
+
+.trek-sidebar-preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.trek-sidebar-preview-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nht-muted);
+}
+
+.trek-sidebar-preview-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.trek-studio-booking-preview {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
+}
+
+.trek-studio-ribbon {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  background: #b45309;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 4px 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+.trek-preview-from-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.trek-preview-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.trek-preview-price-amount {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.trek-preview-price-unit {
+  font-size: 0.92rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.trek-preview-duration-link {
+  font-size: 0.92rem;
+  color: #475569;
+  font-weight: 600;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+
+.trek-preview-discount-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-top: 1px dashed #cbd5e1;
+  border-bottom: 1px dashed #cbd5e1;
+  padding: 10px 0;
+  margin-bottom: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: inherit;
+  text-align: left;
+}
+
+.trek-preview-discount-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.trek-preview-discount-arrow {
+  font-size: 0.85rem;
+  color: #0f172a;
+  transition: transform 0.2s ease;
+}
+
+.trek-preview-discount-arrow.open {
+  transform: rotate(180deg);
+}
+
+.trek-preview-discount-table {
+  margin-bottom: 18px;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.85rem;
+  border: 1px solid #e2e8f0;
+}
+
+.trek-preview-discount-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.trek-preview-discount-row:last-child {
+  border-bottom: none;
+}
+
+.trek-preview-btn-primary {
+  width: 100%;
+  padding: 13px 16px;
+  background: #008060;
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 14px rgba(0, 128, 96, 0.25);
+  font-family: inherit;
+  cursor: default;
+}
+
+.trek-preview-btn-secondary {
+  width: 100%;
+  padding: 11px 16px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 50px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-family: inherit;
+  cursor: default;
+}
+
+.trek-preview-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trek-preview-bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.35;
+}
+
+.trek-preview-help-footer {
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trek-preview-help-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.trek-preview-help-title {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.trek-preview-help-number {
+  display: block;
+  font-size: 0.74rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.trek-preview-help-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.trek-preview-circle-call {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+}
+
+.trek-preview-circle-wa {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+}
+
+/* Section 1: Hero & 5-Photo Collage Studio matching /treks/langtang-valley-trek/ */
+.trek-hero-canvas {
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+.trek-hero-breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--nht-muted);
+  margin-bottom: 14px;
+}
+
+.trek-hero-breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.trek-hero-breadcrumb-current {
+  color: var(--nht-navy);
+  font-weight: 700;
+}
+
+.trek-hero-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.trek-hero-region-pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(4, 120, 87, 0.12);
+  color: #064e3b;
+  border: 1px solid rgba(4, 120, 87, 0.25);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.trek-hero-region-pill input {
+  background: transparent;
+  border: none;
+  color: #064e3b;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  width: 280px;
+  max-width: 100%;
+  outline: none;
+}
+
+.trek-hero-review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  color: #475569;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.trek-hero-inline-num {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.trek-hero-title-input {
+  width: 100%;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: inherit;
+  margin-bottom: 10px;
+}
+
+.trek-hero-title-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+}
+
+.trek-hero-slug-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.trek-hero-intro-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.trek-hero-collage {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  height: 360px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 820px) {
+  .trek-hero-collage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 120px 120px;
+    height: auto;
+  }
+}
+
+.trek-hero-slot {
+  position: relative;
+  overflow: hidden;
+  background: #e2e8f0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trek-hero-slot:hover {
+  border-color: rgba(5, 150, 105, 0.65);
+}
+
+.trek-hero-slot.active {
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+}
+
+.trek-hero-slot-main {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  border-radius: 12px 0 0 12px;
+}
+
+@media (max-width: 820px) {
+  .trek-hero-slot-main {
+    grid-column: 1 / -1;
+    grid-row: 1 / 2;
+    border-radius: 12px;
+  }
+}
+
+.trek-hero-slot-top-right {
+  border-radius: 0 12px 0 0;
+}
+
+.trek-hero-slot-bottom-right {
+  border-radius: 0 0 12px 0;
+}
+
+.trek-hero-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trek-hero-slot-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.trek-hero-slot-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.trek-hero-award-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 7px 11px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trek-hero-see-all-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.trek-hero-slot-inspector {
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.trek-media-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.trek-media-picker-item {
+  border: 1px solid var(--nht-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.trek-media-picker-item:hover,
+.trek-media-picker-item.active {
+  border-color: var(--nht-emerald);
+}
+
+.trek-media-picker-item.active {
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25);
+}
+
+.trek-media-picker-item img {
+  width: 100%;
+  height: 70px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Section 2: Key Trip Facts Grid matching /treks/langtang-valley-trek/ */
+.trek-facts-canvas {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  padding: 24px 28px;
+}
+
+.trek-facts-canvas-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.trek-facts-canvas-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.trek-facts-canvas-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.trek-facts-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 20px 18px;
+}
+
+.trek-fact-editor-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+  background: #ffffff;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.trek-fact-editor-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.trek-fact-editor-card:focus-within {
+  border-color: var(--nht-emerald);
+  background: #f8fafc;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+  transform: none;
+}
+
+.trek-fact-icon-circle {
+  width: 42px;
+  height: 42px;
+  background: #e6f7f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trek-fact-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.trek-fact-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  font-weight: 700;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.trek-fact-input-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.trek-fact-input,
+.trek-fact-select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 3px 6px;
+  margin-left: -6px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #1e293b;
+  background: transparent;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-fact-input:hover,
+.trek-fact-select:hover {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.trek-fact-input:focus,
+.trek-fact-select:focus {
+  outline: none;
+  border-color: #a7f3d0;
+  background: #ffffff;
+}
+
+.trek-fact-unit {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trek-facts-meta-bar {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+/* Section 4: Overview, WhatsApp CTA, Highlights Grid, At-a-Glance & Why Book Cards */
+.trek-overview-canvas {
+  display: flex;
+  flex-direction: column;
+}
+
+.trek-overview-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.trek-overview-heading {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.trek-overview-title-rule {
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.trek-overview-meta-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.trek-overview-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #334155;
+  font-family: inherit;
+  background: #ffffff;
+  resize: vertical;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trek-overview-textarea:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+}
+
+.trek-overview-hint {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--nht-muted);
+}
+
+.trek-expert-cta-editor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-top: 18px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trek-expert-cta-editor:focus-within {
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-expert-cta-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.trek-expert-cta-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e6f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.trek-expert-cta-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.trek-expert-inline-title,
+.trek-expert-inline-sub,
+.trek-expert-inline-status {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-left: -8px;
+  font-family: inherit;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-expert-inline-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+}
+
+.trek-expert-inline-sub {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.trek-expert-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.trek-expert-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #475569;
+  flex-shrink: 0;
+}
+
+.trek-expert-inline-status {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--nht-muted);
+  max-width: 280px;
+}
+
+.trek-expert-inline-title:hover,
+.trek-expert-inline-sub:hover,
+.trek-expert-inline-status:hover {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.trek-expert-inline-title:focus,
+.trek-expert-inline-sub:focus,
+.trek-expert-inline-status:focus {
+  outline: none;
+  border-color: #a7f3d0;
+  background: #ffffff;
+}
+
+.trek-expert-cta-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.trek-expert-whatsapp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #e6f7f0;
+  color: #008060;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.trek-expert-wa-meta {
+  font-size: 0.72rem;
+  color: var(--nht-muted);
+}
+
+.trek-overview-subblock {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.trek-overview-accent-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.trek-overview-accent-title-wrap {
+  border-left: 4px solid var(--nht-copper);
+  padding-left: 14px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.trek-overview-accent-title {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  line-height: 1.3;
+}
+
+.trek-overview-accent-sub {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--nht-muted);
+}
+
+.trek-whybook-heading-input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-whybook-heading-input:hover {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.trek-whybook-heading-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+}
+
+.trek-inline-h2-input {
+  flex: 1;
+  min-width: 180px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -4px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.trek-inline-h2-input:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+.trek-inline-h2-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-overview-h2-input {
+  flex: 0 1 340px;
+  font-size: 1.28rem;
+  margin-left: -8px;
+}
+
+.trek-inc-exc-h2-input {
+  width: 100%;
+  font-size: 1.4rem;
+  margin-left: -8px;
+}
+
+.trek-highlights-editor-grid,
+.trek-whybook-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.trek-highlight-editor-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(12, 43, 78, 0.03);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trek-highlight-editor-card:focus-within,
+.trek-whybook-editor-card:focus-within {
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-highlight-editor-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trek-highlight-editor-icon,
+.trek-whybook-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(16, 185, 129, 0.09);
+  color: var(--nht-copper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trek-highlight-title-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: #f8fafc;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-highlight-title-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+}
+
+.trek-highlight-body-input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #334155;
+  font-family: inherit;
+  background: #ffffff;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+
+.trek-highlight-body-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+}
+
+.trek-highlight-card-foot,
+.trek-whybook-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trek-card-index-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.trek-card-index-pill.is-glance {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+}
+
+.trek-glance-preview-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid var(--nht-copper);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-top: 20px;
+}
+
+.trek-glance-preview-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.trek-glance-preview-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--nht-copper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trek-glance-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.trek-glance-preview-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.trek-glance-preview-item svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--nht-copper);
+}
+
+.trek-glance-preview-item strong {
+  color: var(--nht-navy);
+}
+
+.trek-whybook-editor-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trek-whybook-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trek-overview-empty {
+  padding: 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: var(--nht-muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+/* Section 5: Day-by-Day Itinerary Timeline Accordion matching /treks/langtang-valley-trek/#section-itinerary */
+.trek-itin-bulk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--nht-navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-itin-bulk-btn:hover {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.trek-itin-intro-panel {
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.trek-itin-intro-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.trek-itin-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trek-itin-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+
+.trek-itin-stat-pill.is-emerald {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.trek-itin-empty {
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.trek-itin-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  padding-left: 22px;
+  border-left: 2px solid #e2e8f0;
+  margin-left: 10px;
+}
+
+.trek-itin-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.trek-itin-card:hover {
+  border-color: #10b981;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.05);
+}
+
+.trek-itin-card::before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #10b981;
+  z-index: 2;
+  transition: background 0.16s, box-shadow 0.16s;
+}
+
+.trek-itin-card.is-open::before {
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+
+.trek-itin-card-header {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.trek-itin-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.trek-itin-day-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  line-height: 1.35;
+}
+
+.trek-itin-day-label {
+  color: #047857;
+  margin-right: 4px;
+}
+
+.trek-itin-day-subtitle {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.trek-itin-collapsed-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.trek-itin-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.trek-itin-chip.is-green {
+  background: #f0fdf4;
+  border-color: rgba(16, 185, 129, 0.25);
+  color: #065f46;
+}
+
+.trek-itin-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.trek-itin-toggle-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
+}
+
+.trek-itin-card.is-open .trek-itin-toggle-circle {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+
+.trek-itin-card-body {
+  padding: 18px 20px 22px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trek-itin-identity-grid {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.trek-itin-ft-badge {
+  margin-left: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.trek-itin-metrics-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.trek-itin-block-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.trek-itin-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.trek-itin-metric-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.trek-itin-metric-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 18px;
+}
+
+.trek-itin-metric-field label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.trek-itin-metric-field input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--nht-text);
+}
+
+.trek-itin-metric-field input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.trek-itin-autofill-btn {
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #065f46;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.trek-itin-autofill-btn:hover {
+  background: #d1fae5;
+}
+
+.trek-itin-meta-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+  background: #f0fdf4;
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: 12px;
+  padding: 14px 18px;
+  align-items: center;
+}
+
+.trek-itin-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.trek-itin-meta-item svg {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.trek-itin-meta-item label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #065f46;
+  margin-bottom: 4px;
+}
+
+.trek-itin-meta-item input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--nht-navy);
+}
+
+.trek-itin-meta-item input:focus {
+  outline: none;
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+.trek-itin-overnight-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #065f46;
+}
+
+.trek-itin-overnight-value {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  margin-top: 2px;
+}
+
+.trek-itin-narrative-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trek-itin-narrative-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trek-itin-narrative-head label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+}
+
+.trek-itin-para-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.trek-itin-narrative-box textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  font-family: inherit;
+  color: #334155;
+  resize: vertical;
+}
+
+.trek-itin-narrative-box textarea:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.trek-itin-photos-section {
+  padding-top: 4px;
+}
+
+.trek-itin-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.trek-itin-photo-slot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trek-itin-photo-slot:hover {
+  border-color: rgba(16, 185, 129, 0.7);
+}
+
+.trek-itin-photo-slot.active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.trek-itin-photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trek-itin-photo-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.trek-itin-photo-tag {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  background: rgba(15, 23, 42, 0.76);
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.trek-itin-photo-inspector {
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.trek-itin-hero-picks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trek-itin-hero-pick-btn {
+  width: 58px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  padding: 0;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.trek-itin-hero-pick-btn:hover {
+  border-color: #10b981;
+}
+
+.trek-itin-hero-pick-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Section 6: Includes & Excludes 2-Column Card Grid matching /treks/langtang-valley-trek/#section-includes */
+.trek-inc-exc-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.trek-inc-exc-subsection.is-exclude-section {
+  padding-top: 24px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.trek-inc-exc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.trek-inc-exc-title-wrap {
+  border-left: 4px solid #10b981;
+  padding-left: 14px;
+}
+
+.trek-inc-exc-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0c2b4e;
+  line-height: 1.2;
+}
+
+.trek-inc-exc-underline {
+  width: 48px;
+  height: 4px;
+  background: #10b981;
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+.trek-inc-exc-count-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.trek-inc-exc-count-pill.is-include {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.trek-inc-exc-count-pill.is-exclude {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.trek-inc-exc-lead-wrap {
+  margin-bottom: 20px;
+}
+
+.trek-inc-exc-lead-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--nht-muted);
+  margin-bottom: 6px;
+}
+
+.trek-inc-exc-lead-input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #475569;
+  background: #f8fafc;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.trek-inc-exc-lead-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.trek-inc-exc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.trek-inc-exc-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+}
+
+.trek-inc-exc-card:hover,
+.trek-inc-exc-card:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.06);
+}
+
+.trek-inc-exc-card.is-exclude:hover,
+.trek-inc-exc-card.is-exclude:focus-within {
+  border-color: #ef4444;
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.06);
+}
+
+.trek-inc-exc-icon-box {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.trek-inc-exc-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.trek-inc-exc-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trek-inc-exc-card-title-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin: -4px 0 0 -8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0c2b4e;
+  line-height: 1.4;
+  background: transparent;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-inc-exc-card-title-input:hover {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.trek-inc-exc-card-title-input:focus {
+  outline: none;
+  border-color: #10b981;
+  background: #ffffff;
+}
+
+.trek-inc-exc-card.is-exclude .trek-inc-exc-card-title-input:focus {
+  border-color: #ef4444;
+}
+
+.trek-inc-exc-card-desc-input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #475569;
+  background: #f8fafc;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-inc-exc-card-desc-input:focus {
+  outline: none;
+  border-color: #10b981;
+  background: #ffffff;
+}
+
+.trek-inc-exc-card.is-exclude .trek-inc-exc-card-desc-input:focus {
+  border-color: #ef4444;
+}
+
+.trek-inc-exc-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trek-inc-exc-index-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.trek-inc-exc-index-pill.is-exclude {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.trek-inc-exc-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: var(--nht-muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 900px) {
+  .trek-itin-intro-top,
+  .trek-itin-identity-grid,
+  .trek-itin-metrics-grid,
+  .trek-itin-meta-box {
+    grid-template-columns: 1fr;
+  }
+  .trek-itin-photos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .trek-expert-cta-editor {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .trek-expert-cta-right {
+    align-items: flex-start;
+  }
+  .trek-highlights-editor-grid,
+  .trek-whybook-editor-grid,
+  .trek-glance-preview-grid,
+  .trek-inc-exc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .trek-facts-canvas {
+    padding: 18px 16px;
+  }
+  .trek-facts-meta-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Section 7: Booking Dates & Group Availability mirroring #section-dates on /treks/langtang-valley-trek/ */
+.trek-dates-intro-bar {
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.trek-dates-header-mirror {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.trek-dates-mirror-title {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+}
+
+.trek-dates-mirror-sub {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--nht-muted);
+}
+
+.trek-dates-mode-toggle {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  gap: 4px;
+}
+
+.trek-dates-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.trek-dates-mode-btn.active {
+  background: #008060;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 128, 96, 0.25);
+}
+
+.trek-dates-mode-count {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+}
+
+.trek-dates-mode-btn.active .trek-dates-mode-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.trek-dates-private-dot {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.trek-dates-private-dot.on {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.trek-dates-private-dot.off {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.trek-dates-mode-btn.active .trek-dates-private-dot.on {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.trek-dates-card-container {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px 26px;
+  box-shadow: 0 10px 30px rgba(12, 43, 78, 0.05);
+}
+
+.trek-dates-group-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.trek-dates-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.trek-dates-year-badge {
+  background: #008060;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 6px 13px;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.trek-dates-month-tabs {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.trek-dates-month-tab {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: #64748b;
+  cursor: pointer;
+  padding: 6px 0;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.trek-dates-month-tab:hover {
+  color: var(--nht-navy);
+}
+
+.trek-dates-month-tab.active {
+  color: #008060;
+}
+
+.trek-dates-month-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #008060;
+  border-radius: 3px 3px 0 0;
+}
+
+.trek-dates-quick-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 5px 8px;
+}
+
+.trek-dates-quick-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.trek-dates-quick-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--nht-text);
+}
+
+.trek-dates-departure-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trek-departure-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.trek-departure-row:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.trek-departure-row:focus-within {
+  border-color: #008060;
+  box-shadow: 0 0 0 3px rgba(0, 128, 96, 0.1);
+}
+
+.trek-departure-row.is-extra-fold {
+  border-style: dashed;
+  background: #fcfdfd;
+}
+
+.trek-departure-date-badge {
+  border: 2px solid #008060;
+  border-radius: 10px;
+  padding: 6px 12px;
+  text-align: center;
+  min-width: 64px;
+  position: relative;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.trek-cal-ring-dots {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: -5px;
+  left: 10px;
+  right: 10px;
+}
+
+.trek-cal-ring-dots span {
+  width: 5px;
+  height: 5px;
+  background: #008060;
+  border-radius: 50%;
+}
+
+.trek-cal-day-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #008060;
+  line-height: 1.1;
+}
+
+.trek-cal-month-txt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #008060;
+  text-transform: uppercase;
+}
+
+.trek-departure-editor-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trek-departure-top-fields {
+  display: grid;
+  grid-template-columns: minmax(115px, 1fr) minmax(135px, 1.2fr) minmax(110px, 0.9fr) minmax(110px, 0.9fr) 92px;
+  gap: 8px;
+  align-items: end;
+}
+
+.trek-dep-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.trek-dep-field label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.trek-dep-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--nht-text);
+}
+
+.trek-dep-field input:focus {
+  outline: none;
+  border-color: #008060;
+  box-shadow: 0 0 0 2px rgba(0, 128, 96, 0.12);
+}
+
+.trek-dep-autofill-btn {
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #065f46;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.trek-dep-autofill-btn:hover {
+  background: #d1fae5;
+}
+
+.trek-departure-preview-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trek-departure-preview-range {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.trek-departure-status-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.trek-departure-status-pill.tone-available {
+  background: #e6f4f1;
+  color: #064e3b;
+}
+
+.trek-departure-status-pill.tone-limited {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.trek-departure-status-pill.tone-soldout {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.trek-departure-spots-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.trek-departure-fold-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.trek-departure-action-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.trek-departure-price-preview {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #008060;
+  white-space: nowrap;
+}
+
+.trek-departure-price-preview .price-unit {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.trek-dates-empty {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  padding: 28px 20px;
+  text-align: center;
+  color: #475569;
+}
+
+.trek-dates-empty-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  margin-bottom: 6px;
+}
+
+.trek-dates-empty p {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+}
+
+.trek-dates-load-more-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.trek-btn-load-more-preview {
+  background: #ffffff;
+  color: #0c2b4e;
+  border: 1.5px solid #cbd5e1;
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 8px 24px;
+  border-radius: 9999px;
+}
+
+/* Private Date View mirroring #dates-private-view */
+.trek-private-view-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.trek-private-config-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.trek-private-toggle-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 240px;
+}
+
+.trek-private-toggle-card input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #008060;
+}
+
+.trek-private-toggle-card strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--nht-navy);
+}
+
+.trek-private-toggle-card span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--nht-muted);
+}
+
+.trek-private-preview-surface.is-disabled {
+  opacity: 0.62;
+}
+
+.trek-private-disabled-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.trek-private-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.trek-private-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e6f4f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trek-private-title {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.trek-private-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.trek-dual-calendar-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  background: #ffffff;
+}
+
+.trek-dual-calendar-mount {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.trek-cal-month-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.trek-cal-header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.trek-cal-month-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #008060;
+}
+
+.trek-cal-nav-btn {
+  background: #f1f5f9;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #334155;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.trek-cal-nav-btn:hover {
+  background: #e2e8f0;
+  color: #0c2b4e;
+}
+
+.trek-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #008060;
+  margin-bottom: 8px;
+}
+
+.trek-cal-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px 2px;
+  text-align: center;
+}
+
+.trek-cal-day {
+  aspect-ratio: 1;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #0c2b4e;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.trek-cal-day:hover:not(.empty) {
+  background: #e6f4f1;
+  color: #008060;
+}
+
+.trek-cal-day.selected {
+  background: #008060 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.trek-cal-day.in-range {
+  background: #e6f4f1;
+  color: #008060;
+  border-radius: 0;
+}
+
+.trek-cal-day.empty {
+  cursor: default;
+}
+
+.trek-cal-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.trek-cal-soldout-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.trek-private-action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.trek-private-selected-prompt {
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.trek-btn-select-dates {
+  background: #008060;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  border: none;
+  cursor: default;
+}
+
+.trek-btn-select-dates:disabled {
+  opacity: 0.5;
+}
+
+@media (max-width: 980px) {
+  .trek-departure-top-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trek-dual-calendar-mount {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .trek-dates-card-container {
+    padding: 16px;
+  }
+  .trek-departure-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .trek-departure-action-col {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Section 8: Packing List & Gear Checklist mirroring /treks/langtang-valley-trek/#section-packing */
+.trek-pack-header-canvas {
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.trek-pack-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.trek-pack-header-left {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trek-pack-title-input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-pack-title-input:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+.trek-pack-title-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-pack-submeta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trek-pack-rental-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 260px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 6px 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trek-pack-rental-field:focus-within {
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-pack-rental-prefix {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.trek-pack-rental-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+  font-family: inherit;
+}
+
+.trek-pack-rental-input:focus {
+  outline: none;
+}
+
+.trek-pack-pdf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  padding: 6px 11px;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.trek-pack-counter-pill {
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  background: #eef6ff;
+  border: 1px solid #93c5fd;
+  color: var(--nht-navy);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  white-space: nowrap;
+}
+
+.trek-pack-intro-wrap {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.trek-pack-intro-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nht-muted);
+  margin-bottom: 6px;
+}
+
+.trek-pack-intro-textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+  background: #ffffff;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trek-pack-intro-textarea:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-pack-empty {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  padding: 28px 20px;
+  text-align: center;
+  color: #475569;
+}
+
+.trek-pack-empty-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  margin-bottom: 6px;
+}
+
+.trek-pack-empty p {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+}
+
+.trek-pack-categories-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.trek-pack-category-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trek-pack-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trek-pack-cat-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid var(--nht-copper);
+  padding-left: 12px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.trek-pack-cat-title-input {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: transparent;
+  min-width: 180px;
+  max-width: 380px;
+  width: 100%;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-pack-cat-title-input:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.trek-pack-cat-title-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+}
+
+.trek-pack-cat-count {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--nht-muted);
+  white-space: nowrap;
+}
+
+.trek-pack-gear-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.trek-pack-item-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.trek-pack-item-card:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.trek-pack-item-card:focus-within {
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.trek-pack-item-card.is-packed {
+  background: #f0fdf4;
+  border-color: #10b981;
+}
+
+.trek-pack-item-checkbox {
+  width: 19px;
+  height: 19px;
+  margin-top: 4px;
+  border-radius: 4px;
+  accent-color: #10b981;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.trek-pack-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.trek-pack-item-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trek-pack-item-name-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: -6px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #1e293b;
+  font-family: inherit;
+  background: transparent;
+}
+
+.trek-pack-item-card.is-packed .trek-pack-item-name-input {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.trek-pack-item-name-input:hover {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.trek-pack-item-name-input:focus {
+  outline: none;
+  border-color: #a7f3d0;
+  background: #ffffff;
+  text-decoration: none;
+}
+
+.trek-pack-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.trek-pack-mini-btn {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.trek-pack-mini-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: var(--nht-navy);
+}
+
+.trek-pack-mini-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.trek-pack-mini-btn.danger {
+  color: var(--nht-danger);
+}
+
+.trek-pack-mini-btn.danger:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.trek-pack-item-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.trek-pack-item-note-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: -6px;
+  font-size: 0.8rem;
+  color: #64748b;
+  font-family: inherit;
+  background: transparent;
+}
+
+.trek-pack-item-note-input:hover {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.trek-pack-item-note-input:focus {
+  outline: none;
+  border-color: #a7f3d0;
+  background: #ffffff;
+  color: #334155;
+}
+
+.trek-pack-bullet-sep {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.trek-pack-item-qty-input {
+  width: 88px;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: right;
+  font-family: inherit;
+  background: #f8fafc;
+}
+
+.trek-pack-item-qty-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+}
+
+.trek-pack-add-item-tile {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #047857;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-pack-add-item-tile:hover {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.trek-pack-bottom-callout {
+  margin-top: 26px;
+  padding: 16px 18px;
+  background: #e6f7f0;
+  border-left: 4px solid var(--nht-copper);
+  border-radius: 0 12px 12px 0;
+}
+
+.trek-pack-bottom-callout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.trek-pack-bottom-callout-head label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #065f46;
+}
+
+.trek-pack-bottom-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #065f46;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.trek-pack-bottom-textarea {
+  width: 100%;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #334155;
+  background: rgba(255, 255, 255, 0.78);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.trek-pack-bottom-textarea:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+}
+
+@media (max-width: 860px) {
+  .trek-pack-gear-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Optimized Cloudinary Media Library */
+.media-stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.media-folder-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.media-folder-pill {
+  border: 1px solid var(--nht-border);
+  background: #ffffff;
+  color: var(--nht-text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.media-folder-pill.active {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.media-dropzone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 24px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.media-dropzone.dragging {
+  border-color: var(--nht-emerald);
+  background: #ecfdf5;
+}
+
+.media-queue-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.media-queue-item {
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  padding: 10px;
+  background: #ffffff;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.media-queue-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f1f5f9;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 16px;
+}
+
+.media-card {
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.15s;
+}
+
+.media-card:hover {
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.media-card-thumb-wrap {
+  position: relative;
+  height: 152px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.media-card-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.media-card-badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.media-chip {
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+}
+
+.media-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--nht-border);
+  font-size: 0.84rem;
+  color: var(--nht-muted);
+}
+
+
+/* Section 10: Altitude Profile, Weather Visualizer & Route Map mirroring /treks/langtang-valley-trek/ */
+.trek-vis-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.trek-vis-status-pill.is-ok {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.trek-vis-status-pill.is-warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.trek-vis-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.trek-vis-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.trek-vis-block:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.trek-vis-block-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trek-vis-heading-editor {
+  width: 100%;
+}
+
+.trek-vis-heading-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.trek-vis-anchor-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.trek-vis-autofill-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #047857;
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: inherit;
+}
+
+.trek-vis-heading-input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-vis-heading-input:hover {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.trek-vis-heading-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-vis-copper-bar {
+  width: 48px;
+  height: 4px;
+  background: var(--nht-copper);
+  border-radius: 2px;
+  margin-top: 6px;
+}
+
+.trek-vis-card {
+  background: #ffffff;
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.trek-vis-intro-field {
+  margin-bottom: 16px;
+}
+
+.trek-vis-weather-intro-wrap {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.trek-vis-micro-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-bottom: 5px;
+}
+
+.trek-vis-intro-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #475569;
+  background: #ffffff;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.trek-vis-intro-textarea:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-vis-chart-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 16px;
+}
+
+.trek-vis-toolbar-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.trek-vis-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trek-vis-key-control {
+  min-width: 240px;
+  flex: 1;
+}
+
+.trek-vis-key-inputs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trek-vis-select {
+  background: #ffffff;
+  color: var(--nht-navy);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 220px;
+  max-width: 100%;
+}
+
+.trek-vis-select:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-vis-key-text {
+  width: 160px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--nht-navy);
+  background: #f8fafc;
+}
+
+.trek-vis-key-text:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-vis-unit-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trek-vis-unit-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+
+.trek-vis-unit-pill-group {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 30px;
+  border: 1px solid #e2e8f0;
+}
+
+.trek-vis-unit-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 20px;
+  cursor: pointer;
+  color: #334155;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.trek-vis-unit-btn.active {
+  background: #f0fdf4;
+  color: #064e3b;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.1);
+}
+
+.trek-vis-source-toggle {
+  display: inline-flex;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.trek-vis-source-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.trek-vis-source-btn.active {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.trek-vis-source-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.trek-vis-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.5px solid var(--nht-navy);
+  background: #ffffff;
+  color: var(--nht-navy);
+  padding: 7px 15px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.trek-vis-download-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+.trek-vis-chart-scroll {
+  overflow-x: auto;
+  width: 100%;
+  padding-bottom: 4px;
+}
+
+.trek-vis-altitude-svg {
+  width: 100%;
+  max-width: 100%;
+  min-width: 650px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.trek-vis-meta-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.78rem;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trek-vis-route-info-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.trek-vis-route-info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.trek-vis-route-info-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  margin: 0;
+}
+
+.trek-vis-route-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #334155;
+  background: #ffffff;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.trek-vis-route-textarea:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-vis-weather-key-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.trek-vis-weather-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.trek-vis-weather-tab-btn {
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  padding: 9px 22px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: inherit;
+  color: #475569;
+  transition: all 0.18s ease;
+}
+
+.trek-vis-weather-tab-btn.active {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+}
+
+.trek-vis-weather-subrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.trek-vis-avg-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+}
+
+.trek-vis-map-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.trek-vis-map-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.trek-vis-map-frame img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.trek-vis-map-cta-pill {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 8px 18px;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trek-vis-map-cta-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.trek-vis-map-empty {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 34px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.trek-vis-map-empty-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+}
+
+.trek-vis-map-empty-sub {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  color: var(--nht-muted);
+  max-width: 460px;
+}
+
+@media (max-width: 720px) {
+  .trek-vis-card {
+    padding: 16px;
+  }
+  .trek-vis-key-inputs {
+    flex-direction: column;
+  }
+  .trek-vis-key-text,
+  .trek-vis-select {
+    width: 100%;
+  }
+}
+
+/* Section 12: SEO Metadata, Structured Data & Publication Studio */
+.trek-seo-score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+}
+
+.trek-seo-score-pill.is-ready {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.trek-seo-score-pill.is-partial {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.trek-seo-score-pill.is-low {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.trek-seo-panel {
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.trek-seo-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.trek-seo-panel-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+}
+
+.trek-seo-panel-sub {
+  margin: 3px 0 0;
+  font-size: 0.79rem;
+  color: var(--nht-muted);
+}
+
+.trek-seo-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.trek-seo-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.trek-seo-status-badge.tone-draft {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.trek-seo-status-badge.tone-published {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.trek-seo-status-badge.tone-scheduled {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.trek-seo-status-badge.tone-archived {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.trek-seo-pub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.trek-seo-field-hint {
+  margin-top: 5px;
+  font-size: 0.74rem;
+  color: var(--nht-muted);
+  line-height: 1.4;
+}
+
+.trek-seo-field-error {
+  margin-top: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--nht-danger);
+}
+
+.trek-seo-toggle-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.trek-seo-toggle-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-seo-toggle-card:hover {
+  border-color: #cbd5e1;
+}
+
+.trek-seo-toggle-card.is-checked {
+  border-color: #a7f3d0;
+  background: #f0fdf4;
+}
+
+.trek-seo-toggle-card input {
+  width: auto;
+  margin-top: 3px;
+  accent-color: var(--nht-emerald);
+  flex-shrink: 0;
+}
+
+.trek-seo-toggle-card strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--nht-navy);
+}
+
+.trek-seo-toggle-card span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--nht-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.trek-seo-published-meta {
+  margin-top: 12px;
+  font-size: 0.76rem;
+  color: var(--nht-muted);
+}
+
+.trek-seo-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .trek-seo-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trek-seo-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.trek-seo-label-row label {
+  margin-bottom: 0;
+}
+
+.trek-seo-meter {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.trek-seo-meter.tone-good {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.trek-seo-meter.tone-warn {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.trek-seo-meter.tone-bad {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.trek-seo-meter.tone-neutral {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.trek-seo-inline-action {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #047857;
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: inherit;
+}
+
+.trek-seo-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trek-seo-preview-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nht-muted);
+}
+
+.trek-seo-serp-card {
+  background: #ffffff;
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.trek-serp-site-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.trek-serp-favicon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--nht-navy);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trek-serp-site-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #202124;
+  line-height: 1.2;
+}
+
+.trek-serp-url {
+  font-size: 0.74rem;
+  color: #4d5156;
+  word-break: break-word;
+}
+
+.trek-serp-title {
+  margin-top: 6px;
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1a0dab;
+}
+
+.trek-serp-desc {
+  margin-top: 4px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: #4d5156;
+}
+
+.trek-seo-checklist-card {
+  background: #ffffff;
+  border: 1px solid var(--nht-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.trek-seo-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.trek-seo-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.trek-seo-checklist li.is-ok {
+  color: #065f46;
+  font-weight: 600;
+}
+
+.trek-seo-checklist li.is-pending {
+  color: var(--nht-muted);
+}
+
+.trek-seo-check-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.trek-seo-checklist li.is-ok .trek-seo-check-icon {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.trek-seo-checklist li.is-pending .trek-seo-check-icon {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+.trek-seo-jsonld-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.trek-seo-jsonld-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.trek-seo-jsonld-textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 0.78rem !important;
+  line-height: 1.5;
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+/* Section 9: Read Before You Book — Detailed Trek Guides mirroring /treks/langtang-valley-trek/#section-details */
+.trek-details-header-canvas {
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.trek-details-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.trek-details-title-col {
+  flex: 1;
+  min-width: 260px;
+}
+
+.trek-details-heading-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.trek-details-heading-input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-details-heading-input:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+.trek-details-heading-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-details-progress-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 40px;
+  padding: 8px 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  flex-shrink: 0;
+}
+
+.trek-details-ring-box {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.trek-details-ring-box svg {
+  transform: rotate(-90deg);
+}
+
+.trek-details-ring-bg {
+  stroke: #e2e8f0;
+  stroke-width: 3.5;
+  fill: transparent;
+}
+
+.trek-details-ring-bar {
+  stroke: #10b981;
+  stroke-width: 3.5;
+  fill: transparent;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.trek-details-progress-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.trek-details-progress-count {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  line-height: 1.2;
+}
+
+.trek-details-progress-status {
+  font-size: 0.76rem;
+  color: var(--nht-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.trek-details-ring-reset {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.trek-details-ring-reset:hover {
+  border-color: #cbd5e1;
+  color: var(--nht-navy);
+}
+
+.trek-details-subtitles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.trek-details-subtitle-field {
+  min-width: 0;
+}
+
+.trek-details-char-hint {
+  font-size: 0.72rem;
+  color: var(--nht-muted);
+}
+
+.trek-details-controls-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trek-details-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 460px;
+}
+
+.trek-details-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.trek-details-search-input {
+  width: 100%;
+  padding: 9px 34px 9px 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: var(--nht-text);
+  background: #ffffff;
+}
+
+.trek-details-search-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-details-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: #f1f5f9;
+  color: #64748b;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.trek-details-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trek-details-template-select {
+  background: #ffffff;
+  color: var(--nht-navy);
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  max-width: 260px;
+}
+
+.trek-details-template-select:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+}
+
+.trek-details-bulk-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.trek-details-bulk-toggle-btn:hover {
+  border-color: #047857;
+  color: #047857;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+}
+
+.trek-details-bulk-toggle-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.trek-details-bulk-toggle-btn.expanded svg {
+  transform: rotate(180deg);
+}
+
+.trek-details-no-results {
+  text-align: center;
+  padding: 32px 20px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+}
+
+.trek-details-no-results-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  margin: 0 0 6px;
+}
+
+.trek-details-no-results-sub {
+  font-size: 0.86rem;
+  color: var(--nht-muted);
+  margin: 0 0 14px;
+}
+
+.trek-details-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trek-details-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.trek-details-card:hover {
+  border-color: #10b981;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.06);
+}
+
+.trek-details-card.is-active {
+  border-color: #10b981;
+}
+
+.trek-details-card-header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.trek-details-card-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.trek-details-icon-box {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f0fdf4;
+  color: #10b981;
+  border: 1px solid #dcfce7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.trek-details-icon-box:hover {
+  transform: scale(1.04);
+  background: #dcfce7;
+}
+
+.trek-details-check-bubble {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 2px solid #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.trek-details-check-bubble svg {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.trek-details-card.is-read .trek-details-check-bubble {
+  background: #10b981;
+}
+
+.trek-details-card.is-read .trek-details-check-bubble svg {
+  opacity: 1;
+}
+
+.trek-details-title-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trek-details-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.trek-details-index-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.trek-details-title-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -4px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.trek-details-title-input:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.trek-details-title-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.trek-details-meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trek-details-id-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.trek-details-length-tag {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.trek-details-warn-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #b45309;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.trek-details-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.trek-details-chevron {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  background: #ffffff;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: all 0.2s ease;
+}
+
+.trek-details-card.is-active .trek-details-chevron {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+  transform: rotate(180deg);
+}
+
+.trek-details-card-body {
+  padding: 4px 20px 20px 80px;
+  border-top: 1px solid #f1f5f9;
+  background: #fcfdfd;
+}
+
+.trek-details-body-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+
+.trek-details-body-meta-inputs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trek-details-inline-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  margin: 0;
+}
+
+.trek-details-inline-field select,
+.trek-details-inline-field input {
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--nht-navy);
+  background: #ffffff;
+  font-family: inherit;
+}
+
+.trek-details-inline-field input {
+  width: 150px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.trek-details-mode-tabs {
+  display: inline-flex;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.trek-details-mode-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.trek-details-mode-btn.active {
+  background: #ffffff;
+  color: #065f46;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.trek-details-format-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.trek-details-format-hint {
+  font-size: 0.74rem;
+  color: var(--nht-muted);
+}
+
+.trek-details-format-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.trek-details-snippet-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.trek-details-snippet-btn:hover {
+  border-color: var(--nht-emerald);
+  color: #065f46;
+  background: #ecfdf5;
+}
+
+.trek-details-content-textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #1e293b;
+  background: #ffffff;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.trek-details-content-textarea:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-details-textarea-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--nht-muted);
+}
+
+.trek-details-preview-pane {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.trek-details-preview-h5 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  margin: 14px 0 6px;
+}
+
+.trek-details-preview-h5:first-child {
+  margin-top: 0;
+}
+
+.trek-details-preview-p {
+  margin: 0 0 10px;
+}
+
+.trek-details-preview-p:last-child {
+  margin-bottom: 0;
+}
+
+.trek-details-preview-empty {
+  margin: 0;
+  color: var(--nht-muted);
+  font-style: italic;
+}
+
+@media (max-width: 820px) {
+  .trek-details-subtitles-grid {
+    grid-template-columns: 1fr;
+  }
+  .trek-details-card-header {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+  }
+  .trek-details-card-body {
+    padding: 4px 16px 16px 16px;
+  }
+}
+
+/* Section 11: Reviews Header, Connected Destinations & You Might Also Like mirroring /treks/langtang-valley-trek/ */
+.trek-rev-canvas {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+}
+
+.trek-rev-canvas-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.trek-rev-heading-input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: transparent;
+}
+
+.trek-rev-heading-input:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.trek-rev-heading-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-rev-sub-input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin: 4px 0 18px -8px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #475569;
+  font-family: inherit;
+  background: transparent;
+  resize: vertical;
+}
+
+.trek-rev-sub-input:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.trek-rev-sub-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-rev-tabs-container {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: #f1f5f9;
+  padding: 5px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 20px;
+  gap: 5px;
+}
+
+.trek-rev-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.trek-rev-tab-btn.active {
+  background: #008060;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 128, 96, 0.22);
+}
+
+.trek-rev-pane-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.trek-rev-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 16px;
+}
+
+.trek-rev-video-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trek-rev-video-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #0c2b4e;
+  box-shadow: 0 8px 20px rgba(12, 43, 78, 0.12);
+}
+
+.trek-rev-video-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trek-rev-video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.trek-rev-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 40%, rgba(12, 43, 78, 0.92) 100%);
+  pointer-events: none;
+}
+
+.trek-rev-video-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  z-index: 2;
+}
+
+.trek-rev-rating-pill {
+  background: #10b981;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 9999px;
+}
+
+.trek-rev-date-pill {
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 9999px;
+}
+
+.trek-rev-play-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+.trek-rev-video-user {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+}
+
+.trek-rev-video-name {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.trek-rev-video-trek {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.72rem;
+}
+
+.trek-rev-card-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.trek-rev-inline-editor {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.trek-rev-inline-editor input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  font-family: inherit;
+}
+
+.trek-rev-media-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.trek-rev-media-thumb-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  padding: 0;
+  cursor: pointer;
+  background: #f1f5f9;
+}
+
+.trek-rev-media-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trek-rev-customer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trek-rev-customer-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px rgba(12, 43, 78, 0.04);
+}
+
+.trek-rev-customer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.trek-rev-reviewer-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trek-rev-avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #0c2b4e;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trek-rev-reviewer-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.trek-rev-reviewer-country {
+  font-size: 0.76rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.trek-rev-date-txt {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.trek-rev-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.trek-rev-customer-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.trek-rev-customer-edit-grid input,
+.trek-rev-customer-edit-grid textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.84rem;
+  font-family: inherit;
+}
+
+.trek-rev-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.trek-rev-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.trek-rev-card-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0c2b4e;
+  margin: 0;
+}
+
+.trek-rev-subline {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.trek-rev-book-link {
+  color: #0284c7;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.trek-rev-body-quote {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.trek-rev-customer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.trek-rev-helpful-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.trek-rev-platform-subtabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+}
+
+.trek-rev-platform-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #64748b;
+  cursor: pointer;
+  padding: 6px 0;
+  position: relative;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.trek-rev-platform-subtab.active {
+  color: #008060;
+}
+
+.trek-rev-platform-subtab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #008060;
+  border-radius: 3px 3px 0 0;
+}
+
+.trek-rev-platform-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.trek-rev-platform-summary {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(12, 43, 78, 0.04);
+}
+
+.trek-rev-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trek-rev-score-input {
+  width: 58px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0c2b4e;
+  text-align: center;
+  font-family: inherit;
+}
+
+.trek-rev-count-paren {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.trek-rev-count-input {
+  width: 210px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.88rem;
+  color: #334155;
+  font-family: inherit;
+}
+
+.trek-rev-leave-btn {
+  background: #008060;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 8px 18px;
+  border-radius: 9999px;
+}
+
+.trek-rev-block {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+}
+
+.trek-rev-block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.trek-rev-block-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.trek-rev-block-sub {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--nht-muted);
+}
+
+.trek-rev-dest-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.trek-rev-dest-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.trek-rev-dest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 9999px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.trek-rev-dest-chip:hover {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.trek-rev-dest-chip.is-selected {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+  font-weight: 700;
+}
+
+.trek-rev-dest-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.trek-rev-dest-chip.is-selected .trek-rev-dest-check {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.trek-rev-return-bar {
+  background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%);
+  border: 1px solid #d1fae5;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trek-rev-return-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trek-rev-return-title-input {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #0f172a;
+  background: transparent;
+  font-family: inherit;
+}
+
+.trek-rev-return-title-input:hover,
+.trek-rev-return-sub-input:hover {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: #a7f3d0;
+}
+
+.trek-rev-return-title-input:focus,
+.trek-rev-return-sub-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--nht-emerald);
+}
+
+.trek-rev-return-sub-input {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  font-size: 0.86rem;
+  color: #475569;
+  background: transparent;
+  font-family: inherit;
+}
+
+.trek-rev-return-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trek-rev-return-pills span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  padding: 5px 12px;
+}
+
+.trek-rev-yml-canvas {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.trek-rev-yml-header {
+  text-align: center;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.trek-rev-yml-eyebrow-input {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  border: 1px solid #bae6fd;
+  text-align: center;
+  width: 190px;
+  font-family: inherit;
+}
+
+.trek-rev-yml-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.trek-rev-yml-accent-bar {
+  width: 5px;
+  height: 28px;
+  background: #00a8b5;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.trek-rev-yml-title-input {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  text-align: center;
+  background: transparent;
+  font-family: inherit;
+  min-width: 260px;
+}
+
+.trek-rev-yml-title-input:hover,
+.trek-rev-yml-sub-input:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+.trek-rev-yml-title-input:focus,
+.trek-rev-yml-sub-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+}
+
+.trek-rev-yml-sub-input {
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  color: #64748b;
+  text-align: center;
+  background: transparent;
+  font-family: inherit;
+}
+
+.trek-rev-yml-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.trek-rev-yml-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.trek-rev-yml-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.trek-rev-yml-card-img {
+  position: relative;
+  height: 170px;
+  background: linear-gradient(135deg, #0c2b4e 0%, #065f46 100%);
+}
+
+.trek-rev-yml-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trek-rev-yml-img-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+}
+
+.trek-rev-yml-card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.58);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.trek-rev-yml-card-overlay-btns {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+}
+
+.trek-rev-yml-card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.trek-rev-yml-card-title-input {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 3px 6px;
+  margin-left: -6px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  font-family: inherit;
+  background: transparent;
+}
+
+.trek-rev-yml-card-title-input:hover,
+.trek-rev-yml-micro-input:hover,
+.trek-rev-yml-price-input:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.trek-rev-yml-card-title-input:focus,
+.trek-rev-yml-micro-input:focus,
+.trek-rev-yml-price-input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  background: #ffffff;
+}
+
+.trek-rev-yml-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trek-rev-yml-micro-input {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  font-family: inherit;
+  flex: 1;
+  min-width: 0;
+}
+
+.trek-rev-yml-meta-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.trek-rev-yml-meta-inputs input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 0.74rem;
+  color: #334155;
+  font-family: inherit;
+  background: #f8fafc;
+}
+
+.trek-rev-yml-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.trek-rev-yml-price-label {
+  display: block;
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.trek-rev-yml-price-input {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 5px;
+  margin-left: -5px;
+  width: 105px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+  font-family: inherit;
+}
+
+.trek-rev-yml-view-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--nht-navy);
+  color: #ffffff;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .trek-rev-yml-grid {
+    grid-template-columns: 1fr;
+  }
+  .trek-rev-customer-edit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Section 12: Categorized FAQs mirroring /treks/<slug>/#section-faqs */
+.trek-faq-mode-switch {
+  display: inline-flex;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.trek-faq-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.trek-faq-mode-btn.active {
+  background: #ffffff;
+  color: var(--nht-navy);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.trek-faq-summary-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trek-faq-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+}
+
+.trek-faq-stat-pill.is-live {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.trek-faq-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.trek-faq-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+}
+
+.trek-faq-search-icon {
+  position: absolute;
+  left: 12px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.trek-faq-search-box input {
+  width: 100%;
+  padding: 8px 34px 8px 36px;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--nht-navy);
+}
+
+.trek-faq-search-box input:focus {
+  outline: none;
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+.trek-faq-search-clear {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: #f1f5f9;
+  color: #64748b;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.trek-faq-layout-container {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.trek-faq-sidebar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.trek-faq-category-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.trek-faq-category-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.trek-faq-category-btn:hover {
+  background: #f8fafc;
+  color: var(--nht-navy);
+}
+
+.trek-faq-category-btn.active {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+  font-weight: 700;
+}
+
+.trek-faq-cat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #008060;
+  flex-shrink: 0;
+}
+
+.trek-faq-cat-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.trek-faq-cat-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.trek-faq-category-btn.active .trek-faq-cat-count {
+  background: #008060;
+  color: #ffffff;
+}
+
+.trek-faq-main-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.trek-faq-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.trek-faq-active-category-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+}
+
+.trek-faq-active-category-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.trek-faq-expand-all-btn {
+  border: 1px solid #008060;
+  background: #ecfdf5;
+  color: #008060;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.trek-faq-expand-all-btn:hover {
+  background: #008060;
+  color: #ffffff;
+}
+
+.trek-faq-empty-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 36px 20px;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.trek-faq-empty-panel p {
+  margin: 0;
+  font-size: 0.88rem;
+  max-width: 440px;
+}
+
+.trek-faq-edit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trek-faq-edit-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trek-faq-edit-card.is-open {
+  border-color: #a7f3d0;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.08);
+}
+
+.trek-faq-edit-card.has-warn {
+  border-color: #fca5a5;
+}
+
+.trek-faq-edit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+}
+
+.trek-faq-edit-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.trek-faq-q-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--nht-navy);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.trek-faq-edit-title-preview {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trek-faq-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.trek-faq-mini-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+.trek-faq-mini-tag.is-pub {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.trek-faq-mini-tag.is-draft {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.trek-faq-mini-tag.is-featured {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+
+.trek-faq-mini-tag.is-cat {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  text-transform: none;
+}
+
+.trek-faq-edit-body {
+  padding: 14px 16px;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.trek-faq-char-count {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.trek-faq-meta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.trek-faq-featured-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--nht-border);
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  cursor: pointer;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.trek-faq-featured-check input {
+  width: auto;
+  margin: 0;
+}
+
+/* Live Frontend Preview Styles */
+.trek-faq-preview-shell {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.trek-faq-preview-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.trek-faq-preview-accent-bar {
+  width: 5px;
+  height: 28px;
+  background: #00a8b5;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.trek-faq-preview-title {
+  margin: 0;
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--nht-navy);
+}
+
+.trek-faq-preview-intro {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.trek-faq-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trek-faq-preview-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.trek-faq-preview-item.active {
+  border-color: #008060;
+}
+
+.trek-faq-preview-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.trek-faq-preview-q-text {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--nht-navy);
+  line-height: 1.4;
+}
+
+.trek-faq-toggle-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s, background 0.15s, color 0.15s;
+}
+
+.trek-faq-preview-item.active .trek-faq-toggle-circle {
+  transform: rotate(180deg);
+  background: #008060;
+  color: #ffffff;
+}
+
+.trek-faq-preview-answer {
+  padding: 0 16px 15px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #475569;
+  white-space: pre-line;
+}
+
+@media (max-width: 980px) {
+  .trek-faq-layout-container {
+    grid-template-columns: 1fr;
+  }
+  .trek-faq-meta-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   RENDER HTML MODAL
+   ============================================================================ */
+.render-html-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+}
+
+.render-html-meta-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--nht-text);
+}
+
+.render-html-tabs {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.render-html-iframe {
+  width: 100%;
+  height: 58vh;
+  min-height: 360px;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.render-html-source {
+  width: 100%;
+  height: 58vh;
+  min-height: 360px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  padding: 12px;
+  border: 1px solid var(--nht-border);
+  border-radius: 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  resize: vertical;
+}

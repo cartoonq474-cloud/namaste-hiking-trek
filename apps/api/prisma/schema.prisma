@@ -1,0 +1,984 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+  ARCHIVED
+}
+
+enum DifficultyLevel {
+  EASY
+  MODERATE
+  CHALLENGING
+  STRENUOUS
+  EXPEDITION
+}
+
+enum TourCategory {
+  CULTURAL
+  HERITAGE
+  WILDLIFE
+  NATURE
+  HELICOPTER
+  JEEP
+  DAY_TOUR
+  CUSTOM
+}
+
+enum InquirySource {
+  CONTACT_FORM
+  PACKAGE_INQUIRY
+  TOUR_INQUIRY
+  CUSTOM_TRIP
+  MODAL_INQUIRY
+  NEWSLETTER
+  CAREER_APPLICATION
+  OTHER
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  QUOTED
+  CONFIRMED
+  CLOSED
+  SPAM
+}
+
+enum BookingRequestStatus {
+  PENDING
+  REVIEWING
+  QUOTED
+  CONFIRMED
+  CANCELLED
+}
+
+enum SeoEntityType {
+  TREKKING_PACKAGE
+  TOUR_PACKAGE
+  DESTINATION
+  REGION
+  BLOG_POST
+  PAGE
+}
+
+enum RedirectType {
+  PERMANENT_301
+  TEMPORARY_302
+}
+
+// ============================================================================
+// AUTHENTICATION & AUTHORIZATION (RBAC)
+// ============================================================================
+
+model User {
+  id                     String    @id @default(uuid()) @db.Uuid
+  email                  String    @unique @db.VarChar(255)
+  passwordHash           String    @map("password_hash") @db.VarChar(255)
+  fullName               String    @map("full_name") @db.VarChar(160)
+  avatarUrl              String?   @map("avatar_url") @db.VarChar(500)
+  isActive               Boolean   @default(true) @map("is_active")
+  failedLoginAttempts    Int       @default(0) @map("failed_login_attempts")
+  lockedUntil            DateTime? @map("locked_until") @db.Timestamptz(6)
+  lastLoginAt            DateTime? @map("last_login_at") @db.Timestamptz(6)
+  passwordResetTokenHash String?   @map("password_reset_token_hash") @db.VarChar(128)
+  passwordResetExpiresAt DateTime? @map("password_reset_expires_at") @db.Timestamptz(6)
+  createdAt              DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt              DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  userRoles              UserRole[]
+  sessions               Session[]
+  authoredBlogs          BlogPost[]          @relation("BlogAuthor")
+  uploadedMedia          MediaAsset[]        @relation("MediaUploader")
+  assignedInquiries      Inquiry[]           @relation("InquiryAssignee")
+  inquiryNotes           InquiryNote[]       @relation("InquiryNoteAuthor")
+  inquiryAssignmentsTo   InquiryAssignment[] @relation("AssignmentTo")
+  inquiryAssignmentsBy   InquiryAssignment[] @relation("AssignmentBy")
+  assignedBookings       BookingRequest[]    @relation("BookingAssignee")
+  activityLogs           ActivityLog[]       @relation("ActivityActor")
+  createdTreks           TrekkingPackage[]   @relation("TrekCreator")
+  updatedTreks           TrekkingPackage[]   @relation("TrekUpdater")
+  createdTours           TourPackage[]       @relation("TourCreator")
+  updatedTours           TourPackage[]       @relation("TourUpdater")
+  updatedPages           Page[]              @relation("PageUpdater")
+  updatedSettings        SiteSetting[]       @relation("SettingUpdater")
+  createdRedirects       Redirect[]          @relation("RedirectCreator")
+
+  @@index([isActive, deletedAt])
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(100)
+  slug        String   @unique @db.VarChar(64)
+  description String?  @db.Text
+  isSystem    Boolean  @default(false) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @unique @db.VarChar(100)
+  module      String   @db.VarChar(64)
+  action      String   @db.VarChar(64)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  rolePermissions RolePermission[]
+
+  @@index([module])
+  @@map("permissions")
+}
+
+model UserRole {
+  userId     String   @map("user_id") @db.Uuid
+  roleId     String   @map("role_id") @db.Uuid
+  assignedAt DateTime @default(now()) @map("assigned_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  roleId       String @map("role_id") @db.Uuid
+  permissionId String @map("permission_id") @db.Uuid
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  sessionTokenHash String    @unique @map("session_token_hash") @db.VarChar(128)
+  csrfSecret       String    @map("csrf_secret") @db.VarChar(128)
+  userId           String    @map("user_id") @db.Uuid
+  ipAddress        String?   @map("ip_address") @db.VarChar(64)
+  userAgent        String?   @map("user_agent") @db.VarChar(512)
+  expiresAt        DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt        DateTime? @map("revoked_at") @db.Timestamptz(6)
+  lastActivityAt   DateTime  @default(now()) @map("last_activity_at") @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt, revokedAt])
+  @@map("sessions")
+}
+
+// ============================================================================
+// MEDIA LIBRARY (CLOUDINARY)
+// ============================================================================
+
+model MediaAsset {
+  id                 String    @id @default(uuid()) @db.Uuid
+  cloudinaryPublicId String    @unique @map("cloudinary_public_id") @db.VarChar(255)
+  secureUrl          String    @map("secure_url") @db.VarChar(1000)
+  resourceType       String    @default("image") @map("resource_type") @db.VarChar(32)
+  format             String?   @db.VarChar(24)
+  bytes              Int       @default(0)
+  width              Int?
+  height             Int?
+  folder             String    @default("nht/general") @db.VarChar(160)
+  title              String?   @db.VarChar(255)
+  altText            String?   @map("alt_text") @db.VarChar(500)
+  caption            String?   @db.Text
+  uploadedById       String?   @map("uploaded_by_id") @db.Uuid
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt          DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  uploadedBy         User?                  @relation("MediaUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+  regionFeatured     Region[]               @relation("RegionFeaturedImage")
+  destinationFeatured Destination[]         @relation("DestinationFeaturedImage")
+  trekFeatured       TrekkingPackage[]      @relation("TrekFeaturedImage")
+  trekGalleries      TrekkingGalleryImage[]
+  tourFeatured       TourPackage[]          @relation("TourFeaturedImage")
+  tourGalleries      TourGalleryImage[]
+  blogFeatured       BlogPost[]             @relation("BlogFeaturedImage")
+  blogGalleries      BlogPostGallery[]
+  testimonialAvatars Testimonial[]          @relation("TestimonialAvatar")
+  seoOgImages        SeoMetadata[]          @relation("SeoOgImage")
+
+  @@index([folder, deletedAt])
+  @@map("media_assets")
+}
+
+// ============================================================================
+// GEOGRAPHY (REGIONS & DESTINATIONS)
+// ============================================================================
+
+model Region {
+  id               String            @id @default(uuid()) @db.Uuid
+  name             String            @db.VarChar(160)
+  slug             String            @unique @db.VarChar(160)
+  shortDescription String?           @map("short_description") @db.Text
+  description      String?           @db.Text
+  featuredImageId  String?           @map("featured_image_id") @db.Uuid
+  status           PublicationStatus @default(DRAFT)
+  publishedAt      DateTime?         @map("published_at") @db.Timestamptz(6)
+  displayOrder     Int               @default(0) @map("display_order")
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt        DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  featuredImage    MediaAsset?       @relation("RegionFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  destinations     Destination[]
+  trekkingPackages TrekkingPackage[]
+  tourPackages     TourPackage[]
+
+  @@index([status, displayOrder])
+  @@map("regions")
+}
+
+model Destination {
+  id               String            @id @default(uuid()) @db.Uuid
+  regionId         String?           @map("region_id") @db.Uuid
+  name             String            @db.VarChar(160)
+  slug             String            @unique @db.VarChar(160)
+  country          String            @default("Nepal") @db.VarChar(100)
+  shortDescription String?           @map("short_description") @db.Text
+  description      String?           @db.Text
+  altitudeMaxM     Int?              @map("altitude_max_m")
+  bestSeason       String?           @map("best_season") @db.VarChar(160)
+  featuredImageId  String?           @map("featured_image_id") @db.Uuid
+  isFeatured       Boolean           @default(false) @map("is_featured")
+  displayOrder     Int               @default(0) @map("display_order")
+  status           PublicationStatus @default(DRAFT)
+  publishedAt      DateTime?         @map("published_at") @db.Timestamptz(6)
+  scheduledAt      DateTime?         @map("scheduled_at") @db.Timestamptz(6)
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt        DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  region              Region?              @relation(fields: [regionId], references: [id], onDelete: SetNull)
+  featuredImage       MediaAsset?          @relation("DestinationFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  packageDestinations PackageDestination[]
+
+  @@index([status, isFeatured, displayOrder])
+  @@index([regionId])
+  @@map("destinations")
+}
+
+model PackageDestination {
+  id                String  @id @default(uuid()) @db.Uuid
+  destinationId     String  @map("destination_id") @db.Uuid
+  trekkingPackageId String? @map("trekking_package_id") @db.Uuid
+  tourPackageId     String? @map("tour_package_id") @db.Uuid
+  displayOrder      Int     @default(0) @map("display_order")
+
+  destination     Destination      @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  trekkingPackage TrekkingPackage? @relation(fields: [trekkingPackageId], references: [id], onDelete: Cascade)
+  tourPackage     TourPackage?     @relation(fields: [tourPackageId], references: [id], onDelete: Cascade)
+
+  @@unique([destinationId, trekkingPackageId])
+  @@unique([destinationId, tourPackageId])
+  @@index([trekkingPackageId])
+  @@index([tourPackageId])
+  @@map("package_destinations")
+}
+
+// ============================================================================
+// TREKKING PACKAGES
+// ============================================================================
+
+model TrekkingPackage {
+  id               String            @id @default(uuid()) @db.Uuid
+  regionId         String?           @map("region_id") @db.Uuid
+  title            String            @db.VarChar(220)
+  slug             String            @unique @db.VarChar(160)
+  shortDescription String            @map("short_description") @db.Text
+  fullDescription  String            @map("full_description") @db.Text
+  durationDays     Int               @map("duration_days")
+  priceAmount      Decimal           @map("price_amount") @db.Decimal(12, 2)
+  currency         String            @default("USD") @db.VarChar(3)
+  difficulty       DifficultyLevel   @default(MODERATE)
+  maxAltitudeM     Int?              @map("max_altitude_m")
+  bestSeason       String?           @map("best_season") @db.VarChar(160)
+  groupSize        String?           @map("group_size") @db.VarChar(100)
+  accommodation    String?           @db.VarChar(255)
+  transportation   String?           @db.VarChar(255)
+  meals            String?           @db.VarChar(160)
+  startPoint       String?           @map("start_point") @db.VarChar(160)
+  endPoint         String?           @map("end_point") @db.VarChar(160)
+  altitudeKey      String?           @map("altitude_key") @db.VarChar(64)
+  weatherKey       String?           @map("weather_key") @db.VarChar(64)
+  sectionsData     Json?             @map("sections_data")
+  featuredImageId  String?           @map("featured_image_id") @db.Uuid
+  isFeatured       Boolean           @default(false) @map("is_featured")
+  displayOrder     Int               @default(0) @map("display_order")
+  status           PublicationStatus @default(DRAFT)
+  publishedAt      DateTime?         @map("published_at") @db.Timestamptz(6)
+  scheduledAt      DateTime?         @map("scheduled_at") @db.Timestamptz(6)
+  createdById      String?           @map("created_by_id") @db.Uuid
+  updatedById      String?           @map("updated_by_id") @db.Uuid
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt        DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  region              Region?                @relation(fields: [regionId], references: [id], onDelete: SetNull)
+  featuredImage       MediaAsset?            @relation("TrekFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  createdBy           User?                  @relation("TrekCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy           User?                  @relation("TrekUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  itineraries         TrekkingItinerary[]
+  highlights          TrekkingHighlight[]
+  inclusions          TrekkingInclusion[]
+  exclusions          TrekkingExclusion[]
+  galleryImages       TrekkingGalleryImage[]
+  packageDestinations PackageDestination[]
+  faqs                Faq[]
+  testimonials        Testimonial[]
+  inquiries           Inquiry[]
+  bookingRequests     BookingRequest[]
+
+  @@index([status, isFeatured, displayOrder])
+  @@index([regionId, status])
+  @@index([deletedAt])
+  @@map("trekking_packages")
+}
+
+model TrekkingItinerary {
+  id                String   @id @default(uuid()) @db.Uuid
+  trekkingPackageId String   @map("trekking_package_id") @db.Uuid
+  dayNumber         Int      @map("day_number")
+  title             String   @db.VarChar(255)
+  description       String   @db.Text
+  maxAltitudeM      Int?     @map("max_altitude_m")
+  walkingHours      String?  @map("walking_hours") @db.VarChar(64)
+  accommodation     String?  @db.VarChar(160)
+  meals             String?  @db.VarChar(120)
+  sortOrder         Int      @default(0) @map("sort_order")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  trekkingPackage TrekkingPackage @relation(fields: [trekkingPackageId], references: [id], onDelete: Cascade)
+
+  @@unique([trekkingPackageId, dayNumber])
+  @@index([trekkingPackageId, sortOrder])
+  @@map("trekking_itineraries")
+}
+
+model TrekkingHighlight {
+  id                String   @id @default(uuid()) @db.Uuid
+  trekkingPackageId String   @map("trekking_package_id") @db.Uuid
+  content           String   @db.Text
+  sortOrder         Int      @default(0) @map("sort_order")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  trekkingPackage TrekkingPackage @relation(fields: [trekkingPackageId], references: [id], onDelete: Cascade)
+
+  @@index([trekkingPackageId, sortOrder])
+  @@map("trekking_highlights")
+}
+
+model TrekkingInclusion {
+  id                String   @id @default(uuid()) @db.Uuid
+  trekkingPackageId String   @map("trekking_package_id") @db.Uuid
+  content           String   @db.Text
+  sortOrder         Int      @default(0) @map("sort_order")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  trekkingPackage TrekkingPackage @relation(fields: [trekkingPackageId], references: [id], onDelete: Cascade)
+
+  @@index([trekkingPackageId, sortOrder])
+  @@map("trekking_inclusions")
+}
+
+model TrekkingExclusion {
+  id                String   @id @default(uuid()) @db.Uuid
+  trekkingPackageId String   @map("trekking_package_id") @db.Uuid
+  content           String   @db.Text
+  sortOrder         Int      @default(0) @map("sort_order")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  trekkingPackage TrekkingPackage @relation(fields: [trekkingPackageId], references: [id], onDelete: Cascade)
+
+  @@index([trekkingPackageId, sortOrder])
+  @@map("trekking_exclusions")
+}
+
+model TrekkingGalleryImage {
+  id                String  @id @default(uuid()) @db.Uuid
+  trekkingPackageId String  @map("trekking_package_id") @db.Uuid
+  mediaAssetId      String  @map("media_asset_id") @db.Uuid
+  caption           String? @db.VarChar(255)
+  sortOrder         Int     @default(0) @map("sort_order")
+
+  trekkingPackage TrekkingPackage @relation(fields: [trekkingPackageId], references: [id], onDelete: Cascade)
+  mediaAsset      MediaAsset      @relation(fields: [mediaAssetId], references: [id], onDelete: Restrict)
+
+  @@index([trekkingPackageId, sortOrder])
+  @@map("trekking_gallery_images")
+}
+
+// ============================================================================
+// TOUR PACKAGES
+// ============================================================================
+
+model TourPackage {
+  id               String            @id @default(uuid()) @db.Uuid
+  regionId         String?           @map("region_id") @db.Uuid
+  category         TourCategory      @default(CULTURAL)
+  title            String            @db.VarChar(220)
+  slug             String            @unique @db.VarChar(160)
+  shortDescription String            @map("short_description") @db.Text
+  fullDescription  String            @map("full_description") @db.Text
+  durationDays     Int               @map("duration_days")
+  durationLabel    String?           @map("duration_label") @db.VarChar(80)
+  priceAmount      Decimal           @map("price_amount") @db.Decimal(12, 2)
+  currency         String            @default("USD") @db.VarChar(3)
+  difficulty       DifficultyLevel   @default(EASY)
+  maxAltitudeM     Int?              @map("max_altitude_m")
+  bestSeason       String?           @map("best_season") @db.VarChar(160)
+  groupSize        String?           @map("group_size") @db.VarChar(100)
+  accommodation    String?           @db.VarChar(255)
+  transportation   String?           @db.VarChar(255)
+  meals            String?           @db.VarChar(160)
+  startPoint       String?           @map("start_point") @db.VarChar(160)
+  endPoint         String?           @map("end_point") @db.VarChar(160)
+  altitudeKey      String?           @map("altitude_key") @db.VarChar(64)
+  weatherKey       String?           @map("weather_key") @db.VarChar(64)
+  sectionsData     Json?             @map("sections_data")
+  featuredImageId  String?           @map("featured_image_id") @db.Uuid
+  isFeatured       Boolean           @default(false) @map("is_featured")
+  displayOrder     Int               @default(0) @map("display_order")
+  status           PublicationStatus @default(DRAFT)
+  publishedAt      DateTime?         @map("published_at") @db.Timestamptz(6)
+  scheduledAt      DateTime?         @map("scheduled_at") @db.Timestamptz(6)
+  createdById      String?           @map("created_by_id") @db.Uuid
+  updatedById      String?           @map("updated_by_id") @db.Uuid
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt        DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  region              Region?              @relation(fields: [regionId], references: [id], onDelete: SetNull)
+  featuredImage       MediaAsset?          @relation("TourFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  createdBy           User?                @relation("TourCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy           User?                @relation("TourUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  itineraries         TourItinerary[]
+  highlights          TourHighlight[]
+  inclusions          TourInclusion[]
+  exclusions          TourExclusion[]
+  galleryImages       TourGalleryImage[]
+  packageDestinations PackageDestination[]
+  faqs                Faq[]
+  testimonials        Testimonial[]
+  inquiries           Inquiry[]
+  bookingRequests     BookingRequest[]
+
+  @@index([status, category, isFeatured])
+  @@index([deletedAt])
+  @@map("tour_packages")
+}
+
+model TourItinerary {
+  id            String   @id @default(uuid()) @db.Uuid
+  tourPackageId String   @map("tour_package_id") @db.Uuid
+  dayNumber     Int      @map("day_number")
+  title         String   @db.VarChar(255)
+  description   String   @db.Text
+  maxAltitudeM  Int?     @map("max_altitude_m")
+  walkingHours  String?  @map("walking_hours") @db.VarChar(64)
+  accommodation String?  @db.VarChar(160)
+  meals         String?  @db.VarChar(120)
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tourPackage TourPackage @relation(fields: [tourPackageId], references: [id], onDelete: Cascade)
+
+  @@unique([tourPackageId, dayNumber])
+  @@index([tourPackageId, sortOrder])
+  @@map("tour_itineraries")
+}
+
+model TourHighlight {
+  id            String   @id @default(uuid()) @db.Uuid
+  tourPackageId String   @map("tour_package_id") @db.Uuid
+  content       String   @db.Text
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tourPackage TourPackage @relation(fields: [tourPackageId], references: [id], onDelete: Cascade)
+
+  @@index([tourPackageId, sortOrder])
+  @@map("tour_highlights")
+}
+
+model TourInclusion {
+  id            String   @id @default(uuid()) @db.Uuid
+  tourPackageId String   @map("tour_package_id") @db.Uuid
+  content       String   @db.Text
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tourPackage TourPackage @relation(fields: [tourPackageId], references: [id], onDelete: Cascade)
+
+  @@index([tourPackageId, sortOrder])
+  @@map("tour_inclusions")
+}
+
+model TourExclusion {
+  id            String   @id @default(uuid()) @db.Uuid
+  tourPackageId String   @map("tour_package_id") @db.Uuid
+  content       String   @db.Text
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tourPackage TourPackage @relation(fields: [tourPackageId], references: [id], onDelete: Cascade)
+
+  @@index([tourPackageId, sortOrder])
+  @@map("tour_exclusions")
+}
+
+model TourGalleryImage {
+  id            String  @id @default(uuid()) @db.Uuid
+  tourPackageId String  @map("tour_package_id") @db.Uuid
+  mediaAssetId  String  @map("media_asset_id") @db.Uuid
+  caption       String? @db.VarChar(255)
+  sortOrder     Int     @default(0) @map("sort_order")
+
+  tourPackage TourPackage @relation(fields: [tourPackageId], references: [id], onDelete: Cascade)
+  mediaAsset  MediaAsset  @relation(fields: [mediaAssetId], references: [id], onDelete: Restrict)
+
+  @@index([tourPackageId, sortOrder])
+  @@map("tour_gallery_images")
+}
+
+// ============================================================================
+// BLOG MANAGEMENT
+// ============================================================================
+
+model BlogCategory {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @db.VarChar(120)
+  slug         String   @unique @db.VarChar(120)
+  description  String?  @db.Text
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  posts BlogPost[]
+
+  @@map("blog_categories")
+}
+
+model BlogTag {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(80)
+  slug      String   @unique @db.VarChar(80)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  postTags BlogPostTag[]
+
+  @@map("blog_tags")
+}
+
+model BlogPost {
+  id                   String            @id @default(uuid()) @db.Uuid
+  authorId             String?           @map("author_id") @db.Uuid
+  categoryId           String?           @map("category_id") @db.Uuid
+  title                String            @db.VarChar(255)
+  slug                 String            @unique @db.VarChar(160)
+  excerpt              String?           @db.Text
+  contentJson          Json              @map("content_json")
+  contentHtmlSanitized String?           @map("content_html_sanitized") @db.Text
+  featuredImageId      String?           @map("featured_image_id") @db.Uuid
+  readingTimeMin       Int               @default(5) @map("reading_time_min")
+  isFeatured           Boolean           @default(false) @map("is_featured")
+  status               PublicationStatus @default(DRAFT)
+  publishedAt          DateTime?         @map("published_at") @db.Timestamptz(6)
+  scheduledAt          DateTime?         @map("scheduled_at") @db.Timestamptz(6)
+  createdAt            DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt            DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  author         User?             @relation("BlogAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  category       BlogCategory?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  featuredImage  MediaAsset?       @relation("BlogFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  postTags       BlogPostTag[]
+  galleryImages  BlogPostGallery[]
+  relatedPosts   BlogRelatedPost[] @relation("BlogSource")
+  relatedByPosts BlogRelatedPost[] @relation("BlogTarget")
+
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([categoryId, status])
+  @@index([deletedAt])
+  @@map("blog_posts")
+}
+
+model BlogPostTag {
+  blogPostId String @map("blog_post_id") @db.Uuid
+  blogTagId  String @map("blog_tag_id") @db.Uuid
+
+  blogPost BlogPost @relation(fields: [blogPostId], references: [id], onDelete: Cascade)
+  blogTag  BlogTag  @relation(fields: [blogTagId], references: [id], onDelete: Cascade)
+
+  @@id([blogPostId, blogTagId])
+  @@map("blog_post_tags")
+}
+
+model BlogPostGallery {
+  id           String  @id @default(uuid()) @db.Uuid
+  blogPostId   String  @map("blog_post_id") @db.Uuid
+  mediaAssetId String  @map("media_asset_id") @db.Uuid
+  caption      String? @db.VarChar(255)
+  sortOrder    Int     @default(0) @map("sort_order")
+
+  blogPost   BlogPost   @relation(fields: [blogPostId], references: [id], onDelete: Cascade)
+  mediaAsset MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Restrict)
+
+  @@index([blogPostId, sortOrder])
+  @@map("blog_post_gallery")
+}
+
+model BlogRelatedPost {
+  blogPostId    String @map("blog_post_id") @db.Uuid
+  relatedPostId String @map("related_post_id") @db.Uuid
+  sortOrder     Int    @default(0) @map("sort_order")
+
+  blogPost    BlogPost @relation("BlogSource", fields: [blogPostId], references: [id], onDelete: Cascade)
+  relatedPost BlogPost @relation("BlogTarget", fields: [relatedPostId], references: [id], onDelete: Cascade)
+
+  @@id([blogPostId, relatedPostId])
+  @@map("blog_related_posts")
+}
+
+// ============================================================================
+// STATIC PAGES, FAQS & TESTIMONIALS
+// ============================================================================
+
+model Page {
+  id          String            @id @default(uuid()) @db.Uuid
+  title       String            @db.VarChar(220)
+  slug        String            @unique @db.VarChar(160)
+  templateKey String            @default("standard") @map("template_key") @db.VarChar(64)
+  status      PublicationStatus @default(DRAFT)
+  publishedAt DateTime?         @map("published_at") @db.Timestamptz(6)
+  updatedById String?           @map("updated_by_id") @db.Uuid
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  updatedBy User?         @relation("PageUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  sections  PageSection[]
+
+  @@index([status])
+  @@map("pages")
+}
+
+model PageSection {
+  id          String   @id @default(uuid()) @db.Uuid
+  pageId      String   @map("page_id") @db.Uuid
+  sectionKey  String   @map("section_key") @db.VarChar(80)
+  blockType   String   @map("block_type") @db.VarChar(64)
+  heading     String?  @db.VarChar(255)
+  subheading  String?  @db.Text
+  contentJson Json     @map("content_json")
+  sortOrder   Int      @default(0) @map("sort_order")
+  isVisible   Boolean  @default(true) @map("is_visible")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([pageId, sectionKey])
+  @@index([pageId, sortOrder])
+  @@map("page_sections")
+}
+
+model Faq {
+  id                String            @id @default(uuid()) @db.Uuid
+  question          String            @db.VarChar(500)
+  answer            String            @db.Text
+  category          String            @default("general") @db.VarChar(80)
+  trekkingPackageId String?           @map("trekking_package_id") @db.Uuid
+  tourPackageId     String?           @map("tour_package_id") @db.Uuid
+  isFeatured        Boolean           @default(false) @map("is_featured")
+  status            PublicationStatus @default(PUBLISHED)
+  sortOrder         Int               @default(0) @map("sort_order")
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  trekkingPackage TrekkingPackage? @relation(fields: [trekkingPackageId], references: [id], onDelete: Cascade)
+  tourPackage     TourPackage?     @relation(fields: [tourPackageId], references: [id], onDelete: Cascade)
+
+  @@index([status, category, sortOrder])
+  @@index([trekkingPackageId])
+  @@index([tourPackageId])
+  @@map("faqs")
+}
+
+model Testimonial {
+  id                String            @id @default(uuid()) @db.Uuid
+  authorName        String            @map("author_name") @db.VarChar(160)
+  authorCountry     String?           @map("author_country") @db.VarChar(100)
+  authorAvatarId    String?           @map("author_avatar_id") @db.Uuid
+  rating            Int               @default(5)
+  title             String?           @db.VarChar(255)
+  content           String            @db.Text
+  tripTaken         String?           @map("trip_taken") @db.VarChar(220)
+  trekkingPackageId String?           @map("trekking_package_id") @db.Uuid
+  tourPackageId     String?           @map("tour_package_id") @db.Uuid
+  sourcePlatform    String?           @map("source_platform") @db.VarChar(64)
+  isFeatured        Boolean           @default(false) @map("is_featured")
+  status            PublicationStatus @default(DRAFT)
+  sortOrder         Int               @default(0) @map("sort_order")
+  reviewedAt        DateTime?         @map("reviewed_at") @db.Timestamptz(6)
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  authorAvatar    MediaAsset?      @relation("TestimonialAvatar", fields: [authorAvatarId], references: [id], onDelete: SetNull)
+  trekkingPackage TrekkingPackage? @relation(fields: [trekkingPackageId], references: [id], onDelete: SetNull)
+  tourPackage     TourPackage?     @relation(fields: [tourPackageId], references: [id], onDelete: SetNull)
+
+  @@index([status, isFeatured, sortOrder])
+  @@map("testimonials")
+}
+
+// ============================================================================
+// CUSTOMER MANAGEMENT (INQUIRIES & BOOKING REQUESTS)
+// ============================================================================
+
+model Inquiry {
+  id                  String        @id @default(uuid()) @db.Uuid
+  referenceCode       String        @unique @map("reference_code") @db.VarChar(32)
+  customerName        String        @map("customer_name") @db.VarChar(160)
+  email               String        @db.VarChar(255)
+  phone               String?       @db.VarChar(64)
+  country             String?       @db.VarChar(100)
+  trekkingPackageId   String?       @map("trekking_package_id") @db.Uuid
+  tourPackageId       String?       @map("tour_package_id") @db.Uuid
+  packageNameSnapshot String?       @map("package_name_snapshot") @db.VarChar(220)
+  preferredTravelDate DateTime?     @map("preferred_travel_date") @db.Date
+  travelerCount       Int?          @map("traveler_count")
+  message             String        @db.Text
+  source              InquirySource @default(CONTACT_FORM)
+  sourcePageUrl       String?       @map("source_page_url") @db.VarChar(500)
+  status              InquiryStatus @default(NEW)
+  assignedToId        String?       @map("assigned_to_id") @db.Uuid
+  ipHash              String?       @map("ip_hash") @db.VarChar(128)
+  createdAt           DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt           DateTime?     @map("deleted_at") @db.Timestamptz(6)
+
+  trekkingPackage TrekkingPackage?    @relation(fields: [trekkingPackageId], references: [id], onDelete: SetNull)
+  tourPackage     TourPackage?        @relation(fields: [tourPackageId], references: [id], onDelete: SetNull)
+  assignedTo      User?               @relation("InquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  notes           InquiryNote[]
+  assignments     InquiryAssignment[]
+  bookingRequests BookingRequest[]
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([assignedToId, status])
+  @@index([email])
+  @@map("inquiries")
+}
+
+model InquiryNote {
+  id         String   @id @default(uuid()) @db.Uuid
+  inquiryId  String   @map("inquiry_id") @db.Uuid
+  authorId   String?  @map("author_id") @db.Uuid
+  note       String   @db.Text
+  isInternal Boolean  @default(true) @map("is_internal")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  inquiry Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  author  User?   @relation("InquiryNoteAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([inquiryId, createdAt])
+  @@map("inquiry_notes")
+}
+
+model InquiryAssignment {
+  id           String    @id @default(uuid()) @db.Uuid
+  inquiryId    String    @map("inquiry_id") @db.Uuid
+  assignedToId String    @map("assigned_to_id") @db.Uuid
+  assignedById String?   @map("assigned_by_id") @db.Uuid
+  assignedAt   DateTime  @default(now()) @map("assigned_at") @db.Timestamptz(6)
+  unassignedAt DateTime? @map("unassigned_at") @db.Timestamptz(6)
+
+  inquiry    Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  assignedTo User    @relation("AssignmentTo", fields: [assignedToId], references: [id], onDelete: Cascade)
+  assignedBy User?   @relation("AssignmentBy", fields: [assignedById], references: [id], onDelete: SetNull)
+
+  @@index([inquiryId])
+  @@index([assignedToId])
+  @@map("inquiry_assignments")
+}
+
+model BookingRequest {
+  id                 String               @id @default(uuid()) @db.Uuid
+  referenceCode      String               @unique @map("reference_code") @db.VarChar(32)
+  inquiryId          String?              @map("inquiry_id") @db.Uuid
+  trekkingPackageId  String?              @map("trekking_package_id") @db.Uuid
+  tourPackageId      String?              @map("tour_package_id") @db.Uuid
+  customerName       String               @map("customer_name") @db.VarChar(160)
+  email              String               @db.VarChar(255)
+  phone              String?              @db.VarChar(64)
+  country            String?              @db.VarChar(100)
+  preferredStartDate DateTime?            @map("preferred_start_date") @db.Date
+  travelerCount      Int                  @default(1) @map("traveler_count")
+  quotedPriceAmount  Decimal?             @map("quoted_price_amount") @db.Decimal(12, 2)
+  currency           String               @default("USD") @db.VarChar(3)
+  specialRequests    String?              @map("special_requests") @db.Text
+  status             BookingRequestStatus @default(PENDING)
+  assignedToId       String?              @map("assigned_to_id") @db.Uuid
+  createdAt          DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt          DateTime?            @map("deleted_at") @db.Timestamptz(6)
+
+  inquiry         Inquiry?         @relation(fields: [inquiryId], references: [id], onDelete: SetNull)
+  trekkingPackage TrekkingPackage? @relation(fields: [trekkingPackageId], references: [id], onDelete: SetNull)
+  tourPackage     TourPackage?     @relation(fields: [tourPackageId], references: [id], onDelete: SetNull)
+  assignedTo      User?            @relation("BookingAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  @@index([status, preferredStartDate])
+  @@index([assignedToId])
+  @@map("booking_requests")
+}
+
+// ============================================================================
+// WEBSITE SETTINGS, NAVIGATION, SEO & AUDIT
+// ============================================================================
+
+model NavigationMenu {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(120)
+  locationKey String   @unique @map("location_key") @db.VarChar(80)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  items NavigationItem[]
+
+  @@map("navigation_menus")
+}
+
+model NavigationItem {
+  id        String   @id @default(uuid()) @db.Uuid
+  menuId    String   @map("menu_id") @db.Uuid
+  parentId  String?  @map("parent_id") @db.Uuid
+  label     String   @db.VarChar(160)
+  url       String   @db.VarChar(500)
+  badgeText String?  @map("badge_text") @db.VarChar(40)
+  target    String   @default("_self") @db.VarChar(16)
+  sortOrder Int      @default(0) @map("sort_order")
+  isVisible Boolean  @default(true) @map("is_visible")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  menu     NavigationMenu   @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  parent   NavigationItem?  @relation("NavHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children NavigationItem[] @relation("NavHierarchy")
+
+  @@index([menuId, sortOrder])
+  @@map("navigation_items")
+}
+
+model SiteSetting {
+  id          String   @id @default(uuid()) @db.Uuid
+  key         String   @unique @db.VarChar(120)
+  valueJson   Json     @map("value_json")
+  group       String   @default("general") @db.VarChar(64)
+  isPublic    Boolean  @default(false) @map("is_public")
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  updatedBy User? @relation("SettingUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([group, isPublic])
+  @@map("site_settings")
+}
+
+model SeoMetadata {
+  id                 String        @id @default(uuid()) @db.Uuid
+  entityType         SeoEntityType @map("entity_type")
+  entityId           String        @map("entity_id") @db.Uuid
+  metaTitle          String?       @map("meta_title") @db.VarChar(255)
+  metaDescription    String?       @map("meta_description") @db.VarChar(500)
+  canonicalUrl       String?       @map("canonical_url") @db.VarChar(500)
+  robotsDirective    String?       @map("robots_directive") @db.VarChar(120)
+  ogTitle            String?       @map("og_title") @db.VarChar(255)
+  ogDescription      String?       @map("og_description") @db.VarChar(500)
+  ogImageId          String?       @map("og_image_id") @db.Uuid
+  ogType             String?       @default("website") @map("og_type") @db.VarChar(40)
+  structuredDataJson Json?         @map("structured_data_json")
+  includeInSitemap   Boolean       @default(true) @map("include_in_sitemap")
+  sitemapPriority    Decimal       @default(0.8) @map("sitemap_priority") @db.Decimal(2, 1)
+  createdAt          DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  ogImage MediaAsset? @relation("SeoOgImage", fields: [ogImageId], references: [id], onDelete: SetNull)
+
+  @@unique([entityType, entityId])
+  @@map("seo_metadata")
+}
+
+model Redirect {
+  id              String       @id @default(uuid()) @db.Uuid
+  sourcePath      String       @unique @map("source_path") @db.VarChar(500)
+  destinationPath String       @map("destination_path") @db.VarChar(500)
+  redirectType    RedirectType @default(PERMANENT_301) @map("redirect_type")
+  isActive        Boolean      @default(true) @map("is_active")
+  hitCount        Int          @default(0) @map("hit_count")
+  createdById     String?      @map("created_by_id") @db.Uuid
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBy User? @relation("RedirectCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([isActive])
+  @@map("redirects")
+}
+
+model ActivityLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  actorId      String?  @map("actor_id") @db.Uuid
+  action       String   @db.VarChar(100)
+  entityType   String   @map("entity_type") @db.VarChar(80)
+  entityId     String?  @map("entity_id") @db.Uuid
+  summary      String   @db.VarChar(500)
+  metadataJson Json?    @map("metadata_json")
+  ipAddress    String?  @map("ip_address") @db.VarChar(64)
+  userAgent    String?  @map("user_agent") @db.VarChar(512)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor User? @relation("ActivityActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@map("activity_logs")
+}

@@ -15,7 +15,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const CSS_VERSION = '62';
+const CSS_VERSION = '65';
 
 const FONTS_START = '<!-- SITE_FONTS_START -->';
 const FONTS_END = '<!-- SITE_FONTS_END -->';
@@ -24,7 +24,7 @@ const HEADER_END = '<!-- SITE_HEADER_END -->';
 const FOOTER_START = '<!-- SITE_FOOTER_START -->';
 const FOOTER_END = '<!-- SITE_FOOTER_END -->';
 
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'scratch', 'partials', 'scripts']);
+const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'scratch', 'partials', 'scripts', 'apps']);
 const SKIP_FILES = new Set(['scratch_ace.html', '404.html']);
 
 /**

@@ -2132,6 +2132,40 @@ textarea {
   margin-bottom: 20px;
 }
 
+.footer-col-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-col-title-link:hover {
+  color: var(--footer-mint-accent);
+}
+
+.footer-accordion-header {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--footer-border-subtle);
+}
+
+.footer-accordion-link {
+  flex: 1;
+  padding: 16px 0;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--footer-text-white);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-accordion-link:hover {
+  color: var(--footer-mint-accent);
+}
+
 .footer-accordion-btn {
   display: none;
   width: 100%;
@@ -2148,6 +2182,15 @@ textarea {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--footer-border-subtle);
+}
+
+.footer-accordion-header .footer-accordion-btn {
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 16px 0 16px 16px;
+  justify-content: flex-end;
+  border-bottom: none;
 }
 
 .accordion-toggle-icon {
@@ -2515,6 +2558,10 @@ textarea {
   }
 
   /* Accordion Mode */
+  .footer-accordion-header {
+    display: flex;
+  }
+
   .footer-accordion-btn {
     display: flex;
   }
@@ -12531,6 +12578,18 @@ textarea {
   text-align: center;
 }
 
+@media (min-width: 1024px) {
+  .regions-hero-section.regions-hero-fullscreen {
+    min-height: calc(100vh - var(--header-height, 80px));
+    min-height: calc(100svh - var(--header-height, 80px));
+    min-height: calc(100dvh - var(--header-height, 80px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 0;
+  }
+}
+
 .regions-hero-section .pill-copper {
   background: rgba(16, 185, 129, 0.16);
   color: var(--color-brand-emerald-light);
@@ -12922,7 +12981,11 @@ textarea {
 
 @media (min-width: 1200px) {
   .templated-region-card {
-    height: 560px;
+    min-height: 560px;
+  }
+
+  .templated-region-card .region-card-split {
+    min-height: 560px;
   }
 
   .templated-region-card .region-spec-grid {
@@ -12942,12 +13005,23 @@ textarea {
     min-height: 540px;
   }
 
+  .templated-region-card .region-card-split {
+    min-height: 540px;
+  }
+
   .templated-region-card .region-spec-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .templated-region-card .region-card-treks-pills {
     margin-bottom: 0;
+  }
+}
+
+@media (min-width: 993px) {
+  .region-card-media img {
+    position: absolute;
+    inset: 0;
   }
 }
 
@@ -13310,7 +13384,6 @@ textarea {
 .hub-cta-card {
   background: var(--surface-snow);
   border: 1px solid var(--border-subtle);
-  border-left: 5px solid var(--color-primary-navy);
   border-radius: 20px;
   padding: 36px 32px;
   margin-top: 52px;
@@ -13847,6 +13920,18 @@ textarea {
   text-align: center;
 }
 
+@media (min-width: 1024px) {
+  .careers-hero-section {
+    min-height: calc(100vh - var(--header-height, 80px));
+    min-height: calc(100svh - var(--header-height, 80px));
+    min-height: calc(100dvh - var(--header-height, 80px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 0;
+  }
+}
+
 .careers-hero-title {
   font-size: 3.2rem;
   font-weight: 900;
@@ -14036,6 +14121,18 @@ textarea {
               url('images/himalayan-bg.jpg') center/cover no-repeat;
   color: #FFFFFF;
   padding: 80px 0 75px 0;
+}
+
+@media (min-width: 1024px) {
+  .reviews-hero-section.reviews-hero-fullscreen {
+    min-height: calc(100vh - var(--header-height, 80px));
+    min-height: calc(100svh - var(--header-height, 80px));
+    min-height: calc(100dvh - var(--header-height, 80px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 0;
+  }
 }
 
 .reviews-hero-title {
@@ -15004,8 +15101,9 @@ textarea {
   background: linear-gradient(180deg, rgba(7, 29, 54, 0.62) 0%, rgba(7, 29, 54, 0.85) 100%),
               url('images/himalayan-bg.jpg') center/cover no-repeat;
   color: #FFFFFF;
-  min-height: calc(100vh - 128px);
-  min-height: calc(100svh - 128px);
+  min-height: calc(100vh - var(--header-height, 80px));
+  min-height: calc(100svh - var(--header-height, 80px));
+  min-height: calc(100dvh - var(--header-height, 80px));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16211,6 +16309,18 @@ textarea {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 1024px) {
+  .legal-hero-section {
+    min-height: calc(100vh - var(--header-height, 80px));
+    min-height: calc(100svh - var(--header-height, 80px));
+    min-height: calc(100dvh - var(--header-height, 80px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 0;
+  }
 }
 
 .legal-hero-section::before {

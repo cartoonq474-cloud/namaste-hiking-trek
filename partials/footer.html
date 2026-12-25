@@ -89,10 +89,10 @@
           The perfect trek isn't one-size-fits-all. Find your trail, travel at your pace, and experience the Himalayas your way.
         </p>
         <div class="footer-hero-actions">
-          <button class="btn-footer-custom open-inquiry-btn">
+          <a href="{{ROOT}}custom-plan" class="btn-footer-custom" style="text-decoration: none;">
             <span>Plan Your Custom Trek</span>
             <span>↗</span>
-          </button>
+          </a>
           <a href="{{ROOT}}nepal-trekking-packages" class="btn-footer-explore">
             <span>Explore All Treks</span>
             <span>→</span>
@@ -217,13 +217,13 @@
           <span>Speak with our team ↗</span>
         </a>
 
-        <button class="footer-contact-link open-inquiry-btn" style="background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;">
+        <a href="{{ROOT}}custom-plan" class="footer-contact-link">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
           <span>Send a trek inquiry ↗</span>
-        </button>
+        </a>
 
         <a href="mailto:info@namastehikingtrek.com" class="footer-contact-link">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -301,19 +301,26 @@
 
       <!-- Column 2: Trekking Regions -->
       <div class="footer-nav-col">
-        <h4 class="footer-col-title">Trekking regions</h4>
-        <button class="footer-accordion-btn" aria-expanded="false">
-          <span>Trekking regions</span>
-          <span class="accordion-toggle-icon">+</span>
-        </button>
+        <h4 class="footer-col-title"><a href="{{ROOT}}trekking-regions-nepal" class="footer-col-title-link">Trekking regions</a></h4>
+        <div class="footer-accordion-header">
+          <a href="{{ROOT}}trekking-regions-nepal" class="footer-accordion-link">Trekking regions</a>
+          <button type="button" class="footer-accordion-btn" aria-expanded="false" aria-label="Toggle Trekking regions links">
+            <span class="accordion-toggle-icon">+</span>
+          </button>
+        </div>
         <ul class="footer-links-list">
           <li><a href="{{ROOT}}everest-region-treks">Everest Region</a></li>
           <li><a href="{{ROOT}}annapurna-region-treks">Annapurna Region</a></li>
           <li><a href="{{ROOT}}manaslu-region-treks">Manaslu Region</a></li>
           <li><a href="{{ROOT}}langtang-region-treks">Langtang Region</a></li>
           <li><a href="{{ROOT}}mustang-region-treks">Mustang Region</a></li>
+          <li><a href="{{ROOT}}dolpo-region-treks">Dolpo Region</a></li>
+          <li><a href="{{ROOT}}kanchenjunga-region-treks">Kanchenjunga Region</a></li>
+          <li><a href="{{ROOT}}makalu-region-treks">Makalu Region</a></li>
+          <li><a href="{{ROOT}}rolwaling-region-treks">Rolwaling Region</a></li>
+          <li><a href="{{ROOT}}ganesh-himal-region-treks">Ganesh Himal Region</a></li>
+          <li><a href="{{ROOT}}restricted-area-treks-nepal">Restricted Area Treks</a></li>
           <li><a href="{{ROOT}}peak-climbing-nepal">Peak Climbing</a></li>
-          <li><a href="{{ROOT}}nepal-tour-packages">Nepal Tour Packages</a></li>
           <li><a href="{{ROOT}}trekking-regions-nepal" class="footer-explore-all">All destinations →</a></li>
         </ul>
       </div>

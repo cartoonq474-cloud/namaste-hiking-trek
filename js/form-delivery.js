@@ -99,7 +99,7 @@
         }
         return;
       }
-      if (el.name === 'access_key') return;
+      if (el.name === 'access_key' || el.hasAttribute('data-no-submit')) return;
       if (type === 'submit' || type === 'button' || type === 'reset' || type === 'image') return;
       if (type === 'hidden' && !el.name) return;
       if ((type === 'checkbox' || type === 'radio') && !el.checked) return;
@@ -107,7 +107,8 @@
       var val = '';
       if (el.tagName === 'SELECT') {
         var opt = el.options[el.selectedIndex];
-        val = opt ? (opt.text || opt.value || '').trim() : (el.value || '').trim();
+        var rawSelectVal = (el.value || '').trim();
+        val = rawSelectVal ? ((opt ? (opt.text || opt.value) : rawSelectVal) || '').trim() : '';
       } else {
         val = (el.value || '').trim();
       }

@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
   accordionHeaders.forEach(button => {
     button.addEventListener('click', () => {
       const isExpanded = button.getAttribute('aria-expanded') === 'true';
-      const targetList = button.nextElementSibling;
+      const navCol = button.closest('.footer-nav-col');
+      const targetList = navCol ? navCol.querySelector('.footer-links-list') : button.nextElementSibling;
       const toggleIcon = button.querySelector('.accordion-toggle-icon');
 
       button.setAttribute('aria-expanded', !isExpanded);
