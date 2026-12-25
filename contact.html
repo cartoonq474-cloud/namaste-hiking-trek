@@ -504,161 +504,209 @@
     .contact-form-card {
       background: #FFFFFF;
       border: 1px solid var(--border-subtle, #E2E8F0);
-      border-radius: 20px;
-      padding: 36px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 16px;
+      padding: 32px 34px;
+      box-shadow: 0 10px 30px rgba(12, 43, 78, 0.06);
       scroll-margin-top: 100px;
     }
 
-    .contact-eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-brand-emerald, #047857);
-      margin-bottom: 8px;
-    }
-
     .contact-section-heading {
+      position: relative;
       font-family: var(--font-heading);
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
       font-weight: 800;
-      color: var(--color-primary-navy, #0C2B4E);
+      color: #0C2B4E;
       line-height: 1.2;
       margin: 0 0 8px 0;
+      padding-bottom: 6px;
+    }
+
+    .contact-section-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 42px;
+      height: 2px;
+      border-radius: 2px;
+      background: #059669;
     }
 
     .contact-section-sub {
-      color: var(--color-neutral-600, #475569);
-      font-size: 0.96rem;
-      line-height: 1.6;
-      margin: 0 0 26px 0;
+      color: #334155;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin: 0 0 24px 0;
     }
 
-    .contact-form-row {
+    .contact-form-card .inquiry-fields-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .contact-page .form-group {
+      gap: 18px 22px;
       margin-bottom: 18px;
     }
 
-    .contact-page .form-label {
+    .contact-form-card .inquiry-field {
       display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .contact-form-card .inquiry-field-full {
+      margin-bottom: 20px;
+    }
+
+    .contact-form-card .inquiry-label {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.87rem;
-      font-weight: 600;
-      color: var(--color-neutral-800, #1E293B);
-      margin-bottom: 7px;
+      gap: 7px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0C2B4E;
+      line-height: 1.3;
     }
 
-    .contact-opt-tag {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--color-neutral-500, #64748B);
+    .contact-label-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: #0C2B4E;
     }
 
-    .contact-page .form-input,
-    .contact-page .form-select,
-    .contact-page .form-textarea {
-      width: 100%;
-      min-height: 46px;
-      padding: 11px 14px;
-      border-radius: 10px;
+    .contact-req-star {
+      color: #DC2626;
+      font-weight: 700;
+      margin-left: -3px;
+    }
+
+    .contact-form-card .inquiry-control,
+    .contact-form-card .inquiry-country-trigger,
+    .contact-form-card .inquiry-dest-trigger,
+    .contact-form-card .inquiry-opt-trigger,
+    .contact-form-card .inquiry-date-trigger {
+      height: 44px;
+      min-height: 44px;
+      border-radius: 8px;
       border: 1px solid #CBD5E1;
-      background-color: #F8FAFC;
-      color: #0F172A;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
-    }
-
-    .contact-page .form-select {
-      padding-right: 14px;
-      font-size: 0.93rem;
-      cursor: pointer;
-    }
-
-    .contact-page .form-input::placeholder,
-    .contact-page .form-textarea::placeholder {
-      color: #64748B;
-      opacity: 0.85;
-    }
-
-    .contact-page .form-input:focus,
-    .contact-page .form-select:focus,
-    .contact-page .form-textarea:focus {
-      outline: none;
-      border-color: var(--color-brand-emerald, #047857);
       background-color: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+      color: #0F2942;
+      font-size: 0.93rem;
     }
 
-    .contact-page .form-textarea {
-      min-height: 132px;
+    .contact-form-card .inquiry-control::placeholder,
+    .contact-form-card .inquiry-date-trigger::placeholder,
+    .contact-form-card .inquiry-country-trigger.is-placeholder,
+    .contact-form-card .inquiry-dest-trigger.is-placeholder,
+    .contact-form-card .inquiry-opt-trigger.is-placeholder {
+      color: #64748B;
+      opacity: 1;
+    }
+
+    .contact-form-card .inquiry-control:focus,
+    .contact-form-card .inquiry-country-trigger:focus,
+    .contact-form-card .inquiry-country-trigger[aria-expanded="true"],
+    .contact-form-card .inquiry-dest-trigger:focus,
+    .contact-form-card .inquiry-dest-trigger[aria-expanded="true"],
+    .contact-form-card .inquiry-opt-trigger:focus,
+    .contact-form-card .inquiry-opt-trigger[aria-expanded="true"],
+    .contact-form-card .inquiry-date-trigger:focus,
+    .contact-form-card .inquiry-date-trigger[aria-expanded="true"],
+    .contact-form-card .inquiry-code-trigger:focus,
+    .contact-form-card .inquiry-code-trigger[aria-expanded="true"] {
+      border-color: #0C2B4E;
+      box-shadow: 0 0 0 3px rgba(12, 43, 78, 0.11);
+    }
+
+    .contact-form-card .inquiry-phone-wrap {
+      gap: 8px;
+    }
+
+    .contact-form-card .inquiry-code-trigger {
+      width: auto;
+      min-width: 80px;
+      height: 44px;
+      padding: 0 11px;
+      border: 1px solid #CBD5E1;
+      border-right: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #0F2942;
+      background-color: #FFFFFF;
+    }
+
+    .contact-form-card .inquiry-code-trigger .inquiry-flag-slot {
+      display: none;
+    }
+
+    .contact-form-card .inquiry-phone-wrap .inquiry-control {
+      border-radius: 8px;
+    }
+
+    .contact-form-card .inquiry-date-icon-btn {
+      right: 8px;
+      color: #0C2B4E;
+    }
+
+    .contact-form-card .inquiry-textarea {
+      height: auto;
+      min-height: 92px;
+      padding: 11px 14px;
       resize: vertical;
     }
 
-    .contact-submit-btn {
+    .contact-form-card .contact-submit-btn {
       width: 100%;
-      min-height: 52px;
-      padding: 14px 24px;
-      border-radius: 12px;
+      height: 48px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 8px;
       border: none;
-      background: var(--cta-primary-bg, linear-gradient(135deg, #059669, #047857));
+      background: #082D56;
       color: #FFFFFF;
       font-family: var(--font-heading);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.24);
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      box-shadow: none;
+      transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
     }
 
-    .contact-submit-btn:hover {
-      background: var(--cta-primary-hover, linear-gradient(135deg, #047857, #065F46));
+    .contact-form-card .contact-submit-btn:hover {
+      background: #062140;
       transform: translateY(-1px);
-      box-shadow: 0 12px 26px rgba(4, 120, 87, 0.30);
+      box-shadow: 0 8px 20px rgba(8, 45, 86, 0.22);
     }
 
-    .contact-submit-btn:focus-visible {
-      outline: 3px solid var(--color-brand-emerald-light, #6EE7B7);
+    .contact-form-card .contact-submit-btn:focus-visible {
+      outline: 3px solid #6EE7B7;
       outline-offset: 2px;
     }
 
-    .contact-submit-btn:disabled {
+    .contact-form-card .contact-submit-btn:disabled {
       opacity: 0.72;
       cursor: not-allowed;
       transform: none;
     }
 
-    .contact-form-reassurance {
+    .contact-form-card .inquiry-privacy-note {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px 18px;
-      margin-top: 14px;
-      font-size: 0.82rem;
-      color: var(--color-neutral-600, #475569);
+      gap: 7px;
+      margin: 14px 0 0;
+      font-size: 0.84rem;
+      color: #475569;
     }
 
-    .contact-form-reassurance span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .contact-form-reassurance svg {
-      color: var(--color-brand-emerald, #047857);
+    .contact-form-card .inquiry-privacy-note svg {
+      color: #0C2B4E;
       flex-shrink: 0;
     }
 
@@ -1112,9 +1160,9 @@
         border-radius: 16px;
       }
 
-      .contact-form-row {
+      .contact-form-card .inquiry-fields-grid {
         grid-template-columns: 1fr;
-        gap: 0;
+        gap: 14px;
       }
 
       .contact-sidebar {
@@ -1471,14 +1519,14 @@
             </div>
           </li>
 
-          <li><a href="blogs" class="nav-link">Blog</a></li>
+          <li><a href="blogs" class="nav-link">Blogs</a></li>
           <li><a href="contact" class="nav-link">Contact</a></li>
 
           <!-- Mobile Drawer Action Strip -->
           <li class="mobile-nav-drawer-actions">
-            <button class="btn btn-primary open-inquiry-btn mobile-drawer-cta">
-              <span>Book Your Trek</span> <span>↗</span>
-            </button>
+            <a href="custom-plan" class="btn btn-primary mobile-drawer-cta">
+              <span>Plan Your Trip</span> <span>↗</span>
+            </a>
             <a href="https://wa.me/9779849009919" target="_blank" class="mobile-drawer-whatsapp">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
               <span>Chat on WhatsApp</span>
@@ -1488,7 +1536,7 @@
       </nav>
 
       <div>
-        <button class="btn btn-primary open-inquiry-btn">Book Your Trek</button>
+        <a href="custom-plan" class="btn btn-primary">Plan Your Trip</a>
       </div>
     </div>
   </header>
@@ -1604,97 +1652,232 @@
 
           <!-- Left Column: Direct Message Form -->
           <div class="contact-form-card">
-            <span class="contact-eyebrow">Send a Message</span>
-            <h2 class="contact-section-heading">Tell Us About Your Nepal Plans</h2>
-            <p class="contact-section-sub">
-              Ask about a specific trek, request custom dates, or check group pricing. Share as little or as much as you know — we&rsquo;ll reply with clear, practical answers.
-            </p>
+            <h2 class="contact-section-heading">Send Us a Message</h2>
+            <p class="contact-section-sub">Fill out the form below and we&rsquo;ll get back to you as soon as possible.</p>
 
             <form id="contact-page-form" novalidate>
-              <div class="contact-form-row">
-                <div class="form-group">
-                  <label class="form-label" for="c-name">Full Name *</label>
-                  <input type="text" id="c-name" name="full_name" class="form-input" autocomplete="name" data-field-label="Full Name" required placeholder="e.g. David Miller">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="c-email">Email Address *</label>
-                  <input type="email" id="c-email" name="email" class="form-input" autocomplete="email" data-field-label="Email Address" required placeholder="e.g. david@example.com">
-                </div>
-              </div>
+              <div class="inquiry-fields-grid">
 
-              <div class="contact-form-row">
-                <div class="form-group">
-                  <label class="form-label" for="c-phone">
+                <!-- 1. Full Name -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="c-name">
+                    <svg class="contact-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.34 0-10 1.68-10 5v2c0 .55.45 1 1 1h18c.55 0 1-.45 1-1v-2c0-3.32-6.66-5-10-5z"/>
+                    </svg>
+                    <span>Full Name</span>
+                    <span class="contact-req-star" aria-hidden="true">*</span>
+                  </label>
+                  <input type="text" id="c-name" name="full_name" class="inquiry-control" autocomplete="name" data-field-label="Full Name" required placeholder="Enter your full name">
+                </div>
+
+                <!-- 2. Email Address -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="c-email">
+                    <svg class="contact-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <span>Email Address</span>
+                    <span class="contact-req-star" aria-hidden="true">*</span>
+                  </label>
+                  <input type="email" id="c-email" name="email" class="inquiry-control" autocomplete="email" data-field-label="Email Address" required placeholder="Enter your email address">
+                </div>
+
+                <!-- 3. Phone / WhatsApp -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="c-phone">
+                    <svg class="contact-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                    </svg>
                     <span>Phone / WhatsApp</span>
-                    <span class="contact-opt-tag">Optional</span>
+                    <span class="contact-req-star" aria-hidden="true">*</span>
                   </label>
-                  <input type="tel" id="c-phone" name="phone" class="form-input" autocomplete="tel" data-field-label="Phone / WhatsApp" placeholder="+1 (555) 000-0000">
+                  <div class="inquiry-phone-wrap">
+                    <div class="inquiry-code-picker" id="c-code-picker">
+                      <input type="hidden" id="c-country-code" name="country_code" data-field-label="Country Code" value="+977">
+                      <button type="button" class="inquiry-code-trigger" id="c-code-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select country calling code">
+                        <span class="inquiry-code-trigger-left">
+                          <span class="inquiry-flag-slot" id="c-code-flag">
+                            <img class="inquiry-flag-img" src="https://flagcdn.com/w40/np.png" srcset="https://flagcdn.com/w80/np.png 2x" width="22" height="15" alt="" onerror="this.style.display='none';this.parentNode.classList.add('is-fallback');">
+                            <span class="inquiry-flag-fallback">NP</span>
+                          </span>
+                          <span id="c-code-label">+977</span>
+                        </span>
+                        <svg class="inquiry-code-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M7 10l5 5 5-5z"/>
+                        </svg>
+                      </button>
+                      <div class="inquiry-code-menu" id="c-code-menu" role="dialog" aria-label="Country calling codes">
+                        <div class="inquiry-code-search-wrap">
+                          <input type="search" id="c-code-search" class="inquiry-code-search" placeholder="Search country or code..." autocomplete="off" data-no-submit>
+                        </div>
+                        <ul class="inquiry-code-list" id="c-code-list" role="listbox" aria-label="Country calling code options"></ul>
+                      </div>
+                    </div>
+                    <input type="tel" id="c-phone" name="phone" class="inquiry-control" autocomplete="tel-national" data-field-label="Phone / WhatsApp" required placeholder="Enter phone number">
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="c-subject">Inquiry Type</label>
-                  <select id="c-subject" name="inquiry_type" class="form-select" data-field-label="Inquiry Type">
-                    <option value="trek-inquiry">General Trek Inquiry</option>
-                    <option value="custom-trip">Custom Itinerary Request</option>
-                    <option value="group-booking">Group or Private Departure</option>
-                    <option value="peak-climbing">Peak Climbing &amp; Expeditions</option>
-                    <option value="nepal-tour">Nepal Cultural or Safari Tour</option>
-                    <option value="existing-booking">Existing Booking / Support</option>
-                    <option value="partnership">Partnership / B2B / Press</option>
-                  </select>
+
+                <!-- 4. Country -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="c-country-trigger">
+                    <svg class="contact-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <span>Country</span>
+                    <span class="contact-req-star" aria-hidden="true">*</span>
+                  </label>
+                  <div class="inquiry-country-picker" id="c-country-picker">
+                    <input type="text" id="c-country" name="country" class="inquiry-sr-input" tabindex="-1" aria-hidden="true" data-field-label="Country" required>
+                    <button type="button" class="inquiry-country-trigger is-placeholder" id="c-country-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="inquiry-country-trigger-left" id="c-country-display">
+                        <span>Select your country</span>
+                      </span>
+                      <svg class="inquiry-country-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M7 10l5 5 5-5z"/>
+                      </svg>
+                    </button>
+                    <div class="inquiry-country-menu" id="c-country-menu" role="dialog" aria-label="Countries">
+                      <div class="inquiry-code-search-wrap">
+                        <input type="search" id="c-country-search" class="inquiry-code-search" placeholder="Search country..." autocomplete="off" data-no-submit>
+                      </div>
+                      <ul class="inquiry-code-list" id="c-country-list" role="listbox" aria-label="Country options"></ul>
+                    </div>
+                  </div>
                 </div>
+
+                <!-- 5. Destination / Trip -->
+                <div class="inquiry-field" style="grid-column: 1 / -1;">
+                  <label class="inquiry-label" for="c-dest-trigger">
+                    <svg class="contact-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                    </svg>
+                    <span>Destination / Trip</span>
+                    <span class="contact-req-star" aria-hidden="true">*</span>
+                  </label>
+                  <div class="inquiry-dest-picker" id="c-dest-picker">
+                    <input type="text" id="c-destination" name="destination" class="inquiry-sr-input" tabindex="-1" aria-hidden="true" data-field-label="Destination / Trip" required>
+                    <button type="button" class="inquiry-dest-trigger is-placeholder" id="c-dest-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="inquiry-dest-trigger-left" id="c-dest-display">
+                        <span class="inquiry-dest-trigger-text">Select your destination</span>
+                      </span>
+                      <svg class="inquiry-dest-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M7 10l5 5 5-5z"/>
+                      </svg>
+                    </button>
+                    <div class="inquiry-dest-menu" id="c-dest-menu" role="dialog" aria-label="Destinations, treks and tours">
+                      <div class="inquiry-code-search-wrap">
+                        <input type="search" id="c-dest-search" class="inquiry-code-search" placeholder="Search all treks, peak climbs &amp; tours..." autocomplete="off" data-no-submit>
+                      </div>
+                      <div class="inquiry-dest-tabs" role="tablist" aria-label="Package categories">
+                        <button type="button" class="inquiry-dest-tab is-active" data-dest-cat="all" role="tab" aria-selected="true">All</button>
+                        <button type="button" class="inquiry-dest-tab" data-dest-cat="trek" role="tab" aria-selected="false">Treks</button>
+                        <button type="button" class="inquiry-dest-tab" data-dest-cat="tour" role="tab" aria-selected="false">Tours</button>
+                        <button type="button" class="inquiry-dest-tab" data-dest-cat="peak" role="tab" aria-selected="false">Peak Climbing</button>
+                      </div>
+                      <ul class="inquiry-dest-list" id="c-dest-list" role="listbox" aria-label="Destination options"></ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. Preferred Travel Date -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="c-date-trigger">
+                    <svg class="contact-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1.5A2.5 2.5 0 0 1 22 6.5v13A2.5 2.5 0 0 1 19.5 22h-15A2.5 2.5 0 0 1 2 19.5v-13A2.5 2.5 0 0 1 4.5 4H6V3a1 1 0 0 1 1-1zm12.5 7H4.5v10.5a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V9zM8 12h3v3H8v-3zm5 0h3v3h-3v-3z"/>
+                    </svg>
+                    <span>Preferred Travel Date</span>
+                  </label>
+                  <div class="inquiry-date-picker" id="c-date-picker">
+                    <input type="hidden" id="c-start-date" name="preferred_travel_date" data-field-label="Preferred Travel Date" value="">
+                    <input type="text" id="c-date-trigger" class="inquiry-date-trigger" placeholder="Select date" autocomplete="off" aria-haspopup="dialog" aria-expanded="false" data-no-submit>
+                    <button type="button" id="c-date-icon-btn" class="inquiry-date-icon-btn" aria-label="Toggle date calendar">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1.5A2.5 2.5 0 0 1 22 6.5v13A2.5 2.5 0 0 1 19.5 22h-15A2.5 2.5 0 0 1 2 19.5v-13A2.5 2.5 0 0 1 4.5 4H6V3a1 1 0 0 1 1-1zm12.5 7H4.5v10.5a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V9zM8 12h3v3H8v-3z"/>
+                      </svg>
+                    </button>
+                    <div class="inquiry-date-menu" id="c-date-menu" role="dialog" aria-label="Choose preferred travel date">
+                      <div class="inquiry-cal-header">
+                        <button type="button" class="inquiry-cal-nav" id="c-cal-prev" aria-label="Previous month">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                        <div class="inquiry-cal-selects">
+                          <select id="c-cal-month" class="inquiry-cal-select" aria-label="Select month" data-no-submit></select>
+                          <select id="c-cal-year" class="inquiry-cal-select" aria-label="Select year" data-no-submit></select>
+                        </div>
+                        <button type="button" class="inquiry-cal-nav" id="c-cal-next" aria-label="Next month">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                      </div>
+                      <div class="inquiry-cal-weekdays" aria-hidden="true">
+                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                      </div>
+                      <div class="inquiry-cal-days" id="c-cal-days"></div>
+                      <div class="inquiry-cal-footer">
+                        <button type="button" class="inquiry-cal-action is-clear" id="c-cal-clear">Clear</button>
+                        <button type="button" class="inquiry-cal-action is-today" id="c-cal-today">Today</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6. Number of Travelers -->
+                <div class="inquiry-field">
+                  <label class="inquiry-label" for="c-travelers-trigger">
+                    <svg class="contact-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                    <span>Number of Travelers</span>
+                  </label>
+                  <div class="inquiry-opt-picker" id="c-travelers-picker">
+                    <input type="hidden" id="c-travelers" name="travelers" data-field-label="Number of Travelers" value="">
+                    <button type="button" class="inquiry-opt-trigger is-placeholder" id="c-travelers-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="inquiry-dest-trigger-text" id="c-travelers-display">Select number</span>
+                      <svg class="inquiry-dest-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M7 10l5 5 5-5z"/>
+                      </svg>
+                    </button>
+                    <div class="inquiry-opt-menu" id="c-travelers-menu" role="dialog" aria-label="Number of travelers">
+                      <ul class="inquiry-opt-list" id="c-travelers-list" role="listbox" aria-label="Traveler count presets"></ul>
+                      <div class="inquiry-trav-stepper">
+                        <span>Exact size</span>
+                        <div class="inquiry-trav-controls">
+                          <button type="button" class="inquiry-trav-btn" id="c-trav-minus" aria-label="Decrease travelers">&minus;</button>
+                          <span class="inquiry-trav-num" id="c-trav-count">2</span>
+                          <button type="button" class="inquiry-trav-btn" id="c-trav-plus" aria-label="Increase travelers">+</button>
+                          <button type="button" class="inquiry-trav-apply" id="c-trav-apply">Set</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
               </div>
 
-              <div class="contact-form-row">
-                <div class="form-group">
-                  <label class="form-label" for="c-region">
-                    <span>Preferred Region or Trek</span>
-                    <span class="contact-opt-tag">Optional</span>
-                  </label>
-                  <select id="c-region" name="preferred_region" class="form-select" data-field-label="Preferred Region / Trek">
-                    <option value="">Not sure yet — help me choose</option>
-                    <option value="Everest Region">Everest Region (EBC, Gokyo, Three Passes)</option>
-                    <option value="Annapurna Region">Annapurna Region (ABC, Circuit, Mardi, Poon Hill)</option>
-                    <option value="Manaslu Region">Manaslu &amp; Tsum Valley</option>
-                    <option value="Langtang Region">Langtang &amp; Gosaikunda</option>
-                    <option value="Mustang / Dolpo">Upper Mustang or Dolpo</option>
-                    <option value="Kanchenjunga / Makalu">Kanchenjunga, Makalu or Remote</option>
-                    <option value="Peak Climbing">Peak Climbing (Mera, Island, Lobuche)</option>
-                    <option value="Nepal Tours">Nepal Tours (Kathmandu, Pokhara, Chitwan)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="c-group">
-                    <span>Group Size &amp; Timing</span>
-                    <span class="contact-opt-tag">Optional</span>
-                  </label>
-                  <input type="text" id="c-group" name="group_and_timing" class="form-input" data-field-label="Group Size & Timing" placeholder="e.g. 2 trekkers, Oct 2027">
-                </div>
-              </div>
-
-              <div class="form-group" style="margin-bottom: 22px;">
-                <label class="form-label" for="c-message">Your Message *</label>
-                <textarea id="c-message" name="message" class="form-textarea" rows="5" data-field-label="Message" required placeholder="Tell us about your questions, ideal dates, fitness pace, or any special requests..."></textarea>
+              <!-- 7. Your Message -->
+              <div class="inquiry-field inquiry-field-full">
+                <label class="inquiry-label" for="c-message">
+                  <svg class="contact-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 11H6V9h2v2zm5 0h-2V9h2v2zm5 0h-2V9h2v2z"/>
+                  </svg>
+                  <span>Your Message</span>
+                  <span class="contact-req-star" aria-hidden="true">*</span>
+                </label>
+                <textarea id="c-message" name="message" class="inquiry-control inquiry-textarea" rows="4" data-field-label="Your Message" required placeholder="Tell us about your travel plans, questions, or special requirements..."></textarea>
               </div>
 
               <button type="submit" class="contact-submit-btn">
-                <span>Send Message to Kathmandu Team</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                </svg>
+                <span>Send Message</span>
               </button>
 
-              <div class="contact-form-reassurance">
-                <span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Avg. reply under 4 hours
-                </span>
-                <span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  No obligation or spam
-                </span>
-                <span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Direct to info@namastehikingtrek.com
-                </span>
-              </div>
+              <p class="inquiry-privacy-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2zm-7-3a2 2 0 1 1 4 0v3h-4V7z"/>
+                </svg>
+                <span>Your information is safe with us.</span>
+              </p>
             </form>
           </div>
 
@@ -2530,25 +2713,28 @@
         });
       });
 
-      // 3. Optional URL Query Pre-fill (e.g., ?subject=group-booking&trek=Everest)
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var subjectParam = params.get('subject');
-        if (subjectParam) {
-          var subjSelect = document.getElementById('c-subject');
-          if (subjSelect && subjSelect.querySelector('option[value="' + CSS.escape(subjectParam) + '"]')) {
-            subjSelect.value = subjectParam;
-          }
-        }
-        var trekParam = params.get('trek') || params.get('trip');
-        if (trekParam) {
-          var msgArea = document.getElementById('c-message');
-          if (msgArea && !msgArea.value.trim()) {
-            msgArea.value = 'Hi Namaste Hiking Trek team, I would like more information about: ' + trekParam + '.';
-          }
-        }
-      } catch (_) {}
     })();
+  </script>
+  <script type="module">
+    import { injectInquiryWidgetStyles, initInquiryFormWidget } from './js/inquiry-form-widget.js';
+
+    injectInquiryWidgetStyles();
+    const contactForm = document.getElementById('contact-page-form');
+    const widgetCtrl = contactForm ? initInquiryFormWidget('c', contactForm) : null;
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const trekParam = params.get('trek') || params.get('trip') || params.get('destination');
+      if (trekParam && widgetCtrl) {
+        const matched = widgetCtrl.setDestinationByTitle(trekParam);
+        const msgArea = document.getElementById('c-message');
+        if (!matched && msgArea && !msgArea.value.trim()) {
+          msgArea.value = 'Hi Namaste Hiking Trek team, I would like more information about: ' + trekParam + '.';
+        }
+      } else if (params.get('subject') === 'custom-trip' && widgetCtrl) {
+        widgetCtrl.setDestinationByTitle('Not sure yet — help me choose');
+      }
+    } catch (_) {}
   </script>
 </body>
 </html>

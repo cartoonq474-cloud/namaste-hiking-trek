@@ -1598,9 +1598,10 @@ export function initInquiryFormWidget(prefix, formEl) {
         '<span class="inquiry-dest-trigger-text">' + item.name + '</span>' +
         (item.days ? '<span class="inquiry-dest-days">' + item.days + '</span>' : '');
     } else {
+      const placeholderText = destTrigger.getAttribute('data-placeholder') || 'Select your destination';
       destInput.value = '';
       destTrigger.classList.add('is-placeholder');
-      destDisplay.innerHTML = '<span class="inquiry-dest-trigger-text">Select your destination</span>';
+      destDisplay.innerHTML = '<span class="inquiry-dest-trigger-text">' + placeholderText + '</span>';
     }
   }
 
@@ -2020,6 +2021,31 @@ export function initInquiryFormWidget(prefix, formEl) {
     return ctrl;
   }
 
+  const interestPicker = setupOptionPicker({
+    id: 'interest',
+    pickerId: `${p}-interest-picker`,
+    inputId: `${p}-interest`,
+    triggerId: `${p}-interest-trigger`,
+    displayId: `${p}-interest-display`,
+    menuId: `${p}-interest-menu`,
+    listId: `${p}-interest-list`,
+    placeholder: 'Select an option',
+    options: [
+      { value: 'Trekking in Nepal', label: 'Trekking in Nepal', tag: 'Treks' },
+      { value: 'Everest Region Treks', label: 'Everest Region Treks', tag: 'Khumbu' },
+      { value: 'Annapurna Region Treks', label: 'Annapurna Region Treks', tag: 'Annapurna' },
+      { value: 'Manaslu & Tsum Valley', label: 'Manaslu & Tsum Valley', tag: 'Restricted' },
+      { value: 'Langtang & Gosaikunda', label: 'Langtang & Gosaikunda', tag: 'Near KTM' },
+      { value: 'Mustang / Dolpo / Remote Treks', label: 'Mustang / Dolpo / Remote Treks', tag: 'Wilderness' },
+      { value: 'Peak Climbing & Expeditions', label: 'Peak Climbing & Expeditions', tag: '6,000m+' },
+      { value: 'Nepal Cultural & Safari Tours', label: 'Nepal Cultural & Safari Tours', tag: 'Tours' },
+      { value: 'Custom Itinerary Request', label: 'Custom Itinerary Request', tag: 'Tailored' },
+      { value: 'Group or Private Departure', label: 'Group or Private Departure', tag: 'Group / Private' },
+      { value: 'Existing Booking / Support', label: 'Existing Booking / Support', tag: 'Support' },
+      { value: 'Partnership / B2B / Press', label: 'Partnership / B2B / Press', tag: 'B2B' }
+    ]
+  });
+
   const travelersPicker = setupOptionPicker({
     id: 'travelers',
     pickerId: `${p}-travelers-picker`,
@@ -2116,6 +2142,7 @@ export function initInquiryFormWidget(prefix, formEl) {
     setSelectedDest(null);
     exactTravelers = 2;
     if (travCountEl) travCountEl.textContent = '2';
+    if (interestPicker) interestPicker.setValue('');
     if (travelersPicker) travelersPicker.setValue('');
     if (durationPicker) durationPicker.setValue('');
     if (budgetPicker) budgetPicker.setValue('');
@@ -2154,6 +2181,9 @@ export function initInquiryFormWidget(prefix, formEl) {
 
   return {
     setDestinationByTitle,
+    setInterestValue: (val, label) => {
+      if (interestPicker) interestPicker.setValue(val, label);
+    },
     closeAllMenus,
     hasOpenMenu,
     resetWidgetState
