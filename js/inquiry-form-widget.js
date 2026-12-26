@@ -109,7 +109,7 @@ export const DIAL_CODES = [
 export const DESTINATIONS = [
   // Everest Region Treks
   { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Base Camp Trek', days: '14 Days' },
-  { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Base Camp Luxury Trek', days: '12 Days' },
+  { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Base Camp Luxury Trek', days: '16 Days' },
   { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Base Camp with Cho La Pass Trek', days: '19 Days' },
   { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Base Camp via Gokyo Lakes Trek', days: '18 Days' },
   { group: 'Everest Region Treks', cat: 'trek', name: 'Everest Three High Passes Trek', days: '21 Days' },

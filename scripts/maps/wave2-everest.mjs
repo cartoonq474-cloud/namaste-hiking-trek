@@ -64,29 +64,24 @@ const KTM_LUKLA_FLIGHT = `
 `;
 
 export const WAVE2_SPECS = [
-  // ==================== 1. EBC LUXURY TREK (12 Days, Heli Return) ====================
+  // ==================== 1. EBC LUXURY TREK (16 Days) ====================
   {
     slug: 'everest-base-camp-luxury-trek',
-    title: 'EBC LUXURY TREK — 12 DAYS',
-    subtitle: 'HELICOPTER IN & OUT • PHERICHE RETURN • EBC (5,364m)',
+    title: 'EBC LUXURY TREK — 16 DAYS',
+    subtitle: 'LUXURY LODGES • EBC (5,364m) • KALA PATTHAR (5,545m)',
     regionKey: 'KHUMBU',
     insetX: 696, insetY: 706,
-    legend: { season: 'Mar–May, Sep–Nov', mainTrail: true, secondaryTrail: true, helicopter: true, peak: true, overnight: true, landmark: true },
-    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 12: Final Departure from Kathmandu',
+    legend: { season: 'Mar–May, Sep–Nov', mainTrail: true, secondaryTrail: true, flight: true, peak: true, overnight: true, landmark: true },
+    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 16: Final Departure from Kathmandu',
     body: `
       ${secondaryPath(`${SEG_KYANG_GOKYO} ${SEG_GOKYO_CHOLA_LOB} ${SEG_NAMCHE_THAME_RENJO_GOKYO} ${SEG_DING_KONGMA_LOB}`)}
       ${mainPath(`${SEG_LUKLA_NAMCHE} ${SEG_NAMCHE_KYANG} ${SEG_KYANG_TENG_PANG} ${SEG_JUNC_DING_THUK} ${SEG_THUK_PHER_JUNC} ${SEG_THUK_LOB_GS_EBC}`)}
       ${mainPath(SEG_GS_KP, { width: 2.5 })}
 
-      <!-- Helicopter In: Kathmandu -> Lukla -->
+      <!-- Flight via Ramechhap: Kathmandu <-> Lukla (D3 / D14) -->
       ${flightArc('M 196,1022 C 258,954 360,956 432,1026')}
-      ${heliIcon(316, 974, -8, 1.0)}
-      <text x="316" y="956" text-anchor="middle" font-size="9.8" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Heli Flight: Day 2</text>
-
-      <!-- Helicopter Return: Pheriche -> Kathmandu (Day 11) -->
-      ${flightArc('M 602,486 C 482,580 302,690 210,828 C 166,894 140,948 128,992', { dashed: true, width: 2.6 })}
-      ${heliIcon(312, 718, 142, 1.02)}
-      <text x="278" y="704" text-anchor="end" font-size="9.8" font-weight="700" fill="#047857" paint-order="stroke" stroke="#fff" stroke-width="3">Heli Return: Day 11</text>
+      ${planeIcon(316, 974, -8, 1.0)}
+      <text x="316" y="954" text-anchor="middle" font-size="9.6" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Flight via Ramechhap (D3 / D14)</text>
 
       ${khumbuPeaks()}
       ${stupaIcon(92, 1004, 0.94)}
@@ -98,25 +93,26 @@ export const WAVE2_SPECS = [
       ${secondaryPath('M 664,470 C 664,452 664,438 666,426')}
 
       <g filter="url(#softShadow)">
-        ${stayCluster(164, 1032, [1, 11], { r: 11.2, spacing: 24 })}
-        ${stayBadge(394, 884, 2)}
-        ${stayCluster(392, 712, [3, 4], { r: 11.2, spacing: 23.5 })}
-        ${stayBadge(508, 630, 5)}
-        ${stayCluster(666, 480, [6, 7], { r: 11, spacing: 23 })}
-        ${stayBadge(598, 358, 8)}
-        ${stayBadge(634, 264, 9)}
-        ${stayBadge(614, 480, 10)}
+        ${stayCluster(164, 1030, [1, 2, 14, 15], { r: 9.8, spacing: 21, layout: 'grid2' })}
+        ${stayBadge(442, 1028, 13, { r: 10.8 })}
+        ${stayBadge(394, 884, 3)}
+        ${stayCluster(392, 712, [4, 5, 12], { r: 10, spacing: 21, layout: 'tri' })}
+        ${stayBadge(508, 630, 6)}
+        ${stayCluster(666, 480, [7, 8], { r: 10.8, spacing: 23 })}
+        ${stayBadge(598, 358, 9)}
+        ${stayBadge(634, 264, 10)}
+        ${stayBadge(614, 480, 11)}
       </g>
 
       ${textLabel(92, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12.4 })}
-      ${textLabel(460, 1038, 'Lukla', '2,860m (Heli)', { nameSize: 12.2, altSize: 10 })}
+      ${textLabel(464, 1032, 'Lukla', '2,860m', { nameSize: 12.2, altSize: 10 })}
       ${textLabel(414, 882, 'Phakding', '2,610m', { nameSize: 12.4 })}
       ${textLabel(422, 720, 'Namche Bazaar', '3,440m', { nameSize: 12.6 })}
       ${textLabel(422, 646, 'Everest View Hotel', '3,880m', { anchor: 'end', nameSize: 10, altSize: 9.2, gap: 11.5 })}
-      ${textLabel(528, 632, 'Tengboche / Deboche', '3,860m', { nameSize: 11.6 })}
+      ${textLabel(528, 632, 'Tengboche / Deboche', '3,820m', { nameSize: 11.6 })}
       ${textLabel(690, 502, 'Dingboche', '4,410m', { nameSize: 12.4 })}
-      ${textLabel(682, 418, 'Nangkartshang', '5,083m', { nameSize: 9.8, altSize: 9, gap: 11 })}
-      ${textLabel(592, 480, 'Pheriche', '4,371m (Heli Out)', { anchor: 'end', nameSize: 12, altSize: 9.8 })}
+      ${textLabel(682, 418, 'Nagkartshang', '5,083m', { nameSize: 9.8, altSize: 9, gap: 11 })}
+      ${textLabel(592, 480, 'Pheriche', '4,371m', { anchor: 'end', nameSize: 12, altSize: 9.8 })}
       ${textLabel(578, 360, 'Lobuche', '4,910m', { anchor: 'end', nameSize: 12.4 })}
       ${textLabel(615, 266, 'Gorak Shep', '5,164m', { anchor: 'end', nameSize: 12.4 })}
       ${textLabel(598, 214, 'Kala Patthar', '5,545m', { anchor: 'end', nameSize: 12 })}
