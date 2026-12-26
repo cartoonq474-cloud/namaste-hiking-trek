@@ -120,7 +120,7 @@ export const DESTINATIONS = [
 
   // Annapurna Region Treks
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Base Camp Trek', days: '12 Days' },
-  { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Base Camp Luxury Trek', days: '15 Days' },
+  { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Base Camp Luxury Trek', days: '13 Days' },
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Sanctuary Trek', days: '11 Days' },
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Circuit Trek', days: '16 Days' },
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Circuit Trek with Tilicho Lake', days: '16 Days' },

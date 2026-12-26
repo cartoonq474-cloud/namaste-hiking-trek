@@ -1787,7 +1787,7 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
     ]
   },
   "abc_luxury": {
-    "name": "Annapurna Base Camp Luxury Trek",
+    "name": "Annapurna Base Camp Luxury Trek (13 Days)",
     "points": [
       {
         "day": "Day 1",
@@ -1797,85 +1797,73 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
       },
       {
         "day": "Day 2",
+        "spot": "Kathmandu (Sightseeing)",
+        "altitudeM": 1400,
+        "altitudeFt": 4593
+      },
+      {
+        "day": "Day 3",
         "spot": "Pokhara",
         "altitudeM": 820,
         "altitudeFt": 2690
       },
       {
-        "day": "Day 3",
-        "spot": "Ghandruk",
-        "altitudeM": 2000,
-        "altitudeFt": 6561
-      },
-      {
         "day": "Day 4",
-        "spot": "Chhomrong",
-        "altitudeM": 2150,
-        "altitudeFt": 7053
+        "spot": "Ghorepani",
+        "altitudeM": 2874,
+        "altitudeFt": 9429
       },
       {
         "day": "Day 5",
-        "spot": "Bamboo",
-        "altitudeM": 2300,
-        "altitudeFt": 7545
+        "spot": "Poon Hill / Chuile",
+        "altitudeM": 3210,
+        "altitudeFt": 10531
       },
       {
         "day": "Day 6",
-        "spot": "Dovan",
-        "altitudeM": 2600,
-        "altitudeFt": 8530
+        "spot": "Sinuwa",
+        "altitudeM": 2360,
+        "altitudeFt": 7743
       },
       {
         "day": "Day 7",
-        "spot": "Himalaya",
-        "altitudeM": 2870,
-        "altitudeFt": 9416
-      },
-      {
-        "day": "Day 8",
         "spot": "Deurali",
         "altitudeM": 3200,
         "altitudeFt": 10498
       },
       {
-        "day": "Day 9",
-        "spot": "MBC",
-        "altitudeM": 3700,
-        "altitudeFt": 12139
-      },
-      {
-        "day": "Day 10",
+        "day": "Day 8",
         "spot": "Annapurna BC",
         "altitudeM": 4130,
         "altitudeFt": 13549
       },
       {
-        "day": "Day 11",
+        "day": "Day 9",
         "spot": "Bamboo",
-        "altitudeM": 2300,
-        "altitudeFt": 7545
+        "altitudeM": 2310,
+        "altitudeFt": 7578
       },
       {
-        "day": "Day 12",
+        "day": "Day 10",
+        "spot": "Jhinu Danda",
+        "altitudeM": 1780,
+        "altitudeFt": 5840
+      },
+      {
+        "day": "Day 11",
         "spot": "Pokhara",
         "altitudeM": 820,
         "altitudeFt": 2690
       },
       {
+        "day": "Day 12",
+        "spot": "Kathmandu",
+        "altitudeM": 1400,
+        "altitudeFt": 4593
+      },
+      {
         "day": "Day 13",
-        "spot": "Kathmandu",
-        "altitudeM": 1400,
-        "altitudeFt": 4593
-      },
-      {
-        "day": "Day 14",
-        "spot": "Kathmandu",
-        "altitudeM": 1400,
-        "altitudeFt": 4593
-      },
-      {
-        "day": "Day 15",
-        "spot": "Kathmandu",
+        "spot": "Kathmandu (Departure)",
         "altitudeM": 1400,
         "altitudeFt": 4593
       }

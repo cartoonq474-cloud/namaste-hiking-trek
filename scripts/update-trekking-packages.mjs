@@ -101,11 +101,11 @@ const MISSING_TREK_CARDS = [
     durationBucket: 'long',
     difficultyAttr: 'moderate',
     seasons: 'spring,autumn,winter',
-    desc: 'Walk into the amphitheater of Annapurna Sanctuary with 5-star Kathmandu and Pokhara hotels and top sanctuary lodges.',
-    daysText: '15 Days',
+    desc: 'Walk to Poon Hill sunrise and the Annapurna Sanctuary with 5-star Kathmandu and Pokhara hotels, domestic flights, and top mountain lodges.',
+    daysText: '13 Days',
     altText: '4,130 m',
     diffText: 'Moderate',
-    price: '$1,700',
+    price: '$2,025',
     image: 'images/treks/annapurna-base-camp/annapurna-base-camp-annapurna-range-sunrise-03.jpg'
   },
   {

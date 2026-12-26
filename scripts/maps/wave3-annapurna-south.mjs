@@ -425,55 +425,64 @@ export const WAVE3_SPECS = [
     `,
   },
 
-  // ==================== 8. ABC LUXURY TREK (15 Days) ====================
+  // ==================== 8. ABC LUXURY TREK (13 Days) ====================
   {
     slug: 'annapurna-base-camp-luxury-trek',
-    title: 'ABC LUXURY TREK — 15 DAYS',
-    subtitle: 'SCENIC FLIGHT • GHANDRUK • ANNAPURNA BC (4,130m)',
+    title: 'ABC LUXURY TREK — 13 DAYS',
+    subtitle: 'SCENIC FLIGHT • POON HILL (3,210m) • ANNAPURNA BC (4,130m)',
     regionKey: 'ANNAPURNA',
     insetX: 696, insetY: 706,
-    legend: { season: 'Mar–May, Sep–Nov', mainTrail: true, road: true, flight: true, lake: true, peak: true, overnight: true, landmark: true },
-    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 15: Final Departure from Kathmandu',
+    legend: { season: 'Mar–May, Sep–Nov', mainTrail: true, secondaryTrail: true, road: true, flight: true, lake: true, peak: true, overnight: true, landmark: true },
+    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 13: Final Departure from Kathmandu',
     body: `
-      ${ktmPokharaFlight('Flight: Day 2 & Day 13')}
+      ${ktmPokharaFlight('Flight: Day 3 & Day 12')}
       ${phewaLake(0, 0)}
-      ${roadPath('M 584,842 C 544,768 504,704 474,644')}
-      ${roadIcon(528, 742, 0.88)}
-      <text x="548" y="746" font-size="9.6" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">Private Drive</text>
+      ${roadPath('M 584,842 C 504,804 424,768 342,724')}
+      ${roadPath('M 566,642 C 584,710 590,774 588,836')}
+      ${roadIcon(462, 782, 0.86)}
+      ${roadIcon(586, 738, 0.84)}
+      <text x="446" y="808" text-anchor="middle" font-size="9.4" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">4WD Drive: Banthati</text>
+      <text x="598" y="740" font-size="9.2" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">Jhinu Drive</text>
 
-      ${mainPath('M 474,644 C 480,582 496,520 510,460 C 524,400 542,340 558,282 C 568,248 574,226 576,208')}
+      ${mainPath('M 342,724 C 316,656 306,590 318,524 C 328,472 372,448 424,474 C 464,494 494,514 522,494 C 548,474 558,424 564,368 C 570,312 578,260 584,218')}
+      ${mainPath('M 584,218 C 586,320 584,424 574,524 C 570,568 568,610 566,642')}
+      ${secondaryPath('M 318,524 C 328,484 338,450 344,424')}
+
+      ${pinIcon(344, 424, { scale: 1.0, fill: AMBER_LIGHT })}
+      ${pinIcon(584, 218, { scale: 1.24, fill: AMBER, halo: true })}
+      ${pinIcon(576, 286, { scale: 0.82, fill: AMBER_LIGHT })}
+
+      ${peakIcon(468, 174, { scale: 1.12, label: 'Annapurna I', alt: '8,091m', labelDy: 15, bold: true, hero: true })}
+      ${peakIcon(192, 360, { scale: 0.96, label: 'Dhaulagiri I', alt: '8,167m', labelDy: 14 })}
+      ${peakIcon(392, 272, { scale: 0.9, label: 'Annapurna South', alt: '7,219m', labelDy: 14 })}
+      ${peakIcon(786, 286, { scale: 1.02, label: 'Machhapuchhre', alt: '6,993m', labelDy: 14, bold: true })}
+
       ${stupaIcon(92, 1004, 0.94)}
 
-      ${peakIcon(456, 174, { scale: 1.14, label: 'Annapurna I', alt: '8,091m', labelDy: 15, bold: true, hero: true })}
-      ${peakIcon(220, 332, { scale: 0.96, label: 'Annapurna South', alt: '7,219m', labelDy: 14 })}
-      ${peakIcon(378, 356, { scale: 0.9, label: 'Hiunchuli', alt: '6,441m', labelDy: 14 })}
-      ${peakIcon(786, 286, { scale: 1.04, label: 'Machhapuchhre', alt: '6,993m', labelDy: 14, bold: true })}
-
-      ${pinIcon(576, 208, { scale: 1.24, fill: AMBER, halo: true })}
-
       <g filter="url(#softShadow)">
-        ${stayCluster(164, 1030, [1, 13, 14], { r: 10.6, spacing: 22.5, layout: 'row' })}
-        ${stayCluster(616, 842, [2, 12], { r: 11, spacing: 23.5 })}
-        ${stayBadge(474, 644, 3, { r: 11 })}
-        ${stayBadge(488, 566, 4, { r: 11 })}
-        ${stayCluster(506, 492, [5, 11], { r: 10.6, spacing: 22.5 })}
-        ${stayBadge(522, 424, 6, { r: 11 })}
-        ${stayBadge(536, 368, 7, { r: 11 })}
-        ${stayBadge(550, 314, 8, { r: 11 })}
-        ${stayBadge(566, 260, 9, { r: 11 })}
-        ${stayBadge(576, 212, 10, { r: 11 })}
+        ${stayCluster(164, 1030, [1, 2, 12], { r: 10.6, spacing: 22.5, layout: 'row' })}
+        ${stayCluster(618, 842, [3, 11], { r: 11, spacing: 23.5 })}
+        ${stayBadge(318, 524, 4, { r: 11 })}
+        ${stayBadge(420, 472, 5, { r: 11 })}
+        ${stayBadge(520, 496, 6, { r: 11 })}
+        ${stayBadge(564, 368, 7, { r: 11 })}
+        ${stayBadge(584, 224, 8, { r: 11 })}
+        ${stayBadge(580, 464, 9, { r: 11 })}
+        ${stayBadge(566, 642, 10, { r: 11 })}
       </g>
 
       ${textLabel(92, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12.2 })}
-      ${textLabel(652, 842, 'Pokhara', '820m', { nameSize: 12.2 })}
-      ${textLabel(452, 644, 'Ghandruk', '2,000m', { anchor: 'end', nameSize: 12 })}
-      ${textLabel(468, 566, 'Chhomrong', '2,150m', { anchor: 'end', nameSize: 12 })}
-      ${textLabel(544, 492, 'Bamboo', '2,300m', { nameSize: 11.8 })}
-      ${textLabel(502, 424, 'Dovan', '2,600m', { anchor: 'end', nameSize: 11.6 })}
-      ${textLabel(558, 368, 'Himalaya', '2,870m', { nameSize: 11.6 })}
-      ${textLabel(530, 314, 'Deurali', '3,200m', { anchor: 'end', nameSize: 11.6 })}
-      ${textLabel(588, 262, 'MBC', '3,700m', { nameSize: 11.4 })}
-      ${textLabel(600, 200, 'ANNAPURNA BC', '4,130m', { nameSize: 13.4, altSize: 11.2, nameWeight: 700 })}
+      ${textLabel(654, 842, 'Pokhara', '820m', { nameSize: 12.2 })}
+      ${textLabel(328, 744, 'Banthati', '2,210m', { anchor: 'end', nameSize: 10.8, altSize: 9.2 })}
+      ${textLabel(298, 524, 'Ghorepani', '2,874m', { anchor: 'end', nameSize: 11.8 })}
+      ${textLabel(344, 396, 'Poon Hill', '3,210m', { anchor: 'middle', nameSize: 11.2, altSize: 9.8, nameWeight: 700 })}
+      ${textLabel(420, 442, 'Chuile', '2,309m', { anchor: 'middle', nameSize: 11.4 })}
+      ${textLabel(516, 528, 'Sinuwa', '2,360m', { anchor: 'middle', nameSize: 11.4 })}
+      ${textLabel(544, 368, 'Deurali', '3,200m', { anchor: 'end', nameSize: 11.6 })}
+      ${textLabel(596, 286, 'MBC', '3,700m', { nameSize: 10.8 })}
+      ${textLabel(606, 212, 'ANNAPURNA BC', '4,130m', { nameSize: 13.2, altSize: 11, nameWeight: 700 })}
+      ${textLabel(602, 464, 'Bamboo', '2,310m', { nameSize: 11.6 })}
+      ${textLabel(544, 646, 'Jhinu Danda', '1,780m (Hot Springs)', { anchor: 'end', nameSize: 11.2, altSize: 9.4 })}
     `,
   },
 
