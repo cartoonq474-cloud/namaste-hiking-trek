@@ -1223,7 +1223,7 @@ const trekAltitudeProfiles = {
     ]
   },
   "kanchenjunga": {
-    name: "Kanchenjunga Circuit Trek (26 Days)",
+    name: "Kanchenjunga Base Camp Trek (26 Days)",
     points: [
       { day: "Day 1", spot: "Kathmandu", altitudeM: 1355 },
       { day: "Day 3", spot: "Mitlung", altitudeM: 921 },
@@ -1505,7 +1505,7 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
           <option value="ruby_valley" ${trekKey === 'ruby_valley' ? 'selected' : ''}>Ruby Valley Trek</option>
           <option value="mustang" ${trekKey === 'mustang' ? 'selected' : ''}>Upper Mustang</option>
           <option value="lower_mustang" ${trekKey === 'lower_mustang' ? 'selected' : ''}>Lower Mustang</option>
-          <option value="kanchenjunga" ${trekKey === 'kanchenjunga' ? 'selected' : ''}>Kanchenjunga Circuit</option>
+          <option value="kanchenjunga" ${trekKey === 'kanchenjunga' ? 'selected' : ''}>Kanchenjunga Base Camp Trek</option>
           <option value="makalu" ${trekKey === 'makalu' ? 'selected' : ''}>Makalu Base Camp</option>
           <option value="rolwaling" ${trekKey === 'rolwaling' ? 'selected' : ''}>Rolwaling & Tashi Lapcha</option>
           <option value="rara_lake" ${trekKey === 'rara_lake' ? 'selected' : ''}>Rara Lake Trek</option>

@@ -180,7 +180,7 @@ const trekAverageTitles = {
   "helambu": "Helambu Circuit Averages",
   "tamang_heritage": "Tamang Heritage Averages",
   "ruby_valley": "Ruby Valley Averages",
-  "kanchenjunga": "Kanchenjunga Circuit Averages",
+  "kanchenjunga": "Kanchenjunga Base Camp Trek Averages",
   "makalu": "Makalu Base Camp Averages",
   "rara_lake": "Rara Lake Averages",
   "chitwan": "Chitwan Terai Averages",

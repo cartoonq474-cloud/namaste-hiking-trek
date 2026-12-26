@@ -3591,7 +3591,7 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
     ]
   },
   "kanchenjunga": {
-    "name": "Kanchenjunga Circuit Trek (26 Days)",
+    "name": "Kanchenjunga Base Camp Trek (26 Days)",
     "points": [
       {
         "day": "Day 1",
@@ -7203,7 +7203,7 @@ export const WEATHER_AVERAGE_TITLES: Record<string, string> = {
   "helambu": "Helambu Circuit Averages",
   "tamang_heritage": "Tamang Heritage Averages",
   "ruby_valley": "Ruby Valley Averages",
-  "kanchenjunga": "Kanchenjunga Circuit Averages",
+  "kanchenjunga": "Kanchenjunga Base Camp Trek Averages",
   "makalu": "Makalu Base Camp Averages",
   "rara_lake": "Rara Lake Averages",
   "chitwan": "Chitwan Terai Averages",

@@ -540,10 +540,10 @@ export const WAVE1_SPECS = [
     `,
   },
 
-  // ==================== 10. KANCHENJUNGA CIRCUIT TREK (26 Days) ====================
+  // ==================== 10. KANCHENJUNGA BASE CAMP TREK (26 Days) ====================
   {
     slug: 'kanchenjunga-base-camp-trek',
-    title: 'KANCHENJUNGA CIRCUIT TREK — 26 DAYS',
+    title: 'KANCHENJUNGA BASE CAMP TREK — 26 DAYS',
     subtitle: 'NORTH & SOUTH BASE CAMPS • PANGPEMA (5,143m)',
     regionKey: 'KANCHENJUNGA',
     insetX: 696, insetY: 706,
