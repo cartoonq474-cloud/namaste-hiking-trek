@@ -21,7 +21,52 @@ const SCRATCH = 'C:/Users/ASUS/.gemini/antigravity/brain/ad07dc4e-0962-4344-8d49
 const { AMBER, AMBER_LIGHT, SLATE_LIGHT, ROAD_BLUE } = PALETTE;
 
 // Shared Annapurna Circuit & Tilicho route helper
-function buildTilichoCircuitSpec({ slug, title, subtitle }) {
+function buildTilichoCircuitSpec({ slug, title, subtitle, days = 16 }) {
+  const is15 = days === 15;
+  const roadLabel = is15
+    ? 'Drive: Kathmandu – Besisahar – Dharapani (D2)'
+    : 'Drive: Kathmandu – Besisahar – Jagat (D2)';
+  const flightJomLabel = is15 ? 'Flight: Jomsom – Pokhara (D13)' : 'Flight: Jomsom – Pokhara (D14)';
+  const flightKtmLabel = is15 ? 'Flight: D14' : 'Flight: D15';
+  const disclaimer = is15
+    ? 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 15: Final Departure from Kathmandu'
+    : 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 16: Final Departure from Kathmandu';
+  const roadD = is15
+    ? 'M 192,1022 C 368,996 522,952 612,866 C 652,828 708,716 768,596'
+    : 'M 192,1022 C 368,996 522,952 612,866 C 652,828 672,744 756,684';
+  const trailStartD = is15
+    ? 'M 768,596 C 768,582 766,574 762,566 C 742,502 706,456 664,424 C 626,396 588,382 552,380'
+    : 'M 756,684 C 770,644 776,608 762,566 C 742,502 706,456 664,424 C 626,396 588,382 552,380';
+  const badgesHtml = is15
+    ? `
+        ${stayCluster(160, 1030, [1, 14], { r: 10.6, spacing: 22.5 })}
+        ${stayBadge(768, 596, 2, { r: 10.8 })}
+        ${stayBadge(722, 486, 3, { r: 10.8 })}
+        ${stayBadge(652, 418, 4, { r: 10.8 })}
+        ${stayCluster(552, 380, [5, 6], { r: 10.4, spacing: 22 })}
+        ${stayBadge(448, 478, 7, { r: 10.8 })}
+        ${stayBadge(446, 396, 8, { r: 10.8 })}
+        ${stayBadge(476, 262, 9, { r: 10.8 })}
+        ${stayBadge(430, 236, 10, { r: 10.8 })}
+        ${stayBadge(284, 376, 11, { r: 10.8 })}
+        ${stayBadge(272, 620, 12, { r: 10.8 })}
+        ${stayBadge(448, 876, 13, { r: 10.8 })}`
+    : `
+        ${stayCluster(160, 1030, [1, 15], { r: 10.6, spacing: 22.5 })}
+        ${stayBadge(756, 684, 2, { r: 10.8 })}
+        ${stayBadge(768, 596, 3, { r: 10.8 })}
+        ${stayBadge(722, 486, 4, { r: 10.8 })}
+        ${stayBadge(652, 418, 5, { r: 10.8 })}
+        ${stayCluster(552, 380, [6, 7], { r: 10.4, spacing: 22 })}
+        ${stayBadge(448, 478, 8, { r: 10.8 })}
+        ${stayBadge(446, 396, 9, { r: 10.8 })}
+        ${stayBadge(476, 262, 10, { r: 10.8 })}
+        ${stayBadge(430, 236, 11, { r: 10.8 })}
+        ${stayBadge(284, 376, 12, { r: 10.8 })}
+        ${stayBadge(272, 620, 13, { r: 10.8 })}
+        ${stayBadge(448, 876, 14, { r: 10.8 })}`;
+  const jagatLabel = is15 ? '' : textLabel(778, 686, 'Jagat', '1,300m', { nameSize: 11.4 });
+
   return {
     slug,
     title,
@@ -40,32 +85,32 @@ function buildTilichoCircuitSpec({ slug, title, subtitle }) {
       overnight: true,
       landmark: true,
     },
-    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 16: Final Departure from Kathmandu',
+    disclaimer,
     body: `
       <!-- Context Trail: Nar Phu side valley -->
       ${secondaryPath('M 762,566 C 788,506 806,438 800,378')}
       <text x="808" y="472" font-size="9.4" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">To Nar Phu</text>
 
-      <!-- Road In: Kathmandu -> Besisahar -> Jagat -->
-      ${roadPath('M 192,1022 C 368,996 522,952 612,866 C 652,828 672,744 756,684')}
+      <!-- Road In -->
+      ${roadPath(roadD)}
       ${roadIcon(456, 968, 0.9)}
-      <text x="456" y="994" text-anchor="middle" font-size="9.6" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">Drive: Kathmandu – Besisahar – Jagat (D2)</text>
+      <text x="456" y="994" text-anchor="middle" font-size="9.6" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">${roadLabel}</text>
 
       <!-- Return Flights: Jomsom -> Pokhara -> Kathmandu -->
       ${flightArc('M 272,620 C 314,724 374,804 426,866')}
       ${planeIcon(342, 756, 52, 0.92)}
-      <text x="326" y="772" text-anchor="end" font-size="9.4" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Flight: Jomsom – Pokhara (D14)</text>
+      <text x="326" y="772" text-anchor="end" font-size="9.4" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">${flightJomLabel}</text>
 
       ${flightArc('M 426,866 C 344,918 264,964 192,1012')}
       ${planeIcon(312, 938, 148, 0.9)}
-      <text x="304" y="922" text-anchor="end" font-size="9.2" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Flight: D15</text>
+      <text x="304" y="922" text-anchor="end" font-size="9.2" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">${flightKtmLabel}</text>
 
       <!-- Phewa Lake -->
       ${lakeShape('M 396,876 C 406,866 426,866 434,876 C 436,888 416,896 400,890 C 392,886 392,880 396,876 Z', { strokeWidth: 1.3 })}
       <text x="414" y="904" text-anchor="middle" font-size="9" font-weight="600" fill="#0284C7" paint-order="stroke" stroke="#fff" stroke-width="2.5">Phewa Lake</text>
 
-      <!-- Main Trekking Loop: Jagat -> Dharapani -> Chame -> Pisang -> Manang -->
-      ${mainPath('M 756,684 C 770,644 776,608 762,566 C 742,502 706,456 664,424 C 626,396 588,382 552,380')}
+      <!-- Main Trekking Loop -->
+      ${mainPath(trailStartD)}
 
       <!-- Tilicho Side Spur: Manang -> Tilicho BC -> Tilicho Lake -> Siri Kharka -> Yak Kharka -->
       ${mainPath('M 552,380 C 516,412 480,452 448,478 C 424,498 400,502 380,492', { width: 2.8 })}
@@ -99,23 +144,11 @@ function buildTilichoCircuitSpec({ slug, title, subtitle }) {
       ${pinIcon(368, 236, { scale: 0.92, fill: AMBER_LIGHT })}
 
       <g filter="url(#softShadow)">
-        ${stayCluster(160, 1030, [1, 15], { r: 10.6, spacing: 22.5 })}
-        ${stayBadge(756, 684, 2, { r: 10.8 })}
-        ${stayBadge(768, 596, 3, { r: 10.8 })}
-        ${stayBadge(722, 486, 4, { r: 10.8 })}
-        ${stayBadge(652, 418, 5, { r: 10.8 })}
-        ${stayCluster(552, 380, [6, 7], { r: 10.4, spacing: 22 })}
-        ${stayBadge(448, 478, 8, { r: 10.8 })}
-        ${stayBadge(446, 396, 9, { r: 10.8 })}
-        ${stayBadge(476, 262, 10, { r: 10.8 })}
-        ${stayBadge(430, 236, 11, { r: 10.8 })}
-        ${stayBadge(284, 376, 12, { r: 10.8 })}
-        ${stayBadge(272, 620, 13, { r: 10.8 })}
-        ${stayBadge(448, 876, 14, { r: 10.8 })}
+        ${badgesHtml}
       </g>
 
       ${textLabel(92, 1038, 'Kathmandu', '1,355m', { anchor: 'middle', nameSize: 12 })}
-      ${textLabel(778, 686, 'Jagat', '1,300m', { nameSize: 11.4 })}
+      ${jagatLabel}
       ${textLabel(788, 596, 'Dharapani', '1,960m', { nameSize: 11.4 })}
       ${textLabel(742, 484, 'Chame', '2,630m', { nameSize: 11.4 })}
       ${textLabel(674, 410, 'Upper Pisang', '3,300m', { nameSize: 11.2 })}
@@ -221,11 +254,12 @@ export const WAVE4_SPECS = [
     `,
   },
 
-  // ==================== 2. ANNAPURNA CIRCUIT WITH TILICHO LAKE (16 Days) ====================
+  // ==================== 2. ANNAPURNA CIRCUIT WITH TILICHO LAKE (15 Days) ====================
   buildTilichoCircuitSpec({
     slug: 'annapurna-circuit-trek-with-tilicho-lake',
-    title: 'ANNAPURNA CIRCUIT & TILICHO — 16 DAYS',
+    title: 'ANNAPURNA CIRCUIT & TILICHO — 15 DAYS',
     subtitle: 'TILICHO LAKE (4,919m) • THORONG LA PASS (5,416m)',
+    days: 15,
   }),
 
   // ==================== 3. TILICHO LAKE TREK (16 Days) ====================

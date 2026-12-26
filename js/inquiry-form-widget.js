@@ -123,7 +123,7 @@ export const DESTINATIONS = [
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Base Camp Luxury Trek', days: '13 Days' },
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Sanctuary Trek', days: '11 Days' },
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Circuit Trek', days: '16 Days' },
-  { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Circuit Trek with Tilicho Lake', days: '16 Days' },
+  { group: 'Annapurna Region Treks', cat: 'trek', name: 'Annapurna Circuit Trek with Tilicho Lake', days: '15 Days' },
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Poon Hill & ABC Trek', days: '14 Days' },
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Ghorepani Poon Hill Trek', days: '5 Days' },
   { group: 'Annapurna Region Treks', cat: 'trek', name: 'Mardi Himal Trek', days: '8 Days' },
