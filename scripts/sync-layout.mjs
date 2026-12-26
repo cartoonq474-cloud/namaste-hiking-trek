@@ -15,7 +15,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const CSS_VERSION = '68';
+const CSS_VERSION = '69';
 const FESTIVE_CSS_VERSION = '2';
 const FESTIVE_JS_VERSION = '2';
 

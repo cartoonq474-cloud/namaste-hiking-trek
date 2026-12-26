@@ -20175,3 +20175,266 @@ article[itemtype*="TouristTrip"] [style*="box-shadow: var(--shadow-sm)"] {
   box-shadow: none !important;
   border-color: #e2e8f0 !important;
 }
+
+/* ==========================================================================
+   Floating WhatsApp Support Button (Bottom-Right)
+   ========================================================================== */
+.nht-wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 985;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.25s ease, transform 0.25s ease, gap 0.28s ease;
+}
+
+.nht-wa-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 18px 8px 10px;
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  white-space: nowrap;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    opacity 0.24s ease,
+    visibility 0.24s ease,
+    max-width 0.28s ease,
+    padding 0.28s ease,
+    border-width 0.28s ease;
+}
+
+.nht-wa-pill::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  background: #ffffff;
+  border-top: 1px solid rgba(203, 213, 225, 0.78);
+  border-right: 1px solid rgba(203, 213, 225, 0.78);
+  transform: translateY(-50%) rotate(45deg);
+  border-top-right-radius: 2px;
+}
+
+.nht-wa-avatars {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nht-wa-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  background: #e2e8f0;
+  display: block;
+  flex-shrink: 0;
+}
+
+.nht-wa-avatar--front {
+  position: relative;
+  z-index: 2;
+}
+
+.nht-wa-avatar--back {
+  position: relative;
+  z-index: 1;
+  margin-left: -14px;
+}
+
+.nht-wa-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1.15;
+  font-family: var(--font-body, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.nht-wa-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b313a;
+  letter-spacing: -0.015em;
+}
+
+.nht-wa-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b8a3f;
+}
+
+.nht-wa-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25d366;
+  flex-shrink: 0;
+}
+
+.nht-wa-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.36);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.nht-wa-icon {
+  width: 31px;
+  height: 31px;
+  display: block;
+}
+
+.nht-wa-float:hover .nht-wa-pill {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16), 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+.nht-wa-float:hover .nht-wa-circle {
+  transform: translateY(-2px) scale(1.03);
+  background: #20bd5a;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.44);
+}
+
+.nht-wa-float:focus-visible {
+  outline: 3px solid #25d366;
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+
+body.mobile-nav-lock .nht-wa-float {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .nht-wa-float {
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 9px;
+  }
+
+  html.nht-has-mobile-bar .nht-wa-float,
+  body:has(.mobile-book-cta, .mobile-sticky-bottom-bar) .nht-wa-float {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .nht-wa-pill {
+    padding: 6px 12px 6px 8px;
+    gap: 8px;
+    border-radius: 16px;
+    max-width: 240px;
+  }
+
+  .nht-wa-pill::after {
+    right: -5px;
+    width: 9px;
+    height: 9px;
+  }
+
+  .nht-wa-avatar {
+    width: 34px;
+    height: 34px;
+    border-width: 2px;
+  }
+
+  .nht-wa-avatar--back {
+    margin-left: -11px;
+  }
+
+  .nht-wa-title {
+    font-size: 13.5px;
+  }
+
+  .nht-wa-status {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .nht-wa-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .nht-wa-circle {
+    width: 50px;
+    height: 50px;
+  }
+
+  .nht-wa-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .nht-wa-float.is-compact {
+    gap: 0;
+  }
+
+  .nht-wa-float.is-compact .nht-wa-pill {
+    opacity: 0;
+    visibility: hidden;
+    max-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-width: 0;
+    overflow: hidden;
+    transform: translateX(10px) scale(0.92);
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  .nht-wa-float.is-compact .nht-wa-pill::after {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .nht-wa-pill {
+    padding: 5px 10px 5px 7px;
+    gap: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nht-wa-float,
+  .nht-wa-pill,
+  .nht-wa-circle {
+    transition: none !important;
+  }
+
+  .nht-wa-float:hover .nht-wa-pill,
+  .nht-wa-float:hover .nht-wa-circle {
+    transform: none !important;
+  }
+}
+
+@media print {
+  .nht-wa-float {
+    display: none !important;
+  }
+}

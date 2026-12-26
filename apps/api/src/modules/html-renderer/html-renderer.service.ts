@@ -608,7 +608,7 @@ function buildFallbackPackageTemplate(isTour: boolean): string {
   <meta name="twitter:description" content="{{TWITTER_DESCRIPTION}}">
   <meta name="twitter:image" content="{{TWITTER_IMAGE}}">
   {{JSON_LD}}
-  <link rel="stylesheet" href="../../index.css?v=36">
+  <link rel="stylesheet" href="../../index.css?v=69">
 </head>
 <body>
   {{SITE_HEADER}}
@@ -1468,7 +1468,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
   <meta name="twitter:image" content="${escapeAttr(ogImage)}" />
   ${jsonLdHtml}
   <link rel="icon" href="../../favicon.ico" sizes="any" />
-  <link rel="stylesheet" href="../../index.css?v=36" />
+  <link rel="stylesheet" href="../../index.css?v=69" />
 </head>
 <body>
   ${headerHtml}
@@ -1709,7 +1709,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   <meta property="og:description" content="${escapeAttr(seo?.ogDescription || seoDescription)}" />
   <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
   <link rel="icon" href="${rootPrefix}favicon.ico" sizes="any" />
-  <link rel="stylesheet" href="${rootPrefix}index.css?v=36" />
+  <link rel="stylesheet" href="${rootPrefix}index.css?v=69" />
 </head>
 <body>
   ${headerHtml}

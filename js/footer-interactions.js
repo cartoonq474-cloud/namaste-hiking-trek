@@ -64,4 +64,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 3. Floating WhatsApp Button (Mobile Hero-Only Pill & Sticky Bar Clearance)
+  if (document.querySelector('.mobile-sticky-bottom-bar, .mobile-book-cta')) {
+    document.documentElement.classList.add('nht-has-mobile-bar');
+  }
+
+  const waFloat = document.getElementById('nht-wa-float');
+  if (waFloat) {
+    const heroEl = document.querySelector(
+      '.hero-container-light, .trek-hero, .tour-hero, .about-hero-fullscreen, .region-hero, .why-hero, .reviews-hero-section, .contact-hero, .bp-hero, main > section:first-of-type'
+    );
+    let waRafId = 0;
+
+    const updateWaFloatState = () => {
+      waRafId = 0;
+      if (window.innerWidth > 768) {
+        waFloat.classList.remove('is-compact');
+        return;
+      }
+
+      let isPastHero = false;
+      if (heroEl && heroEl.offsetHeight >= 180 && heroEl.offsetHeight <= 1400) {
+        isPastHero = heroEl.getBoundingClientRect().bottom <= 100;
+      } else {
+        isPastHero = window.scrollY > 320;
+      }
+
+      waFloat.classList.toggle('is-compact', isPastHero);
+    };
+
+    const scheduleWaFloatUpdate = () => {
+      if (!waRafId) {
+        waRafId = window.requestAnimationFrame(updateWaFloatState);
+      }
+    };
+
+    window.addEventListener('scroll', scheduleWaFloatUpdate, { passive: true });
+    window.addEventListener('resize', scheduleWaFloatUpdate, { passive: true });
+    updateWaFloatState();
+  }
 });
