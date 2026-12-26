@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" width="160" height="220" role="img" aria-label="Christmas tree">
+  <defs>
+    <linearGradient id="pineDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="pineLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="50%" stop-color="#92400E"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+    <filter id="treeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#071D36" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Ground snow mound -->
+  <ellipse cx="80" cy="208" rx="54" ry="8" fill="#071D36" opacity="0.2"/>
+  <ellipse cx="80" cy="205" rx="44" ry="6" fill="#F1F5F9"/>
+
+  <!-- Trunk -->
+  <rect x="68" y="176" width="24" height="30" rx="4" fill="url(#trunkGrad)"/>
+
+  <g filter="url(#treeShadow)">
+    <!-- Bottom Tier -->
+    <path d="M80 100 L142 182 Q122 174 108 184 Q94 176 80 186 Q66 176 52 184 Q38 174 18 182 Z" fill="url(#pineDark)"/>
+    <!-- Bottom Snow Dusting -->
+    <path d="M18 182 Q30 166 42 172 Q52 162 62 172 Q70 168 80 176 Q90 168 98 172 Q108 162 118 172 Q130 166 142 182 Q122 174 108 184 Q94 176 80 186 Q66 176 52 184 Q38 174 18 182 Z" fill="#FFFFFF" opacity="0.92"/>
+
+    <!-- Middle Tier -->
+    <path d="M80 62 L128 136 Q110 129 98 138 Q89 131 80 140 Q71 131 62 138 Q50 129 32 136 Z" fill="url(#pineLight)"/>
+    <!-- Middle Snow Dusting -->
+    <path d="M32 136 Q44 121 55 127 Q66 118 80 129 Q94 118 105 127 Q116 121 128 136 Q110 129 98 138 Q89 131 80 140 Q71 131 62 138 Q50 129 32 136 Z" fill="#FFFFFF" opacity="0.9"/>
+
+    <!-- Top Tier -->
+    <path d="M80 28 L112 92 Q98 86 89 94 Q80 88 71 94 Q62 86 48 92 Z" fill="url(#pineDark)"/>
+    <!-- Top Snow Dusting -->
+    <path d="M48 92 Q58 80 67 84 Q74 78 80 84 Q86 78 93 84 Q102 80 112 92 Q98 86 89 94 Q80 88 71 94 Q62 86 48 92 Z" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+
+  <!-- Subtle Gold Garland -->
+  <path d="M60 80 Q80 94 102 78" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <path d="M46 122 Q80 142 114 118" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <path d="M32 162 Q80 184 126 156" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+
+  <!-- Ornaments -->
+  <circle cx="70" cy="70" r="5" fill="#E11D48"/>
+  <circle cx="68.5" cy="68.5" r="1.6" fill="#FFE4E6"/>
+  <circle cx="92" cy="76" r="4.5" fill="#FBBF24"/>
+  <circle cx="60" cy="112" r="5.5" fill="#FBBF24"/>
+  <circle cx="84" cy="108" r="5.5" fill="#E11D48"/>
+  <circle cx="82.2" cy="106.2" r="1.8" fill="#FFE4E6"/>
+  <circle cx="104" cy="118" r="5" fill="#38BDF8"/>
+  <circle cx="50" cy="154" r="6" fill="#E11D48"/>
+  <circle cx="48" cy="152" r="2" fill="#FFE4E6"/>
+  <circle cx="78" cy="152" r="6" fill="#FBBF24"/>
+  <circle cx="108" cy="156" r="6" fill="#E11D48"/>
+  <circle cx="106" cy="154" r="2" fill="#FFE4E6"/>
+  <circle cx="122" cy="168" r="4.5" fill="#FDE68A"/>
+
+  <!-- Golden Star Topper -->
+  <g transform="translate(80 22)">
+    <circle cx="0" cy="0" r="17" fill="#FDE68A" opacity="0.32"/>
+    <polygon points="0,-16 4.7,-5.2 16,-4.4 7.4,3.2 10,14.4 0,8.2 -10,14.4 -7.4,3.2 -16,-4.4 -4.7,-5.2" fill="url(#starGold)" stroke="#92400E" stroke-width="0.8"/>
+    <circle cx="-2.5" cy="-3.5" r="2.2" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+</svg>

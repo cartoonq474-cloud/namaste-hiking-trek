@@ -16,6 +16,8 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const CSS_VERSION = '65';
+const FESTIVE_CSS_VERSION = '1';
+const FESTIVE_JS_VERSION = '1';
 
 const FONTS_START = '<!-- SITE_FONTS_START -->';
 const FONTS_END = '<!-- SITE_FONTS_END -->';
@@ -115,6 +117,18 @@ function syncHeadTypography(html, rootPrefix, fontsTemplate) {
     (_, before, after) => `${before}${rootPrefix}index.css?v=${CSS_VERSION}${after}`
   );
 
+  // Ensure css/festive.css is loaded once right after index.css
+  const festiveCssTag = `<link rel="stylesheet" href="${rootPrefix}css/festive.css?v=${FESTIVE_CSS_VERSION}">`;
+  const festiveCssRegex = /<link\b[^>]*\bhref=["'](?:\.\.\/)*css\/festive\.css(?:\?v=\d+)?["'][^>]*>/i;
+  if (festiveCssRegex.test(headBody)) {
+    headBody = headBody.replace(festiveCssRegex, () => festiveCssTag);
+  } else {
+    headBody = headBody.replace(
+      /(<link\b[^>]*\bhref=["'](?:\.\.\/)*index\.css(?:\?v=\d+)?["'][^>]*>)/i,
+      `$1\n  ${festiveCssTag}`
+    );
+  }
+
   const updated = html.replace(
     /(<head\b[^>]*>)([\s\S]*?)(<\/head>)/i,
     (_, openTag, _oldBody, closeTag) => `${openTag}${headBody}${closeTag}`
@@ -140,6 +154,15 @@ function ensureShellScripts(html, rootPrefix) {
 
   if (missingTags.length > 0 && /<\/body>/i.test(updated)) {
     updated = updated.replace(/<\/body>/i, `${missingTags.join('\n')}\n</body>`);
+  }
+
+  // Ensure js/festive.js is loaded once before </body>
+  const festiveJsTag = `<script src="${rootPrefix}js/festive.js?v=${FESTIVE_JS_VERSION}" defer></script>`;
+  const festiveJsRegex = /<script\b[^>]*\bsrc=["'](?:\.\.\/)*js\/festive\.js(?:\?v=\d+)?["'][^>]*>\s*<\/script>/i;
+  if (festiveJsRegex.test(updated)) {
+    updated = updated.replace(festiveJsRegex, () => festiveJsTag);
+  } else if (/<\/body>/i.test(updated)) {
+    updated = updated.replace(/<\/body>/i, `  ${festiveJsTag}\n</body>`);
   }
   return updated;
 }

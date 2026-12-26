@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 26" width="120" height="26" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="driftSnow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0 L120 0 L120 10 C114 14 108 11 102 17 C98 21 96 12 88 12 C80 12 76 16 70 14 C64 12 60 24 56 24 C52 24 51 12 42 13 C33 14 28 19 23 19 C19 19 17 11 10 11 C5 11 3 13 0 10 Z" fill="url(#driftSnow)"/>
+</svg>

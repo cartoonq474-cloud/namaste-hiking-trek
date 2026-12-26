@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 68" width="80" height="68" role="img" aria-label="Santa hat">
+  <defs>
+    <linearGradient id="plushRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="50%" stop-color="#C8102E"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="fluffWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Curved Red Cone -->
+  <path d="M12 46 C14 14 42 4 64 18 C72 23 70 35 66 42 C60 35 55 29 50 29 C46 29 48 41 56 46 Z" fill="url(#plushRed)"/>
+
+  <!-- Plush Highlight -->
+  <path d="M22 36 C26 18 44 13 56 20" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- White Fluffy Brim -->
+  <path d="M10 44 C8 40 12 36 18 37 C24 34 32 34 38 37 C44 34 52 34 58 37 C62 37 64 42 62 46 C64 51 60 56 54 55 C46 57 38 57 30 55 C22 57 14 57 10 53 C7 50 7 46 10 44 Z" fill="url(#fluffWhite)" stroke="#CBD5E1" stroke-width="0.9"/>
+
+  <!-- Fluffy Pom-Pom -->
+  <circle cx="67" cy="43" r="9.5" fill="url(#fluffWhite)" stroke="#CBD5E1" stroke-width="0.9"/>
+  <circle cx="64" cy="40" r="3" fill="#FFFFFF" opacity="0.8"/>
+</svg>

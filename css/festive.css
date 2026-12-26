@@ -1,0 +1,602 @@
+/* ==========================================================================
+   Namaste Hiking Trek — Christmas / Holiday Festive Layer
+   Scoped under html.nht-festive so js/festive.js (FESTIVE_ENABLED) toggles
+   the entire seasonal theme on or off with a single line.
+   ========================================================================== */
+
+/* 1. Full-screen Canvas Snowfall */
+html.nht-festive .xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 95;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+html.nht-festive.nht-snow-off .xmas-snow {
+  opacity: 0;
+}
+
+/* 2. Floating "Snow on / Snow off" Toggle Pill */
+html.nht-festive .xmas-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 990;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 9px 16px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(4, 120, 87, 0.18);
+  color: #065F46;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(7, 29, 54, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+html.nht-festive .xmas-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(7, 29, 54, 0.2);
+}
+
+html.nht-festive .xmas-toggle:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+html.nht-festive .xmas-toggle-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #059669;
+  transition: transform 0.45s ease, color 0.25s ease;
+}
+
+html.nht-festive .xmas-toggle:hover .xmas-toggle-icon {
+  transform: rotate(45deg);
+}
+
+html.nht-festive.nht-snow-off .xmas-toggle {
+  color: #475569;
+  border-color: rgba(100, 116, 139, 0.25);
+}
+
+html.nht-festive.nht-snow-off .xmas-toggle-icon {
+  color: #94A3B8;
+}
+
+/* 3. Hanging Red Baubles on Gold Strings */
+html.nht-festive .xmas-hang {
+  position: absolute;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 0;
+  animation: xmas-swing 4.5s ease-in-out infinite;
+}
+
+html.nht-festive .xmas-hang::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: var(--len, 90px);
+  background: linear-gradient(to bottom, #D4AF37, rgba(212, 175, 55, 0.55));
+}
+
+html.nht-festive .xmas-hang img {
+  display: block;
+  width: 52px;
+  height: auto;
+  margin-top: -4px;
+  filter: drop-shadow(0 8px 12px rgba(7, 29, 54, 0.28));
+}
+
+html.nht-festive .xmas-b0 {
+  left: 4%;
+  --len: 78px;
+  animation-delay: -0.6s;
+}
+
+html.nht-festive .xmas-b1 {
+  left: 12%;
+  --len: 130px;
+  animation-delay: -2.1s;
+}
+
+html.nht-festive .xmas-b2 {
+  left: 86%;
+  --len: 112px;
+  animation-delay: -1.3s;
+}
+
+html.nht-festive .xmas-b3 {
+  left: 94%;
+  --len: 66px;
+  animation-delay: -3.2s;
+}
+
+@keyframes xmas-swing {
+  0%, 100% {
+    transform: rotate(3.8deg);
+  }
+  50% {
+    transform: rotate(-3.8deg);
+  }
+}
+
+/* 4. Floating Bobbing Santa (with "Merry Christmas!" Pop-up Speech Bubble) & Tree */
+html.nht-festive .xmas-float {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  user-select: none;
+  animation: xmas-bob 6s ease-in-out infinite;
+}
+
+html.nht-festive .xmas-float img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+html.nht-festive .xmas-hero-santa {
+  left: 2.2%;
+  bottom: 20px;
+  width: clamp(115px, 12vw, 185px);
+  z-index: 6;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 16px 22px rgba(7, 29, 54, 0.3));
+  outline: none;
+}
+
+html.nht-festive .xmas-hero-santa:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* Speech-bubble pop-up tooltip above Santa */
+html.nht-festive .xmas-hero-santa::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-25%, 8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  background: #C8102E;
+  color: #FFFFFF;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  padding: 8px 16px;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(200, 16, 46, 0.35);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+html.nht-festive .xmas-hero-santa::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 50%;
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  border: 7px solid transparent;
+  border-top-color: #C8102E;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+html.nht-festive .xmas-hero-santa:hover::after,
+html.nht-festive .xmas-hero-santa:focus-visible::after,
+html.nht-festive .xmas-hero-santa.is-open::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-25%, 0);
+}
+
+html.nht-festive .xmas-hero-santa:hover::before,
+html.nht-festive .xmas-hero-santa:focus-visible::before,
+html.nht-festive .xmas-hero-santa.is-open::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+html.nht-festive .xmas-hero-tree {
+  right: 2.2%;
+  bottom: 16px;
+  width: clamp(84px, 9.5vw, 138px);
+  z-index: 4;
+  animation-delay: -2.4s;
+  filter: drop-shadow(0 14px 20px rgba(7, 29, 54, 0.28));
+}
+
+html.nht-festive .xmas-banner-tree {
+  right: 2%;
+  bottom: 10px;
+  width: clamp(64px, 7.5vw, 108px);
+  z-index: 4;
+  opacity: 0.94;
+  animation-delay: -1.8s;
+  filter: drop-shadow(0 12px 16px rgba(7, 29, 54, 0.25));
+}
+
+@keyframes xmas-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2.5deg);
+  }
+}
+
+/* 5. Section Side Props (outer gutters only so content stays clean) */
+html.nht-festive .xmas-host {
+  position: relative;
+  overflow-x: clip;
+}
+
+html.nht-festive .xmas-side {
+  position: absolute;
+  top: 34px;
+  width: 62px;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.9;
+  animation: xmas-bob 7s ease-in-out infinite;
+  filter: drop-shadow(0 10px 16px rgba(7, 29, 54, 0.16));
+}
+
+html.nht-festive .xmas-side img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+html.nht-festive .xmas-side-left {
+  left: 1.2%;
+  animation-delay: -1.4s;
+}
+
+html.nht-festive .xmas-side-right {
+  right: 1.2%;
+  animation-delay: -3.1s;
+}
+
+/* 6. Snow-Capped CTA Buttons */
+html.nht-festive :is(
+  .btn-primary,
+  .btn-cta-green,
+  .btn-footer-custom,
+  .btn-book-now,
+  .btn-cta-pill-green,
+  .btn-support-green,
+  .btn-plan-trip-cyan
+) {
+  position: relative;
+  overflow: visible;
+}
+
+html.nht-festive :is(
+  .btn-primary,
+  .btn-cta-green,
+  .btn-footer-custom,
+  .btn-book-now,
+  .btn-cta-pill-green,
+  .btn-support-green,
+  .btn-plan-trip-cyan
+)::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 4px;
+  right: 4px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    url('../images/xmas/snow-corner.svg') left top / 34px 14px no-repeat,
+    url('../images/xmas/snow-mid.svg') center top / 32px 11px no-repeat;
+  filter: drop-shadow(0 2px 1.5px rgba(7, 29, 54, 0.3));
+}
+
+html.nht-festive :is(
+  .btn-primary,
+  .btn-cta-green,
+  .btn-footer-custom,
+  .btn-book-now,
+  .btn-cta-pill-green,
+  .btn-support-green,
+  .btn-plan-trip-cyan
+)::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 4px;
+  width: 34px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 3;
+  background: url('../images/xmas/snow-corner.svg') center top / 34px 14px no-repeat;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 2px 1.5px rgba(7, 29, 54, 0.3));
+}
+
+/* Keep navbar, mobile drawer, sticky bar, and modal buttons clean */
+html.nht-festive .main-header :is(
+  .btn-primary,
+  .btn-cta-green,
+  .btn-footer-custom,
+  .btn-book-now,
+  .btn-cta-pill-green,
+  .btn-support-green,
+  .btn-plan-trip-cyan
+)::before,
+html.nht-festive .main-header :is(
+  .btn-primary,
+  .btn-cta-green,
+  .btn-footer-custom,
+  .btn-book-now,
+  .btn-cta-pill-green,
+  .btn-support-green,
+  .btn-plan-trip-cyan
+)::after,
+html.nht-festive .mobile-sticky-bottom-bar :is(
+  .btn-primary,
+  .btn-cta-green,
+  .btn-footer-custom,
+  .btn-book-now,
+  .btn-cta-pill-green,
+  .btn-support-green,
+  .btn-plan-trip-cyan
+)::before,
+html.nht-festive .mobile-sticky-bottom-bar :is(
+  .btn-primary,
+  .btn-cta-green,
+  .btn-footer-custom,
+  .btn-book-now,
+  .btn-cta-pill-green,
+  .btn-support-green,
+  .btn-plan-trip-cyan
+)::after,
+html.nht-festive .modal-overlay :is(
+  .btn-primary,
+  .btn-cta-green,
+  .btn-footer-custom,
+  .btn-book-now,
+  .btn-cta-pill-green,
+  .btn-support-green,
+  .btn-plan-trip-cyan
+)::before,
+html.nht-festive .modal-overlay :is(
+  .btn-primary,
+  .btn-cta-green,
+  .btn-footer-custom,
+  .btn-book-now,
+  .btn-cta-pill-green,
+  .btn-support-green,
+  .btn-plan-trip-cyan
+)::after,
+html.nht-festive .mobile-drawer-cta::before,
+html.nht-festive .mobile-drawer-cta::after {
+  content: none !important;
+}
+
+/* 7. Santa Hats on Every 3rd Card */
+html.nht-festive .xmas-hat-card {
+  position: relative;
+}
+
+html.nht-festive .xmas-hat-card::after {
+  content: "";
+  position: absolute;
+  top: -22px;
+  right: -14px;
+  width: 54px;
+  height: 46px;
+  background: url('../images/xmas/santa-hat.svg') center / contain no-repeat;
+  transform: rotate(18deg);
+  transform-origin: 65% 85%;
+  pointer-events: none;
+  z-index: 12;
+  filter: drop-shadow(0 4px 6px rgba(7, 29, 54, 0.22));
+}
+
+/* Keep hat inside cards with overflow: hidden or clip (e.g. .trip-card) */
+html.nht-festive .xmas-hat-card.xmas-hat-inside::after {
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 38px;
+  transform: rotate(14deg);
+}
+
+html.nht-festive .xmas-hat-card:hover::after {
+  animation: xmas-hat-wiggle 0.85s ease-in-out;
+}
+
+@keyframes xmas-hat-wiggle {
+  0%, 100% {
+    transform: rotate(18deg);
+  }
+  25% {
+    transform: rotate(28deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(23deg);
+  }
+}
+
+html.nht-festive .xmas-hat-card.xmas-hat-inside:hover::after {
+  animation: xmas-hat-wiggle-in 0.85s ease-in-out;
+}
+
+@keyframes xmas-hat-wiggle-in {
+  0%, 100% {
+    transform: rotate(14deg);
+  }
+  25% {
+    transform: rotate(24deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: rotate(19deg);
+  }
+}
+
+/* 8. Footer Snow-Drift Top Border */
+html.nht-festive .footer-hero-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: url('../images/xmas/snow-drift.svg') 0 0 / 120px 26px repeat-x;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.28));
+}
+
+/* 9. Header Logo Santa Hat */
+html.nht-festive .main-header .logo-text-group {
+  position: relative;
+  overflow: visible;
+}
+
+html.nht-festive .main-header .logo-text-group::after {
+  content: "";
+  position: absolute;
+  top: -19px;
+  right: -18px;
+  width: 28px;
+  height: 24px;
+  background: url('../images/xmas/santa-hat.svg') center / contain no-repeat;
+  transform: rotate(15deg);
+  transform-origin: 45% 85%;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 2px 3.5px rgba(7, 29, 54, 0.28));
+}
+
+html.nht-festive .main-header .logo-brand:hover .logo-text-group::after {
+  animation: xmas-logo-hat-wiggle 0.8s ease-in-out;
+}
+
+@keyframes xmas-logo-hat-wiggle {
+  0%, 100% {
+    transform: rotate(15deg);
+  }
+  25% {
+    transform: rotate(24deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+  75% {
+    transform: rotate(19deg);
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1359.98px) {
+  html.nht-festive .xmas-side {
+    display: none;
+  }
+}
+
+@media (max-width: 992px) {
+  html.nht-festive .main-header .logo-text-group::after {
+    top: -17px;
+    right: -16px;
+    width: 25px;
+    height: 21px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  html.nht-festive .xmas-b1,
+  html.nht-festive .xmas-b2,
+  html.nht-festive .xmas-hero-tree,
+  html.nht-festive .xmas-banner-tree {
+    display: none;
+  }
+
+  html.nht-festive .xmas-b0 {
+    --len: 52px;
+  }
+
+  html.nht-festive .xmas-b3 {
+    --len: 44px;
+  }
+
+  html.nht-festive .xmas-hang img {
+    width: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  html.nht-festive .xmas-hero-santa {
+    display: none;
+  }
+
+  html.nht-festive .xmas-toggle {
+    left: 12px;
+    bottom: 14px;
+    padding: 7px 13px;
+    font-size: 12px;
+  }
+
+  html.nht-festive.nht-has-mobile-bar .xmas-toggle {
+    bottom: 78px;
+  }
+}
+
+@media (max-width: 480px) {
+  html.nht-festive .main-header .logo-text-group::after {
+    top: -15px;
+    right: -14px;
+    width: 22px;
+    height: 19px;
+  }
+}
+
+/* 10. Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html.nht-festive .xmas-hang,
+  html.nht-festive .xmas-float,
+  html.nht-festive .xmas-side,
+  html.nht-festive .xmas-hat-card:hover::after,
+  html.nht-festive .xmas-hat-card.xmas-hat-inside:hover::after,
+  html.nht-festive .main-header .logo-brand:hover .logo-text-group::after {
+    animation: none !important;
+  }
+}

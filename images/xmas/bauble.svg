@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 96" width="80" height="96" role="img" aria-label="Christmas bauble ornament">
+  <defs>
+    <radialGradient id="baubleRed" cx="34%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="35%" stop-color="#E11D48"/>
+      <stop offset="75%" stop-color="#9F1239"/>
+      <stop offset="100%" stop-color="#4C0519"/>
+    </radialGradient>
+    <linearGradient id="capGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="38%" stop-color="#FDE68A"/>
+      <stop offset="68%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hanging Ring -->
+  <circle cx="40" cy="10" r="6" fill="none" stroke="#D4AF37" stroke-width="3"/>
+
+  <!-- Gold Cap -->
+  <rect x="29" y="14" width="22" height="11" rx="3" fill="url(#capGold)"/>
+  <rect x="27" y="21" width="26" height="4" rx="2" fill="#B45309" opacity="0.6"/>
+
+  <!-- Sphere -->
+  <circle cx="40" cy="56" r="32" fill="url(#baubleRed)"/>
+
+  <!-- Gold Band Accent -->
+  <path d="M9.5 52 Q40 62 70.5 52" fill="none" stroke="#FDE68A" stroke-width="2.5" opacity="0.55"/>
+  <path d="M10.5 62 Q40 72 69.5 62" fill="none" stroke="#FDE68A" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Delicate Snowflake Motif -->
+  <g transform="translate(40 58)" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.72">
+    <line x1="0" y1="-11" x2="0" y2="11"/>
+    <line x1="-9.5" y1="-5.5" x2="9.5" y2="5.5"/>
+    <line x1="-9.5" y1="5.5" x2="9.5" y2="-5.5"/>
+    <path d="M-3 -8 L0 -5.5 L3 -8" fill="none"/>
+    <path d="M-3 8 L0 5.5 L3 8" fill="none"/>
+  </g>
+
+  <!-- Glossy Highlight -->
+  <ellipse cx="28" cy="41" rx="9" ry="5" fill="#FFFFFF" opacity="0.48" transform="rotate(-32 28 41)"/>
+  <circle cx="22" cy="50" r="2.8" fill="#FFFFFF" opacity="0.35"/>
+</svg>
