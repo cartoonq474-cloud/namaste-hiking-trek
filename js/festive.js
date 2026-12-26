@@ -34,7 +34,6 @@
     '.act-trip-card',
     '.peak-package-card',
     '.trusted-partner-card',
-    '.nht-review-card',
     '.why-book-card',
     '.ebc-highlight-card',
     '.pillar-card',
@@ -50,7 +49,9 @@
     '.modal-overlay',
     '.video-modal-overlay',
     '.careers-modal-overlay',
-    '.hero-ticker-track'
+    '.hero-ticker-track',
+    '.review-cards-track',
+    '.reviews-carousel-viewport'
   ].join(', ');
 
   let hatIndex = 0;
@@ -66,9 +67,13 @@
       if (hatIndex % 3 === 0) {
         card.classList.add('xmas-hat-card');
         try {
-          const cs = window.getComputedStyle(card);
-          const ov = `${cs.overflow} ${cs.overflowX} ${cs.overflowY}`;
-          if (ov.includes('hidden') || ov.includes('clip')) {
+          const isClipped = (el) => {
+            if (!el) return false;
+            const cs = window.getComputedStyle(el);
+            const ov = `${cs.overflow} ${cs.overflowX} ${cs.overflowY}`;
+            return ov.includes('hidden') || ov.includes('clip');
+          };
+          if (isClipped(card) || isClipped(card.parentElement)) {
             card.classList.add('xmas-hat-inside');
           }
         } catch (_err) {

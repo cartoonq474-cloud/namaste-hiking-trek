@@ -16,8 +16,8 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const CSS_VERSION = '65';
-const FESTIVE_CSS_VERSION = '1';
-const FESTIVE_JS_VERSION = '1';
+const FESTIVE_CSS_VERSION = '2';
+const FESTIVE_JS_VERSION = '2';
 
 const FONTS_START = '<!-- SITE_FONTS_START -->';
 const FONTS_END = '<!-- SITE_FONTS_END -->';
