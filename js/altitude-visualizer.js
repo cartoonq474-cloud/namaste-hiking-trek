@@ -1147,17 +1147,19 @@ const trekAltitudeProfiles = {
     ]
   },
   "tamang_heritage": {
-    name: "Tamang Heritage Trail Trek (9 Days)",
+    name: "Tamang Heritage Trail Trek (11 Days)",
     points: [
       { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
-      { day: "Day 2", spot: "Syabrubesi", altitudeM: 1460 },
-      { day: "Day 3", spot: "Gatlang", altitudeM: 2238 },
-      { day: "Day 4", spot: "Tatopani", altitudeM: 2607 },
-      { day: "Day 5", spot: "Nagthali / Thuman", altitudeM: 3165 },
-      { day: "Day 6", spot: "Briddim", altitudeM: 2229 },
-      { day: "Day 7", spot: "Syabrubesi", altitudeM: 1460 },
-      { day: "Day 8", spot: "Kathmandu", altitudeM: 1400 },
-      { day: "Day 9", spot: "Departure", altitudeM: 1400 }
+      { day: "Day 2", spot: "Kathmandu Sightseeing", altitudeM: 1400 },
+      { day: "Day 3", spot: "Syabrubesi", altitudeM: 1460 },
+      { day: "Day 4", spot: "Gatlang", altitudeM: 2238 },
+      { day: "Day 5", spot: "Tatopani", altitudeM: 2607 },
+      { day: "Day 6", spot: "Nagthali / Thuman", altitudeM: 3165 },
+      { day: "Day 7", spot: "Timure", altitudeM: 1762 },
+      { day: "Day 8", spot: "Briddim", altitudeM: 2229 },
+      { day: "Day 9", spot: "Syabrubesi", altitudeM: 1460 },
+      { day: "Day 10", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 11", spot: "Departure", altitudeM: 1400 }
     ]
   },
   "ruby_valley": {

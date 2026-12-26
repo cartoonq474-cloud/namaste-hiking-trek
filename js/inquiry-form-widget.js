@@ -139,7 +139,7 @@ export const DESTINATIONS = [
   { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Langtang Valley Trek', days: '11 Days' },
   { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Langtang Gosaikunda Trek', days: '15 Days' },
   { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Gosaikunda Lake Trek', days: '8 Days' },
-  { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Tamang Heritage Trail Trek', days: '9 Days' },
+  { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Tamang Heritage Trail Trek', days: '11 Days' },
   { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Helambu Trek', days: '6 Days' },
   { group: 'Manaslu & Langtang Treks', cat: 'trek', name: 'Ruby Valley Trek (Ganesh Himal)', days: '10 Days' },
 

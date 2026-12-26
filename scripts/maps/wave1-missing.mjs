@@ -442,15 +442,15 @@ export const WAVE1_SPECS = [
     `,
   },
 
-  // ==================== 8. TAMANG HERITAGE TRAIL TREK (9 Days) ====================
+  // ==================== 8. TAMANG HERITAGE TRAIL TREK (11 Days) ====================
   {
     slug: 'tamang-heritage-trail-trek',
-    title: 'TAMANG HERITAGE TRAIL — 9 DAYS',
+    title: 'TAMANG HERITAGE TRAIL — 11 DAYS',
     subtitle: 'LANGTANG REGION • CULTURE, HOT SPRINGS & HOMESTAYS',
     regionKey: 'LANGTANG',
     insetX: 696, insetY: 706,
     legend: { season: 'Mar–May, Sep–Nov', mainTrail: true, secondaryTrail: true, road: true, peak: true, overnight: true, landmark: true },
-    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 9: Final Departure from Kathmandu',
+    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 11: Final Departure from Kathmandu',
     body: `
       ${secondaryPath('M 488,690 C 566,640 656,590 738,540')}
       <text x="742" y="528" text-anchor="end" font-size="10" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">To Langtang Valley</text>
@@ -472,12 +472,13 @@ export const WAVE1_SPECS = [
       ${textLabel(470, 290, 'NAGTHALI VIEWPOINT', '3,165m', { anchor: 'middle', nameSize: 12, altSize: 10.4, nameWeight: 700 })}
 
       <g filter="url(#softShadow)">
-        ${stayCluster(164, 1030, [1, 8], { r: 11.4, spacing: 24 })}
-        ${stayCluster(478, 698, [2, 7], { r: 11.4, spacing: 24 })}
-        ${stayBadge(320, 544, 3)}
-        ${stayBadge(356, 396, 4)}
-        ${stayBadge(612, 360, 5)}
-        ${stayBadge(634, 514, 6)}
+        ${stayCluster(176, 1030, [1, 2, 10], { r: 10.6, spacing: 23 })}
+        ${stayCluster(478, 698, [3, 9], { r: 11.4, spacing: 24 })}
+        ${stayBadge(320, 544, 4)}
+        ${stayBadge(356, 396, 5)}
+        ${stayBadge(612, 360, 6)}
+        ${stayBadge(658, 438, 7)}
+        ${stayBadge(634, 514, 8)}
       </g>
 
       ${textLabel(92, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12.6 })}
@@ -485,6 +486,7 @@ export const WAVE1_SPECS = [
       ${textLabel(298, 544, 'Gatlang', '2,238m', { anchor: 'end', nameSize: 12.6 })}
       ${textLabel(336, 394, 'Tatopani', '2,607m (Hot Springs)', { anchor: 'end', nameSize: 12.4, altSize: 10 })}
       ${textLabel(632, 356, 'Thuman', '2,338m', { nameSize: 12.6 })}
+      ${textLabel(678, 438, 'Timure', '1,762m (Border Village)', { nameSize: 12.2, altSize: 9.8 })}
       ${textLabel(654, 516, 'Briddim', '2,229m (Homestay)', { nameSize: 12.4, altSize: 10 })}
     `,
   },
