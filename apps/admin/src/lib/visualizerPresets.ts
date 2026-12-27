@@ -3105,7 +3105,7 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
     ]
   },
   "lower_mustang": {
-    "name": "Lower Mustang & Muktinath Trek (8 Days)",
+    "name": "Lower Mustang Trek (14 Days)",
     "points": [
       {
         "day": "Day 1",
@@ -3114,37 +3114,67 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
       },
       {
         "day": "Day 2",
+        "spot": "Kathmandu Sightseeing",
+        "altitudeM": 1400
+      },
+      {
+        "day": "Day 3",
         "spot": "Pokhara",
         "altitudeM": 822
       },
       {
-        "day": "Day 3",
+        "day": "Day 4",
+        "spot": "Tikhedhunga",
+        "altitudeM": 1540
+      },
+      {
+        "day": "Day 5",
+        "spot": "Ghorepani",
+        "altitudeM": 2874
+      },
+      {
+        "day": "Day 6",
+        "spot": "Poon Hill / Tatopani",
+        "altitudeM": 3210
+      },
+      {
+        "day": "Day 7",
+        "spot": "Ghasa",
+        "altitudeM": 2010
+      },
+      {
+        "day": "Day 8",
+        "spot": "Tukuche",
+        "altitudeM": 2590
+      },
+      {
+        "day": "Day 9",
         "spot": "Kagbeni",
         "altitudeM": 2810
       },
       {
-        "day": "Day 4",
+        "day": "Day 10",
         "spot": "Muktinath",
         "altitudeM": 3800
       },
       {
-        "day": "Day 5",
-        "spot": "Marpha",
-        "altitudeM": 2670
-      },
-      {
-        "day": "Day 6",
+        "day": "Day 11",
         "spot": "Jomsom",
         "altitudeM": 2720
       },
       {
-        "day": "Day 7",
+        "day": "Day 12",
         "spot": "Pokhara",
         "altitudeM": 822
       },
       {
-        "day": "Day 8",
+        "day": "Day 13",
         "spot": "Kathmandu",
+        "altitudeM": 1400
+      },
+      {
+        "day": "Day 14",
+        "spot": "Farewell",
         "altitudeM": 1400
       }
     ]
@@ -3850,7 +3880,7 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
     ]
   },
   "rara_lake": {
-    "name": "Rara Lake Wilderness Trek (10 Days)",
+    "name": "Rara Lake Trek (17 Days)",
     "points": [
       {
         "day": "Day 1",
@@ -3859,46 +3889,81 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
       },
       {
         "day": "Day 2",
+        "spot": "Kathmandu Sightseeing",
+        "altitudeM": 1400
+      },
+      {
+        "day": "Day 3",
         "spot": "Nepalgunj",
         "altitudeM": 150
       },
       {
-        "day": "Day 3",
-        "spot": "Talcha / Jumla",
+        "day": "Day 4",
+        "spot": "Jumla",
         "altitudeM": 2370
       },
       {
-        "day": "Day 4",
-        "spot": "Chere Chaur",
-        "altitudeM": 3055
-      },
-      {
         "day": "Day 5",
-        "spot": "Sinjha / Chala Chaur",
-        "altitudeM": 2900
+        "spot": "Jaljala Pass / Chala Chaur",
+        "altitudeM": 3585
       },
       {
         "day": "Day 6",
-        "spot": "Rara Lake (2,990m)",
-        "altitudeM": 2990
+        "spot": "Sinja / Botan",
+        "altitudeM": 2600
       },
       {
         "day": "Day 7",
-        "spot": "Chuchemara Ridge",
-        "altitudeM": 4039
+        "spot": "Rara Border",
+        "altitudeM": 3190
       },
       {
         "day": "Day 8",
-        "spot": "Talcha Airport",
-        "altitudeM": 2735
+        "spot": "Rara Lake",
+        "altitudeM": 2990
       },
       {
         "day": "Day 9",
-        "spot": "Kathmandu",
-        "altitudeM": 1400
+        "spot": "Rara Lake Rest",
+        "altitudeM": 2990
       },
       {
         "day": "Day 10",
+        "spot": "Chuchemara Ridge (Optional)",
+        "altitudeM": 4039
+      },
+      {
+        "day": "Day 11",
+        "spot": "Jhyari / River Camp",
+        "altitudeM": 2635
+      },
+      {
+        "day": "Day 12",
+        "spot": "Ghurchi Lagna Pass",
+        "altitudeM": 3480
+      },
+      {
+        "day": "Day 13",
+        "spot": "Tharamara",
+        "altitudeM": 3280
+      },
+      {
+        "day": "Day 14",
+        "spot": "Jumla",
+        "altitudeM": 2370
+      },
+      {
+        "day": "Day 15",
+        "spot": "Nepalgunj / Kathmandu",
+        "altitudeM": 1400
+      },
+      {
+        "day": "Day 16",
+        "spot": "Kathmandu Leisure",
+        "altitudeM": 1400
+      },
+      {
+        "day": "Day 17",
         "spot": "Departure",
         "altitudeM": 1400
       }
@@ -9743,32 +9808,47 @@ export const WEATHER_DAILY: Record<string, Array<{ label: string; min: number; m
       "max": 19
     },
     {
-      "label": "Day 3 (Jumla 2370 m)",
+      "label": "Day 3 (Nepalgunj 150 m)",
+      "min": 14,
+      "max": 29
+    },
+    {
+      "label": "Day 4 (Jumla 2370 m)",
       "min": 2,
       "max": 16
     },
     {
-      "label": "Day 4 (Chere Chaur 3055 m)",
-      "min": -2,
-      "max": 12
+      "label": "Day 5 (Jaljala Pass 3585 m)",
+      "min": -5,
+      "max": 9
     },
     {
-      "label": "Day 6 (Rara Lake 2990 m)",
+      "label": "Day 6 (Sinja / Botan 2600 m)",
+      "min": 1,
+      "max": 15
+    },
+    {
+      "label": "Day 8 (Rara Lake 2990 m)",
       "min": -2,
       "max": 13
     },
     {
-      "label": "Day 7 (Chuchemara 4039 m)",
+      "label": "Day 10 (Chuchemara 4039 m)",
       "min": -9,
       "max": 6
     },
     {
-      "label": "Day 8 (Talcha 2735 m)",
-      "min": 0,
-      "max": 14
+      "label": "Day 12 (Ghurchi Lagna 3480 m)",
+      "min": -4,
+      "max": 10
     },
     {
-      "label": "Day 10 (Kathmandu 1400 m)",
+      "label": "Day 13 (Tharamara 3280 m)",
+      "min": -3,
+      "max": 11
+    },
+    {
+      "label": "Day 16 (Kathmandu 1400 m)",
       "min": 5,
       "max": 19
     }
@@ -10555,12 +10635,12 @@ export const WEATHER_DAILY: Record<string, Array<{ label: string; min: number; m
   ],
   "lower_mustang": [
     {
-      "label": "Day 1 (Kathmandu 1355 m)",
+      "label": "Day 1 (Kathmandu 1400 m)",
       "min": 5,
       "max": 19
     },
     {
-      "label": "Day 2 (Kathmandu Prep 1355 m)",
+      "label": "Day 2 (Kathmandu 1400 m)",
       "min": 5,
       "max": 19
     },
@@ -10570,72 +10650,57 @@ export const WEATHER_DAILY: Record<string, Array<{ label: string; min: number; m
       "max": 24
     },
     {
-      "label": "Day 4 (Kagbeni 2743 m)",
-      "min": 2,
-      "max": 16
-    },
-    {
-      "label": "Day 5 (Chele 3050 m)",
-      "min": 0,
-      "max": 14
-    },
-    {
-      "label": "Day 6 (Gheling 3570 m)",
-      "min": -4,
-      "max": 12
-    },
-    {
-      "label": "Day 7 (Charang 3630 m)",
-      "min": -6,
-      "max": 11
-    },
-    {
-      "label": "Day 8 (Lo Manthang 3840 m)",
-      "min": -8,
-      "max": 10
-    },
-    {
-      "label": "Day 9 (Namgyal & Tingkhar 3920 m)",
-      "min": -8,
-      "max": 10
-    },
-    {
-      "label": "Day 10 (Drakmar 3810 m)",
-      "min": -7,
-      "max": 11
-    },
-    {
-      "label": "Day 11 (Sangboche 3800 m)",
-      "min": -7,
-      "max": 11
-    },
-    {
-      "label": "Day 12 (Chhusang 2980 m)",
-      "min": 1,
-      "max": 15
-    },
-    {
-      "label": "Day 13 (Muktinath 3710 m)",
-      "min": -5,
-      "max": 11
-    },
-    {
-      "label": "Day 14 (Jomsom 2720 m)",
-      "min": 2,
-      "max": 16
-    },
-    {
-      "label": "Day 15 (Pokhara 822 m)",
-      "min": 10,
-      "max": 24
-    },
-    {
-      "label": "Day 16 (Kathmandu 1355 m)",
+      "label": "Day 4 (Tikhedhunga 1540 m)",
       "min": 5,
       "max": 19
     },
     {
-      "label": "Day 17 (Departure 1355 m)",
+      "label": "Day 5 (Ghorepani 2874 m)",
+      "min": 0,
+      "max": 13
+    },
+    {
+      "label": "Day 6 (Poon Hill / Tatopani 1190 m)",
+      "min": 8,
+      "max": 22
+    },
+    {
+      "label": "Day 7 (Ghasa 2010 m)",
+      "min": 3,
+      "max": 17
+    },
+    {
+      "label": "Day 8 (Tukuche 2590 m)",
+      "min": 1,
+      "max": 15
+    },
+    {
+      "label": "Day 9 (Kagbeni 2810 m)",
+      "min": 0,
+      "max": 14
+    },
+    {
+      "label": "Day 10 (Muktinath 3800 m)",
+      "min": -6,
+      "max": 10
+    },
+    {
+      "label": "Day 11 (Jomsom 2720 m)",
+      "min": 1,
+      "max": 15
+    },
+    {
+      "label": "Day 12 (Pokhara 822 m)",
+      "min": 10,
+      "max": 24
+    },
+    {
+      "label": "Day 13 (Kathmandu 1400 m)",
+      "min": 5,
+      "max": 19
+    },
+    {
+      "label": "Day 14 (Farewell 1400 m)",
       "min": 5,
       "max": 19
     }

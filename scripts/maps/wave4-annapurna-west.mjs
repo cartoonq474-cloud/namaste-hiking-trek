@@ -7,7 +7,7 @@
  * - nar-phu-valley-trek (16d)
  * - dhaulagiri-circuit-trek (20d)
  * - upper-mustang-trek (17d)
- * - lower-mustang-trek (8d)
+ * - lower-mustang-trek (14d)
  */
 
 import {
@@ -522,66 +522,87 @@ export const WAVE4_SPECS = [
     `,
   },
 
-  // ==================== 7. LOWER MUSTANG TREK (8 Days) ====================
+  // ==================== 7. LOWER MUSTANG TREK (14 Days) ====================
   {
     slug: 'lower-mustang-trek',
-    title: 'LOWER MUSTANG TREK — 8 DAYS',
-    subtitle: 'KAGBENI • MUKTINATH TEMPLE (3,800m) • MARPHA',
+    title: 'LOWER MUSTANG TREK — 14 DAYS',
+    subtitle: 'POON HILL (3,210m) • KALI GANDAKI • MUKTINATH (3,800m)',
     regionKey: 'MUSTANG',
-    insetX: 696, insetY: 706,
+    insetX: 696, insetY: 790,
     legend: { season: 'Mar–Nov', mainTrail: true, secondaryTrail: true, road: true, flight: true, peak: true, overnight: true, landmark: true },
-    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 8: Final Departure from Kathmandu',
+    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 14: Farewell & Final Departure from Kathmandu',
     body: `
       <!-- Context Trail North to Upper Mustang -->
-      ${secondaryPath('M 484,424 C 484,334 484,256 484,186')}
-      <text x="484" y="176" text-anchor="middle" font-size="9.6" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">To Upper Mustang / Lo Manthang</text>
+      ${secondaryPath('M 484,296 C 484,234 484,186 484,148')}
+      <text x="484" y="138" text-anchor="middle" font-size="9.6" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">To Upper Mustang / Lo Manthang</text>
 
       <!-- Road: Kathmandu <-> Pokhara -->
-      ${roadPath('M 192,1022 C 296,974 398,912 468,856')}
-      ${roadIcon(324, 946, 0.9)}
-      <text x="330" y="974" text-anchor="middle" font-size="9.6" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">Drive or Flight: Kathmandu – Pokhara (D2 &amp; D7)</text>
+      ${roadPath('M 206,1026 C 324,992 436,942 528,892')}
+      ${roadIcon(356, 962, 0.9)}
+      <text x="380" y="1008" text-anchor="middle" font-size="9.5" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">Drive: Kathmandu – Pokhara (D3 &amp; D13)</text>
 
-      <!-- Flight: Pokhara <-> Jomsom -->
-      ${flightArc('M 486,832 C 500,742 500,664 486,584')}
-      ${planeIcon(496, 712, -92, 0.94)}
-      <text x="518" y="716" text-anchor="start" font-size="9.6" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Flight: Pokhara – Jomsom (D3 &amp; D7)</text>
+      <!-- Road: Pokhara -> Nayapul -->
+      ${roadPath('M 528,892 C 474,884 424,870 384,854')}
+      ${roadIcon(456, 876, 0.84)}
+      <text x="456" y="902" text-anchor="middle" font-size="9.1" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">Drive: Nayapul (D4)</text>
+
+      <!-- Flight: Jomsom -> Pokhara -->
+      ${flightArc('M 498,426 C 556,568 564,734 548,864')}
+      ${planeIcon(554, 650, 92, 0.94)}
+      <text x="576" y="654" text-anchor="start" font-size="9.5" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Flight: Jomsom – Pokhara (D12)</text>
 
       <!-- Phewa Lake -->
-      ${lakeShape('M 452,864 C 462,854 482,854 490,864 C 492,876 472,884 456,878 C 448,874 448,868 452,864 Z', { strokeWidth: 1.3 })}
-      <text x="470" y="892" text-anchor="middle" font-size="9" font-weight="600" fill="#0284C7" paint-order="stroke" stroke="#fff" stroke-width="2.5">Phewa Lake</text>
+      ${lakeShape('M 508,912 C 518,902 536,902 544,912 C 546,924 526,932 510,926 C 502,922 502,916 508,912 Z', { strokeWidth: 1.3 })}
+      <text x="526" y="940" text-anchor="middle" font-size="8.8" font-weight="600" fill="#0284C7" paint-order="stroke" stroke="#fff" stroke-width="2.5">Phewa Lake</text>
 
-      <!-- Main Trekking Loop: Jomsom -> Kagbeni -> Muktinath -> Jomsom -> Marpha -> Jomsom -->
-      ${mainPath('M 486,584 C 484,522 484,468 484,424 C 542,418 594,426 626,456 C 650,478 634,516 588,546 C 546,572 512,580 486,584')}
-      ${mainPath('M 486,584 C 456,612 430,636 410,656', { width: 3.0 })}
+      <!-- Main Trekking Route: Nayapul -> Tikhedhunga -> Ghorepani/Poon Hill -> Tatopani -> Ghasa -> Tukuche -> Marpha -> Jomsom -> Kagbeni -> Muktinath -> Jomsom -->
+      ${mainPath('M 384,854 C 350,836 322,812 316,784 C 310,750 326,718 358,700 C 378,688 378,666 362,650 C 344,630 356,596 392,566 C 424,538 450,512 464,484 C 478,458 490,440 498,426 C 494,376 488,332 484,296 C 544,292 598,302 630,330 C 654,352 636,386 588,408 C 548,424 518,426 498,426')}
 
       <!-- Peaks -->
-      ${peakIcon(254, 492, { scale: 1.1, label: 'Dhaulagiri I', alt: '8,167m', labelDy: 14, bold: true, hero: true })}
-      ${peakIcon(288, 366, { scale: 0.94, label: 'Tukuche Peak', alt: '6,920m', labelDy: 14 })}
-      ${peakIcon(736, 368, { scale: 1.0, label: 'Nilgiri', alt: '7,061m', labelDy: 14, bold: true })}
-      ${peakIcon(796, 524, { scale: 1.08, label: 'Annapurna I', alt: '8,091m', labelDy: 14, bold: true })}
+      ${peakIcon(184, 520, { scale: 1.08, label: 'Dhaulagiri I', alt: '8,167m', labelDy: 14, bold: true, hero: true })}
+      ${peakIcon(248, 396, { scale: 0.92, label: 'Tukuche Peak', alt: '6,920m', labelDy: 14 })}
+      ${peakIcon(736, 360, { scale: 0.98, label: 'Nilgiri', alt: '7,061m', labelDy: 14, bold: true })}
+      ${peakIcon(796, 514, { scale: 1.06, label: 'Annapurna I', alt: '8,091m', labelDy: 14, bold: true })}
+      ${peakIcon(756, 682, { scale: 0.94, label: 'Machhapuchhre', alt: '6,993m', labelDy: 14 })}
 
-      ${hikerIcon(564, 422, { scale: 0.88, flip: false })}
-      ${stupaIcon(92, 1004, 0.94)}
-      ${templeIcon(626, 424, 0.98)}
+      ${hikerIcon(452, 578, { scale: 0.84, flip: false })}
+      ${stupaIcon(90, 1002, 0.94)}
+      ${templeIcon(630, 284, 0.96)}
 
-      ${pinIcon(626, 456, { scale: 1.24, fill: AMBER, halo: true })}
-      ${pinIcon(484, 424, { scale: 0.9, fill: AMBER_LIGHT })}
+      <!-- Key Viewpoint & Sacred Pins -->
+      ${pinIcon(338, 678, { scale: 0.92, fill: AMBER_LIGHT })}
+      ${pinIcon(630, 330, { scale: 1.24, fill: AMBER, halo: true })}
+
+      <!-- Non-overnight waypoint dots: Nayapul & Marpha -->
+      <circle cx="384" cy="854" r="4.6" fill="#fff" stroke="${ROAD_BLUE}" stroke-width="2.2"/>
+      <circle cx="480" cy="456" r="4.2" fill="#fff" stroke="#047857" stroke-width="2"/>
 
       <g filter="url(#softShadow)">
-        ${stayCluster(160, 1030, [1, 7], { r: 11, spacing: 23.5 })}
-        ${stayBadge(492, 858, 2, { r: 11 })}
-        ${stayBadge(484, 424, 3, { r: 11 })}
-        ${stayBadge(626, 456, 4, { r: 11 })}
-        ${stayBadge(410, 656, 5, { r: 11 })}
-        ${stayBadge(486, 584, 6, { r: 11 })}
+        ${stayCluster(168, 1030, [1, 2, 13], { r: 10.2, spacing: 22 })}
+        ${stayCluster(548, 888, [3, 12], { r: 10.2, spacing: 22 })}
+        ${stayBadge(316, 784, 4, { r: 10.6 })}
+        ${stayBadge(362, 700, 5, { r: 10.6 })}
+        ${stayBadge(356, 616, 6, { r: 10.6 })}
+        ${stayBadge(410, 548, 7, { r: 10.6 })}
+        ${stayBadge(454, 494, 8, { r: 10.6 })}
+        ${stayBadge(484, 296, 9, { r: 10.6 })}
+        ${stayBadge(630, 330, 10, { r: 10.8 })}
+        ${stayBadge(498, 426, 11, { r: 10.6 })}
       </g>
 
-      ${textLabel(92, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12.2 })}
-      ${textLabel(516, 860, 'Pokhara', '822m', { nameSize: 12 })}
-      ${textLabel(462, 424, 'Kagbeni', '2,810m', { anchor: 'end', nameSize: 12.4 })}
-      ${textLabel(648, 450, 'MUKTINATH TEMPLE', '3,800m', { nameSize: 12.6, altSize: 10.6, nameWeight: 700 })}
-      ${textLabel(388, 658, 'Marpha', '2,670m • Apple Capital', { anchor: 'end', nameSize: 12, altSize: 10 })}
-      ${textLabel(510, 588, 'Jomsom', '2,720m', { nameSize: 12.2 })}
+      ${textLabel(90, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12 })}
+      ${textLabel(584, 892, 'Pokhara', '822m', { nameSize: 11.8 })}
+      ${textLabel(392, 830, 'Nayapul', '1,070m', { anchor: 'start', nameSize: 10.2, altSize: 9.0 })}
+      ${textLabel(294, 786, 'Tikhedhunga', '1,540m', { anchor: 'end', nameSize: 11.2 })}
+      ${textLabel(384, 706, 'Ghorepani', '2,874m', { nameSize: 11.2 })}
+      ${textLabel(318, 676, 'Poon Hill', '3,210m', { anchor: 'end', nameSize: 10.6, altSize: 9.4, nameWeight: 700 })}
+      ${textLabel(334, 614, 'Tatopani', '1,190m', { anchor: 'end', nameSize: 11.0 })}
+      ${textLabel(388, 544, 'Ghasa', '2,010m', { anchor: 'end', nameSize: 11.2 })}
+      ${textLabel(432, 494, 'Tukuche', '2,590m', { anchor: 'end', nameSize: 11.2 })}
+      ${textLabel(456, 456, 'Marpha', '2,670m', { anchor: 'end', nameSize: 10.2, altSize: 9.0 })}
+      ${textLabel(528, 444, 'Jomsom', '2,720m', { nameSize: 11.6 })}
+      ${textLabel(462, 296, 'Kagbeni', '2,810m', { anchor: 'end', nameSize: 12.0 })}
+      ${textLabel(652, 326, 'MUKTINATH TEMPLE', '3,800m', { nameSize: 12.4, altSize: 10.4, nameWeight: 700 })}
     `,
   },
 ];

@@ -1093,16 +1093,22 @@ const trekAltitudeProfiles = {
     ]
   },
   "lower_mustang": {
-    name: "Lower Mustang & Muktinath Trek (8 Days)",
+    name: "Lower Mustang Trek (14 Days)",
     points: [
       { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
-      { day: "Day 2", spot: "Pokhara", altitudeM: 822 },
-      { day: "Day 3", spot: "Kagbeni", altitudeM: 2810 },
-      { day: "Day 4", spot: "Muktinath", altitudeM: 3800 },
-      { day: "Day 5", spot: "Marpha", altitudeM: 2670 },
-      { day: "Day 6", spot: "Jomsom", altitudeM: 2720 },
-      { day: "Day 7", spot: "Pokhara", altitudeM: 822 },
-      { day: "Day 8", spot: "Kathmandu", altitudeM: 1400 }
+      { day: "Day 2", spot: "Kathmandu Sightseeing", altitudeM: 1400 },
+      { day: "Day 3", spot: "Pokhara", altitudeM: 822 },
+      { day: "Day 4", spot: "Tikhedhunga", altitudeM: 1540 },
+      { day: "Day 5", spot: "Ghorepani", altitudeM: 2874 },
+      { day: "Day 6", spot: "Poon Hill / Tatopani", altitudeM: 3210 },
+      { day: "Day 7", spot: "Ghasa", altitudeM: 2010 },
+      { day: "Day 8", spot: "Tukuche", altitudeM: 2590 },
+      { day: "Day 9", spot: "Kagbeni", altitudeM: 2810 },
+      { day: "Day 10", spot: "Muktinath", altitudeM: 3800 },
+      { day: "Day 11", spot: "Jomsom", altitudeM: 2720 },
+      { day: "Day 12", spot: "Pokhara", altitudeM: 822 },
+      { day: "Day 13", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 14", spot: "Farewell", altitudeM: 1400 }
     ]
   },
   "nar_phu": {
@@ -1286,18 +1292,25 @@ const trekAltitudeProfiles = {
     ]
   },
   "rara_lake": {
-    name: "Rara Lake Wilderness Trek (10 Days)",
+    name: "Rara Lake Trek (17 Days)",
     points: [
       { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
-      { day: "Day 2", spot: "Nepalgunj", altitudeM: 150 },
-      { day: "Day 3", spot: "Talcha / Jumla", altitudeM: 2370 },
-      { day: "Day 4", spot: "Chere Chaur", altitudeM: 3055 },
-      { day: "Day 5", spot: "Sinjha / Chala Chaur", altitudeM: 2900 },
-      { day: "Day 6", spot: "Rara Lake (2,990m)", altitudeM: 2990 },
-      { day: "Day 7", spot: "Chuchemara Ridge", altitudeM: 4039 },
-      { day: "Day 8", spot: "Talcha Airport", altitudeM: 2735 },
-      { day: "Day 9", spot: "Kathmandu", altitudeM: 1400 },
-      { day: "Day 10", spot: "Departure", altitudeM: 1400 }
+      { day: "Day 2", spot: "Kathmandu Sightseeing", altitudeM: 1400 },
+      { day: "Day 3", spot: "Nepalgunj", altitudeM: 150 },
+      { day: "Day 4", spot: "Jumla", altitudeM: 2370 },
+      { day: "Day 5", spot: "Jaljala Pass / Chala Chaur", altitudeM: 3585 },
+      { day: "Day 6", spot: "Sinja / Botan", altitudeM: 2600 },
+      { day: "Day 7", spot: "Rara Border", altitudeM: 3190 },
+      { day: "Day 8", spot: "Rara Lake", altitudeM: 2990 },
+      { day: "Day 9", spot: "Rara Lake Rest", altitudeM: 2990 },
+      { day: "Day 10", spot: "Chuchemara Ridge (Optional)", altitudeM: 4039 },
+      { day: "Day 11", spot: "Jhyari / River Camp", altitudeM: 2635 },
+      { day: "Day 12", spot: "Ghurchi Lagna Pass", altitudeM: 3480 },
+      { day: "Day 13", spot: "Tharamara", altitudeM: 3280 },
+      { day: "Day 14", spot: "Jumla", altitudeM: 2370 },
+      { day: "Day 15", spot: "Nepalgunj / Kathmandu", altitudeM: 1400 },
+      { day: "Day 16", spot: "Kathmandu Leisure", altitudeM: 1400 },
+      { day: "Day 17", spot: "Departure", altitudeM: 1400 }
     ]
   },
   "chitwan": {

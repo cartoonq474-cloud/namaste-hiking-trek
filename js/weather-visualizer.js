@@ -1001,12 +1001,15 @@ const trekDailyWeather = {
   ],
   "rara_lake": [
     { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
-    { label: "Day 3 (Jumla 2370 m)", min: 2, max: 16 },
-    { label: "Day 4 (Chere Chaur 3055 m)", min: -2, max: 12 },
-    { label: "Day 6 (Rara Lake 2990 m)", min: -2, max: 13 },
-    { label: "Day 7 (Chuchemara 4039 m)", min: -9, max: 6 },
-    { label: "Day 8 (Talcha 2735 m)", min: 0, max: 14 },
-    { label: "Day 10 (Kathmandu 1400 m)", min: 5, max: 19 }
+    { label: "Day 3 (Nepalgunj 150 m)", min: 14, max: 29 },
+    { label: "Day 4 (Jumla 2370 m)", min: 2, max: 16 },
+    { label: "Day 5 (Jaljala Pass 3585 m)", min: -5, max: 9 },
+    { label: "Day 6 (Sinja / Botan 2600 m)", min: 1, max: 15 },
+    { label: "Day 8 (Rara Lake 2990 m)", min: -2, max: 13 },
+    { label: "Day 10 (Chuchemara 4039 m)", min: -9, max: 6 },
+    { label: "Day 12 (Ghurchi Lagna 3480 m)", min: -4, max: 10 },
+    { label: "Day 13 (Tharamara 3280 m)", min: -3, max: 11 },
+    { label: "Day 16 (Kathmandu 1400 m)", min: 5, max: 19 }
   ],
   "chitwan": [
     { label: "Day 1 AM (Kathmandu 1400 m)", min: 13, max: 25 },
@@ -1077,6 +1080,22 @@ const trekDailyWeather = {
     { label: "Day 17 (Kathmandu 1400 m)", min: 5, max: 19 },
     { label: "Day 18 (Departure 1400 m)", min: 5, max: 19 }
   ],
+  "lower_mustang": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 2 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 3 (Pokhara 822 m)", min: 10, max: 24 },
+    { label: "Day 4 (Tikhedhunga 1540 m)", min: 5, max: 19 },
+    { label: "Day 5 (Ghorepani 2874 m)", min: 0, max: 13 },
+    { label: "Day 6 (Poon Hill / Tatopani 1190 m)", min: 8, max: 22 },
+    { label: "Day 7 (Ghasa 2010 m)", min: 3, max: 17 },
+    { label: "Day 8 (Tukuche 2590 m)", min: 1, max: 15 },
+    { label: "Day 9 (Kagbeni 2810 m)", min: 0, max: 14 },
+    { label: "Day 10 (Muktinath 3800 m)", min: -6, max: 10 },
+    { label: "Day 11 (Jomsom 2720 m)", min: 1, max: 15 },
+    { label: "Day 12 (Pokhara 822 m)", min: 10, max: 24 },
+    { label: "Day 13 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 14 (Farewell 1400 m)", min: 5, max: 19 }
+  ],
   "lumbini": [
     { label: "Day 1 AM (Kathmandu 1400 m)", min: 13, max: 25 },
     { label: "Day 1 PM (Lumbini 150 m)", min: 19, max: 32 },
@@ -1094,8 +1113,7 @@ const dailyAliases = {
   ebc_luxury: baseDailyData,
   ebc_cho_la: trekDailyWeather.ebc_gokyo,
   gokyo_chola: trekDailyWeather.ebc_gokyo,
-  manaslu_tsum: trekDailyWeather.manaslu,
-  lower_mustang: trekDailyWeather.mustang
+  manaslu_tsum: trekDailyWeather.manaslu
 };
 
 const monthOffsets = {

@@ -145,12 +145,12 @@ export const DESTINATIONS = [
 
   // Mustang, Dolpo & Remote Wilderness
   { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Upper Mustang Trek', days: '17 Days' },
-  { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Lower Mustang Trek', days: '8 Days' },
+  { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Lower Mustang Trek', days: '14 Days' },
   { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Kanchenjunga Base Camp Trek', days: '26 Days' },
   { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Makalu Base Camp Trek', days: '18 Days' },
   { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Dhaulagiri Circuit Trek', days: '20 Days' },
   { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Rolwaling Valley Trek', days: '19 Days' },
-  { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Rara Lake Trek', days: '10 Days' },
+  { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Rara Lake Trek', days: '17 Days' },
   { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Upper Dolpo & Shey Gompa Trek', days: '24 Days' },
   { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Lower Dolpo Circuit Trek', days: '15 Days' },
   { group: 'Mustang, Dolpo & Remote Treks', cat: 'trek', name: 'Shey Phoksundo Lake Short Trek', days: '10 Days' },
