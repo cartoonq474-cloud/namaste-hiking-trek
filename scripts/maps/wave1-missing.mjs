@@ -682,61 +682,75 @@ export const WAVE1_SPECS = [
     `,
   },
 
-  // ==================== 12. RARA LAKE TREK (10 Days) ====================
+  // ==================== 12. RARA LAKE TREK (17 Days) ====================
   {
     slug: 'rara-lake-trek',
-    title: 'RARA LAKE TREK — 10 DAYS',
-    subtitle: 'FAR-WEST NEPAL • RARA NATIONAL PARK (2,990m)',
+    title: 'RARA LAKE TREK — 17 DAYS',
+    subtitle: 'FAR-WEST NEPAL • SINJA VALLEY • RARA LAKE (2,990m) • GHURCHI LAGNA (3,480m)',
     regionKey: 'RARA',
     insetX: 696, insetY: 706,
-    legend: { season: 'Apr–May, Sep–Oct', mainTrail: true, secondaryTrail: true, flight: true, lake: true, peak: true, overnight: true, landmark: true },
-    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 10: Final Departure from Kathmandu',
+    legend: { season: 'Mar–Nov', mainTrail: true, secondaryTrail: true, flight: true, pass: true, lake: true, peak: true, overnight: true, landmark: true },
+    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 17: Farewell & Departure from Kathmandu',
     body: `
       ${flightArc('M 192,1022 C 268,940 364,904 454,918')}
       ${planeIcon(226, 976, -34, 0.9)}
       ${planeIcon(420, 916, 12, 0.9)}
-      <text x="322" y="902" text-anchor="middle" font-size="9.8" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Flight: Kathmandu – Nepalgunj (1 hr)</text>
+      <text x="322" y="902" text-anchor="middle" font-size="9.8" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Flight: Kathmandu ↔ Nepalgunj (1 hr)</text>
 
-      ${flightArc('M 454,918 C 446,854 450,782 478,708', { dashed: true, width: 2.5 })}
-      ${planeIcon(456, 804, -74, 0.85)}
-      <text x="424" y="790" text-anchor="end" font-size="9.6" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Flight to Jumla (35 min)</text>
+      ${flightArc('M 454,918 C 444,856 460,788 510,724', { dashed: true, width: 2.5 })}
+      ${planeIcon(458, 822, -56, 0.85)}
+      <text x="434" y="818" text-anchor="end" font-size="9.6" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Flight: Nepalgunj ↔ Jumla (35 min)</text>
 
-      ${flightArc('M 548,266 C 480,382 424,524 416,668 C 408,770 428,846 454,918', { dashed: true, width: 2.3 })}
-      ${planeIcon(424, 520, 102, 0.82)}
-      <text x="404" y="516" text-anchor="end" font-size="9.6" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">Return Flight: Talcha – Nepalgunj</text>
+      <!-- Outbound Loop (West Arc: Jumla → Jaljala Pass → Chala Chaur → Sinja/Botan → Gorosingha → Rara Lake) -->
+      ${mainPath('M 526,722 C 470,692 414,656 378,610 C 344,566 342,512 362,464 C 382,418 412,380 448,350 C 478,324 504,310 526,304')}
 
-      ${mainPath('M 478,708 C 520,664 562,626 594,580 C 626,534 624,478 606,432 C 588,386 572,350 562,326 C 556,304 552,286 548,266')}
-      ${secondaryPath('M 562,326 C 618,322 674,316 716,302')}
+      <!-- Return Loop (East Arc: Rara Lake → Jhyari/River Camp → Ghurchi Lagna Pass → Chautha → Tharamara → Jumla) -->
+      ${mainPath('M 616,320 C 656,356 678,408 672,462 C 666,514 646,564 624,606 C 602,648 568,690 526,722')}
+
+      <!-- Optional Side Hike to Chuchemara Ridge -->
+      ${secondaryPath('M 618,292 C 664,284 700,276 728,266')}
 
       <!-- Iconic Rara Lake Polygon -->
-      ${lakeShape('M 520,286 C 546,262 598,256 626,274 C 646,288 644,318 618,328 C 584,340 536,336 516,318 C 504,306 508,296 520,286 Z', { strokeWidth: 2 })}
+      ${lakeShape('M 518,284 C 544,260 594,254 622,272 C 642,286 640,316 614,326 C 580,338 534,334 514,316 C 502,304 506,294 518,284 Z', { strokeWidth: 2 })}
 
-      ${peakIcon(736, 266, { scale: 0.9, label: 'Chuchemara Ridge', alt: '4,039m', labelDy: 14 })}
+      <!-- Pass Icons -->
+      ${passIcon(416, 650, -34)}
+      ${passIcon(668, 496, 98)}
+
+      <!-- Himalayan Peaks -->
+      ${peakIcon(746, 250, { scale: 0.9, label: 'Chuchemara Ridge', alt: '4,039m (Opt.)', labelDy: 14 })}
       ${peakIcon(848, 378, { scale: 0.96, label: 'Kanjiroba Himal', alt: '6,883m', labelDy: 14 })}
-      ${peakIcon(256, 296, { scale: 0.96, label: 'Saipal', alt: '7,031m', labelDy: 14 })}
+      ${peakIcon(248, 344, { scale: 0.96, label: 'Saipal', alt: '7,031m', labelDy: 14 })}
       ${peakIcon(846, 566, { scale: 0.92, label: 'Sisne Himal', alt: '5,911m', labelDy: 14 })}
 
-      ${pinIcon(582, 294, { scale: 1.18, fill: AMBER, halo: true })}
+      ${pinIcon(574, 292, { scale: 1.18, fill: AMBER, halo: true })}
       ${stupaIcon(92, 1004, 0.95)}
 
       <g filter="url(#softShadow)">
-        ${stayCluster(164, 1030, [1, 9], { r: 11.4, spacing: 24 })}
-        ${stayBadge(454, 918, 2)}
-        ${stayBadge(566, 616, 3)}
-        ${stayBadge(618, 514, 4)}
-        ${stayBadge(606, 424, 5)}
-        ${stayCluster(562, 336, [6, 7], { r: 11.2, spacing: 23.5 })}
-        ${stayBadge(544, 240, 8)}
+        ${stayCluster(164, 1022, [1, 2, 15, 16], { r: 9.8, spacing: 21, layout: 'grid2' })}
+        ${stayBadge(454, 918, 3)}
+        ${stayCluster(526, 722, [4, 14], { r: 10.6, spacing: 23 })}
+        ${stayBadge(372, 602, 5)}
+        ${stayBadge(362, 468, 6)}
+        ${stayBadge(442, 354, 7)}
+        ${stayCluster(574, 336, [8, 9, 10], { r: 9.8, spacing: 21, layout: 'tri' })}
+        ${stayBadge(668, 412, 11)}
+        ${stayBadge(644, 564, 12)}
+        ${stayBadge(594, 650, 13)}
       </g>
 
-      ${textLabel(92, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12.6 })}
-      ${textLabel(474, 920, 'Nepalgunj', '150m', { nameSize: 12.4 })}
-      ${textLabel(496, 718, 'Jumla', '2,514m (Airport)', { nameSize: 11.6, altSize: 9.8 })}
-      ${textLabel(586, 616, 'Chere Chaur', '3,055m', { nameSize: 12 })}
-      ${textLabel(638, 514, 'Chala Chaur', '2,980m', { nameSize: 12 })}
-      ${textLabel(628, 424, 'Sinjha', '2,850m', { nameSize: 12.2 })}
-      ${textLabel(598, 276, 'RARA LAKE', '2,990m', { anchor: 'start', nameSize: 13.6, altSize: 11, nameWeight: 700, gap: 15 })}
-      ${textLabel(522, 240, 'Talcha Airport', '2,735m', { anchor: 'end', nameSize: 12 })}
+      ${textLabel(92, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12.4 })}
+      ${textLabel(476, 920, 'Nepalgunj', '150m', { nameSize: 12.2 })}
+      ${textLabel(544, 756, 'Jumla', '2,370m (Airport)', { anchor: 'middle', nameSize: 12, altSize: 9.8 })}
+      ${textLabel(418, 686, 'Jaljala Pass', '3,585m', { anchor: 'end', nameSize: 10.6, altSize: 9.4, nameWeight: 700 })}
+      ${textLabel(348, 600, 'Chala Chaur', '2,980m', { anchor: 'end', nameSize: 11.8 })}
+      ${textLabel(338, 466, 'Sinja → Botan', '2,440m / 2,600m', { anchor: 'end', nameSize: 11.4, altSize: 9.4 })}
+      ${textLabel(418, 344, 'Rara Border', 'Gorosingha • 3,190m', { anchor: 'end', nameSize: 11.2, altSize: 9.2 })}
+      ${textLabel(574, 240, 'RARA LAKE', '2,990m (2 Rest Days)', { anchor: 'middle', nameSize: 13.4, altSize: 10.2, nameWeight: 700, gap: 14 })}
+      ${textLabel(690, 410, 'Jhyari / River Camp', '2,635m', { anchor: 'start', nameSize: 11.2, altSize: 9.4 })}
+      ${textLabel(692, 496, 'Ghurchi Lagna Pass', '3,480m', { anchor: 'start', nameSize: 10.8, altSize: 9.4, nameWeight: 700 })}
+      ${textLabel(666, 566, 'Chautha', '2,770m', { anchor: 'start', nameSize: 11.6 })}
+      ${textLabel(618, 654, 'Tharamara', '3,280m', { anchor: 'start', nameSize: 11.6 })}
     `,
   },
 
