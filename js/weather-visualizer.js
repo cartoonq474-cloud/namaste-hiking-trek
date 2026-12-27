@@ -939,12 +939,15 @@ const trekDailyWeather = {
     { label: "Day 7 (Kathmandu 1400 m)", min: 5, max: 19 }
   ],
   "helambu": [
-    { label: "Day 1 (Chisapani 2165 m)", min: 3, max: 17 },
-    { label: "Day 2 (Kutumsang 2470 m)", min: 2, max: 16 },
-    { label: "Day 3 (Thadepati 3650 m)", min: -5, max: 9 },
-    { label: "Day 4 (Tarkeghyang 2600 m)", min: 1, max: 15 },
-    { label: "Day 5 (Sermathang 2590 m)", min: 1, max: 15 },
-    { label: "Day 6 (Kathmandu 1400 m)", min: 5, max: 19 }
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 2 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 3 (Chisapani 2165 m)", min: 3, max: 17 },
+    { label: "Day 4 (Kutumsang 2470 m)", min: 2, max: 16 },
+    { label: "Day 5 (Thadepati 3650 m)", min: -5, max: 9 },
+    { label: "Day 6 (Tarkeghyang 2600 m)", min: 1, max: 15 },
+    { label: "Day 7 (Shermathang 2590 m)", min: 1, max: 15 },
+    { label: "Day 8 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 9 (Departure 1400 m)", min: 5, max: 19 }
   ],
   "tamang_heritage": [
     { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
@@ -1054,6 +1057,26 @@ const trekDailyWeather = {
     { label: "Day 3 (Peace Pagoda 1113 m)", min: 14, max: 26 },
     { label: "Day 4 (Kathmandu 1400 m)", min: 13, max: 25 }
   ],
+  "tsum_valley": [
+    { label: "Day 1 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 2 (Kathmandu Prep 1400 m)", min: 5, max: 19 },
+    { label: "Day 3 (Soti Khola 710 m)", min: 11, max: 25 },
+    { label: "Day 4 (Machha Khola 900 m)", min: 10, max: 24 },
+    { label: "Day 5 (Jagat 1340 m)", min: 8, max: 22 },
+    { label: "Day 6 (Lokpa 2240 m)", min: 2, max: 16 },
+    { label: "Day 7 (Chumling 2386 m)", min: 1, max: 15 },
+    { label: "Day 8 (Chhokang Paro 3010 m)", min: -3, max: 11 },
+    { label: "Day 9 (Nile 3361 m)", min: -6, max: 8 },
+    { label: "Day 10 (Mu Gompa 3700 m)", min: -10, max: 5 },
+    { label: "Day 11 (Rachen Gompa 3240 m)", min: -5, max: 9 },
+    { label: "Day 12 (Chumling 2386 m)", min: 1, max: 15 },
+    { label: "Day 13 (Lokpa 2240 m)", min: 2, max: 16 },
+    { label: "Day 14 (Jagat 1340 m)", min: 8, max: 22 },
+    { label: "Day 15 (Lapubesi 880 m)", min: 10, max: 24 },
+    { label: "Day 16 (Arughat Bazar 608 m)", min: 11, max: 25 },
+    { label: "Day 17 (Kathmandu 1400 m)", min: 5, max: 19 },
+    { label: "Day 18 (Departure 1400 m)", min: 5, max: 19 }
+  ],
   "lumbini": [
     { label: "Day 1 AM (Kathmandu 1400 m)", min: 13, max: 25 },
     { label: "Day 1 PM (Lumbini 150 m)", min: 19, max: 32 },
@@ -1072,7 +1095,6 @@ const dailyAliases = {
   ebc_cho_la: trekDailyWeather.ebc_gokyo,
   gokyo_chola: trekDailyWeather.ebc_gokyo,
   manaslu_tsum: trekDailyWeather.manaslu,
-  tsum_valley: trekDailyWeather.manaslu,
   lower_mustang: trekDailyWeather.mustang
 };
 

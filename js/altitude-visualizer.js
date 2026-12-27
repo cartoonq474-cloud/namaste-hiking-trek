@@ -1140,14 +1140,17 @@ const trekAltitudeProfiles = {
     ]
   },
   "helambu": {
-    name: "Helambu Cultural Circuit Trek (6 Days)",
+    name: "Helambu Cultural Circuit Trek (9 Days)",
     points: [
-      { day: "Day 1", spot: "Chisapani", altitudeM: 2165 },
-      { day: "Day 2", spot: "Kutumsang", altitudeM: 2470 },
-      { day: "Day 3", spot: "Thadepati", altitudeM: 3650 },
-      { day: "Day 4", spot: "Tarkeghyang", altitudeM: 2600 },
-      { day: "Day 5", spot: "Sermathang", altitudeM: 2590 },
-      { day: "Day 6", spot: "Melamchi / KTM", altitudeM: 1400 }
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 2", spot: "Kathmandu Sightseeing", altitudeM: 1400 },
+      { day: "Day 3", spot: "Chisapani", altitudeM: 2165 },
+      { day: "Day 4", spot: "Kutumsang", altitudeM: 2470 },
+      { day: "Day 5", spot: "Thadepati", altitudeM: 3650 },
+      { day: "Day 6", spot: "Tarkeghyang", altitudeM: 2600 },
+      { day: "Day 7", spot: "Shermathang", altitudeM: 2590 },
+      { day: "Day 8", spot: "Melamchi / KTM", altitudeM: 1400 },
+      { day: "Day 9", spot: "Farewell", altitudeM: 1400 }
     ]
   },
   "tamang_heritage": {
@@ -1208,24 +1211,26 @@ const trekAltitudeProfiles = {
     ]
   },
   "tsum_valley": {
-    name: "Sacred Tsum Valley Trek (16 Days)",
+    name: "Sacred Tsum Valley Trek (18 Days)",
     points: [
       { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
-      { day: "Day 2", spot: "Machha Khola", altitudeM: 900 },
-      { day: "Day 3", spot: "Jagat", altitudeM: 1340 },
-      { day: "Day 4", spot: "Lokpa", altitudeM: 2240 },
-      { day: "Day 5", spot: "Chumling", altitudeM: 2386 },
-      { day: "Day 6", spot: "Chhokangparo", altitudeM: 3010 },
-      { day: "Day 7", spot: "Nile", altitudeM: 3361 },
-      { day: "Day 8", spot: "Mu Gompa (3,700m)", altitudeM: 3700 },
-      { day: "Day 9", spot: "Mu Gompa Explore", altitudeM: 3700 },
-      { day: "Day 10", spot: "Rachen Gompa", altitudeM: 3240 },
-      { day: "Day 11", spot: "Chumling", altitudeM: 2386 },
-      { day: "Day 12", spot: "Philim", altitudeM: 1570 },
-      { day: "Day 13", spot: "Machha Khola", altitudeM: 900 },
-      { day: "Day 14", spot: "Kathmandu", altitudeM: 1400 },
-      { day: "Day 15", spot: "Kathmandu Leisure", altitudeM: 1400 },
-      { day: "Day 16", spot: "Departure", altitudeM: 1400 }
+      { day: "Day 2", spot: "Kathmandu Sightseeing & Prep", altitudeM: 1400 },
+      { day: "Day 3", spot: "Soti Khola", altitudeM: 710 },
+      { day: "Day 4", spot: "Machha Khola", altitudeM: 900 },
+      { day: "Day 5", spot: "Jagat", altitudeM: 1340 },
+      { day: "Day 6", spot: "Lokpa", altitudeM: 2240 },
+      { day: "Day 7", spot: "Chumling", altitudeM: 2386 },
+      { day: "Day 8", spot: "Chhokang Paro", altitudeM: 3010 },
+      { day: "Day 9", spot: "Nile", altitudeM: 3361 },
+      { day: "Day 10", spot: "Mu Gompa (3,700m)", altitudeM: 3700 },
+      { day: "Day 11", spot: "Rachen Gompa", altitudeM: 3240 },
+      { day: "Day 12", spot: "Chumling", altitudeM: 2386 },
+      { day: "Day 13", spot: "Lokpa", altitudeM: 2240 },
+      { day: "Day 14", spot: "Jagat", altitudeM: 1340 },
+      { day: "Day 15", spot: "Lapubesi", altitudeM: 880 },
+      { day: "Day 16", spot: "Arughat Bazar", altitudeM: 608 },
+      { day: "Day 17", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 18", spot: "Departure", altitudeM: 1400 }
     ]
   },
   "kanchenjunga": {

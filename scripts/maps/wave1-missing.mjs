@@ -161,27 +161,27 @@ export const WAVE1_SPECS = [
     `,
   },
 
-  // ==================== 3. TSUM VALLEY TREK (16 Days) ====================
+  // ==================== 3. TSUM VALLEY TREK (18 Days) ====================
   {
     slug: 'tsum-valley-trek',
-    title: 'TSUM VALLEY TREK — 16 DAYS',
+    title: 'TSUM VALLEY TREK — 18 DAYS',
     subtitle: 'HIDDEN HIMALAYAN VALLEY • MU GOMPA (3,700m)',
     regionKey: 'MANASLU',
     insetX: 696, insetY: 706,
     legend: { season: 'Mar–May, Sep–Nov', mainTrail: true, secondaryTrail: true, road: true, peak: true, overnight: true, landmark: true },
-    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 16: Final Departure from Kathmandu',
+    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 18: Farewell & Departure from Kathmandu',
     body: `
-      ${secondaryPath('M 428,676 C 362,620 300,564 252,504')}
+      ${secondaryPath('M 454,650 C 378,602 310,554 256,502')}
       <text x="294" y="542" text-anchor="end" font-size="10" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">To Manaslu Circuit</text>
 
-      ${roadPath('M 196,1012 C 266,972 342,922 396,866')}
-      ${roadIcon(304, 944, 0.92)}
-      <text x="328" y="968" text-anchor="middle" font-size="10" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">Drive: Kathmandu – Machha Khola</text>
+      ${roadPath('M 192,1014 C 244,984 294,952 336,920 C 362,900 384,880 400,858')}
+      ${roadIcon(254, 962, 0.88)}
+      <text x="292" y="996" text-anchor="middle" font-size="9.8" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">Drive: Kathmandu – Arughat – Soti Khola</text>
 
-      ${mainPath('M 396,866 C 414,812 426,766 436,718 C 446,668 474,622 508,584 C 546,542 588,494 618,448 C 652,396 686,348 728,302 C 760,268 784,242 802,216')}
-      ${hikerIcon(454, 636, { scale: 0.9, flip: false })}
-      ${templeIcon(802, 188, 1.0)}
-      ${stupaIcon(92, 1004, 0.95)}
+      ${mainPath('M 400,858 C 414,824 426,796 436,770 C 446,742 454,716 462,690 C 470,664 476,638 492,612 C 512,580 538,550 564,520 C 594,484 622,446 648,408 C 676,368 708,328 742,290 C 768,260 788,236 806,214')}
+      ${hikerIcon(536, 550, { scale: 0.86, flip: false })}
+      ${templeIcon(806, 186, 1.0)}
+      ${stupaIcon(88, 1004, 0.95)}
 
       ${peakIcon(254, 342, { scale: 1.08, label: 'Mt. Manaslu', alt: '8,163m', labelDy: 15, bold: true })}
       ${peakIcon(316, 488, { scale: 0.9, label: 'Himalchuli', alt: '7,893m', labelDy: 14 })}
@@ -189,32 +189,37 @@ export const WAVE1_SPECS = [
       ${peakIcon(848, 434, { scale: 0.96, label: 'Ganesh Himal', alt: '7,422m', labelDy: 14 })}
       ${peakIcon(668, 594, { scale: 0.9, label: 'Baudha Himal', alt: '6,672m', labelDy: 14 })}
 
-      ${pinIcon(710, 316, { scale: 0.92, fill: AMBER_LIGHT })}
-      ${textLabel(694, 302, 'Milarepa Cave', 'Pigeon Cave', { anchor: 'end', nameSize: 10.4, altSize: 9.2, gap: 11.5 })}
+      ${pinIcon(710, 314, { scale: 0.9, fill: AMBER_LIGHT })}
+      ${textLabel(692, 300, 'Milarepa Cave', 'Pigeon Cave', { anchor: 'end', nameSize: 10.4, altSize: 9.2, gap: 11.5 })}
 
       <g filter="url(#softShadow)">
-        ${stayCluster(164, 1030, [1, 14, 15], { r: 10.8, spacing: 23.5, layout: 'row' })}
-        ${stayCluster(396, 866, [2, 13], { r: 11.4, spacing: 24 })}
-        ${stayBadge(430, 748, 3)}
-        ${stayBadge(438, 676, 12)}
-        ${stayBadge(492, 600, 4)}
-        ${stayCluster(556, 526, [5, 11], { r: 11.4, spacing: 24 })}
-        ${stayBadge(624, 440, 6)}
-        ${stayBadge(666, 376, 10)}
-        ${stayBadge(744, 286, 7)}
-        ${stayCluster(802, 222, [8, 9], { r: 11.4, spacing: 24 })}
+        ${stayCluster(160, 1030, [1, 2, 17], { r: 10.6, spacing: 23, layout: 'row' })}
+        ${stayBadge(330, 922, 16, { r: 10.8 })}
+        ${stayBadge(400, 858, 3, { r: 10.8 })}
+        ${stayBadge(422, 804, 15, { r: 10.6 })}
+        ${stayBadge(442, 750, 4, { r: 10.6 })}
+        ${stayCluster(462, 692, [5, 14], { r: 10.8, spacing: 23.5 })}
+        ${stayCluster(506, 594, [6, 13], { r: 10.8, spacing: 23.5 })}
+        ${stayCluster(566, 514, [7, 12], { r: 10.8, spacing: 23.5 })}
+        ${stayBadge(634, 430, 8, { r: 10.8 })}
+        ${stayBadge(676, 368, 11, { r: 10.8 })}
+        ${stayBadge(744, 286, 9, { r: 10.8 })}
+        ${stayBadge(806, 218, 10, { r: 11.4 })}
       </g>
 
-      ${textLabel(92, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12.6, altSize: 10.8 })}
-      ${textLabel(436, 864, 'Machha Khola', '900m', { nameSize: 12.4 })}
-      ${textLabel(452, 746, 'Jagat', '1,340m', { nameSize: 12.4 })}
-      ${textLabel(418, 680, 'Philim', '1,570m', { anchor: 'end', nameSize: 12 })}
-      ${textLabel(512, 600, 'Lokpa', '2,240m', { nameSize: 12 })}
-      ${textLabel(592, 526, 'Chumling', '2,386m', { nameSize: 12.2 })}
-      ${textLabel(644, 440, 'Chhokangparo', '3,010m', { nameSize: 12 })}
-      ${textLabel(686, 376, 'Rachen Gompa', '3,240m', { nameSize: 11.6 })}
+      ${textLabel(88, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12.6, altSize: 10.8 })}
+      ${textLabel(350, 926, 'Arughat Bazar', '608m', { nameSize: 11.6 })}
+      ${textLabel(380, 852, 'Soti Khola', '710m', { anchor: 'end', nameSize: 12 })}
+      ${textLabel(442, 808, 'Lapubesi', '880m', { nameSize: 11.6 })}
+      ${textLabel(462, 752, 'Machha Khola', '900m', { nameSize: 11.8 })}
+      ${textLabel(494, 692, 'Jagat', '1,340m', { nameSize: 12.2 })}
+      ${textLabel(438, 650, 'Philim', '1,570m', { anchor: 'end', nameSize: 11.2 })}
+      ${textLabel(538, 594, 'Lokpa', '2,240m', { nameSize: 12 })}
+      ${textLabel(598, 514, 'Chumling', '2,386m', { nameSize: 12.2 })}
+      ${textLabel(654, 430, 'Chhokang Paro', '3,010m', { nameSize: 11.8 })}
+      ${textLabel(696, 368, 'Rachen Gompa', '3,240m', { nameSize: 11.6 })}
       ${textLabel(764, 288, 'Nile', '3,361m', { nameSize: 12.2 })}
-      ${textLabel(802, 256, 'MU GOMPA', '3,700m', { anchor: 'middle', nameSize: 13.4, altSize: 11, nameWeight: 700, gap: 15 })}
+      ${textLabel(806, 250, 'MU GOMPA', '3,700m', { anchor: 'middle', nameSize: 13.4, altSize: 11, nameWeight: 700, gap: 15 })}
     `,
   },
 
@@ -391,21 +396,21 @@ export const WAVE1_SPECS = [
     `,
   },
 
-  // ==================== 7. HELAMBU TREK (6 Days) ====================
+  // ==================== 7. HELAMBU TREK (9 Days) ====================
   {
     slug: 'helambu-trek',
-    title: 'HELAMBU TREK — 6 DAYS',
+    title: 'HELAMBU TREK — 9 DAYS',
     subtitle: 'SHERPA & YOLMO HERITAGE • THADEPATI (3,650m)',
     regionKey: 'LANGTANG',
     insetX: 696, insetY: 706,
     legend: { season: 'Oct–May', mainTrail: true, secondaryTrail: true, road: true, peak: true, overnight: true, landmark: true },
-    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 6: Return Drive to Kathmandu',
+    disclaimer: 'Schematic itinerary map (not to scale) • Elevations are approximate • Day 9: Final Departure from Kathmandu',
     body: `
       ${secondaryPath('M 480,330 C 440,280 390,256 346,246')}
       <text x="366" y="274" text-anchor="start" font-size="10" font-weight="600" fill="${SLATE_LIGHT}" paint-order="stroke" stroke="#fff" stroke-width="3">To Gosaikunda Lake</text>
 
       ${roadPath('M 148,996 C 186,936 226,892 268,856')}
-      ${roadPath('M 616,808 C 514,918 358,988 186,1022')}
+      ${roadPath('M 616,808 C 514,918 368,988 214,1024')}
       ${roadIcon(208, 916, 0.88)}
       ${roadIcon(416, 952, 0.92)}
       <text x="416" y="978" text-anchor="middle" font-size="10" font-weight="600" fill="${ROAD_BLUE}" paint-order="stroke" stroke="#fff" stroke-width="3">Drive: Melamchi Pul – Kathmandu</text>
@@ -423,12 +428,12 @@ export const WAVE1_SPECS = [
       ${pinIcon(480, 326, { scale: 1.15, fill: AMBER, halo: true })}
 
       <g filter="url(#softShadow)">
-        ${stayBadge(162, 1030, 6)}
-        ${stayBadge(338, 694, 1)}
-        ${stayBadge(416, 492, 2)}
-        ${stayBadge(480, 330, 3)}
-        ${stayBadge(614, 424, 4)}
-        ${stayBadge(666, 566, 5)}
+        ${stayCluster(176, 1030, [1, 2, 8], { r: 10.6, spacing: 23 })}
+        ${stayBadge(338, 694, 3)}
+        ${stayBadge(416, 492, 4)}
+        ${stayBadge(480, 330, 5)}
+        ${stayBadge(614, 424, 6)}
+        ${stayBadge(666, 566, 7)}
       </g>
 
       ${textLabel(92, 1038, 'Kathmandu', '1,400m', { anchor: 'middle', nameSize: 12.6 })}
@@ -437,7 +442,7 @@ export const WAVE1_SPECS = [
       ${textLabel(396, 490, 'Kutumsang', '2,470m', { anchor: 'end', nameSize: 12.6 })}
       ${textLabel(480, 294, 'THADEPATI', '3,650m', { anchor: 'middle', nameSize: 13.4, altSize: 11, nameWeight: 700, gap: 15 })}
       ${textLabel(636, 422, 'Tarkeghyang', '2,600m', { nameSize: 12.6 })}
-      ${textLabel(686, 566, 'Sermathang', '2,590m', { nameSize: 12.6 })}
+      ${textLabel(686, 566, 'Shermathang', '2,590m', { nameSize: 12.6 })}
       ${textLabel(606, 834, 'Melamchi Pul', '870m', { anchor: 'end', nameSize: 11.4, altSize: 9.8 })}
     `,
   },

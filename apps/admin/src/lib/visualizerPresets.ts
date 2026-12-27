@@ -3280,36 +3280,51 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
     ]
   },
   "helambu": {
-    "name": "Helambu Cultural Circuit Trek (6 Days)",
+    "name": "Helambu Cultural Circuit Trek (9 Days)",
     "points": [
       {
         "day": "Day 1",
+        "spot": "Kathmandu",
+        "altitudeM": 1400
+      },
+      {
+        "day": "Day 2",
+        "spot": "Kathmandu Sightseeing",
+        "altitudeM": 1400
+      },
+      {
+        "day": "Day 3",
         "spot": "Chisapani",
         "altitudeM": 2165
       },
       {
-        "day": "Day 2",
+        "day": "Day 4",
         "spot": "Kutumsang",
         "altitudeM": 2470
       },
       {
-        "day": "Day 3",
+        "day": "Day 5",
         "spot": "Thadepati",
         "altitudeM": 3650
       },
       {
-        "day": "Day 4",
+        "day": "Day 6",
         "spot": "Tarkeghyang",
         "altitudeM": 2600
       },
       {
-        "day": "Day 5",
-        "spot": "Sermathang",
+        "day": "Day 7",
+        "spot": "Shermathang",
         "altitudeM": 2590
       },
       {
-        "day": "Day 6",
+        "day": "Day 8",
         "spot": "Melamchi / KTM",
+        "altitudeM": 1400
+      },
+      {
+        "day": "Day 9",
+        "spot": "Farewell",
         "altitudeM": 1400
       }
     ]
@@ -3540,7 +3555,7 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
     ]
   },
   "tsum_valley": {
-    "name": "Sacred Tsum Valley Trek (16 Days)",
+    "name": "Sacred Tsum Valley Trek (18 Days)",
     "points": [
       {
         "day": "Day 1",
@@ -3549,76 +3564,86 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
       },
       {
         "day": "Day 2",
+        "spot": "Kathmandu Sightseeing & Prep",
+        "altitudeM": 1400
+      },
+      {
+        "day": "Day 3",
+        "spot": "Soti Khola",
+        "altitudeM": 710
+      },
+      {
+        "day": "Day 4",
         "spot": "Machha Khola",
         "altitudeM": 900
       },
       {
-        "day": "Day 3",
+        "day": "Day 5",
         "spot": "Jagat",
         "altitudeM": 1340
       },
       {
-        "day": "Day 4",
+        "day": "Day 6",
         "spot": "Lokpa",
         "altitudeM": 2240
       },
       {
-        "day": "Day 5",
+        "day": "Day 7",
         "spot": "Chumling",
         "altitudeM": 2386
       },
       {
-        "day": "Day 6",
-        "spot": "Chhokangparo",
+        "day": "Day 8",
+        "spot": "Chhokang Paro",
         "altitudeM": 3010
       },
       {
-        "day": "Day 7",
+        "day": "Day 9",
         "spot": "Nile",
         "altitudeM": 3361
       },
       {
-        "day": "Day 8",
+        "day": "Day 10",
         "spot": "Mu Gompa (3,700m)",
         "altitudeM": 3700
       },
       {
-        "day": "Day 9",
-        "spot": "Mu Gompa Explore",
-        "altitudeM": 3700
-      },
-      {
-        "day": "Day 10",
+        "day": "Day 11",
         "spot": "Rachen Gompa",
         "altitudeM": 3240
       },
       {
-        "day": "Day 11",
+        "day": "Day 12",
         "spot": "Chumling",
         "altitudeM": 2386
       },
       {
-        "day": "Day 12",
-        "spot": "Philim",
-        "altitudeM": 1570
-      },
-      {
         "day": "Day 13",
-        "spot": "Machha Khola",
-        "altitudeM": 900
+        "spot": "Lokpa",
+        "altitudeM": 2240
       },
       {
         "day": "Day 14",
+        "spot": "Jagat",
+        "altitudeM": 1340
+      },
+      {
+        "day": "Day 15",
+        "spot": "Lapubesi",
+        "altitudeM": 880
+      },
+      {
+        "day": "Day 16",
+        "spot": "Arughat Bazar",
+        "altitudeM": 608
+      },
+      {
+        "day": "Day 17",
         "spot": "Kathmandu",
         "altitudeM": 1400
       },
       {
-        "day": "Day 15",
-        "spot": "Kathmandu Leisure",
-        "altitudeM": 1400
-      },
-      {
-        "day": "Day 16",
+        "day": "Day 18",
         "spot": "Departure",
         "altitudeM": 1400
       }
@@ -9456,32 +9481,47 @@ export const WEATHER_DAILY: Record<string, Array<{ label: string; min: number; m
   ],
   "helambu": [
     {
-      "label": "Day 1 (Chisapani 2165 m)",
+      "label": "Day 1 (Kathmandu 1400 m)",
+      "min": 5,
+      "max": 19
+    },
+    {
+      "label": "Day 2 (Kathmandu 1400 m)",
+      "min": 5,
+      "max": 19
+    },
+    {
+      "label": "Day 3 (Chisapani 2165 m)",
       "min": 3,
       "max": 17
     },
     {
-      "label": "Day 2 (Kutumsang 2470 m)",
+      "label": "Day 4 (Kutumsang 2470 m)",
       "min": 2,
       "max": 16
     },
     {
-      "label": "Day 3 (Thadepati 3650 m)",
+      "label": "Day 5 (Thadepati 3650 m)",
       "min": -5,
       "max": 9
     },
     {
-      "label": "Day 4 (Tarkeghyang 2600 m)",
+      "label": "Day 6 (Tarkeghyang 2600 m)",
       "min": 1,
       "max": 15
     },
     {
-      "label": "Day 5 (Sermathang 2590 m)",
+      "label": "Day 7 (Shermathang 2590 m)",
       "min": 1,
       "max": 15
     },
     {
-      "label": "Day 6 (Kathmandu 1400 m)",
+      "label": "Day 8 (Kathmandu 1400 m)",
+      "min": 5,
+      "max": 19
+    },
+    {
+      "label": "Day 9 (Departure 1400 m)",
       "min": 5,
       "max": 19
     }
@@ -10423,72 +10463,92 @@ export const WEATHER_DAILY: Record<string, Array<{ label: string; min: number; m
   ],
   "tsum_valley": [
     {
-      "label": "Day 1 (Machha Khola 900 m)",
+      "label": "Day 1 (Kathmandu 1400 m)",
+      "min": 5,
+      "max": 19
+    },
+    {
+      "label": "Day 2 (Kathmandu Prep 1400 m)",
+      "min": 5,
+      "max": 19
+    },
+    {
+      "label": "Day 3 (Soti Khola 710 m)",
+      "min": 11,
+      "max": 25
+    },
+    {
+      "label": "Day 4 (Machha Khola 900 m)",
       "min": 10,
       "max": 24
     },
     {
-      "label": "Day 2 (Jagat 1340 m)",
+      "label": "Day 5 (Jagat 1340 m)",
       "min": 8,
       "max": 22
     },
     {
-      "label": "Day 3 (Deng 1860 m)",
+      "label": "Day 6 (Lokpa 2240 m)",
+      "min": 2,
+      "max": 16
+    },
+    {
+      "label": "Day 7 (Chumling 2386 m)",
+      "min": 1,
+      "max": 15
+    },
+    {
+      "label": "Day 8 (Chhokang Paro 3010 m)",
+      "min": -3,
+      "max": 11
+    },
+    {
+      "label": "Day 9 (Nile 3361 m)",
+      "min": -6,
+      "max": 8
+    },
+    {
+      "label": "Day 10 (Mu Gompa 3700 m)",
+      "min": -10,
+      "max": 5
+    },
+    {
+      "label": "Day 11 (Rachen Gompa 3240 m)",
+      "min": -5,
+      "max": 9
+    },
+    {
+      "label": "Day 12 (Chumling 2386 m)",
+      "min": 1,
+      "max": 15
+    },
+    {
+      "label": "Day 13 (Lokpa 2240 m)",
+      "min": 2,
+      "max": 16
+    },
+    {
+      "label": "Day 14 (Jagat 1340 m)",
+      "min": 8,
+      "max": 22
+    },
+    {
+      "label": "Day 15 (Lapubesi 880 m)",
+      "min": 10,
+      "max": 24
+    },
+    {
+      "label": "Day 16 (Arughat Bazar 608 m)",
+      "min": 11,
+      "max": 25
+    },
+    {
+      "label": "Day 17 (Kathmandu 1400 m)",
       "min": 5,
       "max": 19
     },
     {
-      "label": "Day 4 (Namrung 2630 m)",
-      "min": 0,
-      "max": 14
-    },
-    {
-      "label": "Day 5 (Lho 3180 m)",
-      "min": -4,
-      "max": 10
-    },
-    {
-      "label": "Day 6 (Samagaon 3530 m)",
-      "min": -8,
-      "max": 7
-    },
-    {
-      "label": "Day 7 (Samagaon Acclim 3530 m)",
-      "min": -8,
-      "max": 7
-    },
-    {
-      "label": "Day 8 (Samdo 3860 m)",
-      "min": -12,
-      "max": 4
-    },
-    {
-      "label": "Day 9 (Samdo Acclim 3860 m)",
-      "min": -12,
-      "max": 4
-    },
-    {
-      "label": "Day 10 (Dharamsala 4460 m)",
-      "min": -18,
-      "max": -2
-    },
-    {
-      "label": "Day 11 (Larkya La 5106 m / Bimthang)",
-      "min": -22,
-      "max": -4
-    },
-    {
-      "label": "Day 12 (Dharapani 1860 m)",
-      "min": 5,
-      "max": 19
-    },
-    {
-      "label": "Day 13 (Kathmandu 1400 m)",
-      "min": 5,
-      "max": 19
-    },
-    {
-      "label": "Day 14 (Departure 1400 m)",
+      "label": "Day 18 (Departure 1400 m)",
       "min": 5,
       "max": 19
     }
