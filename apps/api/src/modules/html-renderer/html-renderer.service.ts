@@ -18,7 +18,10 @@ import { renderAboutUsStructuredSection } from './about-us.renderer';
 import { renderBlogsPageStructuredSection } from './blogs-page.renderer';
 import { renderCareersStructuredSection } from './careers.renderer';
 import { renderCsrStructuredSection } from './csr.renderer';
-import { renderCustomPlanStructuredSection } from './custom-plan.renderer';
+import {
+  renderCustomPlanPageComposition,
+  renderCustomPlanStructuredSection,
+} from './custom-plan.renderer';
 import {
   renderEquipmentChecklistPageComposition,
   renderEquipmentChecklistStructuredSection,
@@ -6775,6 +6778,21 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
         )
       : null;
 
+  const customPlanComposition =
+    !guideProfileComposition &&
+    !equipmentComposition &&
+    !travelGuideComposition &&
+    !nepalVisaComposition &&
+    !travelInsuranceComposition &&
+    visibleSections.length > 0
+      ? renderCustomPlanPageComposition(
+          visibleSections,
+          rootPrefix,
+          { escapeHtml, escapeAttr, resolveAssetUrl },
+          (s) => renderStaticPageSection(s, rootPrefix)
+        )
+      : null;
+
   const bodySectionsHtml = guideProfileComposition
     ? guideProfileComposition.bodyHtml
     : equipmentComposition
@@ -6785,6 +6803,8 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
         ? nepalVisaComposition
         : travelInsuranceComposition
           ? travelInsuranceComposition.bodyHtml
+          : customPlanComposition
+            ? customPlanComposition.bodyHtml
           : visibleSections.length > 0
       ? visibleSections.map((s) => renderStaticPageSection(s, rootPrefix, staticSectionContext)).join('\n\n')
       : `<section class="section-padding">

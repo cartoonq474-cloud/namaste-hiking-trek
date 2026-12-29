@@ -11,7 +11,7 @@ const CONFIG = [
   { slug: 'why-us', file: 'why-us.html', styles: true, scripts: true, bodyClass: false },
   { slug: 'csr', file: 'csr.html', styles: true, scripts: true, bodyClass: false },
   { slug: 'contact', file: 'contact.html', styles: true, scripts: true, bodyClass: true },
-  { slug: 'custom-plan', file: 'custom-plan.html', styles: true, scripts: false, bodyClass: true },
+  { slug: 'custom-plan', file: 'custom-plan.html', styles: true, scripts: true, bodyClass: true },
   { slug: 'nepal-trekking-packages', file: 'nepal-trekking-packages.html', styles: true, scripts: false, bodyClass: false },
   { slug: 'nepal-visa', file: 'nepal-visa.html', styles: true, scripts: false, bodyClass: false },
   { slug: 'recommended-medical-kit', file: 'recommended-medical-kit.html', styles: true, scripts: false, bodyClass: false },
