@@ -411,7 +411,7 @@ export function renderTreksHubStructuredSection(
                   <span class="trip-price-label">Starting from</span>
                   <span class="trip-price-value">${escapeHtml(priceLabel || 'On Request')}</span>
                 </div>
-                <button type="button" class="trip-inquire-btn" data-inquiry-trigger data-trip-title="${escapeAttr(title)}">${escapeHtml(cardCtaLabel)}</button>
+                <button type="button" class="trip-card-cta open-inquiry-btn" data-trek-title="${escapeAttr(title)}">${escapeHtml(cardCtaLabel)}</button>
               </div>
             </div>
           </article>`;
