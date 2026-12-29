@@ -7088,6 +7088,130 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
       background: rgba(255, 255, 255, 0.2);
       border-color: rgba(255, 255, 255, 0.45);
     }
+    .about-inquiry-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 30px 32px 26px;
+      box-shadow: 0 12px 32px rgba(12, 43, 78, 0.06);
+    }
+    .about-inquiry-card-inner { position: relative; z-index: 1; }
+    .about-inquiry-heading {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: clamp(1.35rem, 2.1vw, 1.68rem);
+      font-weight: 800;
+      color: #0C2B4E;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 0 0 8px 0;
+    }
+    .about-inquiry-heading-accent {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    .about-inquiry-heading-accent::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2.5px;
+      border-radius: 2px;
+      background: #059669;
+    }
+    .about-inquiry-sub {
+      color: #334155;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin: 0 0 22px 0;
+    }
+    .about-inquiry-card .inquiry-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .about-inquiry-card .inquiry-field { display: flex; flex-direction: column; gap: 6px; }
+    .about-inquiry-card .inquiry-field-full { margin-bottom: 18px; }
+    .about-inquiry-card .inquiry-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-body, 'Inter', sans-serif);
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: #0C2B4E;
+      line-height: 1.3;
+    }
+    .about-inquiry-label-icon { width: 14px; height: 14px; flex-shrink: 0; color: #0C2B4E; }
+    .about-inquiry-req-star { color: #DC2626; font-weight: 700; margin-left: -3px; }
+    .about-inquiry-card .inquiry-control,
+    .about-inquiry-card .inquiry-dest-trigger,
+    .about-inquiry-card .inquiry-opt-trigger,
+    .about-inquiry-card .inquiry-date-trigger {
+      height: 43px;
+      min-height: 43px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: #0F2942;
+      font-size: 0.91rem;
+    }
+    .about-inquiry-card .inquiry-phone-wrap { gap: 8px; }
+    .about-inquiry-card .inquiry-code-trigger {
+      width: auto;
+      min-width: 78px;
+      height: 43px;
+      padding: 0 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: #0F2942;
+      background-color: #FFFFFF;
+    }
+    .about-inquiry-card .inquiry-code-trigger .inquiry-flag-slot { display: none; }
+    .about-inquiry-card .inquiry-phone-wrap .inquiry-control { border-radius: 8px; }
+    .about-inquiry-card .inquiry-date-icon-btn { right: 8px; color: #0C2B4E; }
+    .about-inquiry-card .inquiry-dest-menu { width: min(370px, calc(100vw - 48px)); left: auto; right: 0; }
+    .about-inquiry-card .inquiry-opt-menu { min-width: 265px; left: auto; right: 0; }
+    .about-inquiry-card .inquiry-textarea { height: auto; min-height: 92px; padding: 11px 14px; resize: vertical; }
+    .about-inquiry-submit-btn {
+      width: 100%;
+      height: 48px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 8px;
+      border: none;
+      background: #082D56;
+      color: #FFFFFF;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .about-inquiry-submit-btn:hover { background: #062140; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(8, 45, 86, 0.22); }
+    .about-inquiry-card .inquiry-privacy-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 14px 0 0;
+      font-size: 0.84rem;
+      color: #475569;
+    }
+    @media (max-width: 640px) {
+      .about-inquiry-card { padding: 24px 18px 22px; }
+      .about-inquiry-card .inquiry-fields-grid { grid-template-columns: 1fr; gap: 14px; }
+      .about-inquiry-card .inquiry-dest-menu, .about-inquiry-card .inquiry-opt-menu { width: 100%; min-width: 0; left: 0; right: auto; }
+    }
   </style>`
     : '';
 
@@ -7167,6 +7291,17 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     ? `\n  ${bundledPageAssets.inlineScripts}`
     : '';
 
+  const aboutInquiryWidgetScript = hasAboutUsPageSections
+    ? `\n  <script type="module">
+    import { injectInquiryWidgetStyles, initInquiryFormWidget } from './${rootPrefix}js/inquiry-form-widget.js';
+    injectInquiryWidgetStyles();
+    const aboutLeadForm = document.getElementById('lead-inquiry-form');
+    if (aboutLeadForm) {
+      initInquiryFormWidget('about-inq', aboutLeadForm);
+    }
+  </script>`
+    : '';
+
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7192,7 +7327,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     ${bodySectionsHtml}
   </main>
   ${footerHtml}
-  ${pageScripts.join('\n  ')}${hasTreksHubPageSections ? TREKS_HUB_FILTER_INLINE_SCRIPT : ''}${equipmentComposition ? equipmentComposition.inlineScript : ''}${bundledInlineScripts}
+  ${pageScripts.join('\n  ')}${hasTreksHubPageSections ? TREKS_HUB_FILTER_INLINE_SCRIPT : ''}${equipmentComposition ? equipmentComposition.inlineScript : ''}${aboutInquiryWidgetScript}${bundledInlineScripts}
 </body>
 </html>
 `;

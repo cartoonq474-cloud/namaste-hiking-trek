@@ -515,11 +515,157 @@ export function renderAboutUsStructuredSection(
               </div>
               ${data.mapEmbedUrl ? `<div style="border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; height: 240px;"><iframe title="${escapeAttr(data.mapTitle || 'Kathmandu Office')}" src="${escapeAttr(data.mapEmbedUrl)}" width="100%" height="100%" style="border:0;" loading="lazy"></iframe></div>` : ''}
             </div>
-            <div style="background: #f8fafc; border: 1px solid #dbeafe; border-radius: 20px; padding: 28px;">
-              <h3 style="color: #0c2b4e; margin: 0 0 8px;"><span style="color: #059669;">${escapeHtml(data.formHeadingAccent || 'Tell')}</span> ${escapeHtml(data.formHeadingRest || '')}</h3>
-              <p style="color: #64748b; margin: 0 0 18px;">${escapeHtml(data.formSubheading || '')}</p>
-              <p style="font-size: 0.9rem; color: #475569;">Interactive inquiry form active on live site · Submit CTA: <strong>${escapeHtml(data.submitLabel || 'Get in Touch')}</strong></p>
-              <p style="font-size: 0.82rem; color: #64748b; margin: 0;">🔒 ${escapeHtml(data.privacyNote || 'Your information is safe with us.')}</p>
+            <div class="about-inquiry-card">
+              <div class="about-inquiry-card-inner">
+                <h3 class="about-inquiry-heading"><span class="about-inquiry-heading-accent">${escapeHtml(data.formHeadingAccent || 'Tell')}</span> ${escapeHtml(data.formHeadingRest || 'Us About Your Dream Nepal Trip')}</h3>
+                <p class="about-inquiry-sub">${escapeHtml(data.formSubheading || 'Share your dates, preferred route, or questions — our Kathmandu mountain team responds personally within a few hours.')}</p>
+                <form id="lead-inquiry-form" novalidate>
+                  <div class="inquiry-fields-grid">
+                    <div class="inquiry-field">
+                      <label class="inquiry-label" for="about-inq-name">
+                        <svg class="about-inquiry-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.34 0-10 1.68-10 5v2c0 .55.45 1 1 1h18c.55 0 1-.45 1-1v-2c0-3.32-6.66-5-10-5z"/></svg>
+                        <span>Full Name</span>
+                        <span class="about-inquiry-req-star" aria-hidden="true">*</span>
+                      </label>
+                      <input type="text" id="about-inq-name" name="full_name" class="inquiry-control" autocomplete="name" data-field-label="Full Name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="inquiry-field">
+                      <label class="inquiry-label" for="about-inq-email">
+                        <svg class="about-inquiry-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        <span>Email Address</span>
+                        <span class="about-inquiry-req-star" aria-hidden="true">*</span>
+                      </label>
+                      <input type="email" id="about-inq-email" name="email" class="inquiry-control" autocomplete="email" data-field-label="Email Address" required placeholder="Enter your email address">
+                    </div>
+                    <div class="inquiry-field">
+                      <label class="inquiry-label" for="about-inq-phone">
+                        <svg class="about-inquiry-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+                        <span>Phone / WhatsApp</span>
+                        <span class="about-inquiry-req-star" aria-hidden="true">*</span>
+                      </label>
+                      <div class="inquiry-phone-wrap">
+                        <div class="inquiry-code-picker" id="about-inq-code-picker">
+                          <input type="hidden" id="about-inq-country-code" name="country_code" data-field-label="Country Code" value="+977">
+                          <button type="button" class="inquiry-code-trigger" id="about-inq-code-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select country calling code">
+                            <span class="inquiry-code-trigger-left">
+                              <span class="inquiry-flag-slot" id="about-inq-code-flag">
+                                <img class="inquiry-flag-img" src="https://flagcdn.com/w40/np.png" srcset="https://flagcdn.com/w80/np.png 2x" width="22" height="15" alt="" onerror="this.style.display='none';this.parentNode.classList.add('is-fallback');">
+                                <span class="inquiry-flag-fallback">NP</span>
+                              </span>
+                              <span id="about-inq-code-label">+977</span>
+                            </span>
+                            <svg class="inquiry-code-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+                          </button>
+                          <div class="inquiry-code-menu" id="about-inq-code-menu" role="dialog" aria-label="Country calling codes">
+                            <div class="inquiry-code-search-wrap">
+                              <input type="search" id="about-inq-code-search" class="inquiry-code-search" placeholder="Search country or code..." autocomplete="off" data-no-submit>
+                            </div>
+                            <ul class="inquiry-code-list" id="about-inq-code-list" role="listbox" aria-label="Country calling code options"></ul>
+                          </div>
+                        </div>
+                        <input type="tel" id="about-inq-phone" name="phone" class="inquiry-control" autocomplete="tel-national" data-field-label="Phone / WhatsApp" required placeholder="Enter phone number">
+                      </div>
+                    </div>
+                    <div class="inquiry-field">
+                      <label class="inquiry-label" for="about-inq-dest-trigger">
+                        <svg class="about-inquiry-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14 6-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/></svg>
+                        <span>Interested In</span>
+                        <span class="about-inquiry-req-star" aria-hidden="true">*</span>
+                      </label>
+                      <div class="inquiry-dest-picker" id="about-inq-dest-picker">
+                        <input type="text" id="about-inq-destination" name="destination" class="inquiry-sr-input" tabindex="-1" aria-hidden="true" data-field-label="Interested In" required>
+                        <button type="button" class="inquiry-dest-trigger is-placeholder" id="about-inq-dest-trigger" data-placeholder="Select a trek, tour or activity" aria-haspopup="listbox" aria-expanded="false">
+                          <span class="inquiry-dest-trigger-left" id="about-inq-dest-display"><span class="inquiry-dest-trigger-text">Select a trek, tour or activity</span></span>
+                          <svg class="inquiry-dest-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+                        </button>
+                        <div class="inquiry-dest-menu" id="about-inq-dest-menu" role="dialog" aria-label="Treks, tours and activities">
+                          <div class="inquiry-code-search-wrap">
+                            <input type="search" id="about-inq-dest-search" class="inquiry-code-search" placeholder="Search all treks, peak climbs &amp; tours..." autocomplete="off" data-no-submit>
+                          </div>
+                          <div class="inquiry-dest-tabs" role="tablist" aria-label="Package categories">
+                            <button type="button" class="inquiry-dest-tab is-active" data-dest-cat="all" role="tab" aria-selected="true">All</button>
+                            <button type="button" class="inquiry-dest-tab" data-dest-cat="trek" role="tab" aria-selected="false">Treks</button>
+                            <button type="button" class="inquiry-dest-tab" data-dest-cat="tour" role="tab" aria-selected="false">Tours</button>
+                            <button type="button" class="inquiry-dest-tab" data-dest-cat="peak" role="tab" aria-selected="false">Peak Climbing</button>
+                          </div>
+                          <ul class="inquiry-dest-list" id="about-inq-dest-list" role="listbox" aria-label="Trek, tour or activity options"></ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="inquiry-field">
+                      <label class="inquiry-label" for="about-inq-date-trigger">
+                        <svg class="about-inquiry-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1.5A2.5 2.5 0 0 1 22 6.5v13A2.5 2.5 0 0 1 19.5 22h-15A2.5 2.5 0 0 1 2 19.5v-13A2.5 2.5 0 0 1 4.5 4H6V3a1 1 0 0 1 1-1zm12.5 7H4.5v10.5a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V9zM8 12h3v3H8v-3zm5 0h3v3h-3v-3z"/></svg>
+                        <span>Preferred Travel Date</span>
+                      </label>
+                      <div class="inquiry-date-picker" id="about-inq-date-picker">
+                        <input type="hidden" id="about-inq-start-date" name="preferred_travel_date" data-field-label="Preferred Travel Date" value="">
+                        <input type="text" id="about-inq-date-trigger" class="inquiry-date-trigger" placeholder="Select date" autocomplete="off" aria-haspopup="dialog" aria-expanded="false" data-no-submit>
+                        <button type="button" id="about-inq-date-icon-btn" class="inquiry-date-icon-btn" aria-label="Toggle date calendar">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1.5A2.5 2.5 0 0 1 22 6.5v13A2.5 2.5 0 0 1 19.5 22h-15A2.5 2.5 0 0 1 2 19.5v-13A2.5 2.5 0 0 1 4.5 4H6V3a1 1 0 0 1 1-1zm12.5 7H4.5v10.5a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V9zM8 12h3v3H8v-3z"/></svg>
+                        </button>
+                        <div class="inquiry-date-menu" id="about-inq-date-menu" role="dialog" aria-label="Choose preferred travel date">
+                          <div class="inquiry-cal-header">
+                            <button type="button" class="inquiry-cal-nav" id="about-inq-cal-prev" aria-label="Previous month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+                            <div class="inquiry-cal-selects">
+                              <select id="about-inq-cal-month" class="inquiry-cal-select" aria-label="Select month" data-no-submit></select>
+                              <select id="about-inq-cal-year" class="inquiry-cal-select" aria-label="Select year" data-no-submit></select>
+                            </div>
+                            <button type="button" class="inquiry-cal-nav" id="about-inq-cal-next" aria-label="Next month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+                          </div>
+                          <div class="inquiry-cal-weekdays" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+                          <div class="inquiry-cal-days" id="about-inq-cal-days"></div>
+                          <div class="inquiry-cal-footer">
+                            <button type="button" class="inquiry-cal-action is-clear" id="about-inq-cal-clear">Clear</button>
+                            <button type="button" class="inquiry-cal-action is-today" id="about-inq-cal-today">Today</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="inquiry-field">
+                      <label class="inquiry-label" for="about-inq-travelers-trigger">
+                        <svg class="about-inquiry-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        <span>Number of Travelers</span>
+                      </label>
+                      <div class="inquiry-opt-picker" id="about-inq-travelers-picker">
+                        <input type="hidden" id="about-inq-travelers" name="travelers" data-field-label="Number of Travelers" value="">
+                        <button type="button" class="inquiry-opt-trigger is-placeholder" id="about-inq-travelers-trigger" aria-haspopup="listbox" aria-expanded="false">
+                          <span class="inquiry-dest-trigger-text" id="about-inq-travelers-display">Select number</span>
+                          <svg class="inquiry-dest-chevron" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+                        </button>
+                        <div class="inquiry-opt-menu" id="about-inq-travelers-menu" role="dialog" aria-label="Number of travelers">
+                          <ul class="inquiry-opt-list" id="about-inq-travelers-list" role="listbox" aria-label="Traveler count presets"></ul>
+                          <div class="inquiry-trav-stepper">
+                            <span>Exact size</span>
+                            <div class="inquiry-trav-controls">
+                              <button type="button" class="inquiry-trav-btn" id="about-inq-trav-minus" aria-label="Decrease travelers">&minus;</button>
+                              <span class="inquiry-trav-num" id="about-inq-trav-count">2</span>
+                              <button type="button" class="inquiry-trav-btn" id="about-inq-trav-plus" aria-label="Increase travelers">+</button>
+                              <button type="button" class="inquiry-trav-apply" id="about-inq-trav-apply">Set</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="inquiry-field inquiry-field-full">
+                    <label class="inquiry-label" for="about-inq-notes">
+                      <svg class="about-inquiry-label-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 11H6V9h2v2zm5 0h-2V9h2v2zm5 0h-2V9h2v2z"/></svg>
+                      <span>Your Message</span>
+                      <span class="about-inquiry-req-star" aria-hidden="true">*</span>
+                    </label>
+                    <textarea id="about-inq-notes" name="message" class="inquiry-control inquiry-textarea" rows="4" data-field-label="Your Message" required placeholder="Tell us about your travel plans, questions, or special requirements..."></textarea>
+                  </div>
+                  <button type="submit" class="about-inquiry-submit-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    <span>${escapeHtml(data.submitLabel || 'Get in Touch')}</span>
+                  </button>
+                  <p class="inquiry-privacy-note">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2zm-7-3a2 2 0 1 1 4 0v3h-4V7z"/></svg>
+                    <span>${escapeHtml(data.privacyNote || 'Your information is safe with us.')}</span>
+                  </p>
+                  <div id="inq-feedback" class="nht-form-status" style="display: none;" role="status" aria-live="polite"></div>
+                </form>
+              </div>
             </div>
           </div>
         </div>
