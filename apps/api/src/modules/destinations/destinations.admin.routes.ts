@@ -7,12 +7,18 @@ import { validate } from '../../middleware/validate';
 import { ForbiddenError } from '../../utils/httpError';
 import { sendCreated, sendNoContent, sendSuccess } from '../../utils/response';
 import {
+  removeCmsGeneratedHtmlIfExists,
+  syncEntityHtmlIfSafe,
+} from '../html-renderer/html-renderer.service';
+import {
   createDestination,
   createRegion,
   getAdminDestinationById,
+  getAdminRegionById,
   listAdminDestinations,
   listAdminRegions,
   softDeleteDestination,
+  softDeleteRegion,
   updateDestination,
   updateDestinationStatus,
   updateRegion,
@@ -132,12 +138,23 @@ export function createAdminRegionsRouter(): Router {
   router.post('/', requirePermission('destinations:create'), validate({ body: createRegionSchema }), async (req, res, next) => {
     try {
       ensureCanPublish(req, req.body.status);
-      const created = await createRegion(req.body, {
+      const actor = {
         actorId: req.auth!.user.id,
         ipAddress: req.ip,
         userAgent: req.header('User-Agent'),
-      });
-      sendCreated(res, created);
+      };
+      const created = await createRegion(req.body, actor);
+      const frontendSync = await syncEntityHtmlIfSafe('region', created.id, created.slug, created.status, actor);
+      sendCreated(res, { ...created, frontendSync });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  router.get('/:id', requirePermission('destinations:read'), validate({ params: idParamSchema }), async (req, res, next) => {
+    try {
+      const region = await getAdminRegionById(String(req.params.id));
+      sendSuccess(res, region);
     } catch (err) {
       next(err);
     }
@@ -146,12 +163,35 @@ export function createAdminRegionsRouter(): Router {
   router.patch('/:id', requirePermission('destinations:update'), validate({ params: idParamSchema, body: updateRegionSchema }), async (req, res, next) => {
     try {
       ensureCanPublish(req, req.body.status);
-      const updated = await updateRegion(String(req.params.id), req.body, {
+      const actor = {
+        actorId: req.auth!.user.id,
+        ipAddress: req.ip,
+        userAgent: req.header('User-Agent'),
+      };
+      const previous = await getAdminRegionById(String(req.params.id)).catch(() => null);
+      const updated = await updateRegion(String(req.params.id), req.body, actor);
+      if (previous && previous.slug !== updated.slug) {
+        await removeCmsGeneratedHtmlIfExists('region', previous.slug);
+      }
+      const frontendSync = await syncEntityHtmlIfSafe('region', updated.id, updated.slug, updated.status, actor);
+      sendSuccess(res, { ...updated, frontendSync });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  router.delete('/:id', requirePermission('destinations:delete'), validate({ params: idParamSchema }), async (req, res, next) => {
+    try {
+      const previous = await getAdminRegionById(String(req.params.id)).catch(() => null);
+      await softDeleteRegion(String(req.params.id), {
         actorId: req.auth!.user.id,
         ipAddress: req.ip,
         userAgent: req.header('User-Agent'),
       });
-      sendSuccess(res, updated);
+      if (previous) {
+        await removeCmsGeneratedHtmlIfExists('region', previous.slug);
+      }
+      sendNoContent(res);
     } catch (err) {
       next(err);
     }

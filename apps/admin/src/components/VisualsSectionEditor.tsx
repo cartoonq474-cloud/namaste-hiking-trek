@@ -52,24 +52,107 @@ interface Coord {
   y: number;
 }
 
+function sanitizeSvgId(raw: string): string {
+  const cleaned = String(raw || 'default')
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return cleaned || 'default';
+}
+
+function wrapSpotLabel(label: string, maxCharsPerLine = 16, maxLines = 2): string[] {
+  const words = String(label || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [''];
+  const lines: string[] = [];
+  let current = '';
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxCharsPerLine || !current) {
+      current = candidate;
+    } else {
+      lines.push(current);
+      current = word;
+      if (lines.length === maxLines - 1) break;
+    }
+  }
+  const usedWords = lines.join(' ').split(/\s+/).filter(Boolean).length;
+  const remaining = words.slice(usedWords).join(' ');
+  if (remaining) {
+    if (lines.length < maxLines) {
+      lines.push(remaining.length > maxCharsPerLine + 4 ? `${remaining.slice(0, maxCharsPerLine + 1).trimEnd()}…` : remaining);
+    }
+  } else if (current) {
+    lines.push(current);
+  }
+  return lines.slice(0, maxLines);
+}
+
+function computeAltitudeGridTicks(minAlt: number, maxAlt: number, isFeet: boolean): { niceMin: number; niceMax: number; ticks: number[] } {
+  const range = Math.max(1, maxAlt - minAlt);
+  const candidateSteps = isFeet
+    ? [200, 250, 500, 1000, 2000, 2500, 5000]
+    : [100, 200, 250, 400, 500, 1000, 1500, 2000];
+  let step = candidateSteps[candidateSteps.length - 1];
+  for (const s of candidateSteps) {
+    const count = Math.floor(range / s);
+    if (count >= 2 && count <= 5) {
+      step = s;
+      break;
+    }
+  }
+  const niceMin = Math.max(0, Math.floor(minAlt / step) * step);
+  const niceMax = Math.ceil(maxAlt / step) * step;
+  const ticks: number[] = [];
+  for (let v = niceMin; v <= niceMax; v += step) {
+    ticks.push(v);
+  }
+  return { niceMin, niceMax, ticks };
+}
+
+function extractCleanItinerarySpot(d: ItineraryDayItem): string {
+  const rawOvernight = (d.overnight || '').trim();
+  if (rawOvernight) {
+    return rawOvernight
+      .replace(/\s*\([^)]*\)/g, '')
+      .replace(/\s*[-–—]\s*.*$/, '')
+      .trim()
+      .slice(0, 28);
+  }
+  const cleaned = (d.title || `Day ${d.dayNumber}`)
+    .replace(/^(?:Day\s+\d+\s*:\s*)/i, '')
+    .replace(/^(?:Arrival in|Arrive in|Fly or Drive from .+?\s+to|Fly from .+?\s+to|Drive from .+?\s+to|Return to|Trek from .+?\s+to|Drive to|Trek to|Descend to|Summit)\s+/i, '')
+    .split('&')[0]
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/\s+via\s+.*/i, '')
+    .replace(/\s+(?:UNESCO\s+Sightseeing|Sightseeing|Tour|Transfer|Departure|Welcome|Exploration)$/i, '')
+    .trim();
+  if (!cleaned) return `Day ${d.dayNumber}`;
+  if (cleaned.length <= 26) return cleaned;
+  return cleaned.slice(0, 26).replace(/\s+\S*$/, '').trim() || cleaned.slice(0, 26).trim();
+}
+
 function getSplinePath(points: Coord[], includeM = true): string {
   if (points.length === 0) return '';
   let d = includeM ? `M ${points[0].x},${points[0].y}` : `L ${points[0].x},${points[0].y}`;
   if (points.length === 1) return d;
 
-  const tension = 0.15;
+  const tension = 0.22;
   for (let i = 0; i < points.length - 1; i++) {
     const p0 = points[i - 1] || points[i];
     const p1 = points[i];
     const p2 = points[i + 1];
     const p3 = points[i + 2] || p2;
 
-    const cpX1 = p1.x + (p2.x - p0.x) * tension;
-    const cpY1 = p1.y + (p2.y - p0.y) * tension;
-    const cpX2 = p2.x - (p3.x - p1.x) * tension;
-    const cpY2 = p2.y - (p3.y - p1.y) * tension;
+    const minY = Math.min(p1.y, p2.y);
+    const maxY = Math.max(p1.y, p2.y);
+    const clampY = (y: number) => Math.max(minY, Math.min(maxY, y));
 
-    d += ` C ${cpX1},${cpY1} ${cpX2},${cpY2} ${p2.x},${p2.y}`;
+    const cpX1 = p1.x + (p2.x - p0.x) * tension;
+    const cpY1 = clampY(p1.y + (p2.y - p0.y) * tension);
+    const cpX2 = p2.x - (p3.x - p1.x) * tension;
+    const cpY2 = clampY(p2.y - (p3.y - p1.y) * tension);
+
+    d += ` C ${cpX1.toFixed(2)},${cpY1.toFixed(2)} ${cpX2.toFixed(2)},${cpY2.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`;
   }
   return d;
 }
@@ -191,7 +274,7 @@ export function VisualsSectionEditor({
       .filter((d) => d.maxAltitudeM !== null && d.maxAltitudeM !== undefined && !Number.isNaN(Number(d.maxAltitudeM)))
       .map((d) => ({
         day: `Day ${d.dayNumber}`,
-        spot: (d.overnight || d.title || `Day ${d.dayNumber}`).trim().slice(0, 26),
+        spot: extractCleanItinerarySpot(d),
         altitudeM: Number(d.maxAltitudeM),
       }));
   }, [itineraries]);
@@ -217,46 +300,44 @@ export function VisualsSectionEditor({
       displayAlt: isFeet ? p.altitudeFt || Math.round(p.altitudeM * 3.28084) : p.altitudeM,
     }));
 
-    const width = 800;
-    const height = 340;
-    const paddingLeft = 74;
-    const paddingRight = 40;
-    const paddingTop = 48;
-    const paddingBottom = 112;
-    const plotLeft = paddingLeft + 28;
-    const plotRight = width - paddingRight - 14;
+    const isSparse = converted.length <= 7;
+    const width = 820;
+    const height = isSparse ? 350 : 385;
+    const paddingLeft = 82;
+    const paddingRight = isSparse ? 64 : 44;
+    const paddingTop = 50;
+    const paddingBottom = isSparse ? 82 : 138;
+    const plotLeft = paddingLeft + 24;
+    const plotRight = width - paddingRight;
+    const baseLineY = height - paddingBottom;
+    const gridRightX = width - (isSparse ? 24 : 20);
 
-    const maxPoint = Math.max(...converted.map((p) => p.displayAlt));
-    const minPoint = Math.min(...converted.map((p) => p.displayAlt));
-    const isLowBand = maxPoint < (isFeet ? 7500 : 2300);
-    const maxAlt = maxPoint + (isLowBand ? (isFeet ? 900 : 300) : isFeet ? 1800 : 600);
-    const minAlt = Math.max(0, minPoint - (isLowBand ? (isFeet ? 450 : 150) : isFeet ? 1200 : 400));
+    const rawMax = Math.max(...converted.map((p) => p.displayAlt));
+    const rawMin = Math.min(...converted.map((p) => p.displayAlt));
+    const rawSpan = Math.max(isFeet ? 300 : 100, rawMax - rawMin);
+    const padTopVal = rawSpan * 0.16;
+    const padBottomVal = Math.max(isFeet ? 250 : 80, rawSpan * 0.12);
+    const { niceMin, niceMax, ticks } = computeAltitudeGridTicks(
+      Math.max(0, rawMin - padBottomVal),
+      rawMax + padTopVal,
+      isFeet
+    );
 
     const getX = (index: number) =>
       plotLeft + (index / Math.max(1, converted.length - 1)) * (plotRight - plotLeft);
     const getY = (alt: number) =>
-      height -
-      paddingBottom -
-      ((alt - minAlt) / Math.max(1, maxAlt - minAlt)) * (height - paddingTop - paddingBottom);
+      baseLineY - ((alt - niceMin) / Math.max(1, niceMax - niceMin)) * (baseLineY - paddingTop);
 
     const coords = converted.map((p, i) => ({ x: getX(i), y: getY(p.displayAlt) }));
     const pathCoords = getSplinePath(coords, true);
     const areaCoords =
       converted.length > 0
-        ? `${pathCoords} L ${getX(converted.length - 1)},${height - paddingBottom} L ${getX(0)},${height - paddingBottom} Z`
+        ? `${pathCoords} L ${getX(converted.length - 1).toFixed(2)},${baseLineY} L ${getX(0).toFixed(2)},${baseLineY} Z`
         : '';
 
-    const gridStep = isLowBand ? (isFeet ? 500 : 200) : isFeet ? 1000 : 500;
-    const gridLine1Val = isLowBand
-      ? Math.max(gridStep, Math.round((minAlt + (maxAlt - minAlt) * 0.35) / gridStep) * gridStep)
-      : isFeet
-        ? 6000
-        : 2000;
-    const gridLine2Val = isLowBand
-      ? Math.max(gridLine1Val + gridStep, Math.round((minAlt + (maxAlt - minAlt) * 0.72) / gridStep) * gridStep)
-      : isFeet
-        ? 12000
-        : 4000;
+    const gradId = `adminAltGrad-${sanitizeSvgId(trimmedAltKey || 'default')}`;
+    const peakM = Math.max(...activeAltPoints.map((p) => p.altitudeM));
+    const minM = Math.min(...activeAltPoints.map((p) => p.altitudeM));
 
     return {
       width,
@@ -264,19 +345,25 @@ export function VisualsSectionEditor({
       paddingLeft,
       paddingRight,
       paddingBottom,
+      baseLineY,
+      gridRightX,
+      isSparse,
+      niceMin,
+      ticks,
+      gradId,
       unitLabel,
       converted,
       coords,
       pathCoords,
       areaCoords,
-      gridLine1Val,
-      gridLine2Val,
       getX,
       getY,
-      peakM: Math.max(...activeAltPoints.map((p) => p.altitudeM)),
-      minM: Math.min(...activeAltPoints.map((p) => p.altitudeM)),
+      peakM,
+      minM,
+      minDisplay: rawMin,
+      maxDisplay: rawMax,
     };
-  }, [activeAltPoints, altUnit]);
+  }, [activeAltPoints, altUnit, trimmedAltKey]);
 
   // Weather SVG calculations (mirroring js/weather-visualizer.js)
   const matchedMonthly = trimmedWeatherKey ? WEATHER_MONTHLY[trimmedWeatherKey] : undefined;
@@ -369,9 +456,8 @@ export function VisualsSectionEditor({
     if (!svg) return;
     const svgClone = svg.cloneNode(true) as SVGSVGElement;
     svgClone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    svgClone.style.background = '#FFFFFF';
-    svgClone.style.padding = '20px 10px 10px 10px';
-    svgClone.style.borderRadius = '12px';
+    svgClone.setAttribute('width', String(altChart.width));
+    svgClone.setAttribute('height', String(altChart.height));
 
     const svgData = new XMLSerializer().serializeToString(svgClone);
     const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
@@ -379,7 +465,7 @@ export function VisualsSectionEditor({
 
     const link = document.createElement('a');
     link.href = svgUrl;
-    link.download = `${trimmedAltKey || 'trek'}-altitude-profile.svg`;
+    link.download = `${sanitizeSvgId(trimmedAltKey || 'trek')}-altitude-profile.svg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -556,6 +642,26 @@ export function VisualsSectionEditor({
               </div>
             </div>
 
+            {/* Quick Elevation Summary Chips */}
+            <div className="trek-vis-stats-strip">
+              <div className="trek-vis-stat-chip">
+                <span className="trek-vis-stat-label">Lowest</span>
+                <span className="trek-vis-stat-value">
+                  {altChart.minDisplay.toLocaleString()} {altChart.unitLabel}
+                </span>
+              </div>
+              <div className="trek-vis-stat-chip is-peak">
+                <span className="trek-vis-stat-label">Highest</span>
+                <span className="trek-vis-stat-value">
+                  {altChart.maxDisplay.toLocaleString()} {altChart.unitLabel}
+                </span>
+              </div>
+              <div className="trek-vis-stat-chip">
+                <span className="trek-vis-stat-label">Waypoints</span>
+                <span className="trek-vis-stat-value">{altChart.converted.length} Stops</span>
+              </div>
+            </div>
+
             {/* Live Emerald SVG Area Chart */}
             <div className="trek-vis-chart-scroll">
               <svg
@@ -566,63 +672,80 @@ export function VisualsSectionEditor({
                 aria-label={`Altitude profile chart for ${cleanTitle}`}
               >
                 <defs>
-                  <linearGradient id={`adminAltGrad-${trimmedAltKey || 'default'}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#10B981" stopOpacity="0.45" />
+                  <linearGradient id={altChart.gradId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#10B981" stopOpacity="0.34" />
+                    <stop offset="65%" stopColor="#10B981" stopOpacity="0.10" />
                     <stop offset="100%" stopColor="#10B981" stopOpacity="0.01" />
                   </linearGradient>
                 </defs>
 
-                {/* Background Grid Lines */}
-                <line
-                  x1={altChart.paddingLeft}
-                  y1={altChart.getY(altChart.gridLine1Val)}
-                  x2={altChart.width - altChart.paddingRight}
-                  y2={altChart.getY(altChart.gridLine1Val)}
-                  stroke="#E2E8F0"
-                  strokeDasharray="4"
-                  strokeWidth="1"
-                />
-                <line
-                  x1={altChart.paddingLeft}
-                  y1={altChart.getY(altChart.gridLine2Val)}
-                  x2={altChart.width - altChart.paddingRight}
-                  y2={altChart.getY(altChart.gridLine2Val)}
-                  stroke="#E2E8F0"
-                  strokeDasharray="4"
-                  strokeWidth="1"
-                />
+                {/* Clean White Background */}
+                <rect x="0" y="0" width={altChart.width} height={altChart.height} fill="#FFFFFF" rx="8" />
 
-                <text
-                  x={altChart.paddingLeft - 8}
-                  y={altChart.getY(altChart.gridLine1Val) + 4}
-                  fontSize="10.5"
-                  fontWeight="600"
-                  textAnchor="end"
-                  fill="#94A3B8"
-                >
-                  {altChart.gridLine1Val.toLocaleString()} {altChart.unitLabel}
-                </text>
-                <text
-                  x={altChart.paddingLeft - 8}
-                  y={altChart.getY(altChart.gridLine2Val) + 4}
-                  fontSize="10.5"
-                  fontWeight="600"
-                  textAnchor="end"
-                  fill="#94A3B8"
-                >
-                  {altChart.gridLine2Val.toLocaleString()} {altChart.unitLabel}
-                </text>
+                {/* Background Grid Lines & Y-axis Labels */}
+                {altChart.ticks.map((val) => {
+                  const y = altChart.getY(val);
+                  const isBase = val === altChart.niceMin;
+                  return (
+                    <g key={`tick-${val}`}>
+                      <line
+                        x1={altChart.paddingLeft}
+                        y1={y}
+                        x2={altChart.gridRightX}
+                        y2={y}
+                        stroke={isBase ? '#CBD5E1' : '#E2E8F0'}
+                        strokeDasharray={isBase ? undefined : '4 4'}
+                        strokeWidth={isBase ? '1.5' : '1'}
+                      />
+                      <text
+                        x={altChart.paddingLeft - 12}
+                        y={y + 4}
+                        fontSize="11"
+                        fontWeight="600"
+                        textAnchor="end"
+                        fill="#64748B"
+                      >
+                        {val.toLocaleString()} {altChart.unitLabel}
+                      </text>
+                    </g>
+                  );
+                })}
 
-                {/* Shaded Area & Spline Peak Line */}
-                <path d={altChart.areaCoords} fill={`url(#adminAltGrad-${trimmedAltKey || 'default'})`} />
-                <path d={altChart.pathCoords} fill="none" stroke="#10B981" strokeWidth="3" strokeLinecap="round" />
+                {/* Vertical Dotted Anchor Lines (behind curve) */}
+                {altChart.converted.map((p, i) => {
+                  const x = altChart.getX(i);
+                  const y = altChart.getY(p.displayAlt);
+                  return (
+                    <line
+                      key={`anchor-${p.day}-${i}`}
+                      x1={x}
+                      y1={y}
+                      x2={x}
+                      y2={altChart.baseLineY}
+                      stroke="#E2E8F0"
+                      strokeDasharray="3 3"
+                      strokeWidth="1"
+                    />
+                  );
+                })}
+
+                {/* Shaded Area & Smooth Spline Peak Line */}
+                <path d={altChart.areaCoords} fill={`url(#${altChart.gradId})`} />
+                <path
+                  d={altChart.pathCoords}
+                  fill="none"
+                  stroke="#059669"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
 
                 {/* X-axis Baseline */}
                 <line
                   x1={altChart.paddingLeft}
-                  y1={altChart.height - altChart.paddingBottom}
-                  x2={altChart.width - altChart.paddingRight}
-                  y2={altChart.height - altChart.paddingBottom}
+                  y1={altChart.baseLineY}
+                  x2={altChart.gridRightX}
+                  y2={altChart.baseLineY}
                   stroke="#CBD5E1"
                   strokeWidth="1.5"
                 />
@@ -631,27 +754,60 @@ export function VisualsSectionEditor({
                 {altChart.converted.map((p, i) => {
                   const x = altChart.getX(i);
                   const y = altChart.getY(p.displayAlt);
+                  const isPeak = p.displayAlt === altChart.maxDisplay;
+                  const labelLines = altChart.isSparse ? wrapSpotLabel(p.spot, 16, 2) : [];
                   return (
                     <g key={`${p.day}-${i}`}>
-                      <line
-                        x1={x}
-                        y1={y}
-                        x2={x}
-                        y2={altChart.height - altChart.paddingBottom}
-                        stroke="#F1F5F9"
-                        strokeDasharray="2"
-                        strokeWidth="1"
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r={isPeak ? '9' : '7.5'}
+                        fill={isPeak ? '#10B981' : '#059669'}
+                        fillOpacity="0.14"
                       />
-                      <circle cx={x} cy={y} r="5.5" fill="#FFFFFF" stroke="#10B981" strokeWidth="2.5" />
-                      <text x={x} y={y - 14} fontSize="10.5" fontWeight="700" textAnchor="middle" fill="#334155">
-                        {p.displayAlt.toLocaleString()}
-                        {altChart.unitLabel}
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="5.5"
+                        fill="#FFFFFF"
+                        stroke={isPeak ? '#047857' : '#059669'}
+                        strokeWidth="2.5"
+                      />
+                      <text
+                        x={x}
+                        y={y - 16}
+                        fontSize="11.5"
+                        fontWeight="800"
+                        textAnchor="middle"
+                        fill={isPeak ? '#065F46' : '#0F172A'}
+                      >
+                        {p.displayAlt.toLocaleString()} {altChart.unitLabel}
                       </text>
-                      <g transform={`translate(${x}, ${altChart.height - altChart.paddingBottom + 18})`}>
-                        <text transform="rotate(-25)" fontSize="9.5" fontWeight="600" textAnchor="end" fill="#64748B">
-                          {p.spot}
-                        </text>
-                      </g>
+                      {altChart.isSparse ? (
+                        <g transform={`translate(${x}, ${altChart.baseLineY + 22})`}>
+                          <text fontSize="10.5" fontWeight="700" textAnchor="middle" fill="#047857">
+                            {p.day}
+                          </text>
+                          {labelLines.map((line, li) => (
+                            <text
+                              key={`${p.day}-ln-${li}`}
+                              y={17 + li * 14}
+                              fontSize="11"
+                              fontWeight="500"
+                              textAnchor="middle"
+                              fill="#475569"
+                            >
+                              {line}
+                            </text>
+                          ))}
+                        </g>
+                      ) : (
+                        <g transform={`translate(${x}, ${altChart.baseLineY + 18})`}>
+                          <text transform="rotate(-28)" fontSize="9.5" fontWeight="600" textAnchor="end" fill="#475569">
+                            {p.spot}
+                          </text>
+                        </g>
+                      )}
                     </g>
                   );
                 })}

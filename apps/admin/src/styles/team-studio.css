@@ -1,0 +1,759 @@
+/* ==========================================================================
+   Team Page (/team) — Admin Dashboard Visual Section Studios (7 Sections)
+   Mirrors team.html & index.css design tokens
+   (#071D36 deep navy, #0C2B4E navy, #047857/#059669 emerald, #6EE7B7 mint, #D97706 copper)
+   ========================================================================== */
+
+.team-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.team-studio-zone {
+  border-radius: 12px;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
+}
+
+.team-studio-zone:hover {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.38);
+}
+
+.team-studio-zone.is-active {
+  box-shadow: 0 0 0 2.5px #10b981;
+}
+
+.team-studio-zone--dark {
+  padding: 10px 14px;
+}
+
+/* Shared Section Canvas */
+.team-studio-section-canvas {
+  border-radius: 18px;
+  padding: 24px 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.team-studio-canvas--slate {
+  background: #f8fafc;
+}
+
+.team-studio-canvas--white {
+  background: #ffffff;
+}
+
+.team-studio-canvas--cert {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.team-studio-section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 20px;
+  padding: 8px 12px;
+}
+
+.team-studio-section-title {
+  margin: 0 0 6px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #0c2b4e;
+  letter-spacing: -0.02em;
+}
+
+.team-studio-section-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+/* Shared Pill Selector & Item Editor Chrome */
+.team-studio-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.team-studio-pill-btn {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.team-studio-pill-btn:hover {
+  border-color: #10b981;
+  color: #047857;
+}
+
+.team-studio-pill-btn.active {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+.team-studio-item-editor {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.team-studio-item-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.team-studio-subpanel {
+  margin-top: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.team-studio-subpanel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.team-studio-detail-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-studio-detail-row-edit {
+  display: grid;
+  grid-template-columns: 160px 140px 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.team-studio-detail-row-edit select,
+.team-studio-detail-row-edit input {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  background: #ffffff;
+}
+
+/* 1. Team Hero Showcase (.team-hero-section + .hero-trust-grid) */
+.team-studio-hero-canvas {
+  border-radius: 18px;
+  padding: 36px 24px;
+  text-align: center;
+  color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(15, 23, 42, 0.45);
+}
+
+.team-studio-hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.team-studio-hero-title {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.62rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.team-studio-hero-desc {
+  margin: 0 auto;
+  max-width: 680px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+.team-studio-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.team-studio-trust-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: #ffffff;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.team-studio-trust-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(110, 231, 183, 0.55);
+}
+
+.team-studio-trust-card.is-active {
+  border-color: #6ee7b7;
+  box-shadow: 0 0 0 2.5px rgba(110, 231, 183, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.team-studio-trust-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(110, 231, 183, 0.14);
+  border: 1px solid rgba(110, 231, 183, 0.3);
+  color: #6ee7b7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-studio-trust-value {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #6ee7b7;
+}
+
+.team-studio-trust-label {
+  font-size: 0.72rem;
+  color: #e2e8f0;
+}
+
+/* 2 & 3. Leadership (4-col) & Guides (3-col) Profile Cards */
+.team-studio-profile-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.team-studio-profile-grid--cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.team-studio-profile-grid--cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.team-studio-profile-grid--cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.team-studio-profile-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.team-studio-profile-card:hover {
+  transform: translateY(-2px);
+  border-color: #10b981;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.team-studio-profile-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.24);
+}
+
+.team-studio-profile-img-box {
+  position: relative;
+  height: 150px;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.team-studio-profile-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-studio-profile-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.team-studio-region-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.team-studio-region-tag svg {
+  color: #34d399;
+}
+
+.team-studio-profile-body {
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.team-studio-profile-name {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.team-studio-profile-role {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #059669;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 2px 0 8px;
+}
+
+.team-studio-profile-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.team-studio-profile-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: #475569;
+  line-height: 1.38;
+}
+
+.team-studio-profile-info-icon {
+  color: #059669;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.team-studio-profile-quote {
+  font-size: 0.71rem;
+  color: #334155;
+  font-style: italic;
+  background: #f8fafc;
+  padding: 7px 9px;
+  border-left: 3px solid #d97706;
+  border-radius: 0 7px 7px 0;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.team-studio-profile-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.team-studio-btn-outline {
+  flex: 1;
+  text-align: center;
+  padding: 5px 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  border-radius: 9999px;
+  background: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team-studio-btn-primary {
+  flex: 1;
+  text-align: center;
+  padding: 5px 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #059669, #047857);
+  border-radius: 9999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4. Porter Welfare & 5B. Kathmandu Operations Hub (4-Column Mint Icon Cards) */
+.team-studio-four-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.team-studio-icon-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.team-studio-icon-card--slate {
+  background: #f8fafc;
+}
+
+.team-studio-icon-card:hover {
+  transform: translateY(-2px);
+  border-color: #10b981;
+}
+
+.team-studio-icon-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.22);
+}
+
+.team-studio-mint-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.team-studio-icon-card h4 {
+  margin: 0;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.team-studio-icon-card p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* 5A. Logistics & Support Specialists (3-Column Horizontal Copper-Avatar Cards) */
+.team-studio-support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.team-studio-support-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.team-studio-support-card:hover {
+  transform: translateY(-2px);
+  border-color: #10b981;
+}
+
+.team-studio-support-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.22);
+}
+
+.team-studio-support-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #d97706;
+  flex-shrink: 0;
+}
+
+.team-studio-support-avatar--empty {
+  background: #fef3c7;
+  color: #b45309;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.team-studio-support-copy {
+  min-width: 0;
+}
+
+.team-studio-support-copy h4 {
+  margin: 0 0 2px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.team-studio-support-role {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #059669;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.team-studio-support-copy p {
+  margin: 0 0 5px;
+  font-size: 0.74rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.team-studio-support-stats {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.team-studio-support-link {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+/* 6. Guide Certifications & Safety Standards (.cert-card) */
+.team-studio-cert-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px 16px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(12, 43, 78, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.team-studio-cert-card:hover {
+  transform: translateY(-2px);
+  border-color: #10b981;
+}
+
+.team-studio-cert-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.22);
+}
+
+.team-studio-cert-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.team-studio-cert-code {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #047857;
+  line-height: 1.1;
+  margin-bottom: 5px;
+}
+
+.team-studio-cert-title {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0c2b4e;
+  margin-bottom: 6px;
+}
+
+.team-studio-cert-desc {
+  margin: 0 0 14px;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.team-studio-cert-footer {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.team-studio-cert-footer svg {
+  color: #047857;
+  flex-shrink: 0;
+}
+
+/* 7. Reserve Specific Guide CTA Banner */
+.team-studio-cta-canvas {
+  border-radius: 18px;
+  padding: 36px 24px;
+  text-align: center;
+  color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(15, 23, 42, 0.45);
+}
+
+.team-studio-cta-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.team-studio-cta-title {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.52rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.team-studio-cta-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.team-studio-cta-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.team-studio-cta-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.team-studio-cta-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 20px;
+  border-radius: 9999px;
+  background: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* Responsive Studio Adjustments */
+@media (max-width: 1180px) {
+  .team-studio-profile-grid--cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .team-studio-four-grid,
+  .team-studio-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .team-studio-support-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .team-studio-profile-grid--cols-3,
+  .team-studio-profile-grid--cols-2 {
+    grid-template-columns: 1fr;
+  }
+  .team-studio-detail-row-edit {
+    grid-template-columns: 1fr;
+  }
+}

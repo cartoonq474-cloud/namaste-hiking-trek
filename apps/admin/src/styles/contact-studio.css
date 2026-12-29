@@ -1,0 +1,797 @@
+/* ==========================================================================
+   Contact Page — Admin Dashboard Visual Section Studios (5 Sections)
+   Mirrors contact.html design tokens (#071D36/#0C2B4E navy, #047857/#059669/#6EE7B7 emerald)
+   ========================================================================== */
+
+.contact-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 1. Compact Cinematic Contact Hero */
+.contact-studio-hero-canvas {
+  position: relative;
+  border-radius: 16px;
+  padding: 28px 24px 32px;
+  color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(12, 43, 78, 0.35);
+  overflow: hidden;
+}
+
+.contact-studio-hero-canvas::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.55), transparent);
+}
+
+.contact-studio-hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-studio-hero-title {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.52rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.contact-studio-hero-accent {
+  color: #6ee7b7;
+  white-space: nowrap;
+}
+
+.contact-studio-hero-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: #e2e8f0;
+  max-width: 590px;
+}
+
+.contact-studio-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact-studio-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #059669, #047857);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(4, 120, 87, 0.35);
+}
+
+.contact-studio-pill-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* 2. Quick Direct Contact Channels Strip */
+.contact-studio-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contact-studio-channel-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(7, 29, 54, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.contact-studio-channel-card.is-featured {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: linear-gradient(180deg, #f0fdf8 0%, #ffffff 65%);
+}
+
+.contact-studio-channel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.contact-studio-channel-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  color: #047857;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-studio-channel-icon.is-navy {
+  background: #eff6ff;
+  color: #0c2b4e;
+}
+
+.contact-studio-channel-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 7px;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  white-space: nowrap;
+}
+
+.contact-studio-channel-title {
+  margin-top: 9px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.contact-studio-channel-desc {
+  margin: 4px 0 0;
+  font-size: 0.73rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.contact-studio-channel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.contact-studio-channel-link {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #047857;
+  overflow-wrap: anywhere;
+}
+
+.contact-studio-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.contact-studio-mobilebar-preview {
+  margin-top: 14px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-studio-mobilebar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.contact-studio-mobilebar-grid {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.contact-studio-mobile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #0c2b4e;
+  border: 1px solid #e2e8f0;
+}
+
+.contact-studio-mobile-pill.is-wa {
+  background: #047857;
+  color: #ffffff;
+  border-color: #047857;
+}
+
+/* 3. Main Contact Workspace Split (1.45fr / 1fr) */
+.contact-studio-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(240px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.contact-studio-form-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 20px rgba(12, 43, 78, 0.05);
+}
+
+.contact-studio-heading-bar {
+  position: relative;
+  margin: 0 0 6px;
+  padding-bottom: 6px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0c2b4e;
+}
+
+.contact-studio-heading-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 38px;
+  height: 2px;
+  border-radius: 2px;
+  background: #059669;
+}
+
+.contact-studio-heading-bar.is-centered {
+  display: inline-block;
+}
+
+.contact-studio-heading-bar.is-centered::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.contact-studio-form-sub {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  color: #334155;
+}
+
+.contact-studio-mock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.contact-studio-mock-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-studio-mock-field.is-span-2 {
+  grid-column: 1 / -1;
+}
+
+.contact-studio-mock-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.contact-studio-mock-lbl em {
+  font-style: normal;
+  color: #dc2626;
+}
+
+.contact-studio-mock-box {
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.contact-studio-mock-box.is-textarea {
+  min-height: 54px;
+}
+
+.contact-studio-mock-phone {
+  display: flex;
+  gap: 6px;
+}
+
+.contact-studio-mock-code {
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #0f2942;
+}
+
+.contact-studio-submit-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #082d56;
+  color: #ffffff;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.contact-studio-privacy-preview {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+/* Right Sidebar Column */
+.contact-studio-sidebar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-studio-side-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.contact-studio-side-card.is-dark {
+  background: linear-gradient(145deg, #071d36 0%, #0c2b4e 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.contact-studio-side-title {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0c2b4e;
+  margin-bottom: 3px;
+}
+
+.contact-studio-side-card.is-dark .contact-studio-side-title {
+  color: #ffffff;
+}
+
+.contact-studio-side-sub {
+  margin: 0 0 10px;
+  font-size: 0.74rem;
+  line-height: 1.48;
+  color: #475569;
+}
+
+.contact-studio-side-card.is-dark .contact-studio-side-sub {
+  color: #cbd5e1;
+}
+
+.contact-studio-person-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-studio-person-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.contact-studio-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(7, 29, 54, 0.14);
+  flex-shrink: 0;
+}
+
+.contact-studio-avatar.is-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.contact-studio-person-name {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.contact-studio-person-role {
+  font-size: 0.7rem;
+  color: #475569;
+}
+
+.contact-studio-person-meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #047857;
+  margin-top: 2px;
+}
+
+.contact-studio-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.contact-studio-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.contact-studio-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(110, 231, 183, 0.45);
+  color: #6ee7b7;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-studio-step-head {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.contact-studio-step-desc {
+  font-size: 0.71rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.contact-studio-alt-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-studio-alt-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0c2b4e;
+}
+
+/* 4. Kathmandu Office & Interactive Google Map */
+.contact-studio-office-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.24fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.contact-studio-office-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-studio-office-photo {
+  height: 168px;
+  background: #0c2b4e;
+  overflow: hidden;
+}
+
+.contact-studio-office-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.contact-studio-office-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.contact-studio-clock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.contact-studio-clock-lbl {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.contact-studio-clock-val {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.contact-studio-open-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  white-space: nowrap;
+}
+
+.contact-studio-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: #334155;
+}
+
+.contact-studio-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.contact-studio-info-item strong {
+  color: #0c2b4e;
+}
+
+.contact-studio-info-ic {
+  color: #047857;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contact-studio-emergency-note {
+  color: #047857;
+  font-weight: 600;
+}
+
+.contact-studio-office-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: auto;
+}
+
+.contact-studio-office-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.contact-studio-office-btn.is-primary {
+  background: #047857;
+  color: #ffffff;
+  border: 1px solid #047857;
+}
+
+.contact-studio-office-btn.is-outline {
+  background: #ffffff;
+  color: #0c2b4e;
+  border: 1px solid #cbd5e1;
+}
+
+.contact-studio-map-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.contact-studio-map-canvas {
+  flex: 1;
+  min-height: 270px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: stretch;
+}
+
+.contact-studio-map-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 0.8rem;
+}
+
+.contact-studio-map-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.74rem;
+  color: #475569;
+}
+
+.contact-studio-map-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #047857;
+  font-weight: 700;
+}
+
+/* 5. Contact FAQ Bottom Specialist CTA Card (.hub-cta-card) */
+.contact-studio-hub-cta {
+  margin-top: 18px;
+  background: linear-gradient(135deg, #071d36 0%, #0c2b4e 100%);
+  border-radius: 16px;
+  padding: 20px 22px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.contact-studio-hub-cta-copy {
+  flex: 1 1 320px;
+}
+
+.contact-studio-hub-cta-copy h4 {
+  margin: 0 0 6px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.contact-studio-hub-cta-copy p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.contact-studio-hub-cta-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.contact-studio-hub-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .contact-studio-channels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-studio-workspace-grid,
+  .contact-studio-office-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-studio-channels-grid,
+  .contact-studio-mock-grid {
+    grid-template-columns: 1fr;
+  }
+}

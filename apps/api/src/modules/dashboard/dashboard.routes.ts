@@ -74,6 +74,10 @@ export function createDashboardRouter(): Router {
           pendingInquiries,
           pendingBookingRequests,
         },
+        navBadges: {
+          newInquiries,
+          pendingBookingRequests,
+        },
         recentActivity: recentActivity.map((log) => ({
           id: log.id,
           action: log.action,
@@ -83,6 +87,55 @@ export function createDashboardRouter(): Router {
           createdAt: log.createdAt,
           actor: log.actor,
         })),
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  router.get('/action-queue', async (_req, res, next) => {
+    try {
+      const overdueCutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);
+      const [
+        overdueInquiries,
+        unassignedInquiries,
+        pendingBookings,
+        draftTreks,
+        draftTours,
+        draftBlogs,
+      ] = await Promise.all([
+        prisma.inquiry.count({
+          where: {
+            deletedAt: null,
+            status: InquiryStatus.NEW,
+            createdAt: { lt: overdueCutoff },
+          },
+        }),
+        prisma.inquiry.count({
+          where: {
+            deletedAt: null,
+            assignedToId: null,
+            status: { in: [InquiryStatus.NEW, InquiryStatus.CONTACTED, InquiryStatus.IN_PROGRESS] },
+          },
+        }),
+        prisma.bookingRequest.count({
+          where: {
+            deletedAt: null,
+            status: { in: [BookingRequestStatus.PENDING, BookingRequestStatus.REVIEWING] },
+          },
+        }),
+        prisma.trekkingPackage.count({ where: { deletedAt: null, status: PublicationStatus.DRAFT } }),
+        prisma.tourPackage.count({ where: { deletedAt: null, status: PublicationStatus.DRAFT } }),
+        prisma.blogPost.count({ where: { deletedAt: null, status: PublicationStatus.DRAFT } }),
+      ]);
+
+      sendSuccess(res, {
+        overdueInquiries,
+        unassignedInquiries,
+        pendingBookings,
+        draftTreks,
+        draftTours,
+        draftBlogs,
       });
     } catch (err) {
       next(err);

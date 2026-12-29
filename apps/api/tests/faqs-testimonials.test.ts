@@ -6,8 +6,15 @@ import { computeCsrfToken, sha256Hex } from '../src/utils/crypto';
 
 const mockPrisma = vi.hoisted(() => ({
   session: { findUnique: vi.fn(), update: vi.fn() },
-  faq: { findMany: vi.fn(), findFirst: vi.fn(), create: vi.fn(), update: vi.fn() },
-  testimonial: { findMany: vi.fn(), findFirst: vi.fn(), count: vi.fn(), create: vi.fn(), update: vi.fn() },
+  faq: { findMany: vi.fn(), findFirst: vi.fn(), create: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
+  testimonial: {
+    findMany: vi.fn(),
+    findFirst: vi.fn(),
+    count: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+    updateMany: vi.fn(),
+  },
   activityLog: { create: vi.fn() },
 }));
 
@@ -65,17 +72,36 @@ describe('E13 Testimonials & FAQs API', () => {
     ]);
     mockPrisma.testimonial.count.mockResolvedValue(1);
     mockPrisma.testimonial.create.mockImplementation(async ({ data }: any) => ({ id: crypto.randomUUID(), ...data }));
+    mockPrisma.faq.updateMany.mockResolvedValue({ count: 2 });
+    mockPrisma.testimonial.updateMany.mockResolvedValue({ count: 2 });
     mockPrisma.activityLog.create.mockResolvedValue({ id: 'log-1' });
   });
 
-  it('serves published FAQs and testimonials publicly', async () => {
-    const faqs = await request(app).get('/api/v1/faqs');
+  it('serves published FAQs and testimonials publicly with scope & platform filters', async () => {
+    const faqs = await request(app).get('/api/v1/faqs?scope=global&category=safety');
     expect(faqs.status).toBe(200);
     expect(faqs.body.data).toHaveLength(1);
+    expect(mockPrisma.faq.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          category: 'safety',
+          trekkingPackageId: null,
+          tourPackageId: null,
+        }),
+      })
+    );
 
-    const reviews = await request(app).get('/api/v1/testimonials');
+    const reviews = await request(app).get('/api/v1/testimonials?sourcePlatform=google&minRating=5');
     expect(reviews.status).toBe(200);
     expect(reviews.body.data).toHaveLength(1);
+    expect(mockPrisma.testimonial.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          sourcePlatform: { equals: 'google', mode: 'insensitive' },
+          rating: { gte: 5 },
+        }),
+      })
+    );
   });
 
   it('validates rating range (1-5) on POST /api/v1/admin/testimonials', async () => {
@@ -92,5 +118,25 @@ describe('E13 Testimonials & FAQs API', () => {
       .set('X-CSRF-Token', csrf)
       .send({ authorName: 'Liam T.', authorCountry: 'Australia', rating: 5, content: 'Amazing local Sherpa guides on Manaslu Circuit!' });
     expect(ok.status).toBe(201);
+  });
+
+  it('supports bulk moderation actions for FAQs and testimonials', async () => {
+    const ids = [crypto.randomUUID(), crypto.randomUUID()];
+
+    const faqBulk = await request(app)
+      .patch('/api/v1/admin/faqs/bulk')
+      .set('Cookie', `nht_sid=${token}`)
+      .set('X-CSRF-Token', csrf)
+      .send({ ids, action: 'set_category', category: 'safety' });
+    expect(faqBulk.status).toBe(200);
+    expect(faqBulk.body.data.count).toBe(2);
+
+    const revBulk = await request(app)
+      .patch('/api/v1/admin/testimonials/bulk')
+      .set('Cookie', `nht_sid=${token}`)
+      .set('X-CSRF-Token', csrf)
+      .send({ ids, action: 'publish' });
+    expect(revBulk.status).toBe(200);
+    expect(revBulk.body.data.count).toBe(2);
   });
 });

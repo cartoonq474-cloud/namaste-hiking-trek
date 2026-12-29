@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import type { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
 import { env } from '../config/env';
@@ -48,6 +49,19 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
       error: {
         code: 'INVALID_JSON',
         message: 'Malformed JSON request body',
+      },
+    });
+    return;
+  }
+
+  // Prisma transaction timeout / closed transaction (e.g., transient pooler drop)
+  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2028') {
+    logger.error({ err, requestId: req.requestId, path: req.originalUrl }, 'Database transaction error');
+    res.status(503).json({
+      success: false,
+      error: {
+        code: 'TRANSACTION_TIMEOUT',
+        message: 'The operation timed out or lost its database connection. Please try again.',
       },
     });
     return;

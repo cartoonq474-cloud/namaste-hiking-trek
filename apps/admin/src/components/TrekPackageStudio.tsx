@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { DetailsSectionEditor } from './DetailsSectionEditor';
 import {
   DEFAULT_DETAILS_SUPPORT_NOTE,
@@ -15,6 +15,7 @@ import {
   AvailablePackageOption,
   CustomerReviewCardItem,
   PlatformCountsMap,
+  PlatformReviewsMap,
   RelatedTrekCardItem,
   ReviewsDestinationsEditor,
   VideoReviewCardItem,
@@ -157,6 +158,7 @@ export interface TrekSectionsData {
     statsSummary?: string;
     averageScore?: string;
     platformCounts?: Partial<PlatformCountsMap>;
+    platformReviews?: PlatformReviewsMap;
     videoReviews?: VideoReviewCardItem[];
     customerReviews?: CustomerReviewCardItem[];
     regionReturnTitle?: string;
@@ -272,6 +274,21 @@ const STUDIO_SECTIONS = [
 ] as const;
 
 type SectionFilter = (typeof STUDIO_SECTIONS)[number]['id'];
+
+const GUIDED_STEPS: Array<{
+  id: 'basics' | 'plan' | 'pricing' | 'extras' | 'publish';
+  num: number;
+  label: string;
+  sections: SectionFilter[];
+}> = [
+  { id: 'basics', num: 1, label: 'Basics', sections: ['hero', 'facts'] },
+  { id: 'plan', num: 2, label: 'Trip Plan', sections: ['overview', 'itinerary'] },
+  { id: 'pricing', num: 3, label: 'Price & Dates', sections: ['sidebar', 'inc-exc', 'dates'] },
+  { id: 'extras', num: 4, label: 'Photos & Extras', sections: ['packing', 'details', 'visuals', 'reviews', 'faqs'] },
+  { id: 'publish', num: 5, label: 'Review & Publish', sections: ['seo'] },
+];
+
+type GuidedStepId = (typeof GUIDED_STEPS)[number]['id'];
 
 export function createEmptyStudioData(): TrekPackageStudioInitialData {
   return {
@@ -494,6 +511,16 @@ export function createEmptyTourStudioData(): TrekPackageStudioInitialData {
       bookingDates: {
         ...base.sectionsData.bookingDates,
         bookSectionHeading: 'Book This Tour',
+      },
+      packingList: {
+        ...base.sectionsData.packingList,
+        heading: '',
+        rentalNotice: 'Comfort-first Nepal touring essentials — Light Soft Bag Recommended',
+        intro:
+          'Check off items as you pack them. Your packing state is saved automatically in your browser! Light seasonal extras are also easily sourced around Thamel or Lakeside before departure.',
+        bottomNote:
+          'This packing list is a guide tailored for comfortable vehicle and flight transfers. For travelers upgrading any leg to a domestic Nepal flight, keep cabin daypacks compact and store surplus trekking bags free of charge at our Kathmandu office or hotel locker.',
+        categories: [],
       },
       reviews: {
         ...base.sectionsData.reviews,
@@ -848,6 +875,43 @@ function serializePackingItem(item: PackingGearItem): string {
   return (note || qty).slice(0, 300);
 }
 
+const STANDARD_TOUR_PACKING_PRESET: Array<{ category: string; items: string[] }> = [
+  {
+    category: 'Documents & Essentials',
+    items: [
+      'Passport: 6+ months validity & Nepal visa details',
+      'Travel Paperwork: Printed hotel vouchers, flight tickets & travel insurance',
+      'Local Cash: Small NPR notes for lunches, cafes & offerings',
+      'Card Backup: Visa/Mastercard for boutiques & ATMs',
+    ],
+  },
+  {
+    category: 'Clothing & Temple Attire',
+    items: [
+      'Breathable Layered Tops: Cotton or merino shirts covering shoulders & knees',
+      'Temple-Modest Scarf or Shawl: Light wrap for monastery & shrine visits',
+      'Light Jacket or Cardigan: Crisp mornings and evenings across Nepal',
+      'Sun Protection: Sun hat, UV sunglasses & high-SPF sunscreen',
+    ],
+  },
+  {
+    category: 'Footwear & Daypack',
+    items: [
+      'Walking Shoes: Cushioned sneakers for Durbar Squares & temple gardens',
+      'Slip-On Sandals or Socks: Convenient for shoe-free shrine courtyards',
+      'Compact 15–20L Daypack: Water bottle, camera gear & daily essentials',
+    ],
+  },
+  {
+    category: 'Electronics & Comfort',
+    items: [
+      'Camera / Phone: Extra memory for golden-hour photography',
+      'Power Adapter & Bank: Type C, D & M Nepal sockets (230V)',
+      'Personal Care: Hand sanitizer, wet wipes & basic personal medications',
+    ],
+  },
+];
+
 const STANDARD_PACKING_PRESET: Array<{ category: string; items: string[] }> = [
   {
     category: 'Hiking Gear',
@@ -1120,11 +1184,34 @@ function computeEndDateFromStart(start: Date, durationDays: number): string {
   return `${formatShortMonthDay(end)}, ${end.getFullYear()}`;
 }
 
-function getDepartureStatusTone(status?: string): 'available' | 'limited' | 'soldout' {
+function formatDepartureRangePreview(
+  startDate: string,
+  endDate: string,
+  tripDaysNum: number
+): string {
+  const startParsed = parseDepartureDateParts(startDate, endDate);
+  const endParsed = parseDepartureDateParts(endDate, startDate);
+  let rangeLabel = '';
+  if (startParsed.dateObj && endParsed.dateObj) {
+    const startYear = startParsed.year || String(startParsed.dateObj.getFullYear());
+    const endYear = endParsed.year || String(endParsed.dateObj.getFullYear());
+    rangeLabel =
+      startYear === endYear
+        ? `${formatShortMonthDay(startParsed.dateObj)} – ${formatShortMonthDay(endParsed.dateObj)}, ${endYear}`
+        : `${formatShortMonthDay(startParsed.dateObj)}, ${startYear} – ${formatShortMonthDay(endParsed.dateObj)}, ${endYear}`;
+  } else {
+    rangeLabel = `${startDate.trim() || 'Start'} – ${endDate.trim() || 'End'}`;
+  }
+  const daysWord = tripDaysNum === 1 ? 'Day' : 'Days';
+  return `${rangeLabel} (${tripDaysNum} ${daysWord})`;
+}
+
+function getDepartureStatusTone(status?: string): 'available' | 'guaranteed' | 'limited' | 'soldout' {
   const s = (status || '').trim().toUpperCase();
   if (!s) return 'available';
   if (s.includes('SOLD') || s.includes('FULL') || s.includes('CLOSED')) return 'soldout';
   if (s.includes('LIMIT') || s.includes('FAST') || s.includes('FEW') || s.includes('LAST')) return 'limited';
+  if (s.includes('GUARANTEED')) return 'guaranteed';
   return 'available';
 }
 
@@ -1144,14 +1231,42 @@ export function TrekPackageStudio({
 }: TrekPackageStudioProps) {
   const isTour = entityKind === 'tour';
   const routeSegment = isTour ? 'tour' : 'treks';
+  const [editorMode, setEditorMode] = useState<'guided' | 'all'>('guided');
+  const [guidedStep, setGuidedStep] = useState<GuidedStepId>('basics');
   const [activeSection, setActiveSection] = useState<SectionFilter>('all');
+  const [isDirty, setIsDirty] = useState<boolean>(false);
   const [studioError, setStudioError] = useState<string | null>(null);
   const [activeGallerySlot, setActiveGallerySlot] = useState<number>(0);
   const [showLearnMore, setShowLearnMore] = useState<boolean>(Boolean(initial.sectionsData.hero?.introMoreText));
   const [previewDiscountsOpen, setPreviewDiscountsOpen] = useState<boolean>(true);
   const [showMediaPicker, setShowMediaPicker] = useState<boolean>(false);
   const [brokenThumbs, setBrokenThumbs] = useState<Record<string, boolean>>({});
-  const show = (id: SectionFilter) => activeSection === 'all' || activeSection === id;
+
+  // Warn before accidentally closing/refreshing the browser tab with unsaved edits
+  useEffect(() => {
+    if (!isDirty) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [isDirty]);
+
+  const activeGuidedConfig = GUIDED_STEPS.find((g) => g.id === guidedStep) || GUIDED_STEPS[0];
+  const currentStepIndex = GUIDED_STEPS.findIndex((g) => g.id === guidedStep);
+  const show = (id: SectionFilter) =>
+    editorMode === 'guided'
+      ? activeGuidedConfig.sections.includes(id)
+      : activeSection === 'all' || activeSection === id;
+
+  // Ensure programmatic error jumps switch to the right guided step
+  const jumpToSection = (sec: SectionFilter) => {
+    setActiveSection(sec);
+    const stepMatch = GUIDED_STEPS.find((g) => g.sections.includes(sec));
+    if (stepMatch) setGuidedStep(stepMatch.id);
+  };
+  void jumpToSection;
 
   // Core package fields
   const [title, setTitle] = useState(initial.title);
@@ -1327,6 +1442,9 @@ export function TrekPackageStudio({
     trustpilot: initial.sectionsData.reviews?.platformCounts?.trustpilot || '250 Verified Reviews',
     sourceforge: initial.sectionsData.reviews?.platformCounts?.sourceforge || '120 Verified Reviews',
   }));
+  const [platformReviews, setPlatformReviews] = useState<PlatformReviewsMap>(
+    () => initial.sectionsData.reviews?.platformReviews || {}
+  );
   const [videoReviews, setVideoReviews] = useState<VideoReviewCardItem[]>(
     () => initial.sectionsData.reviews?.videoReviews || []
   );
@@ -1422,12 +1540,14 @@ export function TrekPackageStudio({
       ...itineraries,
       {
         dayNumber: nextDay,
-        title: `Day ${nextDay} Trekking Stage`,
-        description: 'Scenic mountain trail progression with acclimatization support.',
+        title: `Day ${nextDay} ${isTour ? 'Tour Stage' : 'Trekking Stage'}`,
+        description: isTour
+          ? 'Guided cultural sightseeing with comfortable private transport.'
+          : 'Scenic mountain trail progression with acclimatization support.',
         maxAltitudeM: null,
-        walkingHours: '5–6 hours trek',
-        accommodation: 'Mountain Guesthouse (Shared Bathroom)',
-        meals: 'Breakfast, Lunch, and Dinner Included (B, L, D)',
+        walkingHours: isTour ? 'Full-day guided tour' : '5–6 hours trek',
+        accommodation: isTour ? 'Boutique 3–4 Star Hotel' : 'Mountain Guesthouse (Shared Bathroom)',
+        meals: isTour ? 'Breakfast (B)' : 'Breakfast, Lunch, and Dinner Included (B, L, D)',
         overnight: '',
         elevationChange: '',
         routeHighlight: '',
@@ -1775,6 +1895,15 @@ export function TrekPackageStudio({
           statsSummary: reviewsStats.trim(),
           averageScore: averageScore.trim() || '4.9',
           platformCounts,
+          platformReviews: Object.fromEntries(
+            Object.entries(platformReviews).map(([k, cfg]) => [
+              k,
+              {
+                ...cfg,
+                cards: (cfg?.cards || []).filter((c) => c.authorName.trim() && c.content.trim()),
+              },
+            ])
+          ),
           videoReviews: videoReviews.filter((vr) => vr.trekker.trim()),
           customerReviews: customerReviews.filter(
             (cr) => cr.authorName.trim() && cr.title.trim() && cr.content.trim()
@@ -1812,20 +1941,22 @@ export function TrekPackageStudio({
     <form onSubmit={handleFormSubmit} noValidate>
       {studioError && <div className="alert-error">{studioError}</div>}
       <div className="trek-studio-topbar">
-        <div>
-          <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#34d399', fontWeight: 700 }}>
-            {mode === 'create'
-              ? isTour
-                ? 'New Tour Page Studio'
-                : 'New Trek Page Studio'
-              : isTour
-                ? 'Tour Page Studio — Section-by-Section Editor'
-                : 'Trek Page Studio — Section-by-Section Editor'}
+        <div className="trek-studio-topbar-meta">
+          <div className="trek-studio-topbar-title-row">
+            <div className="trek-studio-topbar-title">
+              {title || (isTour ? 'Untitled Tour Package' : 'Untitled Trekking Package')}
+            </div>
+            <span className="trek-studio-topbar-badge">
+              {mode === 'create'
+                ? isTour
+                  ? 'New Tour Page Studio'
+                  : 'New Trek Page Studio'
+                : isTour
+                  ? 'Tour Page Studio'
+                  : 'Trek Page Studio'}
+            </span>
           </div>
-          <div style={{ fontSize: '1.15rem', fontWeight: 800, marginTop: 2 }}>
-            {title || (isTour ? 'Untitled Tour Package' : 'Untitled Trekking Package')}
-          </div>
-          <div style={{ fontSize: '0.78rem', color: '#cbd5e1', marginTop: 2 }}>
+          <div className="trek-studio-topbar-sub">
             Frontend Layout Match: <code>/{routeSegment}/{slug || (isTour ? 'your-tour-slug' : 'your-trek-slug')}/</code>
           </div>
         </div>
@@ -1850,26 +1981,77 @@ export function TrekPackageStudio({
         </div>
       </div>
 
-      <div className="trek-studio-layout">
-        <aside className="trek-studio-nav" aria-label="Trek page sections">
-          <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--nht-muted)', fontWeight: 700, padding: '4px 8px 8px' }}>
-            Page Sections Order
-          </div>
-          {STUDIO_SECTIONS.map((sec) => {
-            const badge = getBadgeCount(sec.id);
-            return (
+      <div
+        className={`trek-studio-layout${editorMode === 'guided' ? ' trek-studio-layout--guided' : ''}`}
+        onChangeCapture={() => {
+          if (!isDirty) setIsDirty(true);
+        }}
+      >
+        {editorMode === 'guided' && (
+          <aside className="trek-studio-nav nht-guided-bar" role="tablist" aria-label="Guided setup steps" aria-orientation="vertical">
+            <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--nht-muted)', fontWeight: 700, padding: '4px 8px 6px' }}>
+              Guided Steps
+            </div>
+            {GUIDED_STEPS.map((step) => (
               <button
-                key={sec.id}
+                key={step.id}
                 type="button"
-                className={`trek-studio-nav-btn ${activeSection === sec.id ? 'active' : ''}`}
-                onClick={() => setActiveSection(sec.id)}
+                role="tab"
+                aria-selected={guidedStep === step.id}
+                className={`nht-guided-step${guidedStep === step.id ? ' active' : ''}`}
+                onClick={() => {
+                  setGuidedStep(step.id);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
               >
-                <span>{sec.label}</span>
-                {badge && <span className="trek-studio-nav-count">{badge}</span>}
+                <span className="nht-guided-num">{step.num}</span>
+                <span>{step.label}</span>
               </button>
-            );
-          })}
-        </aside>
+            ))}
+            <div className="nht-guided-toggle-wrap">
+              <button
+                type="button"
+                className="nht-guided-toggle"
+                onClick={() => {
+                  setEditorMode('all');
+                  setActiveSection('all');
+                }}
+              >
+                Show all 13 sections (Advanced)
+              </button>
+            </div>
+          </aside>
+        )}
+
+        {editorMode === 'all' && (
+          <aside className="trek-studio-nav" aria-label="Trek page sections">
+            <button
+              type="button"
+              className="nht-guided-toggle"
+              style={{ width: '100%', marginLeft: 0, marginBottom: 10 }}
+              onClick={() => setEditorMode('guided')}
+            >
+              ← Back to 5-Step Guided Mode
+            </button>
+            <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--nht-muted)', fontWeight: 700, padding: '4px 8px 8px' }}>
+              Page Sections Order
+            </div>
+            {STUDIO_SECTIONS.map((sec) => {
+              const badge = getBadgeCount(sec.id);
+              return (
+                <button
+                  key={sec.id}
+                  type="button"
+                  className={`trek-studio-nav-btn ${activeSection === sec.id ? 'active' : ''}`}
+                  onClick={() => setActiveSection(sec.id)}
+                >
+                  <span>{sec.label}</span>
+                  {badge && <span className="trek-studio-nav-count">{badge}</span>}
+                </button>
+              );
+            })}
+          </aside>
+        )}
 
         <div>
           {/* SECTION 1: HERO, BADGES & GALLERY COLLAGE */}
@@ -2859,7 +3041,7 @@ export function TrekPackageStudio({
                             </svg>
                           </span>
                           <span className="trek-preview-circle-wa" title={`WhatsApp ${whatsappNumber}`}>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                               <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.76.459 3.474 1.333 4.988l-1.417 5.176 5.297-1.389c1.458.796 3.103 1.215 4.773 1.216h.004c5.505 0 9.988-4.478 9.989-9.985 0-2.669-1.039-5.176-2.926-7.063a9.923 9.923 0 0 0-7.063-2.927zm0 1.666c4.587 0 8.324 3.737 8.324 8.324 0 2.224-.866 4.314-2.441 5.889a8.272 8.272 0 0 1-5.888 2.438h-.003c-1.493 0-2.955-.399-4.232-1.156l-.304-.18-3.14.823.837-3.058-.198-.315a8.283 8.283 0 0 1-1.272-4.444c.001-4.587 3.739-8.324 8.326-8.324zm-3.626 4.321c-.227 0-.594.085-.905.424-.311.339-1.187 1.159-1.187 2.825 0 1.666 1.216 3.277 1.385 3.503.17.226 2.392 3.652 5.795 5.122.81.35 1.442.559 1.936.716.814.258 1.554.222 2.139.135.652-.097 2.007-.82 2.29-1.611.283-.791.283-1.469.198-1.611-.085-.141-.311-.226-.65-.396s-2.007-.99-2.318-1.103c-.311-.113-.538-.17-.764.17s-.877 1.103-1.075 1.329c-.198.226-.396.254-.735.085-.339-.17-1.433-.528-2.73-1.685-1.01-.901-1.691-2.013-1.89-2.352-.198-.339-.021-.522.148-.691.153-.153.339-.396.509-.594.17-.198.226-.339.339-.565.113-.226.057-.424-.028-.594-.085-.17-.764-1.838-1.047-2.516-.275-.661-.555-.572-.764-.582-.198-.01-.424-.012-.651-.012z" />
                             </svg>
                           </span>
@@ -3336,7 +3518,8 @@ export function TrekPackageStudio({
                     <h2 className="trek-studio-section-title">5. Day-by-Day Itinerary ({itineraries.length} Days)</h2>
                     <div className="trek-studio-accent-bar" />
                     <p className="trek-studio-section-sub">
-                      Visual 1-to-1 timeline accordion mirroring <code>#section-itinerary</code> on <code>/treks/langtang-valley-trek/</code>: collapsible day cards, auto m/ft subtitles, trail metrics, emerald Meals &amp; Overnight meta box, multi-paragraph narrative, and 4-column day photo strip.
+                      Visual 1-to-1 timeline accordion mirroring <code>#section-itinerary</code> on{' '}
+                      <code>{isTour ? '/tour/kathmandu-cultural-heritage-tour/' : '/treks/langtang-valley-trek/'}</code>: collapsible day cards, auto m/ft subtitles, {isTour ? 'daily metrics' : 'trail metrics'}, emerald Meals &amp; Overnight meta box, multi-paragraph narrative, and 4-column day photo strip.
                     </p>
                   </div>
                   <div className="cms-actions-row">
@@ -3381,7 +3564,7 @@ export function TrekPackageStudio({
                         id="st-itin-heading"
                         value={itineraryHeading}
                         onChange={(e) => setItineraryHeading(e.target.value)}
-                        placeholder={`${title.trim() || 'Trek'} Itinerary: Day by Day Details`}
+                        placeholder={`${title.trim() || (isTour ? 'Tour' : 'Trek')} Itinerary: Day by Day Details`}
                       />
                     </div>
                     <div className="trek-itin-stats-row">
@@ -3405,7 +3588,11 @@ export function TrekPackageStudio({
                       rows={2}
                       value={itineraryIntro}
                       onChange={(e) => setItineraryIntro(e.target.value)}
-                      placeholder="e.g. Our well-paced 11-day itinerary balances cultural warm-up in Kathmandu, gradual altitude gain along the Langtang Khola, and acclimatization nights before summit day."
+                      placeholder={
+                        isTour
+                          ? 'e.g. Our thoughtfully paced 5-day cultural journey links Kathmandu’s UNESCO monuments with Lumbini’s sacred birthplace of Lord Buddha.'
+                          : 'e.g. Our well-paced 11-day itinerary balances cultural warm-up in Kathmandu, gradual altitude gain along the Langtang Khola, and acclimatization nights before summit day.'
+                      }
                     />
                   </div>
                 </div>
@@ -3885,6 +4072,19 @@ export function TrekPackageStudio({
                     })}
                   </div>
                 )}
+
+                <div className="trek-itin-custom-cta-card" aria-label="Live preview of custom trip CTA banner">
+                  <div className="trek-itin-custom-cta-left">
+                    <h3 className="trek-itin-custom-cta-title">Not satisfied with this Itinerary?</h3>
+                    <p className="trek-itin-custom-cta-subtitle">
+                      Are you interested in planning a custom {title.trim() || (isTour ? 'tour' : 'trip')}? It only takes 2 minutes.
+                    </p>
+                  </div>
+                  <div className="trek-itin-custom-cta-right">
+                    <div className="trek-itin-custom-cta-arc" aria-hidden="true" />
+                    <span className="trek-itin-custom-cta-btn">Plan Your Trip</span>
+                  </div>
+                </div>
               </section>
             );
           })()}
@@ -4243,10 +4443,21 @@ export function TrekPackageStudio({
             };
 
             const addQuickDepartureFromIso = () => {
-              if (!canAddDeparture || !quickAddIsoDate) return;
-              const [y, m, d] = quickAddIsoDate.split('-').map(Number);
-              if (!y || !m || !d) return;
-              const start = new Date(y, m - 1, d);
+              if (!canAddDeparture) return;
+              let start: Date;
+              if (quickAddIsoDate) {
+                const [y, m, d] = quickAddIsoDate.split('-').map(Number);
+                if (!y || !m || !d) return;
+                start = new Date(y, m - 1, d);
+              } else {
+                const lastParsed = parsedDepartures.reduce<Date | null>((latest, item) => {
+                  const dt = item.parsed.dateObj;
+                  if (!dt) return latest;
+                  return !latest || dt > latest ? dt : latest;
+                }, null);
+                const baseDate = lastParsed ? new Date(lastParsed.getTime()) : new Date();
+                start = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + 7);
+              }
               const startStr = formatShortMonthDay(start);
               const endStr = computeEndDateFromStart(start, tripDaysNum);
               const monthAbbr = DEPARTURE_MONTH_ABBRS[start.getMonth()];
@@ -4322,7 +4533,7 @@ export function TrekPackageStudio({
                     </h2>
                     <div className="trek-studio-accent-bar" />
                     <p className="trek-studio-section-sub">
-                      Visual 1-to-1 editor mirroring <code>#section-dates</code> on <code>/treks/langtang-valley-trek/</code>: Group Joining monthly departure schedule + Private Date dual-month calendar.
+                      Visual 1-to-1 editor mirroring <code>#section-dates</code> on the live {isTour ? 'tour' : 'trek'} page: Group Joining monthly departure schedule + Private Date dual-month calendar.
                     </p>
                   </div>
                   <div className="cms-actions-row">
@@ -4370,7 +4581,7 @@ export function TrekPackageStudio({
                       maxLength={220}
                       value={datesHeading}
                       onChange={(e) => setDatesHeading(e.target.value)}
-                      placeholder={`Booking Dates & Availability for ${title.trim() || 'This Trek'}`}
+                      placeholder={`Booking Dates & Availability for ${title.trim() || (isTour ? 'This Tour' : 'This Trek')}`}
                     />
                     {datesIntro.trim() && <p className="trek-dates-mirror-sub">{datesIntro}</p>}
                   </div>
@@ -4457,9 +4668,15 @@ export function TrekPackageStudio({
                           <button
                             type="button"
                             className="btn btn-secondary btn-sm"
-                            disabled={!quickAddIsoDate || !canAddDeparture}
+                            disabled={!canAddDeparture}
                             onClick={addQuickDepartureFromIso}
-                            title={`Auto-creates a ${tripDaysNum}-day departure row`}
+                            title={
+                              canAddDeparture
+                                ? quickAddIsoDate
+                                  ? `Auto-creates a ${tripDaysNum}-day departure row starting ${quickAddIsoDate}`
+                                  : `Auto-creates a ${tripDaysNum}-day departure row (uses next available start date)`
+                                : 'Maximum 40 departure rows reached'
+                            }
                           >
                             + Add {tripDaysNum}d Row
                           </button>
@@ -4496,7 +4713,7 @@ export function TrekPackageStudio({
                           {filteredDepartures.map(({ dep, idx, parsed }) => {
                             const statusTone = getDepartureStatusTone(dep.status);
                             const monthPos = rowOrderInMonth.get(idx) || 1;
-                            const isExtraFold = parsed.monthAbbr !== 'TBD' && monthPos > 5;
+                            const isExtraFold = parsed.monthAbbr !== 'TBD' && monthPos > 4;
                             return (
                               <div key={idx} className={`trek-departure-row ${isExtraFold ? 'is-extra-fold' : ''}`}>
                                 {/* Calendar Leaf Badge mirroring .departure-date-badge */}
@@ -4598,7 +4815,7 @@ export function TrekPackageStudio({
 
                                   <div className="trek-departure-preview-strip">
                                     <span className="trek-departure-preview-range">
-                                      {dep.startDate.trim() || 'Start'} – {dep.endDate.trim() || 'End'}
+                                      {formatDepartureRangePreview(dep.startDate, dep.endDate, tripDaysNum)}
                                     </span>
                                     <span className={`trek-departure-status-pill tone-${statusTone}`}>
                                       {dep.status?.trim() || 'AVAILABLE'}
@@ -4607,7 +4824,7 @@ export function TrekPackageStudio({
                                       <span className="trek-departure-spots-tag">{dep.spotsLeft}</span>
                                     )}
                                     {isExtraFold && (
-                                      <span className="trek-departure-fold-tag" title="On /treks/langtang-valley-trek/, the 6th+ departure in a month is revealed via Load more dates">
+                                      <span className="trek-departure-fold-tag" title={`On the live ${isTour ? 'tour' : 'trek'} page, the 5th+ departure in a month is revealed via Load more dates`}>
                                         #{monthPos} in {parsed.monthAbbr} · Behind “Load more dates”
                                       </span>
                                     )}
@@ -4668,11 +4885,11 @@ export function TrekPackageStudio({
                         </div>
                       )}
 
-                      {activeMonthFilter !== 'ALL' && filteredDepartures.length > 5 && (
+                      {activeMonthFilter !== 'ALL' && filteredDepartures.length > 4 && (
                         <div className="trek-dates-load-more-preview">
-                          <span className="trek-btn-load-more-preview">Load more dates</span>
+                          <span className="trek-btn-load-more-preview">Load more dates ({filteredDepartures.length - 4} more)</span>
                           <span style={{ fontSize: '0.74rem', color: 'var(--nht-muted)' }}>
-                            Frontend shows first 5 rows in {activeMonthFilter} and collapses the rest under this button.
+                            Frontend shows first 4 rows in {activeMonthFilter} and collapses the rest under this button.
                           </span>
                         </div>
                       )}
@@ -4689,7 +4906,7 @@ export function TrekPackageStudio({
                           />
                           <div>
                             <strong>Enable Private Date Picker Tab</strong>
-                            <span>Show the “Private Date” toggle &amp; dual-month calendar on the live trek page.</span>
+                            <span>Show the “Private Date” toggle &amp; dual-month calendar on the live {isTour ? 'tour' : 'trek'} page.</span>
                           </div>
                         </label>
                         <div className="form-field" style={{ marginBottom: 0, flex: 1, minWidth: 260 }}>
@@ -4914,8 +5131,9 @@ export function TrekPackageStudio({
             };
 
             const loadStandardPackingPreset = () => {
+              const presetSource = isTour ? STANDARD_TOUR_PACKING_PRESET : STANDARD_PACKING_PRESET;
               setPackingCategories(
-                STANDARD_PACKING_PRESET.map((preset) => ({
+                presetSource.map((preset) => ({
                   category: preset.category,
                   items: preset.items.map(parsePackingItem),
                   bulkMode: false,
@@ -4925,14 +5143,24 @@ export function TrekPackageStudio({
               setCollapsedPackingCats({});
               setPackedPreviewIds({});
               if (!rentalNotice.trim()) {
-                setRentalNotice("Don't have it? Rent it with us — USD 1/day per item");
+                setRentalNotice(
+                  isTour
+                    ? 'Comfort-first Nepal touring essentials — Light Soft Bag Recommended'
+                    : "Don't have it? Rent it with us — USD 1/day per item"
+                );
               }
               if (!packingIntro.trim()) {
-                setPackingIntro('Check off items as you pack them. Your packing state is saved automatically in your browser!');
+                setPackingIntro(
+                  isTour
+                    ? 'Check off items as you pack them. Your packing state is saved automatically in your browser! Light seasonal extras are also easily sourced around Thamel or Lakeside before departure.'
+                    : 'Check off items as you pack them. Your packing state is saved automatically in your browser!'
+                );
               }
               if (!packingBottomNote.trim()) {
                 setPackingBottomNote(
-                  'This packing list is a guide, not a rulebook. On the meeting day in Kathmandu we go through your gear together — anything missing you can rent from us for USD 1 a day per item, or we’ll point you to the right shop for your budget. Almost everything is available in Kathmandu, so first-time trekkers arrive light and leave prepared.'
+                  isTour
+                    ? 'This packing list is a guide tailored for comfortable vehicle and flight transfers. For travelers upgrading any leg to a domestic Nepal flight, keep cabin daypacks compact and store surplus trekking bags free of charge at our Kathmandu office or hotel locker.'
+                    : 'This packing list is a guide, not a rulebook. On the meeting day in Kathmandu we go through your gear together — anything missing you can rent from us for USD 1 a day per item, or we’ll point you to the right shop for your budget. Almost everything is available in Kathmandu, so first-time trekkers arrive light and leave prepared.'
                 );
               }
             };
@@ -4982,7 +5210,7 @@ export function TrekPackageStudio({
               setPackingCategories((prev) =>
                 prev.map((c, i) =>
                   i === catIdx
-                    ? { ...c, bulkMode: false, items: [...c.items, { name: '', note: '', qty: '1' }] }
+                    ? { ...c, bulkMode: false, items: [...c.items, { name: '', note: '', qty: isTour ? '' : '1' }] }
                     : c
                 )
               );
@@ -5029,7 +5257,11 @@ export function TrekPackageStudio({
                     </h2>
                     <div className="trek-studio-accent-bar" />
                     <p className="trek-studio-section-sub">
-                      Visual 1-to-1 editor mirroring <code>#section-packing</code> on <code>/treks/langtang-valley-trek/</code>: rental notice + Printable PDF bar, Packed X/Y counter pill, copper-accented 2-column gear checklists, and bottom Kathmandu gear-check callout.
+                      Visual 1-to-1 editor mirroring <code>#section-packing</code> on{' '}
+                      <code>{isTour ? `/tour/${slug.trim() || 'kathmandu-lumbini-tours'}/` : '/treks/langtang-valley-trek/'}</code>:{' '}
+                      {isTour
+                        ? 'tour essentials notice + Printable PDF bar, Packed X/Y counter pill, copper-accented 2-column checklists, and bottom Luggage & Comfort Note callout.'
+                        : 'rental notice + Printable PDF bar, Packed X/Y counter pill, copper-accented 2-column gear checklists, and bottom Kathmandu gear-check callout.'}
                     </p>
                   </div>
                   <div className="cms-actions-row">
@@ -5046,8 +5278,8 @@ export function TrekPackageStudio({
                         setPackingCategories([
                           ...packingCategories,
                           {
-                            category: 'New Gear Category',
-                            items: [{ name: '', note: '', qty: '1' }],
+                            category: isTour ? 'New Packing Category' : 'New Gear Category',
+                            items: [{ name: '', note: '', qty: isTour ? '' : '1' }],
                             bulkMode: false,
                             bulkDraft: '',
                           },
@@ -5055,7 +5287,7 @@ export function TrekPackageStudio({
                         setCollapsedPackingCats((prev) => ({ ...prev, [nextIdx]: false }));
                       }}
                     >
-                      + Add Gear Category
+                      {isTour ? '+ Add Packing Category' : '+ Add Gear Category'}
                     </button>
                   </div>
                 </div>
@@ -5070,18 +5302,26 @@ export function TrekPackageStudio({
                         className="trek-pack-title-input"
                         value={packingHeading}
                         onChange={(e) => setPackingHeading(e.target.value)}
-                        placeholder={`Packing List for ${title.trim() || 'Langtang Valley Trek'}`}
+                        placeholder={
+                          isTour
+                            ? `Packing List for ${title.trim() || 'Kathmandu Lumbini Tour'}`
+                            : `Packing List for ${title.trim() || 'Langtang Valley Trek'}`
+                        }
                       />
                       <div className="trek-pack-submeta-row">
                         <div className="trek-pack-rental-field">
                           <span className="trek-pack-rental-prefix">Essential Info:</span>
                           <input
                             id="st-rental"
-                            aria-label="Equipment Rental Notice"
+                            aria-label={isTour ? 'Tour Essentials Notice' : 'Equipment Rental Notice'}
                             className="trek-pack-rental-input"
                             value={rentalNotice}
                             onChange={(e) => setRentalNotice(e.target.value)}
-                            placeholder="Don't have it? Rent it with us — USD 1/day per item"
+                            placeholder={
+                              isTour
+                                ? 'Comfort-first Nepal touring essentials — Light Soft Bag Recommended'
+                                : "Don't have it? Rent it with us — USD 1/day per item"
+                            }
                           />
                         </div>
                         <span className="trek-pack-pdf-pill" title="Rendered on frontend with window.print()">
@@ -5118,9 +5358,19 @@ export function TrekPackageStudio({
                 {/* Categorized 2-Column Gear Sections */}
                 {packingCategories.length === 0 ? (
                   <div className="trek-pack-empty">
-                    <div className="trek-pack-empty-title">No gear categories added yet</div>
+                    <div className="trek-pack-empty-title">
+                      {isTour ? 'No tour packing categories added yet' : 'No gear categories added yet'}
+                    </div>
                     <p>
-                      Mirror <code>/treks/langtang-valley-trek/</code> with categorized 2-column checklist cards (Hiking Gear, Garments, Sleeping, Toiletries &amp; Hygiene, Electronics, Miscellaneous).
+                      {isTour ? (
+                        <>
+                          Mirror <code>/tour/kathmandu-lumbini-tours/</code> with categorized 2-column checklist cards (Documents &amp; Essentials, Clothing &amp; Temple Attire, Footwear &amp; Daypack, Electronics &amp; Comfort).
+                        </>
+                      ) : (
+                        <>
+                          Mirror <code>/treks/langtang-valley-trek/</code> with categorized 2-column checklist cards (Hiking Gear, Garments, Sleeping, Toiletries &amp; Hygiene, Electronics, Miscellaneous).
+                        </>
+                      )}
                     </p>
                     <div className="cms-actions-row" style={{ justifyContent: 'center' }}>
                       <button
@@ -5128,19 +5378,28 @@ export function TrekPackageStudio({
                         className="btn btn-primary btn-sm"
                         onClick={loadStandardPackingPreset}
                       >
-                        Load Standard 6-Category Kit (70 Items)
+                        {isTour
+                          ? 'Load Standard Tour Kit (14 Items)'
+                          : 'Load Standard 6-Category Kit (70 Items)'}
                       </button>
                       <button
                         type="button"
                         className="btn btn-secondary btn-sm"
                         onClick={() =>
                           setPackingCategories([
-                            {
-                              category: 'Hiking Gear',
-                              items: [{ name: 'Trekking Poles', note: 'Trail stabilizers, save those knees downhill!', qty: '1 pair' }],
-                              bulkMode: false,
-                              bulkDraft: '',
-                            },
+                            isTour
+                              ? {
+                                  category: 'Documents & Essentials',
+                                  items: [{ name: 'Passport', note: '6+ months validity & Nepal visa details', qty: '' }],
+                                  bulkMode: false,
+                                  bulkDraft: '',
+                                }
+                              : {
+                                  category: 'Hiking Gear',
+                                  items: [{ name: 'Trekking Poles', note: 'Trail stabilizers, save those knees downhill!', qty: '1 pair' }],
+                                  bulkMode: false,
+                                  bulkDraft: '',
+                                },
                           ])
                         }
                       >
@@ -5334,7 +5593,11 @@ export function TrekPackageStudio({
                                             aria-label={`${cat.category} item ${itemIdx + 1} description`}
                                             className="trek-pack-item-note-input"
                                             value={item.note}
-                                            placeholder="Short note / tip (e.g. Trail stabilizers, save those knees downhill!)"
+                                            placeholder={
+                                              isTour
+                                                ? 'Short description / tip (e.g. 6+ months validity & Nepal visa details)'
+                                                : 'Short note / tip (e.g. Trail stabilizers, save those knees downhill!)'
+                                            }
                                             onChange={(e) =>
                                               updateGearItem(catIdx, itemIdx, { note: e.target.value })
                                             }
@@ -5344,7 +5607,7 @@ export function TrekPackageStudio({
                                             aria-label={`${cat.category} item ${itemIdx + 1} quantity`}
                                             className="trek-pack-item-qty-input"
                                             value={item.qty}
-                                            placeholder="Qty (e.g. 1 pair)"
+                                            placeholder={isTour ? 'Qty (optional)' : 'Qty (e.g. 1 pair)'}
                                             onChange={(e) =>
                                               updateGearItem(catIdx, itemIdx, { qty: e.target.value })
                                             }
@@ -5371,11 +5634,17 @@ export function TrekPackageStudio({
                   </div>
                 )}
 
-                {/* Bottom Emerald Callout Mirroring /treks/langtang-valley-trek/ */}
-                <div className="trek-pack-bottom-callout">
+                {/* Bottom Callout Mirroring Live #section-packing */}
+                <div className={`trek-pack-bottom-callout ${isTour ? 'is-tour' : ''}`}>
                   <div className="trek-pack-bottom-callout-head">
-                    <label htmlFor="st-pack-bottom">Bottom Kathmandu Gear-Check &amp; Rental Note</label>
-                    <span className="trek-pack-bottom-badge">Mirrors bottom emerald callout</span>
+                    <label htmlFor="st-pack-bottom">
+                      {isTour
+                        ? 'Bottom Luggage & Comfort Note'
+                        : 'Bottom Kathmandu Gear-Check & Rental Note'}
+                    </label>
+                    <span className="trek-pack-bottom-badge">
+                      {isTour ? 'Mirrors bottom warm tour callout' : 'Mirrors bottom emerald callout'}
+                    </span>
                   </div>
                   <textarea
                     id="st-pack-bottom"
@@ -5383,7 +5652,11 @@ export function TrekPackageStudio({
                     className="trek-pack-bottom-textarea"
                     value={packingBottomNote}
                     onChange={(e) => setPackingBottomNote(e.target.value)}
-                    placeholder="This packing list is a guide, not a rulebook. On the meeting day in Kathmandu we go through your gear together — anything missing you can rent from us for USD 1 a day per item, or we’ll point you to the right shop for your budget. Almost everything is available in Kathmandu, so first-time trekkers arrive light and leave prepared."
+                    placeholder={
+                      isTour
+                        ? 'Modest attire covering shoulders and knees is appreciated inside sacred shrines and monasteries. Comfortable slip-on shoes make temple visits effortless.'
+                        : 'This packing list is a guide, not a rulebook. On the meeting day in Kathmandu we go through your gear together — anything missing you can rent from us for USD 1 a day per item, or we’ll point you to the right shop for your budget. Almost everything is available in Kathmandu, so first-time trekkers arrive light and leave prepared.'
+                    }
                   />
                 </div>
               </section>
@@ -5396,6 +5669,7 @@ export function TrekPackageStudio({
               trekTitle={title}
               durationDays={Number(durationDays) || 11}
               whatsappNumber={whatsappNumber}
+              isTour={isTour}
               detailsHeading={detailsHeading}
               onDetailsHeadingChange={setDetailsHeading}
               detailsIntro={detailsIntro}
@@ -5456,6 +5730,8 @@ export function TrekPackageStudio({
               onAverageScoreChange={setAverageScore}
               platformCounts={platformCounts}
               onPlatformCountsChange={setPlatformCounts}
+              platformReviews={platformReviews}
+              onPlatformReviewsChange={setPlatformReviews}
               videoReviews={videoReviews}
               onVideoReviewsChange={setVideoReviews}
               customerReviews={customerReviews}
@@ -5957,6 +6233,50 @@ export function TrekPackageStudio({
               </section>
             );
           })()}
+          {editorMode === 'guided' && (
+            <div className="nht-step-footer-nav">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={currentStepIndex <= 0}
+                onClick={() => {
+                  const prev = GUIDED_STEPS[currentStepIndex - 1];
+                  if (prev) {
+                    setGuidedStep(prev.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+              >
+                ← Previous Step
+              </button>
+              <div style={{ fontSize: '0.82rem', color: 'var(--nht-muted)' }}>
+                Step {currentStepIndex + 1} of {GUIDED_STEPS.length}
+                {isDirty ? ' · Unsaved changes' : ''}
+              </div>
+              {currentStepIndex < GUIDED_STEPS.length - 1 ? (
+                <button
+                  key="next-step-btn"
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const next = GUIDED_STEPS[currentStepIndex + 1];
+                    if (next) {
+                      setGuidedStep(next.id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                >
+                  Next: {GUIDED_STEPS[currentStepIndex + 1].label} →
+                </button>
+              ) : (
+                <button key="save-finish-btn" type="submit" className="btn btn-primary" disabled={saving}>
+                  {saving ? 'Saving…' : 'Save & Finish'}
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </form>

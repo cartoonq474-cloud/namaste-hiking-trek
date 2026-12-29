@@ -1,18 +1,20 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
+  Camera,
   Check,
   Image as ImageIcon,
-  MapPin,
   MessageSquare,
   Play,
   Plus,
-  Search,
   Star,
   ThumbsUp,
+  Upload,
   Video,
-  X,
 } from 'lucide-react';
+import { uploadAndRegisterMediaAsset, validateMediaFile } from '../lib/mediaUpload';
 import type { DestinationOption, MediaOption } from './TrekPackageStudio';
+import { MediaPickerModal } from './ui/MediaPickerModal';
+import { useToast } from './ui/ToastContext';
 
 export interface VideoReviewCardItem {
   trekker: string;
@@ -31,6 +33,7 @@ export interface CustomerReviewCardItem {
   content: string;
   guideName: string;
   helpfulVotes: number;
+  avatarUrl?: string;
 }
 
 export interface PlatformCountsMap {
@@ -39,6 +42,26 @@ export interface PlatformCountsMap {
   trustpilot: string;
   sourceforge: string;
 }
+
+export interface PlatformReviewCardItem {
+  authorName: string;
+  rating: string;
+  dateLabel: string;
+  title: string;
+  content: string;
+  reviewUrl?: string;
+  avatarUrl?: string;
+}
+
+export interface PlatformReviewConfig {
+  score?: string;
+  countLabel?: string;
+  leaveReviewLabel?: string;
+  leaveReviewUrl?: string;
+  cards?: PlatformReviewCardItem[];
+}
+
+export type PlatformReviewsMap = Partial<Record<keyof PlatformCountsMap, PlatformReviewConfig>>;
 
 export interface RelatedTrekCardItem {
   slug: string;
@@ -74,6 +97,8 @@ interface ReviewsDestinationsEditorProps {
   onAverageScoreChange: (val: string) => void;
   platformCounts: PlatformCountsMap;
   onPlatformCountsChange: (next: PlatformCountsMap) => void;
+  platformReviews: PlatformReviewsMap;
+  onPlatformReviewsChange: (next: PlatformReviewsMap) => void;
   videoReviews: VideoReviewCardItem[];
   onVideoReviewsChange: (next: VideoReviewCardItem[]) => void;
   customerReviews: CustomerReviewCardItem[];
@@ -188,6 +213,84 @@ const LANGTANG_RELATED_PRESET: RelatedTrekCardItem[] = [
   },
 ];
 
+function buildDefaultPlatformReviews(trekName: string): PlatformReviewsMap {
+  const clean = trekName.trim() || 'Himalayan Trek';
+  return {
+    google: {
+      score: '4.9',
+      countLabel: '1,549 Verified Reviews',
+      leaveReviewLabel: 'Leave a Review',
+      leaveReviewUrl: '',
+      cards: [
+        {
+          authorName: 'Madeline Thomson',
+          rating: '5.0',
+          dateLabel: '16th June 2026',
+          title: `the BEST ${clean} experience ever`,
+          content: `Our ${clean} with Namaste Hiking Trek went beyond every expectation we had. What first pulled us towards them was their strict safety protocol and personal care. Sagar and the team made sure we were comfortable, safe, and hydrated every single day!`,
+          avatarUrl: 'images/avatar-madeline.png',
+        },
+        {
+          authorName: 'Brenna Shaw',
+          rating: '5.0',
+          dateLabel: '9th June 2026',
+          title: '5+++ stars for Namaste Hiking Trek',
+          content: 'Absolute 5-star experience from start to finish! Our guide Sagar checked oxygen levels daily, monitored our pacing, and adjusted our day-by-day walks based on how we were acclimatizing. The tea lodge arrangements were high quality, clean, and warm.',
+          avatarUrl: 'images/avatar-brenna.png',
+        },
+      ],
+    },
+    tripadvisor: {
+      score: '5.0',
+      countLabel: '380 Verified Reviews',
+      leaveReviewLabel: 'Leave a Review',
+      leaveReviewUrl: '',
+      cards: [
+        {
+          authorName: 'Sarah Jenkins',
+          rating: '5.0',
+          dateLabel: '14th May 2025',
+          title: 'Top #1 Agency in Kathmandu',
+          content: `Booking ${clean} through Namaste Hiking Trek was seamless. Exceptional guides and flawless logistics! From airport pickup to high altitude tea houses, every detail was handled professionally.`,
+          avatarUrl: 'images/avatar-madeline.png',
+        },
+      ],
+    },
+    trustpilot: {
+      score: '4.9',
+      countLabel: '250 Verified Reviews',
+      leaveReviewLabel: 'Leave a Review',
+      leaveReviewUrl: '',
+      cards: [
+        {
+          authorName: 'Emily Taylor',
+          rating: '5.0',
+          dateLabel: '19th February 2025',
+          title: 'Transparent & Reliable Company',
+          content: 'No hidden costs, 100% transparent pricing, and instant communication. Best trekking operator in Nepal hands down!',
+          avatarUrl: 'images/avatar-brenna.png',
+        },
+      ],
+    },
+    sourceforge: {
+      score: '4.9',
+      countLabel: '120 Verified Reviews',
+      leaveReviewLabel: 'Leave a Review',
+      leaveReviewUrl: '',
+      cards: [
+        {
+          authorName: 'Mark Roberts',
+          rating: '5.0',
+          dateLabel: '1st January 2025',
+          title: 'Verified High Altitude Team',
+          content: 'Professional itinerary, detailed gear lists, and responsive customer support team. Highly recommended!',
+          avatarUrl: 'images/avatar-madeline.png',
+        },
+      ],
+    },
+  };
+}
+
 const PLATFORM_TABS: Array<{ key: keyof PlatformCountsMap; label: string; badgeColor: string }> = [
   { key: 'google', label: 'Google Reviews', badgeColor: '#4285F4' },
   { key: 'tripadvisor', label: 'TripAdvisor', badgeColor: '#00AA6C' },
@@ -209,14 +312,16 @@ export function ReviewsDestinationsEditor({
   onAverageScoreChange,
   platformCounts,
   onPlatformCountsChange,
+  platformReviews,
+  onPlatformReviewsChange,
   videoReviews,
   onVideoReviewsChange,
   customerReviews,
   onCustomerReviewsChange,
-  regionReturnTitle,
-  onRegionReturnTitleChange,
-  regionReturnSubtitle,
-  onRegionReturnSubtitleChange,
+  regionReturnTitle: _regionReturnTitle,
+  onRegionReturnTitleChange: _onRegionReturnTitleChange,
+  regionReturnSubtitle: _regionReturnSubtitle,
+  onRegionReturnSubtitleChange: _onRegionReturnSubtitleChange,
   ymlEyebrow,
   onYmlEyebrowChange,
   ymlHeading,
@@ -225,31 +330,66 @@ export function ReviewsDestinationsEditor({
   onYmlSubtitleChange,
   relatedTreks,
   onRelatedTreksChange,
-  destinations,
-  destinationIds,
-  onDestinationIdsChange,
+  destinations: _destinations,
+  destinationIds: _destinationIds,
+  onDestinationIdsChange: _onDestinationIdsChange,
   availablePackages,
   mediaItems,
   resolvePreviewSrc,
 }: ReviewsDestinationsEditorProps) {
+  const toast = useToast();
   const [activeReviewTab, setActiveReviewTab] = useState<'video' | 'customer' | 'platform'>('platform');
   const [activePlatform, setActivePlatform] = useState<keyof PlatformCountsMap>('google');
   const [editingVideoIdx, setEditingVideoIdx] = useState<number | null>(null);
   const [editingCustIdx, setEditingCustIdx] = useState<number | null>(null);
-  const [destSearch, setDestSearch] = useState('');
   const [ymlMediaPickerIdx, setYmlMediaPickerIdx] = useState<number | null>(null);
   const [videoMediaPickerIdx, setVideoMediaPickerIdx] = useState<number | null>(null);
+  const [avatarPickerIdx, setAvatarPickerIdx] = useState<number | null>(null);
+  const [platformCardAvatarTarget, setPlatformCardAvatarTarget] = useState<{
+    platform: keyof PlatformCountsMap;
+    idx: number;
+  } | null>(null);
+  const [editingPlatformCardIdx, setEditingPlatformCardIdx] = useState<number | null>(null);
+  const [uploadingAvatarIdx, setUploadingAvatarIdx] = useState<number | null>(null);
+  const avatarFileInputRef = useRef<HTMLInputElement | null>(null);
+  const pendingUploadIdxRef = useRef<number | null>(null);
+
+  async function handleAvatarFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    const targetIdx = pendingUploadIdxRef.current;
+    e.target.value = '';
+    if (!file || targetIdx === null) return;
+
+    const validationError = validateMediaFile(file);
+    if (validationError) {
+      toast.error(validationError);
+      return;
+    }
+
+    setUploadingAvatarIdx(targetIdx);
+    try {
+      const reviewerName = customerReviews[targetIdx]?.authorName || 'Traveler';
+      const asset = await uploadAndRegisterMediaAsset(file, {
+        folder: 'nht/testimonials',
+        title: `${reviewerName} Avatar`,
+        altText: `${reviewerName} review photo`,
+      });
+      onCustomerReviewsChange(
+        customerReviews.map((item, i) =>
+          i === targetIdx ? { ...item, avatarUrl: asset.secureUrl } : item
+        )
+      );
+      toast.success(`Uploaded photo for ${reviewerName}. Remember to save changes!`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not upload photo right now.');
+    } finally {
+      setUploadingAvatarIdx(null);
+      pendingUploadIdxRef.current = null;
+    }
+  }
 
   const cleanRegion = regionName.trim() || 'Langtang Region';
   const cleanTitle = trekTitle.trim() || 'Langtang Valley Trek';
-
-  const filteredDestinations = useMemo(() => {
-    const q = destSearch.trim().toLowerCase();
-    if (!q) return destinations;
-    return destinations.filter(
-      (d) => d.name.toLowerCase().includes(q) || d.slug.toLowerCase().includes(q)
-    );
-  }, [destinations, destSearch]);
 
   const selectablePackages = useMemo(
     () =>
@@ -298,11 +438,11 @@ export function ReviewsDestinationsEditor({
       <div className="trek-studio-section-head">
         <div>
           <h2 className="trek-studio-section-title">
-            11. Reviews Header, Linked Destinations &amp; Related Trips ({destinationIds.length} Dest · {relatedTreks.length} Related)
+            11. Reviews &amp; Related Trips ({relatedTreks.length} Related)
           </h2>
           <div className="trek-studio-accent-bar" />
           <p className="trek-studio-section-sub">
-            Mirrors <code>#section-reviews</code> (Video, Customer &amp; Platform tabs), the bottom <code>.trek-region-return-bar</code>, and the 3-column <code>.you-might-like-section</code> on <code>/treks/langtang-valley-trek/</code>.
+            Manage video reviews, customer reviews, platform review counts, and related trip recommendations.
           </p>
         </div>
         <button
@@ -681,7 +821,26 @@ export function ReviewsDestinationsEditor({
                     <div key={idx} className="trek-rev-customer-card">
                       <div className="trek-rev-customer-top">
                         <div className="trek-rev-reviewer-profile">
-                          <div className="trek-rev-avatar-circle">{initials}</div>
+                          <button
+                            type="button"
+                            className="nht-avatar-upload-btn"
+                            title={cr.avatarUrl ? 'Change reviewer photo' : 'Add reviewer photo'}
+                            aria-label={cr.avatarUrl ? 'Change reviewer photo' : 'Add reviewer photo'}
+                            onClick={() => setAvatarPickerIdx(idx)}
+                          >
+                            {cr.avatarUrl ? (
+                              <img
+                                src={resolvePreviewSrc(cr.avatarUrl)}
+                                alt={cr.authorName || 'Reviewer'}
+                                className="nht-avatar-upload-img"
+                              />
+                            ) : (
+                              <div className="trek-rev-avatar-circle">{initials}</div>
+                            )}
+                            <span className="nht-avatar-cam-badge" aria-hidden="true">
+                              <Camera size={11} />
+                            </span>
+                          </button>
                           <div>
                             <div className="trek-rev-reviewer-name">
                               {cr.authorName || 'Trekker Name'}{' '}
@@ -721,6 +880,56 @@ export function ReviewsDestinationsEditor({
 
                       {isEditing ? (
                         <div className="trek-rev-customer-edit-grid">
+                          <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 12px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 8 }}>
+                            {cr.avatarUrl ? (
+                              <img
+                                src={resolvePreviewSrc(cr.avatarUrl)}
+                                alt={cr.authorName || 'Reviewer'}
+                                style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', border: '1px solid #cbd5e1' }}
+                              />
+                            ) : (
+                              <div className="trek-rev-avatar-circle" style={{ width: 40, height: 40 }}>{initials}</div>
+                            )}
+                            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                              <button
+                                type="button"
+                                className="btn btn-secondary btn-sm"
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                                onClick={() => setAvatarPickerIdx(idx)}
+                              >
+                                <ImageIcon size={14} />
+                                <span>{cr.avatarUrl ? 'Change Photo' : 'Add Photo'}</span>
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-secondary btn-sm"
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                                disabled={uploadingAvatarIdx === idx}
+                                onClick={() => {
+                                  pendingUploadIdxRef.current = idx;
+                                  avatarFileInputRef.current?.click();
+                                }}
+                              >
+                                <Upload size={14} />
+                                <span>{uploadingAvatarIdx === idx ? 'Uploading…' : 'Upload from Computer'}</span>
+                              </button>
+                              {cr.avatarUrl && (
+                                <button
+                                  type="button"
+                                  className="btn btn-secondary btn-sm"
+                                  onClick={() =>
+                                    onCustomerReviewsChange(
+                                      customerReviews.map((item, i) =>
+                                        i === idx ? { ...item, avatarUrl: '' } : item
+                                      )
+                                    )
+                                  }
+                                >
+                                  Remove Photo
+                                </button>
+                              )}
+                            </div>
+                          </div>
                           <input
                             placeholder="Author Name (e.g. Madeline Thomson)"
                             value={cr.authorName}
@@ -825,191 +1034,377 @@ export function ReviewsDestinationsEditor({
         )}
 
         {/* TAB 3: PLATFORM REVIEWS */}
-        {activeReviewTab === 'platform' && (
-          <div>
-            <div className="trek-rev-platform-subtabs">
-              {PLATFORM_TABS.map((pt) => (
-                <button
-                  key={pt.key}
-                  type="button"
-                  className={`trek-rev-platform-subtab ${activePlatform === pt.key ? 'active' : ''}`}
-                  onClick={() => setActivePlatform(pt.key)}
-                >
-                  <span
-                    className="trek-rev-platform-dot"
-                    style={{ background: pt.badgeColor }}
-                    aria-hidden="true"
-                  />
-                  {pt.label}
-                </button>
-              ))}
-            </div>
+        {activeReviewTab === 'platform' && (() => {
+          const safePlatformReviews = platformReviews || {};
+          const defaultAll = buildDefaultPlatformReviews(cleanTitle);
+          const activeMeta = PLATFORM_TABS.find((p) => p.key === activePlatform) || PLATFORM_TABS[0];
+          const defaultCfg = defaultAll[activePlatform] || {};
+          const savedCfg = safePlatformReviews[activePlatform];
+          const isUsingDefaults = savedCfg?.cards === undefined;
+          const activeCfg: PlatformReviewConfig = savedCfg || {};
+          const activeScore = activeCfg.score ?? defaultCfg.score ?? averageScore;
+          const activeCount = activeCfg.countLabel ?? platformCounts[activePlatform] ?? defaultCfg.countLabel ?? '';
+          const activeLeaveLabel = activeCfg.leaveReviewLabel ?? defaultCfg.leaveReviewLabel ?? 'Leave a Review';
+          const activeLeaveUrl = activeCfg.leaveReviewUrl ?? '';
+          const activeCards = isUsingDefaults ? (defaultCfg.cards || []) : (activeCfg.cards || []);
 
-            <div className="trek-rev-platform-summary">
-              <div className="trek-rev-summary-left">
-                {renderEmeraldStars()}
-                <input
-                  aria-label="Average Review Score"
-                  className="trek-rev-score-input"
-                  value={averageScore}
-                  maxLength={16}
-                  onChange={(e) => onAverageScoreChange(e.target.value)}
-                  placeholder="4.9"
-                />
-                <span className="trek-rev-count-paren">(</span>
-                <input
-                  aria-label={`${activePlatform} review count label`}
-                  className="trek-rev-count-input"
-                  value={platformCounts[activePlatform]}
-                  maxLength={80}
-                  onChange={(e) =>
-                    onPlatformCountsChange({
-                      ...platformCounts,
-                      [activePlatform]: e.target.value,
-                    })
-                  }
-                  placeholder="1,549 Verified Reviews"
-                />
-                <span className="trek-rev-count-paren">)</span>
+          const updateActiveCfg = (patch: Partial<PlatformReviewConfig>) => {
+            onPlatformReviewsChange({
+              ...safePlatformReviews,
+              [activePlatform]: {
+                score: activeScore,
+                countLabel: activeCount,
+                leaveReviewLabel: activeLeaveLabel,
+                leaveReviewUrl: activeLeaveUrl,
+                cards: activeCards,
+                ...activeCfg,
+                ...patch,
+              },
+            });
+          };
+
+          const updatePlatformCard = (cardIdx: number, patch: Partial<PlatformReviewCardItem>) => {
+            const nextCards = activeCards.map((c, i) => (i === cardIdx ? { ...c, ...patch } : c));
+            updateActiveCfg({ cards: nextCards });
+          };
+
+          const addPlatformCard = () => {
+            const nextCards: PlatformReviewCardItem[] = [
+              ...activeCards,
+              {
+                authorName: '',
+                rating: '5.0',
+                dateLabel: 'Recent trek',
+                title: '',
+                content: '',
+                reviewUrl: activeLeaveUrl,
+                avatarUrl: '',
+              },
+            ];
+            updateActiveCfg({ cards: nextCards });
+            setEditingPlatformCardIdx(nextCards.length - 1);
+          };
+
+          return (
+            <div>
+              <div className="trek-rev-platform-subtabs">
+                {PLATFORM_TABS.map((pt) => {
+                  const ptSaved = safePlatformReviews[pt.key]?.cards;
+                  const cardCount = ptSaved !== undefined ? ptSaved.length : (defaultAll[pt.key]?.cards?.length || 0);
+                  return (
+                    <button
+                      key={pt.key}
+                      type="button"
+                      className={`trek-rev-platform-subtab ${activePlatform === pt.key ? 'active' : ''}`}
+                      onClick={() => {
+                        setActivePlatform(pt.key);
+                        setEditingPlatformCardIdx(null);
+                      }}
+                    >
+                      <span
+                        className="trek-rev-platform-dot"
+                        style={{ background: pt.badgeColor }}
+                        aria-hidden="true"
+                      />
+                      <span>{pt.label}</span>
+                      <span style={{ fontSize: '0.72rem', opacity: 0.75, marginLeft: 4 }}>({cardCount})</span>
+                    </button>
+                  );
+                })}
               </div>
 
-              <span className="trek-rev-leave-btn">Leave a Review</span>
-            </div>
-
-            <div className="form-field" style={{ marginBottom: 0 }}>
-              <label htmlFor="st-rev-stat">Overall Platform Review Summary (Saved Legacy Field)</label>
-              <input
-                id="st-rev-stat"
-                value={reviewsStats}
-                onChange={(e) => onReviewsStatsChange(e.target.value)}
-                placeholder="1,549 Verified Reviews"
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* =================================================================
-          BLOCK 2: CONNECTED DESTINATIONS & REGION RETURN BAR
-         ================================================================= */}
-      <div className="trek-rev-block">
-        <div className="trek-rev-block-head">
-          <div>
-            <h3 className="trek-rev-block-title">
-              <MapPin size={16} />
-              Connected Destinations &amp; Region Return Bar
-            </h3>
-            <p className="trek-rev-block-sub">
-              Links this package to destination hubs and configures the bottom emerald-tinted <code>.trek-region-return-bar</code>.
-            </p>
-          </div>
-          <div className="cms-actions-row">
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => onDestinationIdsChange(destinations.map((d) => d.id))}
-            >
-              Select All ({destinations.length})
-            </button>
-            {destinationIds.length > 0 && (
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={() => onDestinationIdsChange([])}
-              >
-                Clear
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="trek-rev-dest-search-row">
-          <div className="trek-details-search-wrap" style={{ maxWidth: 360 }}>
-            <Search size={15} className="trek-details-search-icon" aria-hidden="true" />
-            <input
-              type="text"
-              className="trek-details-search-input"
-              placeholder="Filter destinations…"
-              value={destSearch}
-              onChange={(e) => setDestSearch(e.target.value)}
-            />
-            {destSearch && (
-              <button
-                type="button"
-                className="trek-details-search-clear"
-                onClick={() => setDestSearch('')}
-              >
-                <X size={13} />
-              </button>
-            )}
-          </div>
-          <span className="trek-vis-status-pill is-ok">
-            {destinationIds.length} of {destinations.length} linked
-          </span>
-        </div>
-
-        {destinations.length === 0 ? (
-          <p className="trek-details-char-hint" style={{ margin: '8px 0 16px' }}>
-            No destinations available yet. Create destinations in the Destinations module first.
-          </p>
-        ) : (
-          <div className="trek-rev-dest-grid">
-            {filteredDestinations.map((dest) => {
-              const checked = destinationIds.includes(dest.id);
-              return (
-                <button
-                  key={dest.id}
-                  type="button"
-                  className={`trek-rev-dest-chip ${checked ? 'is-selected' : ''}`}
-                  onClick={() =>
-                    onDestinationIdsChange(
-                      checked
-                        ? destinationIds.filter((id) => id !== dest.id)
-                        : [...destinationIds, dest.id]
-                    )
-                  }
+              {isUsingDefaults && (
+                <div
+                  style={{
+                    marginTop: 12,
+                    padding: '9px 12px',
+                    borderRadius: 8,
+                    background: '#ecfdf5',
+                    border: '1px solid #a7f3d0',
+                    color: '#065f46',
+                    fontSize: '0.8rem',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: 10,
+                    flexWrap: 'wrap',
+                  }}
                 >
-                  <span className="trek-rev-dest-check" aria-hidden="true">
-                    {checked && <Check size={11} strokeWidth={3} />}
-                  </span>
-                  <span>{dest.name}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+                  <span>Showing live website {activeMeta.label} reviews. Edit any card or click <strong>Add {activeMeta.label} Review</strong> and save to customize.</span>
+                </div>
+              )}
 
-        {/* .trek-region-return-bar Mirror */}
-        <div className="trek-rev-return-bar">
-          <div className="trek-rev-return-copy">
-            <input
-              aria-label="Region Return Bar Heading"
-              className="trek-rev-return-title-input"
-              value={regionReturnTitle}
-              onChange={(e) => onRegionReturnTitleChange(e.target.value)}
-              placeholder={`Explore More in ${cleanRegion} & Prepare for Nepal`}
-            />
-            <input
-              aria-label="Region Return Bar Subtitle"
-              className="trek-rev-return-sub-input"
-              value={regionReturnSubtitle}
-              onChange={(e) => onRegionReturnSubtitleChange(e.target.value)}
-              placeholder="Compare regional itineraries, browse all 39 trek routes, or review essential gear, insurance & medical guides."
-            />
-          </div>
-          <div className="trek-rev-return-pills" aria-hidden="true">
-            <span>All {cleanRegion} Treks →</span>
-            <span>All 12 Regions</span>
-            <span>All Trek Packages</span>
-            <span>Gear Checklist</span>
-            <span>Heli Insurance</span>
-            <span>Medical Kit</span>
-          </div>
-        </div>
+              {/* Editable Summary Header Preview */}
+              <div className="trek-rev-platform-summary">
+                <div className="trek-rev-summary-left">
+                  {renderEmeraldStars()}
+                  <input
+                    aria-label={`${activeMeta.label} Rating Score`}
+                    className="trek-rev-score-input"
+                    value={activeScore}
+                    maxLength={16}
+                    onChange={(e) => {
+                      updateActiveCfg({ score: e.target.value });
+                      if (activePlatform === 'google') onAverageScoreChange(e.target.value);
+                    }}
+                    placeholder="4.9"
+                  />
+                  <span className="trek-rev-count-paren">(</span>
+                  <input
+                    aria-label={`${activeMeta.label} review count label`}
+                    className="trek-rev-count-input"
+                    value={activeCount}
+                    maxLength={80}
+                    onChange={(e) => {
+                      updateActiveCfg({ countLabel: e.target.value });
+                      onPlatformCountsChange({
+                        ...platformCounts,
+                        [activePlatform]: e.target.value,
+                      });
+                    }}
+                    placeholder="1,549 Verified Reviews"
+                  />
+                  <span className="trek-rev-count-paren">)</span>
+                </div>
+
+                {activeLeaveUrl.trim() ? (
+                  <a
+                    href={activeLeaveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="trek-rev-leave-btn"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    {activeLeaveLabel || 'Leave a Review'}
+                  </a>
+                ) : (
+                  <span className="trek-rev-leave-btn">{activeLeaveLabel || 'Leave a Review'}</span>
+                )}
+              </div>
+
+              {/* Platform Settings Grid */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gap: 12,
+                  padding: 14,
+                  marginTop: 14,
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: 10,
+                }}
+              >
+                <div className="form-field" style={{ marginBottom: 0 }}>
+                  <label>{activeMeta.label} Rating Score</label>
+                  <input
+                    value={activeScore}
+                    maxLength={16}
+                    placeholder="4.9"
+                    onChange={(e) => {
+                      updateActiveCfg({ score: e.target.value });
+                      if (activePlatform === 'google') onAverageScoreChange(e.target.value);
+                    }}
+                  />
+                </div>
+                <div className="form-field" style={{ marginBottom: 0 }}>
+                  <label>{activeMeta.label} Review Count Text</label>
+                  <input
+                    value={activeCount}
+                    maxLength={80}
+                    placeholder="1,549 Verified Reviews"
+                    onChange={(e) => {
+                      updateActiveCfg({ countLabel: e.target.value });
+                      onPlatformCountsChange({
+                        ...platformCounts,
+                        [activePlatform]: e.target.value,
+                      });
+                    }}
+                  />
+                </div>
+                <div className="form-field" style={{ marginBottom: 0 }}>
+                  <label>Button Text</label>
+                  <input
+                    value={activeLeaveLabel}
+                    maxLength={60}
+                    placeholder="Leave a Review"
+                    onChange={(e) => updateActiveCfg({ leaveReviewLabel: e.target.value })}
+                  />
+                </div>
+                <div className="form-field" style={{ marginBottom: 0 }}>
+                  <label>{activeMeta.label} Review Page Link (URL)</label>
+                  <input
+                    type="url"
+                    value={activeLeaveUrl}
+                    maxLength={500}
+                    placeholder="https://g.page/r/..."
+                    onChange={(e) => updateActiveCfg({ leaveReviewUrl: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              {/* Editable Individual Platform Review Cards */}
+              <div style={{ marginTop: 18 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+                  <div>
+                    <strong style={{ fontSize: '0.94rem', color: 'var(--nht-navy)' }}>
+                      {activeMeta.label} Review Cards ({activeCards.length})
+                    </strong>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--nht-muted)' }}>
+                      Add, edit, or reorder individual {activeMeta.label} reviews shown on this trip page.
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                    onClick={addPlatformCard}
+                  >
+                    <Plus size={14} />
+                    <span>Add {activeMeta.label} Review</span>
+                  </button>
+                </div>
+
+                {activeCards.length === 0 ? (
+                  <div className="trek-rev-empty" style={{ padding: '20px 14px' }}>
+                    No {activeMeta.label} review cards yet. Click <strong>+ Add {activeMeta.label} Review</strong> to create one.
+                  </div>
+                ) : (
+                  <div className="trek-rev-customer-stack">
+                    {activeCards.map((pc, idx) => {
+                      const isEditingCard = editingPlatformCardIdx === idx;
+                      const initials = (pc.authorName || 'TR')
+                        .split(' ')
+                        .map((p) => p[0])
+                        .join('')
+                        .slice(0, 2)
+                        .toUpperCase();
+
+                      return (
+                        <div key={idx} className="trek-rev-customer-card">
+                          <div className="trek-rev-customer-top">
+                            <div className="trek-rev-reviewer-profile">
+                              <button
+                                type="button"
+                                className="nht-avatar-upload-btn"
+                                title={pc.avatarUrl ? 'Change photo' : 'Add photo'}
+                                onClick={() => setPlatformCardAvatarTarget({ platform: activePlatform, idx })}
+                              >
+                                {pc.avatarUrl ? (
+                                  <img src={resolvePreviewSrc(pc.avatarUrl)} alt={pc.authorName || 'Reviewer'} className="nht-avatar-upload-img" />
+                                ) : (
+                                  <div className="trek-rev-avatar-circle" style={{ background: activeMeta.badgeColor }}>
+                                    {initials}
+                                  </div>
+                                )}
+                                <span className="nht-avatar-cam-badge" aria-hidden="true">
+                                  <Camera size={11} />
+                                </span>
+                              </button>
+                              <div>
+                                <div className="trek-rev-reviewer-name">
+                                  {pc.authorName || 'Reviewer Name'}{' '}
+                                  <span style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 700 }}>
+                                    ★ {pc.rating || '5.0'}
+                                  </span>
+                                </div>
+                                <div className="trek-rev-date-txt">{pc.dateLabel || activeMeta.label}</div>
+                              </div>
+                            </div>
+
+                            <div className="cms-actions-row">
+                              <button
+                                type="button"
+                                className="btn btn-secondary btn-sm"
+                                onClick={() => setEditingPlatformCardIdx(isEditingCard ? null : idx)}
+                              >
+                                {isEditingCard ? 'Done Editing' : 'Edit'}
+                              </button>
+                              <button
+                                type="button"
+                                className="trek-pack-mini-btn danger"
+                                title="Remove review"
+                                onClick={() => {
+                                  updateActiveCfg({ cards: activeCards.filter((_, i) => i !== idx) });
+                                  if (editingPlatformCardIdx === idx) setEditingPlatformCardIdx(null);
+                                }}
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          </div>
+
+                          {isEditingCard ? (
+                            <div className="trek-rev-customer-edit-grid">
+                              <input
+                                placeholder="Reviewer Name"
+                                value={pc.authorName}
+                                onChange={(e) => updatePlatformCard(idx, { authorName: e.target.value })}
+                              />
+                              <input
+                                placeholder="Rating (e.g. 5.0)"
+                                value={pc.rating}
+                                onChange={(e) => updatePlatformCard(idx, { rating: e.target.value })}
+                              />
+                              <input
+                                placeholder="Date (e.g. Oct 2026)"
+                                value={pc.dateLabel}
+                                onChange={(e) => updatePlatformCard(idx, { dateLabel: e.target.value })}
+                              />
+                              <input
+                                placeholder={`${activeMeta.label} Review Link (optional)`}
+                                value={pc.reviewUrl || ''}
+                                onChange={(e) => updatePlatformCard(idx, { reviewUrl: e.target.value })}
+                              />
+                              <input
+                                style={{ gridColumn: '1 / -1' }}
+                                placeholder="Short Review Headline (optional)"
+                                value={pc.title}
+                                onChange={(e) => updatePlatformCard(idx, { title: e.target.value })}
+                              />
+                              <textarea
+                                style={{ gridColumn: '1 / -1' }}
+                                rows={3}
+                                placeholder="Write or paste the review text…"
+                                value={pc.content}
+                                onChange={(e) => updatePlatformCard(idx, { content: e.target.value })}
+                              />
+                            </div>
+                          ) : (
+                            <div style={{ marginTop: 8 }}>
+                              {pc.title && (
+                                <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: 4, color: 'var(--nht-navy)' }}>
+                                  {pc.title}
+                                </div>
+                              )}
+                              <p style={{ margin: 0, fontSize: '0.86rem', color: '#475569', lineHeight: 1.5 }}>
+                                {pc.content || 'Click Edit to add review text.'}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="form-field" style={{ marginTop: 16, marginBottom: 0 }}>
+                <label htmlFor="st-rev-stat">Overall Review Summary Text</label>
+                <input
+                  id="st-rev-stat"
+                  value={reviewsStats}
+                  onChange={(e) => onReviewsStatsChange(e.target.value)}
+                  placeholder="1,549 Verified Reviews"
+                />
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
       {/* =================================================================
-          BLOCK 3: "YOU MIGHT ALSO LIKE" 3-COLUMN RECOMMENDATIONS
+          BLOCK 2: "YOU MIGHT ALSO LIKE" 3-COLUMN RECOMMENDATIONS
          ================================================================= */}
       <div className="trek-rev-yml-canvas">
         <div className="trek-rev-yml-header">
@@ -1255,6 +1650,53 @@ export function ReviewsDestinationsEditor({
           </div>
         )}
       </div>
+
+      {/* Hidden file input for direct reviewer avatar upload */}
+      <input
+        ref={avatarFileInputRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+        style={{ display: 'none' }}
+        onChange={(e) => void handleAvatarFileChange(e)}
+      />
+
+      {avatarPickerIdx !== null && (
+        <MediaPickerModal
+          title="Choose Reviewer Photo"
+          onSelect={(item) => {
+            onCustomerReviewsChange(
+              customerReviews.map((rev, i) =>
+                i === avatarPickerIdx ? { ...rev, avatarUrl: item.secureUrl } : rev
+              )
+            );
+            setAvatarPickerIdx(null);
+            toast.success('Reviewer photo added. Remember to save changes!');
+          }}
+          onClose={() => setAvatarPickerIdx(null)}
+        />
+      )}
+      {platformCardAvatarTarget && (
+        <MediaPickerModal
+          title="Choose Reviewer Photo"
+          onSelect={(item) => {
+            const { platform, idx } = platformCardAvatarTarget;
+            const safe = platformReviews || {};
+            const defaultCards = buildDefaultPlatformReviews(cleanTitle)[platform]?.cards || [];
+            const cfg = safe[platform] || {};
+            const baseCards = cfg.cards !== undefined ? cfg.cards : defaultCards;
+            const nextCards = baseCards.map((c, i) =>
+              i === idx ? { ...c, avatarUrl: item.secureUrl } : c
+            );
+            onPlatformReviewsChange({
+              ...safe,
+              [platform]: { ...cfg, cards: nextCards },
+            });
+            setPlatformCardAvatarTarget(null);
+            toast.success('Reviewer photo added. Remember to save changes!');
+          }}
+          onClose={() => setPlatformCardAvatarTarget(null)}
+        />
+      )}
     </section>
   );
 }

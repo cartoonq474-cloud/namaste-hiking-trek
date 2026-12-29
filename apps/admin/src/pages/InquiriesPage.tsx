@@ -1,9 +1,19 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { ArrowRightCircle, Clock, Mail, MessageCircle, Phone } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Modal } from '../components/Modal';
+import { useToast } from '../components/ui/ToastContext';
 import { useAuth } from '../context/AuthContext';
-import { ApiError, apiRequest } from '../lib/api';
+import { apiRequest } from '../lib/api';
+import { formatApiError, formatRelativeTime, humanizeEnum } from '../lib/errorFormat';
 
 const INQUIRY_STATUSES = ['NEW', 'CONTACTED', 'IN_PROGRESS', 'QUOTED', 'CONFIRMED', 'CLOSED', 'SPAM'] as const;
+
+interface StaffOption {
+  id: string;
+  fullName: string;
+  roles: string[];
+}
 
 interface InquiryRow {
   id: string;
@@ -33,16 +43,34 @@ interface InquiryDetail extends InquiryRow {
   }>;
 }
 
+function isOverdue(row: InquiryRow): boolean {
+  if (row.status !== 'NEW') return false;
+  return Date.now() - new Date(row.createdAt).getTime() > 24 * 60 * 60 * 1000;
+}
+
+function toWhatsAppHref(phone: string, customerName: string, refCode: string): string {
+  const digits = phone.replace(/[^\d]/g, '');
+  const text = encodeURIComponent(`Namaste ${customerName}, thank you for contacting Namaste Hiking Trek (Ref: ${refCode}).`);
+  return `https://wa.me/${digits}?text=${text}`;
+}
+
 export function InquiriesPage() {
   const { hasPermission } = useAuth();
+  const toast = useToast();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const canUpdate = hasPermission('inquiries:update');
+  const canAssign = hasPermission('inquiries:assign');
+  const canConvert = canUpdate && hasPermission('bookings:update');
+
   const [rows, setRows] = useState<InquiryRow[]>([]);
+  const [staff, setStaff] = useState<StaffOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [statusFilter, setStatusFilter] = useState('');
-  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState(searchParams.get('status') || '');
+  const [search, setSearch] = useState(searchParams.get('q') || '');
 
-  // Edit modal
   const [editing, setEditing] = useState<InquiryDetail | null>(null);
   const [eName, setEName] = useState('');
   const [eEmail, setEEmail] = useState('');
@@ -53,8 +81,10 @@ export function InquiriesPage() {
   const [eDate, setEDate] = useState('');
   const [eMessage, setEMessage] = useState('');
   const [eStatus, setEStatus] = useState('NEW');
+  const [eAssignedToId, setEAssignedToId] = useState('');
   const [newNote, setNewNote] = useState('');
   const [saving, setSaving] = useState(false);
+  const [converting, setConverting] = useState(false);
 
   const loadInquiries = useCallback(async () => {
     setLoading(true);
@@ -66,7 +96,7 @@ export function InquiriesPage() {
       const res = await apiRequest<InquiryRow[]>(`/api/v1/admin/inquiries?${params.toString()}`);
       setRows(res.data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load inquiries');
+      setError(formatApiError(err, 'Could not load customer inquiries.').message);
     } finally {
       setLoading(false);
     }
@@ -76,9 +106,14 @@ export function InquiriesPage() {
     void loadInquiries();
   }, [loadInquiries]);
 
+  useEffect(() => {
+    apiRequest<StaffOption[]>('/api/v1/admin/users/assignable')
+      .then((res) => setStaff(res.data || []))
+      .catch(() => {});
+  }, []);
+
   async function openEdit(id: string) {
     setError(null);
-    setNotice(null);
     try {
       const res = await apiRequest<InquiryDetail>(`/api/v1/admin/inquiries/${id}`);
       const d = res.data;
@@ -92,9 +127,33 @@ export function InquiriesPage() {
       setEDate(d.preferredTravelDate ? String(d.preferredTravelDate).slice(0, 10) : '');
       setEMessage(d.message || '');
       setEStatus(d.status);
+      setEAssignedToId(d.assignedTo?.id || '');
       setNewNote('');
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to load inquiry details');
+      toast.error(formatApiError(err, 'Could not open this inquiry.').message);
+    }
+  }
+
+  async function handleQuickStatus(id: string, status: string) {
+    try {
+      await apiRequest(`/api/v1/admin/inquiries/${id}/status`, { method: 'PATCH', body: { status } });
+      toast.success(`Status updated to ${humanizeEnum(status)}.`);
+      await loadInquiries();
+    } catch (err) {
+      toast.error(formatApiError(err, 'Could not update status.').message);
+    }
+  }
+
+  async function handleQuickAssign(id: string, assignedToId: string) {
+    try {
+      await apiRequest(`/api/v1/admin/inquiries/${id}/assign`, {
+        method: 'PATCH',
+        body: { assignedToId: assignedToId || null },
+      });
+      toast.success(assignedToId ? 'Team member assigned.' : 'Owner cleared.');
+      await loadInquiries();
+    } catch (err) {
+      toast.error(formatApiError(err, 'Could not assign team member.').message);
     }
   }
 
@@ -102,7 +161,6 @@ export function InquiriesPage() {
     e.preventDefault();
     if (!editing) return;
     setSaving(true);
-    setError(null);
     try {
       await apiRequest(`/api/v1/admin/inquiries/${editing.id}`, {
         method: 'PATCH',
@@ -118,32 +176,46 @@ export function InquiriesPage() {
           status: eStatus,
         },
       });
+      if (canAssign && eAssignedToId !== (editing.assignedTo?.id || '')) {
+        await apiRequest(`/api/v1/admin/inquiries/${editing.id}/assign`, {
+          method: 'PATCH',
+          body: { assignedToId: eAssignedToId || null },
+        });
+      }
       if (newNote.trim()) {
         await apiRequest(`/api/v1/admin/inquiries/${editing.id}/notes`, {
           method: 'POST',
           body: { note: newNote.trim(), isInternal: true },
         });
       }
-      setNotice(`Saved updates to inquiry ${editing.referenceCode}.`);
+      toast.success(`Saved updates for ${editing.customerName}.`);
       setEditing(null);
       await loadInquiries();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to save inquiry');
+      toast.error(formatApiError(err, 'Could not save changes.').message);
     } finally {
       setSaving(false);
     }
   }
 
-  async function handleStatusChange(id: string, status: string) {
-    setError(null);
+  async function handleConvertToBooking() {
+    if (!editing) return;
+    setConverting(true);
     try {
-      await apiRequest(`/api/v1/admin/inquiries/${id}/status`, {
-        method: 'PATCH',
-        body: { status },
+      const res = await apiRequest<{ referenceCode: string }>(`/api/v1/admin/inquiries/${editing.id}/convert-to-booking`, {
+        method: 'POST',
       });
+      toast.success(`Created booking ${res.data.referenceCode} from this inquiry.`, {
+        actionLabel: 'Open Bookings',
+        onAction: () => navigate('/bookings'),
+        durationMs: 7000,
+      });
+      setEditing(null);
       await loadInquiries();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to update inquiry status');
+      toast.error(formatApiError(err, 'Could not convert this inquiry to a booking.').message);
+    } finally {
+      setConverting(false);
     }
   }
 
@@ -152,85 +224,125 @@ export function InquiriesPage() {
       <div className="cms-page-header">
         <div>
           <h1 className="cms-page-title">Customer Inquiries</h1>
-          <p className="cms-page-subtitle">Unified lead pipeline from Contact, Package, Tour, and Custom Trip forms.</p>
+          <p className="cms-page-subtitle">Respond quickly, assign an owner, add team notes, and turn ready leads into bookings in one click.</p>
         </div>
       </div>
 
       {error && <div className="alert-error">{error}</div>}
-      {notice && <div className="alert-success">{notice}</div>}
+
+      <div className="nht-pill-bar">
+        <button type="button" className={`nht-pill-btn${statusFilter === '' ? ' active' : ''}`} onClick={() => setStatusFilter('')}>
+          All
+        </button>
+        {INQUIRY_STATUSES.map((s) => (
+          <button
+            key={s}
+            type="button"
+            className={`nht-pill-btn${statusFilter === s ? ' active' : ''}`}
+            onClick={() => setStatusFilter(s)}
+          >
+            {humanizeEnum(s)}
+          </button>
+        ))}
+      </div>
 
       <div className="cms-card">
         <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
           <input
             type="search"
+            placeholder="Search by customer name, email, or reference code…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by customer, email, or ref code…"
-            style={{ padding: '8px 12px', border: '1px solid var(--nht-border)', borderRadius: 8, minWidth: 260 }}
+            style={{ flex: '1 1 280px', padding: '9px 12px', border: '1px solid var(--nht-border)', borderRadius: 8 }}
           />
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            style={{ padding: '8px 12px', border: '1px solid var(--nht-border)', borderRadius: 8 }}
-          >
-            <option value="">All Statuses</option>
-            {INQUIRY_STATUSES.map((s) => (
-              <option key={s} value={s}>{s.replace('_', ' ')}</option>
-            ))}
-          </select>
         </div>
 
         {loading ? (
-          <div>Loading inquiries…</div>
+          <div className="nht-page-loading">Loading customer messages…</div>
         ) : rows.length === 0 ? (
-          <p style={{ color: 'var(--nht-muted)', margin: 0 }}>No inquiries match the current filter.</p>
+          <div className="nht-empty-state">
+            <h3>No inquiries found</h3>
+            <p style={{ margin: 0 }}>Try clearing the status filter or search text.</p>
+          </div>
         ) : (
           <table className="cms-table">
             <thead>
               <tr>
-                <th>Ref</th>
-                <th>Customer</th>
-                <th>Package / Source</th>
-                <th>Assigned</th>
-                <th>Date</th>
+                <th>Traveler</th>
+                <th>Trip Interest</th>
+                <th>Received</th>
+                <th>Owner</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((inq) => (
-                <tr key={inq.id}>
-                  <td><code>{inq.referenceCode}</code></td>
+              {rows.map((row) => (
+                <tr key={row.id}>
                   <td>
-                    <div style={{ fontWeight: 600 }}>{inq.customerName}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--nht-muted)' }}>{inq.email}</div>
+                    <div style={{ fontWeight: 600 }}>
+                      {row.customerName}
+                      {isOverdue(row) && (
+                        <span className="nht-overdue-tag">
+                          <Clock size={11} /> 24h+
+                        </span>
+                      )}
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--nht-muted)' }}>
+                      {row.referenceCode} · {row.email}
+                    </div>
                   </td>
                   <td>
-                    <div>{inq.packageNameSnapshot || 'General Inquiry'}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--nht-muted)' }}>{inq.source}</div>
-                  </td>
-                  <td>{inq.assignedTo?.fullName || 'Unassigned'}</td>
-                  <td style={{ color: 'var(--nht-muted)', whiteSpace: 'nowrap' }}>
-                    {new Date(inq.createdAt).toLocaleDateString()}
-                  </td>
-                  <td>
-                    <select
-                      value={inq.status}
-                      disabled={!hasPermission('inquiries:update')}
-                      onChange={(e) => void handleStatusChange(inq.id, e.target.value)}
-                      style={{ padding: '5px 8px', border: '1px solid var(--nht-border)', borderRadius: 6, fontSize: '0.8rem' }}
-                    >
-                      {INQUIRY_STATUSES.map((s) => (
-                        <option key={s} value={s}>{s.replace('_', ' ')}</option>
-                      ))}
-                    </select>
-                  </td>
-                  <td>
-                    {hasPermission('inquiries:update') && (
-                      <button type="button" className="btn btn-secondary btn-sm" onClick={() => void openEdit(inq.id)}>
-                        Edit
-                      </button>
+                    <div>{row.packageNameSnapshot || 'General inquiry'}</div>
+                    {(row.travelerCount || row.preferredTravelDate) && (
+                      <div style={{ fontSize: '0.76rem', color: 'var(--nht-muted)' }}>
+                        {row.travelerCount ? `${row.travelerCount} travelers` : ''}
+                        {row.travelerCount && row.preferredTravelDate ? ' · ' : ''}
+                        {row.preferredTravelDate ? String(row.preferredTravelDate).slice(0, 10) : ''}
+                      </div>
                     )}
+                  </td>
+                  <td style={{ whiteSpace: 'nowrap', color: 'var(--nht-muted)', fontSize: '0.84rem' }}>
+                    {formatRelativeTime(row.createdAt)}
+                  </td>
+                  <td>
+                    {canAssign ? (
+                      <select
+                        value={row.assignedTo?.id || ''}
+                        onChange={(e) => void handleQuickAssign(row.id, e.target.value)}
+                        style={{ padding: '5px 8px', border: '1px solid var(--nht-border)', borderRadius: 6, fontSize: '0.82rem' }}
+                      >
+                        <option value="">Unassigned</option>
+                        {staff.map((m) => (
+                          <option key={m.id} value={m.id}>{m.fullName}</option>
+                        ))}
+                      </select>
+                    ) : (
+                      <span>{row.assignedTo?.fullName || 'Unassigned'}</span>
+                    )}
+                  </td>
+                  <td>
+                    {canUpdate ? (
+                      <select
+                        value={row.status}
+                        onChange={(e) => void handleQuickStatus(row.id, e.target.value)}
+                        className={`nht-status-pill nht-status-${row.status.toLowerCase()}`}
+                        style={{ border: 'none', cursor: 'pointer' }}
+                      >
+                        {INQUIRY_STATUSES.map((s) => (
+                          <option key={s} value={s}>{humanizeEnum(s)}</option>
+                        ))}
+                      </select>
+                    ) : (
+                      <span className={`nht-status-pill nht-status-${row.status.toLowerCase()}`}>
+                        {humanizeEnum(row.status)}
+                      </span>
+                    )}
+                  </td>
+                  <td>
+                    <button type="button" className="btn btn-secondary btn-sm" onClick={() => void openEdit(row.id)}>
+                      Open{row._count?.notes ? ` (${row._count.notes})` : ''}
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -240,71 +352,128 @@ export function InquiriesPage() {
       </div>
 
       {editing && (
-        <Modal title={`Edit Inquiry — ${editing.referenceCode}`} onClose={() => setEditing(null)}>
+        <Modal title={`${editing.customerName} — ${editing.referenceCode}`} maxWidth={720} onClose={() => setEditing(null)}>
+          <div className="nht-contact-actions">
+            <a className="nht-contact-btn" href={`mailto:${editing.email}?subject=${encodeURIComponent(`Namaste Hiking Trek — Ref ${editing.referenceCode}`)}`}>
+              <Mail size={15} />
+              <span>Reply by Email</span>
+            </a>
+            {editing.phone && (
+              <>
+                <a className="nht-contact-btn whatsapp" href={toWhatsAppHref(editing.phone, editing.customerName, editing.referenceCode)} target="_blank" rel="noreferrer">
+                  <MessageCircle size={15} />
+                  <span>Chat on WhatsApp</span>
+                </a>
+                <a className="nht-contact-btn" href={`tel:${editing.phone}`}>
+                  <Phone size={15} />
+                  <span>Call</span>
+                </a>
+              </>
+            )}
+            {canConvert && editing.status !== 'CONFIRMED' && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                disabled={converting}
+                onClick={() => void handleConvertToBooking()}
+              >
+                <ArrowRightCircle size={15} />
+                <span>{converting ? 'Converting…' : 'Convert to Booking'}</span>
+              </button>
+            )}
+          </div>
+
           <form onSubmit={handleSaveEdit}>
             <div className="cms-form-grid">
               <div className="form-field">
-                <label htmlFor="ei-name">Customer Name *</label>
-                <input id="ei-name" required value={eName} onChange={(e) => setEName(e.target.value)} />
+                <label htmlFor="inq-name">Customer Name</label>
+                <input id="inq-name" required value={eName} onChange={(e) => setEName(e.target.value)} />
               </div>
               <div className="form-field">
-                <label htmlFor="ei-email">Email *</label>
-                <input id="ei-email" type="email" required value={eEmail} onChange={(e) => setEEmail(e.target.value)} />
+                <label htmlFor="inq-email">Email</label>
+                <input id="inq-email" type="email" required value={eEmail} onChange={(e) => setEEmail(e.target.value)} />
               </div>
               <div className="form-field">
-                <label htmlFor="ei-phone">Phone / WhatsApp</label>
-                <input id="ei-phone" value={ePhone} onChange={(e) => setEPhone(e.target.value)} />
+                <label htmlFor="inq-phone">Phone / WhatsApp</label>
+                <input id="inq-phone" value={ePhone} onChange={(e) => setEPhone(e.target.value)} />
               </div>
               <div className="form-field">
-                <label htmlFor="ei-country">Country</label>
-                <input id="ei-country" value={eCountry} onChange={(e) => setECountry(e.target.value)} />
+                <label htmlFor="inq-country">Country</label>
+                <input id="inq-country" value={eCountry} onChange={(e) => setECountry(e.target.value)} />
               </div>
               <div className="form-field">
-                <label htmlFor="ei-pkg">Package</label>
-                <input id="ei-pkg" value={ePkg} onChange={(e) => setEPkg(e.target.value)} />
+                <label htmlFor="inq-pkg">Interested Trip</label>
+                <input id="inq-pkg" value={ePkg} onChange={(e) => setEPkg(e.target.value)} />
               </div>
               <div className="form-field">
-                <label htmlFor="ei-date">Preferred Date</label>
-                <input id="ei-date" type="date" value={eDate} onChange={(e) => setEDate(e.target.value)} />
+                <label htmlFor="inq-pax">Travelers</label>
+                <input id="inq-pax" type="number" min={1} max={100} value={eTravelers} onChange={(e) => setETravelers(e.target.value)} />
               </div>
               <div className="form-field">
-                <label htmlFor="ei-pax">Traveler Count</label>
-                <input id="ei-pax" type="number" min={1} max={100} value={eTravelers} onChange={(e) => setETravelers(e.target.value)} />
+                <label htmlFor="inq-date">Preferred Date</label>
+                <input id="inq-date" type="date" value={eDate} onChange={(e) => setEDate(e.target.value)} />
               </div>
               <div className="form-field">
-                <label htmlFor="ei-status">Status</label>
-                <select id="ei-status" value={eStatus} onChange={(e) => setEStatus(e.target.value)}>
+                <label htmlFor="inq-status">Status</label>
+                <select id="inq-status" value={eStatus} onChange={(e) => setEStatus(e.target.value)}>
                   {INQUIRY_STATUSES.map((s) => (
-                    <option key={s} value={s}>{s.replace('_', ' ')}</option>
+                    <option key={s} value={s}>{humanizeEnum(s)}</option>
                   ))}
                 </select>
               </div>
+              {canAssign && (
+                <div className="form-field">
+                  <label htmlFor="inq-owner">Assigned Team Member</label>
+                  <select id="inq-owner" value={eAssignedToId} onChange={(e) => setEAssignedToId(e.target.value)}>
+                    <option value="">Unassigned</option>
+                    {staff.map((m) => (
+                      <option key={m.id} value={m.id}>{m.fullName}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
+
             <div className="form-field">
-              <label htmlFor="ei-msg">Customer Message *</label>
-              <textarea id="ei-msg" required rows={3} value={eMessage} onChange={(e) => setEMessage(e.target.value)} />
+              <label htmlFor="inq-msg">Customer Message</label>
+              <textarea id="inq-msg" rows={4} value={eMessage} onChange={(e) => setEMessage(e.target.value)} />
             </div>
-            <div className="form-field">
-              <label htmlFor="ei-note">Add Internal Staff Note</label>
-              <textarea id="ei-note" rows={2} value={newNote} onChange={(e) => setNewNote(e.target.value)} placeholder="Optional follow-up note…" />
-            </div>
+
             {editing.notes && editing.notes.length > 0 && (
-              <div style={{ marginBottom: 12, fontSize: '0.82rem', color: 'var(--nht-muted)' }}>
-                <strong>Previous Notes:</strong>
-                <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
-                  {editing.notes.map((n) => (
-                    <li key={n.id}>
-                      {n.note} — <em>{n.author?.fullName || 'Staff'}</em>
-                    </li>
-                  ))}
-                </ul>
+              <div style={{ marginBottom: 14, padding: 12, background: 'var(--nht-bg)', borderRadius: 8 }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--nht-navy)', marginBottom: 8 }}>
+                  Team Notes (Private)
+                </div>
+                {editing.notes.map((n) => (
+                  <div key={n.id} style={{ fontSize: '0.84rem', marginBottom: 8, paddingBottom: 8, borderBottom: '1px solid var(--nht-border)' }}>
+                    <div>{n.note}</div>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--nht-muted)', marginTop: 2 }}>
+                      {n.author?.fullName || 'Team'} · {formatRelativeTime(n.createdAt)}
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
+
+            <div className="form-field">
+              <label htmlFor="inq-note">Add a Private Team Note (optional)</label>
+              <textarea
+                id="inq-note"
+                rows={2}
+                value={newNote}
+                onChange={(e) => setNewNote(e.target.value)}
+                placeholder="e.g. Sent October EBC quote by email, waiting for flight confirmation."
+              />
+            </div>
+
             <div className="cms-modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={() => setEditing(null)}>Cancel</button>
-              <button type="submit" className="btn btn-primary" disabled={saving}>
-                {saving ? 'Saving…' : 'Save Changes'}
-              </button>
+              <button type="button" className="btn btn-secondary" onClick={() => setEditing(null)}>Close</button>
+              {canUpdate && (
+                <button type="submit" className="btn btn-primary" disabled={saving}>
+                  {saving ? 'Saving…' : 'Save Updates'}
+                </button>
+              )}
             </div>
           </form>
         </Modal>

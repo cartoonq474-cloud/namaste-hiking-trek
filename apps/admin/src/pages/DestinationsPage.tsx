@@ -1,7 +1,19 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { Code2, ExternalLink, ImagePlus, LayoutTemplate, Plus, Trash2 } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { Modal } from '../components/Modal';
+import { RegionHubStudio, RegionStudioDetail } from '../components/RegionHubStudio';
+import { RenderHtmlModal, RenderHtmlTarget } from '../components/RenderHtmlModal';
+import { ConfirmDialog } from '../components/ui/ConfirmDialog';
+import { MediaPickerModal, PickableMedia } from '../components/ui/MediaPickerModal';
+import { useToast } from '../components/ui/ToastContext';
 import { useAuth } from '../context/AuthContext';
-import { ApiError, apiRequest } from '../lib/api';
+import { apiRequest } from '../lib/api';
+import { formatApiError, humanizeEnum, slugifyText } from '../lib/errorFormat';
+import { formatFrontendSyncNote, FrontendSyncPayload } from '../lib/frontendSync';
+import type { RegionSectionsData } from '../lib/regionPresets';
+
+const SITE_BASE_URL = 'https://www.namastehikingtrek.com';
 
 interface RegionRow {
   id: string;
@@ -9,9 +21,34 @@ interface RegionRow {
   slug: string;
   shortDescription?: string | null;
   description?: string | null;
+  sectionsData?: RegionSectionsData | null;
+  featuredImageId?: string | null;
+  featuredImage?: { id: string; secureUrl: string; title?: string | null; altText?: string | null } | null;
   displayOrder?: number;
-  status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  status: 'DRAFT' | 'PUBLISHED' | 'SCHEDULED' | 'ARCHIVED';
   _count?: { destinations: number; trekkingPackages: number; tourPackages: number };
+}
+
+function countConfiguredSections(r: RegionRow): number {
+  const s = r.sectionsData;
+  if (!s || typeof s !== 'object') return r.featuredImageId || r.shortDescription ? 1 : 0;
+  let count = 0;
+  if (s.hero?.title || s.hero?.description || s.hero?.backgroundImageUrl || r.featuredImageId) count++;
+  if ((s.bestTreks?.cards?.length ?? 0) > 0) count++;
+  if ((s.comparison?.rows?.length ?? 0) > 0) count++;
+  if ((s.experiences?.cards?.length ?? 0) > 0) count++;
+  if ((s.guide?.whyItems?.length ?? 0) > 0 || (s.guide?.seasons?.length ?? 0) > 0 || (s.guide?.altitudeItems?.length ?? 0) > 0) count++;
+  if ((s.logistics?.cards?.length ?? 0) > 0) count++;
+  if ((s.trustBand?.pillars?.length ?? 0) > 0 || s.trustBand?.title) count++;
+  if ((s.faq?.items?.length ?? 0) > 0) count++;
+  return count;
+}
+
+function resolveRegionThumb(r: RegionRow): string {
+  const raw = r.featuredImage?.secureUrl || r.sectionsData?.hero?.backgroundImageUrl || '';
+  if (!raw) return '';
+  if (/^(https?:)?\/\//i.test(raw) || raw.startsWith('data:')) return raw;
+  return `${SITE_BASE_URL}/${raw.replace(/^\/+/, '')}`;
 }
 
 interface DestinationRow {
@@ -24,43 +61,58 @@ interface DestinationRow {
   bestSeason?: string | null;
   shortDescription?: string | null;
   description?: string | null;
+  featuredImageId?: string | null;
+  featuredImage?: { id: string; secureUrl: string; title?: string | null; altText?: string | null } | null;
   status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
   region?: { id: string; name: string } | null;
   _count?: { packageDestinations: number };
 }
 
 export function DestinationsPage() {
-  const { hasPermission } = useAuth();
-  const [tab, setTab] = useState<'destinations' | 'regions'>('destinations');
+  const { user, hasPermission } = useAuth();
+  const toast = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = searchParams.get('tab') === 'destinations' ? 'destinations' : 'regions';
+  const [tab, setTab] = useState<'destinations' | 'regions'>(initialTab);
   const [destinations, setDestinations] = useState<DestinationRow[]>([]);
   const [regions, setRegions] = useState<RegionRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [mediaPickerFor, setMediaPickerFor] = useState<'destination' | null>(null);
+  const [renderTarget, setRenderTarget] = useState<RenderHtmlTarget | null>(null);
+  const canWriteRenderedHtml =
+    Boolean(user?.roles.includes('super_admin')) ||
+    hasPermission('destinations:update') ||
+    hasPermission('destinations:publish');
 
   const [name, setName] = useState('');
   const [regionId, setRegionId] = useState('');
   const [altitudeMaxM, setAltitudeMaxM] = useState('');
+  const [newRegionName, setNewRegionName] = useState('');
   const [saving, setSaving] = useState(false);
 
   // Edit destination modal
   const [editDest, setEditDest] = useState<DestinationRow | null>(null);
   const [dName, setDName] = useState('');
   const [dSlug, setDSlug] = useState('');
+  const [dShowSlug, setDShowSlug] = useState(false);
   const [dRegionId, setDRegionId] = useState('');
   const [dCountry, setDCountry] = useState('Nepal');
   const [dAlt, setDAlt] = useState('');
   const [dSeason, setDSeason] = useState('');
   const [dShort, setDShort] = useState('');
   const [dDesc, setDDesc] = useState('');
+  const [dImage, setDImage] = useState<PickableMedia | null>(null);
 
-  // Edit region modal
-  const [editReg, setEditReg] = useState<RegionRow | null>(null);
-  const [rName, setRName] = useState('');
-  const [rSlug, setRSlug] = useState('');
-  const [rShort, setRShort] = useState('');
-  const [rDesc, setRDesc] = useState('');
-  const [rStatus, setRStatus] = useState<'DRAFT' | 'PUBLISHED' | 'ARCHIVED'>('PUBLISHED');
+  // Region Hub Studio (full-page section-by-section editor matching /everest-region-treks)
+  const [studioRegion, setStudioRegion] = useState<RegionStudioDetail | null>(null);
+  const [openingRegionId, setOpeningRegionId] = useState<string | null>(null);
+  const [deleteRegionTarget, setDeleteRegionTarget] = useState<{
+    id: string;
+    name: string;
+    _count?: { destinations: number; trekkingPackages: number; tourPackages: number };
+  } | null>(null);
+  const [deletingRegion, setDeletingRegion] = useState(false);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -84,22 +136,31 @@ export function DestinationsPage() {
   }, [loadData]);
 
   async function openEditDestination(id: string) {
-    setError(null);
-    setNotice(null);
     try {
       const res = await apiRequest<DestinationRow>(`/api/v1/admin/destinations/${id}`);
       const d = res.data;
       setEditDest(d);
       setDName(d.name);
       setDSlug(d.slug);
+      setDShowSlug(false);
       setDRegionId(d.regionId || '');
       setDCountry(d.country || 'Nepal');
       setDAlt(d.altitudeMaxM !== null ? String(d.altitudeMaxM) : '');
       setDSeason(d.bestSeason || '');
       setDShort(d.shortDescription || '');
       setDDesc(d.description || '');
+      setDImage(
+        d.featuredImage
+          ? {
+              id: d.featuredImage.id,
+              secureUrl: d.featuredImage.secureUrl,
+              title: d.featuredImage.title ?? null,
+              altText: d.featuredImage.altText ?? null,
+            }
+          : null
+      );
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to load destination');
+      toast.error(formatApiError(err, 'Could not open this destination.').message);
     }
   }
 
@@ -107,7 +168,6 @@ export function DestinationsPage() {
     e.preventDefault();
     if (!editDest) return;
     setSaving(true);
-    setError(null);
     try {
       await apiRequest(`/api/v1/admin/destinations/${editDest.id}`, {
         method: 'PATCH',
@@ -120,50 +180,82 @@ export function DestinationsPage() {
           bestSeason: dSeason.trim() || null,
           shortDescription: dShort.trim() || null,
           description: dDesc.trim() || null,
+          featuredImageId: dImage?.id || null,
         },
       });
-      setNotice(`Updated destination "${dName}".`);
+      toast.success(`Saved "${dName}".`);
       setEditDest(null);
       await loadData();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to update destination');
+      toast.error(formatApiError(err, 'Could not save destination changes.').message);
     } finally {
       setSaving(false);
     }
   }
 
-  function openEditRegion(r: RegionRow) {
-    setError(null);
-    setNotice(null);
-    setEditReg(r);
-    setRName(r.name);
-    setRSlug(r.slug);
-    setRShort(r.shortDescription || '');
-    setRDesc(r.description || '');
-    setRStatus(r.status);
+  async function openRegionStudio(r: RegionRow) {
+    setOpeningRegionId(r.id);
+    try {
+      const res = await apiRequest<RegionStudioDetail>(`/api/v1/admin/regions/${r.id}`);
+      setStudioRegion(res.data);
+    } catch (err) {
+      toast.error(formatApiError(err, 'Could not open this region studio.').message);
+    } finally {
+      setOpeningRegionId(null);
+    }
   }
 
-  async function handleSaveRegion(e: FormEvent) {
-    e.preventDefault();
-    if (!editReg) return;
+  async function handleSaveRegionStudio(payload: Record<string, unknown>) {
+    if (!studioRegion) return;
     setSaving(true);
-    setError(null);
     try {
-      await apiRequest(`/api/v1/admin/regions/${editReg.id}`, {
-        method: 'PATCH',
+      const res = await apiRequest<RegionStudioDetail & { frontendSync?: FrontendSyncPayload }>(
+        `/api/v1/admin/regions/${studioRegion.id}`,
+        {
+          method: 'PATCH',
+          body: payload,
+        }
+      );
+      const syncNote = formatFrontendSyncNote(res.data?.frontendSync);
+      const baseMsg = `Saved region hub "${String(payload.name || studioRegion.name)}".`;
+      if (syncNote?.isWarning) {
+        toast.info(`${baseMsg} ${syncNote.text}`);
+      } else {
+        toast.success(syncNote ? `${baseMsg} ${syncNote.text}` : baseMsg);
+      }
+      await loadData();
+      // Reload fresh region data into studio so user can immediately Render HTML or keep editing
+      const refreshed = await apiRequest<RegionStudioDetail>(`/api/v1/admin/regions/${studioRegion.id}`);
+      setStudioRegion(refreshed.data);
+    } catch (err) {
+      toast.error(formatApiError(err, 'Could not save region changes.').message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleCreateRegion(e: FormEvent) {
+    e.preventDefault();
+    if (!newRegionName.trim()) return;
+    setSaving(true);
+    try {
+      const slug = slugifyText(newRegionName) || undefined;
+      const created = await apiRequest<RegionRow>('/api/v1/admin/regions', {
+        method: 'POST',
         body: {
-          name: rName,
-          slug: rSlug.trim(),
-          shortDescription: rShort.trim() || null,
-          description: rDesc.trim() || null,
-          status: rStatus,
+          name: newRegionName.trim(),
+          slug,
+          status: 'DRAFT',
         },
       });
-      setNotice(`Updated region "${rName}".`);
-      setEditReg(null);
+      toast.success(`Created region "${newRegionName.trim()}". Opening Region Hub Studio…`);
+      setNewRegionName('');
       await loadData();
+      if (created.data?.id) {
+        await openRegionStudio(created.data);
+      }
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to update region');
+      toast.error(formatApiError(err, 'Could not create region.').message);
     } finally {
       setSaving(false);
     }
@@ -172,8 +264,6 @@ export function DestinationsPage() {
   async function handleCreateDestination(e: FormEvent) {
     e.preventDefault();
     setSaving(true);
-    setError(null);
-    setNotice(null);
     try {
       await apiRequest('/api/v1/admin/destinations', {
         method: 'POST',
@@ -184,12 +274,12 @@ export function DestinationsPage() {
           status: 'DRAFT',
         },
       });
+      toast.success(`Added destination "${name}".`);
       setName('');
       setAltitudeMaxM('');
-      setNotice('Destination created.');
       await loadData();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to create destination');
+      toast.error(formatApiError(err, 'Could not add destination.').message);
     } finally {
       setSaving(false);
     }
@@ -201,10 +291,112 @@ export function DestinationsPage() {
         method: 'PATCH',
         body: { status },
       });
+      toast.success(`Marked as ${humanizeEnum(status)}.`);
       await loadData();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to update status');
+      toast.error(formatApiError(err, 'Could not update status.').message);
     }
+  }
+
+  function buildDeleteRegionDescription(target: {
+    name: string;
+    _count?: { destinations: number; trekkingPackages: number; tourPackages: number };
+  }): string {
+    const parts: string[] = [];
+    const destCount = target._count?.destinations ?? 0;
+    const trekCount = target._count?.trekkingPackages ?? 0;
+    const tourCount = target._count?.tourPackages ?? 0;
+    if (destCount > 0) parts.push(`${destCount} destination${destCount === 1 ? '' : 's'}`);
+    if (trekCount > 0) parts.push(`${trekCount} trek${trekCount === 1 ? '' : 's'}`);
+    if (tourCount > 0) parts.push(`${tourCount} tour${tourCount === 1 ? '' : 's'}`);
+    const linkedNote = parts.length > 0 ? ` Its linked ${parts.join(', ')} will remain intact.` : '';
+    return `Remove the "${target.name}" region hub from your website and dashboard?${linkedNote} You can undo right after deleting.`;
+  }
+
+  async function handleConfirmDeleteRegion() {
+    if (!deleteRegionTarget) return;
+    const removed = deleteRegionTarget;
+    setDeletingRegion(true);
+    try {
+      await apiRequest(`/api/v1/admin/regions/${removed.id}`, { method: 'DELETE' });
+      setDeleteRegionTarget(null);
+      if (studioRegion?.id === removed.id) {
+        setStudioRegion(null);
+      }
+      await loadData();
+      toast.success(`Deleted region hub "${removed.name}".`, {
+        durationMs: 7000,
+        actionLabel: 'Undo',
+        onAction: () => {
+          void apiRequest(`/api/v1/admin/restore/regions/${removed.id}`, { method: 'POST' })
+            .then(() => {
+              toast.success(`Restored region hub "${removed.name}".`);
+              return loadData();
+            })
+            .catch(() => toast.error('Could not restore region hub.'));
+        },
+      });
+    } catch (err) {
+      toast.error(formatApiError(err, 'Could not delete region hub.').message);
+    } finally {
+      setDeletingRegion(false);
+    }
+  }
+
+  const deleteRegionDialog = deleteRegionTarget ? (
+    <ConfirmDialog
+      title="Delete Region Hub?"
+      description={buildDeleteRegionDescription(deleteRegionTarget)}
+      confirmLabel="Delete Region Hub"
+      danger
+      busy={deletingRegion}
+      onConfirm={() => void handleConfirmDeleteRegion()}
+      onCancel={() => setDeleteRegionTarget(null)}
+    />
+  ) : null;
+
+  if (studioRegion) {
+    return (
+      <>
+        <RegionHubStudio
+          key={studioRegion.id}
+          region={studioRegion}
+          saving={saving}
+          onCancel={() => setStudioRegion(null)}
+          onSave={handleSaveRegionStudio}
+          onRenderHtml={() =>
+            setRenderTarget({
+              entityType: 'region',
+              entityId: studioRegion.id,
+              title: studioRegion.name,
+            })
+          }
+          onDelete={
+            hasPermission('destinations:delete')
+              ? () =>
+                  setDeleteRegionTarget({
+                    id: studioRegion.id,
+                    name: studioRegion.name,
+                    _count: studioRegion._count,
+                  })
+              : undefined
+          }
+        />
+        {renderTarget && (
+          <RenderHtmlModal
+            target={renderTarget}
+            canWrite={canWriteRenderedHtml}
+            onClose={() => setRenderTarget(null)}
+          />
+        )}
+        {deleteRegionDialog}
+      </>
+    );
+  }
+
+  function switchTab(next: 'regions' | 'destinations') {
+    setTab(next);
+    setSearchParams(next === 'destinations' ? { tab: 'destinations' } : {}, { replace: true });
   }
 
   return (
@@ -212,28 +404,47 @@ export function DestinationsPage() {
       <div className="cms-page-header">
         <div>
           <h1 className="cms-page-title">Destinations & Regions</h1>
-          <p className="cms-page-subtitle">Manage Nepal trekking regions, destination hubs, and linked packages.</p>
+          <p className="cms-page-subtitle">Edit every section of regional hub pages (like /everest-region-treks), destination entries, and linked packages.</p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <button
             type="button"
-            className={`btn ${tab === 'destinations' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setTab('destinations')}
+            className={`btn ${tab === 'regions' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => switchTab('regions')}
           >
-            Destinations ({destinations.length})
+            Region Hubs ({regions.length})
           </button>
           <button
             type="button"
-            className={`btn ${tab === 'regions' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setTab('regions')}
+            className={`btn ${tab === 'destinations' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => switchTab('destinations')}
           >
-            Regions ({regions.length})
+            Destinations ({destinations.length})
           </button>
         </div>
       </div>
 
       {error && <div className="alert-error">{error}</div>}
-      {notice && <div className="alert-success">{notice}</div>}
+
+      {tab === 'regions' && hasPermission('destinations:create') && (
+        <div className="cms-card" style={{ marginBottom: 20 }}>
+          <form onSubmit={handleCreateRegion} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' }}>
+            <div className="form-field" style={{ marginBottom: 0, flex: '1 1 280px' }}>
+              <label htmlFor="new-region-name">Create New Region Hub Page</label>
+              <input
+                id="new-region-name"
+                required
+                value={newRegionName}
+                onChange={(e) => setNewRegionName(e.target.value)}
+                placeholder="e.g. Api Saipal Region"
+              />
+            </div>
+            <button type="submit" className="btn btn-primary" disabled={saving}>
+              <Plus size={14} /> {saving ? 'Creating…' : 'Add Region Hub'}
+            </button>
+          </form>
+        </div>
+      )}
 
       {tab === 'destinations' && hasPermission('destinations:create') && (
         <div className="cms-card" style={{ marginBottom: 20 }}>
@@ -316,7 +527,7 @@ export function DestinationsPage() {
             <thead>
               <tr>
                 <th>Region</th>
-                <th>Slug</th>
+                <th>Hub Layout</th>
                 <th>Destinations</th>
                 <th>Treks</th>
                 <th>Tours</th>
@@ -325,23 +536,88 @@ export function DestinationsPage() {
               </tr>
             </thead>
             <tbody>
-              {regions.map((r) => (
-                <tr key={r.id}>
-                  <td style={{ fontWeight: 600 }}>{r.name}</td>
-                  <td><code>/{r.slug}/</code></td>
-                  <td>{r._count?.destinations ?? 0}</td>
-                  <td>{r._count?.trekkingPackages ?? 0}</td>
-                  <td>{r._count?.tourPackages ?? 0}</td>
-                  <td><span className={r.status === 'PUBLISHED' ? 'badge-active' : 'cms-role-pill'}>{r.status}</span></td>
-                  <td>
-                    {hasPermission('destinations:update') && (
-                      <button type="button" className="btn btn-secondary btn-sm" onClick={() => openEditRegion(r)}>
-                        Edit
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
+              {regions.map((r) => {
+                const thumb = resolveRegionThumb(r);
+                const readyCount = countConfiguredSections(r);
+                return (
+                  <tr key={r.id}>
+                    <td>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                        {thumb ? (
+                          <img src={thumb} alt={r.name} className="region-studio-table-thumb" loading="lazy" />
+                        ) : (
+                          <div className="region-studio-table-thumb" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--nht-muted)', fontSize: '0.68rem' }}>
+                            No img
+                          </div>
+                        )}
+                        <div>
+                          <div style={{ fontWeight: 600 }}>{r.name}</div>
+                          <div style={{ fontSize: '0.76rem', color: 'var(--nht-muted)' }}>
+                            <code>/{r.slug}/</code>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span className={`region-studio-completion-pill${readyCount >= 6 ? ' region-studio-completion-pill--ready' : ''}`}>
+                        <LayoutTemplate size={12} /> {readyCount}/8 sections
+                      </span>
+                    </td>
+                    <td>{r._count?.destinations ?? 0}</td>
+                    <td>{r._count?.trekkingPackages ?? 0}</td>
+                    <td>{r._count?.tourPackages ?? 0}</td>
+                    <td><span className={r.status === 'PUBLISHED' ? 'badge-active' : 'cms-role-pill'}>{r.status}</span></td>
+                    <td>
+                      <div className="cms-actions-row">
+                        {hasPermission('destinations:update') && (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            disabled={openingRegionId === r.id}
+                            onClick={() => void openRegionStudio(r)}
+                          >
+                            {openingRegionId === r.id ? 'Opening…' : 'Edit Hub'}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          title="Render & sync static HTML"
+                          onClick={() =>
+                            setRenderTarget({
+                              entityType: 'region',
+                              entityId: r.id,
+                              title: r.name,
+                            })
+                          }
+                        >
+                          <Code2 size={13} /> HTML
+                        </button>
+                        <a
+                          href={`${SITE_BASE_URL}/${r.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-secondary btn-sm"
+                          title="Open live page"
+                        >
+                          <ExternalLink size={13} />
+                        </a>
+                        {hasPermission('destinations:delete') && (
+                          <button
+                            type="button"
+                            className="nht-icon-btn"
+                            title="Delete region hub"
+                            aria-label={`Delete ${r.name}`}
+                            onClick={() => setDeleteRegionTarget(r)}
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         )}
@@ -350,15 +626,33 @@ export function DestinationsPage() {
       {editDest && (
         <Modal title={`Edit Destination — ${editDest.name}`} onClose={() => setEditDest(null)}>
           <form onSubmit={handleSaveDestination}>
+            <div className="form-field">
+              <label htmlFor="ed-name">Destination Name *</label>
+              <input id="ed-name" required value={dName} onChange={(e) => setDName(e.target.value)} />
+              <div style={{ fontSize: '0.78rem', color: 'var(--nht-muted)', marginTop: 4 }}>
+                Link: <code>/{dSlug}/</code>{' '}
+                <button type="button" style={{ background: 'none', border: 'none', color: '#059669', cursor: 'pointer', padding: 0, fontWeight: 600 }} onClick={() => setDShowSlug((v) => !v)}>
+                  {dShowSlug ? 'Hide' : 'Edit link'}
+                </button>
+              </div>
+            </div>
+            {dShowSlug && (
+              <div className="form-field">
+                <label htmlFor="ed-slug">Custom Web Link</label>
+                <input id="ed-slug" required value={dSlug} onChange={(e) => setDSlug(slugifyText(e.target.value))} />
+              </div>
+            )}
+            <div className="form-field">
+              <label>Cover Photo</label>
+              <div className="nht-img-field-row">
+                {dImage && <img src={dImage.secureUrl} alt={dImage.altText || dName} className="nht-img-preview" />}
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => setMediaPickerFor('destination')}>
+                  <ImagePlus size={14} /> {dImage ? 'Change Photo' : 'Choose Cover Photo'}
+                </button>
+                {dImage && <button type="button" className="btn btn-secondary btn-sm" onClick={() => setDImage(null)}>Remove</button>}
+              </div>
+            </div>
             <div className="cms-form-grid">
-              <div className="form-field">
-                <label htmlFor="ed-name">Name *</label>
-                <input id="ed-name" required value={dName} onChange={(e) => setDName(e.target.value)} />
-              </div>
-              <div className="form-field">
-                <label htmlFor="ed-slug">Slug *</label>
-                <input id="ed-slug" required value={dSlug} onChange={(e) => setDSlug(e.target.value)} />
-              </div>
               <div className="form-field">
                 <label htmlFor="ed-reg">Region</label>
                 <select id="ed-reg" value={dRegionId} onChange={(e) => setDRegionId(e.target.value)}>
@@ -382,11 +676,11 @@ export function DestinationsPage() {
               </div>
             </div>
             <div className="form-field">
-              <label htmlFor="ed-short">Short Description</label>
+              <label htmlFor="ed-short">Short Summary</label>
               <textarea id="ed-short" rows={2} value={dShort} onChange={(e) => setDShort(e.target.value)} />
             </div>
             <div className="form-field">
-              <label htmlFor="ed-desc">Description</label>
+              <label htmlFor="ed-desc">Full Description</label>
               <textarea id="ed-desc" rows={4} value={dDesc} onChange={(e) => setDDesc(e.target.value)} />
             </div>
             <div className="cms-modal-footer">
@@ -399,44 +693,27 @@ export function DestinationsPage() {
         </Modal>
       )}
 
-      {editReg && (
-        <Modal title={`Edit Region — ${editReg.name}`} onClose={() => setEditReg(null)}>
-          <form onSubmit={handleSaveRegion}>
-            <div className="cms-form-grid">
-              <div className="form-field">
-                <label htmlFor="er-name">Region Name *</label>
-                <input id="er-name" required value={rName} onChange={(e) => setRName(e.target.value)} />
-              </div>
-              <div className="form-field">
-                <label htmlFor="er-slug">Slug *</label>
-                <input id="er-slug" required value={rSlug} onChange={(e) => setRSlug(e.target.value)} />
-              </div>
-              <div className="form-field">
-                <label htmlFor="er-status">Status</label>
-                <select id="er-status" value={rStatus} onChange={(e) => setRStatus(e.target.value as any)}>
-                  <option value="PUBLISHED">Published</option>
-                  <option value="DRAFT">Draft</option>
-                  <option value="ARCHIVED">Archived</option>
-                </select>
-              </div>
-            </div>
-            <div className="form-field">
-              <label htmlFor="er-short">Short Description</label>
-              <textarea id="er-short" rows={2} value={rShort} onChange={(e) => setRShort(e.target.value)} />
-            </div>
-            <div className="form-field">
-              <label htmlFor="er-desc">Description</label>
-              <textarea id="er-desc" rows={4} value={rDesc} onChange={(e) => setRDesc(e.target.value)} />
-            </div>
-            <div className="cms-modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={() => setEditReg(null)}>Cancel</button>
-              <button type="submit" className="btn btn-primary" disabled={saving}>
-                {saving ? 'Saving…' : 'Save Changes'}
-              </button>
-            </div>
-          </form>
-        </Modal>
+      {mediaPickerFor && (
+        <MediaPickerModal
+          title="Choose Destination Photo"
+          selectedId={dImage?.id}
+          onSelect={(item) => {
+            setDImage(item);
+            setMediaPickerFor(null);
+          }}
+          onClose={() => setMediaPickerFor(null)}
+        />
       )}
+
+      {renderTarget && (
+        <RenderHtmlModal
+          target={renderTarget}
+          canWrite={canWriteRenderedHtml}
+          onClose={() => setRenderTarget(null)}
+        />
+      )}
+
+      {deleteRegionDialog}
     </div>
   );
 }

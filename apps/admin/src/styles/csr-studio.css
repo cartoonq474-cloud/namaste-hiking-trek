@@ -1,0 +1,877 @@
+/* ==========================================================================
+   CSR Page — Admin Dashboard Visual Section Studios (10 Sections)
+   Mirrors csr.html design tokens (#0C2B4E navy, #071D36 deep navy, #10B981 emerald)
+   ========================================================================== */
+
+/* Shared Chips & Checklists */
+.csr-studio-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.csr-studio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.csr-studio-chip:hover {
+  border-color: #10b981;
+  color: #0c2b4e;
+}
+
+.csr-studio-chip.active {
+  background: #0c2b4e;
+  border-color: #0c2b4e;
+  color: #ffffff;
+}
+
+.csr-studio-chip span {
+  opacity: 0.75;
+  font-weight: 600;
+}
+
+.csr-studio-check-icon {
+  color: #10b981;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* 1. CSR Hero Manifesto */
+.csr-studio-hero-canvas {
+  border-radius: 16px;
+  padding: 32px 26px;
+  color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(12, 43, 78, 0.35);
+  text-align: center;
+}
+
+.csr-studio-hero-copy {
+  max-width: 780px;
+  margin: 0 auto 16px;
+}
+
+.csr-studio-hero-title {
+  margin: 0 0 10px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.48rem;
+  font-weight: 800;
+  line-height: 1.22;
+  color: #ffffff;
+}
+
+.csr-studio-hero-highlight {
+  color: #10b981;
+}
+
+.csr-studio-hero-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.csr-studio-hero-actions {
+  display: inline-flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.csr-studio-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.csr-studio-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* 2. Impact Ledger 4-Column Horizontal Strip */
+.csr-studio-ledger-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.csr-studio-ledger-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 18px 16px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.csr-studio-ledger-cell:last-child {
+  border-right: none;
+}
+
+.csr-studio-ledger-cell:hover {
+  background: #ffffff;
+}
+
+.csr-studio-ledger-cell.is-active {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2px #10b981;
+}
+
+.csr-studio-ledger-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.csr-studio-ledger-val {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: #0c2b4e;
+  line-height: 1.1;
+}
+
+.csr-studio-ledger-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0c2b4e;
+  margin: 6px 0 4px;
+}
+
+.csr-studio-ledger-desc {
+  font-size: 0.74rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* 3. Founder Promise Dark Manifesto Card */
+.csr-studio-founder-card {
+  background: linear-gradient(135deg, #0c2b4e 0%, #071d36 100%);
+  border-radius: 18px;
+  padding: 26px;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(7, 29, 54, 0.18);
+}
+
+.csr-studio-founder-grid {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.csr-studio-founder-avatar-col {
+  text-align: center;
+}
+
+.csr-studio-founder-avatar {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #10b981;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.csr-studio-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 185, 129, 0.18);
+  color: #10b981;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+.csr-studio-founder-origin {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #10b981;
+}
+
+.csr-studio-founder-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #10b981;
+  margin-bottom: 6px;
+}
+
+.csr-studio-founder-quote {
+  margin: 0 0 10px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.csr-studio-founder-p {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.csr-studio-founder-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 10px;
+  padding-top: 12px;
+}
+
+.csr-studio-founder-name {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.csr-studio-founder-creds {
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.csr-studio-founder-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* 4. Flagship Relief Feature Story */
+.csr-studio-feature-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.csr-studio-aid-box {
+  background: #ffffff;
+  border-left: 4px solid #10b981;
+  border-radius: 0 12px 12px 0;
+  padding: 14px 16px;
+  margin-top: 12px;
+  box-shadow: 0 2px 8px rgba(12, 43, 78, 0.04);
+}
+
+.csr-studio-aid-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #10b981;
+  margin-bottom: 8px;
+}
+
+.csr-studio-aid-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.csr-studio-aid-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.csr-studio-aid-list li strong {
+  color: #0c2b4e;
+}
+
+.csr-studio-feature-main-photo {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 190px;
+  background: #e2e8f0;
+  margin-bottom: 10px;
+}
+
+.csr-studio-feature-main-photo img,
+.csr-studio-feature-sub-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.csr-studio-photo-cap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(7, 29, 54, 0.92), transparent);
+  color: #ffffff;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  padding: 18px 12px 8px;
+}
+
+.csr-studio-feature-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.csr-studio-feature-sub-photo {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 112px;
+  background: #e2e8f0;
+}
+
+.csr-studio-photo-subcap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(7, 29, 54, 0.85);
+  color: #ffffff;
+  font-size: 0.68rem;
+  padding: 5px 8px;
+}
+
+/* 5. 10-Year Field Journal Timeline */
+.csr-studio-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 40px;
+}
+
+.csr-studio-timeline-line {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 15px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #10b981 0%, #2c82c9 55%, #cbd5e1 100%);
+}
+
+.csr-studio-timeline-row {
+  position: relative;
+}
+
+.csr-studio-timeline-node {
+  position: absolute;
+  left: -40px;
+  top: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0c2b4e;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #10b981;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.csr-studio-timeline-card {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.csr-studio-timeline-card:hover {
+  border-color: #94a3b8;
+}
+
+.csr-studio-timeline-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.csr-studio-timeline-badges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.csr-studio-year-pill {
+  background: #0c2b4e;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.csr-studio-region-pill {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.csr-studio-timeline-card h4 {
+  margin: 0 0 6px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.csr-studio-timeline-body {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #475569;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.csr-studio-timeline-impact {
+  background: #f8fafc;
+  border-left: 3px solid #10b981;
+  border-radius: 0 10px 10px 0;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.csr-studio-timeline-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.csr-studio-timeline-thumb {
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.csr-studio-timeline-thumb.is-wide {
+  grid-column: span 2;
+  height: 120px;
+}
+
+.csr-studio-timeline-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 6. Education 6-Column Mosaic Photo Gallery */
+.csr-studio-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.csr-studio-gal-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  padding: 0;
+  background: #0c2b4e;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.csr-studio-gal-card:hover {
+  transform: translateY(-2px);
+}
+
+.csr-studio-gal-card.is-active {
+  box-shadow: 0 0 0 3px #10b981;
+}
+
+.csr-studio-gal-span-4 {
+  grid-column: span 4;
+  height: 210px;
+}
+
+.csr-studio-gal-span-2 {
+  grid-column: span 2;
+  height: 210px;
+}
+
+.csr-studio-gal-span-2.is-portrait {
+  height: 220px;
+}
+
+.csr-studio-gal-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.csr-studio-gal-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(7, 29, 54, 0.94) 0%, rgba(7, 29, 54, 0.35) 65%, transparent 100%);
+  padding: 24px 12px 10px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.csr-studio-gal-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #10b981;
+}
+
+.csr-studio-gal-title {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.csr-studio-gal-hint {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* 7. Trail Voices Cards */
+.csr-studio-voice-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.csr-studio-voice-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+}
+
+.csr-studio-voice-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.csr-studio-voice-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.csr-studio-voice-avatar.is-navy {
+  background: #0c2b4e;
+  color: #10b981;
+}
+
+.csr-studio-voice-avatar.is-emerald {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.csr-studio-voice-head h4 {
+  margin: 0;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.96rem;
+  color: #0c2b4e;
+}
+
+.csr-studio-voice-meta {
+  font-size: 0.72rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.csr-studio-voice-quote {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.6;
+  color: #334155;
+  font-style: italic;
+}
+
+.csr-studio-voice-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #10b981;
+  text-transform: uppercase;
+}
+
+/* 8. Official Verification Records */
+.csr-studio-record-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.csr-studio-record-card.is-active {
+  background: #ffffff;
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+}
+
+.csr-studio-record-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.csr-studio-record-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.csr-studio-record-district {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.csr-studio-record-card h4 {
+  margin: 0 0 6px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.94rem;
+  color: #0c2b4e;
+  line-height: 1.3;
+}
+
+.csr-studio-record-card p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.csr-studio-record-btn {
+  display: block;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0c2b4e;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* 9. Ethical Porter & Trail Dignity Standard */
+.csr-studio-porter-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.csr-studio-porter-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.csr-studio-porter-subh {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.06rem;
+  color: #0c2b4e;
+}
+
+.csr-studio-gear-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.csr-studio-gear-heading {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #0c2b4e;
+  margin-bottom: 10px;
+}
+
+.csr-studio-gear-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.csr-studio-gear-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #334155;
+}
+
+.csr-studio-protection-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.csr-studio-protection-card h5 {
+  margin: 0 0 5px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #0c2b4e;
+}
+
+.csr-studio-protection-card p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.48;
+  color: #64748b;
+}
+
+@media (max-width: 1024px) {
+  .csr-studio-ledger-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .csr-studio-ledger-cell:nth-child(2n) {
+    border-right: none;
+  }
+  .csr-studio-ledger-cell:nth-child(-n + 2) {
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .csr-studio-feature-grid,
+  .csr-studio-porter-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .csr-studio-founder-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .csr-studio-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .csr-studio-gal-span-4 {
+    grid-column: span 2;
+  }
+  .csr-studio-gal-span-2 {
+    grid-column: span 1;
+  }
+}

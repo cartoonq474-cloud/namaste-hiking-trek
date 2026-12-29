@@ -28,7 +28,9 @@ import { createAdminPackagesRouter } from '../modules/packages/packages.admin.ro
 import { createPublicTreksRouter } from '../modules/packages/packages.public.routes';
 import { createAdminPagesRouter } from '../modules/pages/pages.admin.routes';
 import { createPublicPagesRouter } from '../modules/pages/pages.public.routes';
+import { createAdminRestoreRouter } from '../modules/restore/restore.routes';
 import { createRolesRouter } from '../modules/roles/roles.routes';
+import { createAdminSearchRouter } from '../modules/search/search.routes';
 import {
   createAdminSeoRouter,
   createAdminSettingsRouter,
@@ -77,6 +79,8 @@ export function createApiV1Router(): Router {
   // Protected Administrative Routes
   router.use('/admin/auth', createAuthRouter());
   router.use('/admin/dashboard', createDashboardRouter());
+  router.use('/admin/restore', createAdminRestoreRouter());
+  router.use('/admin/search', createAdminSearchRouter());
   router.use('/admin/packages', createAdminPackagesRouter());
   router.use('/admin/tours', createAdminToursRouter());
   router.use('/admin/destinations', createAdminDestinationsRouter());

@@ -52,9 +52,89 @@ export const TREK_FAQ_CATEGORIES: Array<{
   },
 ];
 
+export interface FaqCategoryMeta {
+  key: string;
+  label: string;
+  description: string;
+  placement?: string;
+}
+
+export const GLOBAL_FAQ_CATEGORIES: FaqCategoryMeta[] = [
+  {
+    key: 'safety',
+    label: 'Safety & Permits',
+    description: 'TIMS, conservation permits, licensed guides, and travel insurance.',
+    placement: 'Homepage #faq',
+  },
+  {
+    key: 'choosing',
+    label: 'Choosing a Trek',
+    description: 'Best trekking seasons, fitness levels, and picking the right route.',
+    placement: 'Homepage #faq',
+  },
+  {
+    key: 'altitude',
+    label: 'Altitude & AMS',
+    description: 'Acclimatization days, pulse oximeter checks, and AMS prevention.',
+    placement: 'Homepage #faq',
+  },
+  {
+    key: 'custom',
+    label: 'Tailor-Made Trips',
+    description: 'Private departures, flexible pacing, and custom itinerary options.',
+    placement: 'Homepage #faq',
+  },
+  {
+    key: 'reviews',
+    label: 'Reviews & Guides',
+    description: 'How traveler reviews are verified and how to request specific guides.',
+    placement: '/reviews page',
+  },
+];
+
+export const EXTRA_FAQ_CATEGORY_LABELS: Record<string, string> = {
+  booking: 'Booking & Reservations',
+  packing: 'Packing & Porters',
+  equipment: 'Gear & Equipment',
+  transport: 'Transport & Flights',
+  practical: 'Practical Information',
+  helicopter: 'Helicopter Logistics',
+};
+
+export interface ReviewPlatformMeta {
+  key: string;
+  label: string;
+  color: string;
+  bg: string;
+}
+
+export const REVIEW_PLATFORMS: ReviewPlatformMeta[] = [
+  { key: 'google', label: 'Google', color: '#1d4ed8', bg: '#eff6ff' },
+  { key: 'tripadvisor', label: 'TripAdvisor', color: '#047857', bg: '#ecfdf5' },
+  { key: 'trustpilot', label: 'Trustpilot', color: '#0f766e', bg: '#f0fdfa' },
+  { key: 'facebook', label: 'Facebook', color: '#1e40af', bg: '#eef2ff' },
+  { key: 'direct', label: 'Direct Website', color: '#b45309', bg: '#fffbeb' },
+];
+
+export function getReviewPlatformMeta(raw?: string | null): ReviewPlatformMeta {
+  const norm = (raw || 'direct').trim().toLowerCase();
+  const found = REVIEW_PLATFORMS.find((p) => p.key === norm || p.label.toLowerCase() === norm);
+  if (found) return found;
+  return {
+    key: norm || 'direct',
+    label: raw?.trim() || 'Direct Website',
+    color: '#475569',
+    bg: '#f1f5f9',
+  };
+}
+
 export function getFaqCategoryLabel(categoryKey: string): string {
-  const found = TREK_FAQ_CATEGORIES.find((c) => c.key === categoryKey);
+  const norm = (categoryKey || 'general').trim().toLowerCase();
+  const globalMatch = GLOBAL_FAQ_CATEGORIES.find((c) => c.key === norm);
+  if (globalMatch) return globalMatch.label;
+  const found = TREK_FAQ_CATEGORIES.find((c) => c.key === norm);
   if (found) return found.label;
+  if (EXTRA_FAQ_CATEGORY_LABELS[norm]) return EXTRA_FAQ_CATEGORY_LABELS[norm];
   return categoryKey
     .split(/[-_\s]+/)
     .filter(Boolean)

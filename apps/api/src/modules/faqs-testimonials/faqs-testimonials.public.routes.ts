@@ -11,12 +11,17 @@ export function createPublicFaqsRouter(): Router {
 
   router.get('/', validate({ query: publicFaqsQuerySchema }), async (req, res, next) => {
     try {
-      const { category, packageSlug, featured } = req.query as any;
+      const { category, packageSlug, scope, featured } = req.query as any;
       const where: any = {
         status: PublicationStatus.PUBLISHED,
         deletedAt: null,
         ...(category ? { category } : {}),
         ...(featured !== undefined ? { isFeatured: featured } : {}),
+        ...(scope === 'global'
+          ? { trekkingPackageId: null, tourPackageId: null }
+          : scope === 'package'
+            ? { OR: [{ trekkingPackageId: { not: null } }, { tourPackageId: { not: null } }] }
+            : {}),
         ...(packageSlug
           ? {
               OR: [
@@ -45,12 +50,14 @@ export function createPublicTestimonialsRouter(): Router {
 
   router.get('/', validate({ query: publicTestimonialsQuerySchema }), async (req, res, next) => {
     try {
-      const { page, limit, packageSlug, featured } = req.query as any;
+      const { page, limit, packageSlug, sourcePlatform, minRating, featured } = req.query as any;
       const { skip, take } = getPaginationOffsets(page, limit);
       const where: any = {
         status: PublicationStatus.PUBLISHED,
         deletedAt: null,
         ...(featured !== undefined ? { isFeatured: featured } : {}),
+        ...(sourcePlatform ? { sourcePlatform: { equals: sourcePlatform, mode: 'insensitive' } } : {}),
+        ...(minRating !== undefined ? { rating: { gte: Number(minRating) } } : {}),
         ...(packageSlug
           ? {
               OR: [
@@ -69,6 +76,8 @@ export function createPublicTestimonialsRouter(): Router {
           orderBy: [{ isFeatured: 'desc' }, { sortOrder: 'asc' }, { reviewedAt: 'desc' }],
           include: {
             authorAvatar: { select: { secureUrl: true, altText: true } },
+            trekkingPackage: { select: { title: true, slug: true, region: { select: { slug: true, name: true } } } },
+            tourPackage: { select: { title: true, slug: true } },
           },
         }),
         prisma.testimonial.count({ where }),

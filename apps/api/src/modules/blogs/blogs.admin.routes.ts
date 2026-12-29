@@ -9,6 +9,10 @@ import { ConflictError, ForbiddenError } from '../../utils/httpError';
 import { sendCreated, sendNoContent, sendSuccess } from '../../utils/response';
 import { toSlug } from '../../utils/slug';
 import {
+  removeCmsGeneratedHtmlIfExists,
+  syncEntityHtmlIfSafe,
+} from '../html-renderer/html-renderer.service';
+import {
   createBlogPost,
   getAdminBlogById,
   listAdminBlogs,
@@ -95,12 +99,14 @@ export function createAdminBlogsRouter(): Router {
   router.post('/', requirePermission('blogs:create'), validate({ body: createBlogPostSchema }), async (req, res, next) => {
     try {
       ensureCanPublishBlog(req, req.body.status);
-      const created = await createBlogPost(req.body, {
+      const actor = {
         actorId: req.auth!.user.id,
         ipAddress: req.ip,
         userAgent: req.header('User-Agent'),
-      });
-      sendCreated(res, created);
+      };
+      const created = await createBlogPost(req.body, actor);
+      const frontendSync = await syncEntityHtmlIfSafe('blog', created.id, created.slug, created.status, actor);
+      sendCreated(res, { ...created, frontendSync });
     } catch (err) {
       next(err);
     }
@@ -118,12 +124,18 @@ export function createAdminBlogsRouter(): Router {
   router.patch('/:id', requirePermission('blogs:update'), validate({ params: blogIdParamSchema, body: updateBlogPostSchema }), async (req, res, next) => {
     try {
       ensureCanPublishBlog(req, req.body.status);
-      const updated = await updateBlogPost(String(req.params.id), req.body, {
+      const actor = {
         actorId: req.auth!.user.id,
         ipAddress: req.ip,
         userAgent: req.header('User-Agent'),
-      });
-      sendSuccess(res, updated);
+      };
+      const previous = await getAdminBlogById(String(req.params.id)).catch(() => null);
+      const updated = await updateBlogPost(String(req.params.id), req.body, actor);
+      if (previous && previous.slug !== updated.slug) {
+        await removeCmsGeneratedHtmlIfExists('blog', previous.slug);
+      }
+      const frontendSync = await syncEntityHtmlIfSafe('blog', updated.id, updated.slug, updated.status, actor);
+      sendSuccess(res, { ...updated, frontendSync });
     } catch (err) {
       next(err);
     }
@@ -132,12 +144,14 @@ export function createAdminBlogsRouter(): Router {
   router.patch('/:id/status', requirePermission('blogs:update'), validate({ params: blogIdParamSchema, body: updateBlogStatusSchema }), async (req, res, next) => {
     try {
       ensureCanPublishBlog(req, req.body.status);
-      const updated = await updateBlogStatus(String(req.params.id), req.body.status, req.body.scheduledAt, {
+      const actor = {
         actorId: req.auth!.user.id,
         ipAddress: req.ip,
         userAgent: req.header('User-Agent'),
-      });
-      sendSuccess(res, updated);
+      };
+      const updated = await updateBlogStatus(String(req.params.id), req.body.status, req.body.scheduledAt, actor);
+      const frontendSync = await syncEntityHtmlIfSafe('blog', updated.id, updated.slug, updated.status, actor);
+      sendSuccess(res, { ...updated, frontendSync });
     } catch (err) {
       next(err);
     }
@@ -145,11 +159,15 @@ export function createAdminBlogsRouter(): Router {
 
   router.delete('/:id', requirePermission('blogs:delete'), validate({ params: blogIdParamSchema }), async (req, res, next) => {
     try {
+      const previous = await getAdminBlogById(String(req.params.id)).catch(() => null);
       await softDeleteBlogPost(String(req.params.id), {
         actorId: req.auth!.user.id,
         ipAddress: req.ip,
         userAgent: req.header('User-Agent'),
       });
+      if (previous) {
+        await removeCmsGeneratedHtmlIfExists('blog', previous.slug);
+      }
       sendNoContent(res);
     } catch (err) {
       next(err);

@@ -1,0 +1,735 @@
+/* ==========================================================================
+   /nepal-travel-guide Page — Admin Dashboard Visual Section Studios (10 Sections)
+   Mirrors nepal-travel-guide.html design tokens (#071D36 dark navy, #0F172A ink,
+   #10B981 / #34D399 emerald, #2C82C9 alpine blue, #EEF6FC ice tint, #FFFBEB amber)
+   ========================================================================== */
+
+.tg-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 1. Hero Canvas (.guide-hero-section) */
+.tg-studio-hero-canvas {
+  border-radius: 16px;
+  padding: 42px 28px;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.35);
+  text-align: center;
+}
+
+.tg-studio-hero-canvas.is-mobile-preview {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 30px 18px;
+}
+
+.tg-studio-hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.tg-studio-hero-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  padding: 4px 14px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tg-studio-hero-title {
+  margin: 0 0 10px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: clamp(1.4rem, 2.5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.tg-studio-hero-desc {
+  margin: 0 auto;
+  max-width: 620px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+.tg-studio-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tg-studio-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.tg-studio-meta-chip-icon {
+  color: #34d399;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 2. 4 Pillars Bento Grid (.guide-hub-grid) */
+.tg-studio-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tg-studio-pillar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(12, 43, 78, 0.04);
+}
+
+.tg-studio-pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eef6fc;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.tg-studio-pillar-title {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+  line-height: 1.28;
+}
+
+.tg-studio-pillar-desc {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+.tg-studio-pillar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #10b981;
+}
+
+/* Shared Article Header inside .guide-body-content */
+.tg-studio-article-head {
+  padding: 8px 10px;
+  margin-bottom: 16px;
+}
+
+/* 3. Seasons 2x2 Cards (#seasons) */
+.tg-studio-season-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.tg-studio-season-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tg-studio-season-title {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 4px 0 8px;
+}
+
+.tg-studio-season-desc {
+  margin: 0;
+  font-size: 0.81rem;
+  color: #64748b;
+  line-height: 1.58;
+}
+
+.tg-studio-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tg-studio-inline-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #059669;
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+/* 4 & 7. Callout Boxes (.guide-callout-warning / .guide-callout-info) */
+.tg-studio-callout {
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.tg-studio-callout--warning {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
+.tg-studio-callout--info {
+  background: #eef6fc;
+  border: 1px solid #bfdbfe;
+}
+
+.tg-studio-callout--emerald {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.tg-studio-callout-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tg-studio-callout-icon--warning {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.tg-studio-callout-icon--info {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.tg-studio-callout-icon--emerald {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.tg-studio-callout-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.tg-studio-callout-title--warning {
+  color: #92400e;
+}
+
+.tg-studio-callout-title--info {
+  color: #1e40af;
+}
+
+.tg-studio-callout-title--emerald {
+  color: #065f46;
+}
+
+.tg-studio-callout-body {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.tg-studio-callout-body--warning {
+  color: #78350f;
+}
+
+.tg-studio-callout-body--info {
+  color: #1e3a8a;
+}
+
+.tg-studio-callout-body--emerald {
+  color: #047857;
+}
+
+/* 4. AMS Protocol Vertical Stack */
+.tg-studio-ams-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tg-studio-ams-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.tg-studio-ams-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #ecfdf5;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tg-studio-ams-title {
+  color: #0f172a;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.tg-studio-ams-desc {
+  margin: 0;
+  font-size: 0.81rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+/* 5. Currency Expense Table (.guide-data-table) */
+.tg-studio-table-wrap {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  margin-bottom: 14px;
+}
+
+.tg-studio-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.tg-studio-data-table th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+  padding: 11px 14px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.tg-studio-data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+}
+
+.tg-studio-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tg-studio-data-table tbody tr:hover td {
+  background: #fafcfe;
+}
+
+.tg-studio-data-table tbody tr.is-selected td {
+  background: #ecfdf5;
+}
+
+.tg-studio-atm-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  color: #475569;
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+
+.tg-studio-atm-tip p {
+  margin: 0;
+}
+
+.tg-studio-atm-tip-icon {
+  color: #2563eb;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* 6. Etiquette Cards (#etiquette) */
+.tg-studio-etiquette-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.tg-studio-etiquette-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.tg-studio-etiquette-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tg-studio-etiquette-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.tg-studio-etiquette-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+/* 8. FAQ Accordion Frame (.faq-frame-container) */
+.tg-studio-faq-frame {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.tg-studio-faq-item {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tg-studio-faq-item:last-child {
+  border-bottom: none;
+}
+
+.tg-studio-faq-header {
+  width: 100%;
+  border: none;
+  background: #ffffff;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tg-studio-faq-item.is-open .tg-studio-faq-header {
+  background: #f8fafc;
+}
+
+.tg-studio-faq-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tg-studio-faq-bubble {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tg-studio-faq-q {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tg-studio-faq-chev {
+  color: #64748b;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.tg-studio-faq-chev.is-rotated {
+  transform: rotate(180deg);
+  color: #059669;
+}
+
+.tg-studio-faq-body {
+  padding: 0 16px 14px 52px;
+  background: #f8fafc;
+}
+
+.tg-studio-faq-body p {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* 9. Sticky Sidebar Preview (.guide-sidebar-nav) */
+.tg-studio-sidebar-preview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+  align-items: start;
+}
+
+.tg-studio-sidebar-context-hint {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #475569;
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+.tg-studio-context-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.tg-studio-sidebar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(12, 43, 78, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tg-studio-sidebar-block {
+  padding: 8px;
+}
+
+.tg-studio-sidebar-divider {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 14px;
+}
+
+.tg-studio-sidebar-title {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.tg-studio-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tg-studio-toc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.79rem;
+  color: #334155;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.tg-studio-toc-item code {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+.tg-studio-sidebar-subhead {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.tg-studio-dedicated-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tg-studio-dedicated-link {
+  font-size: 0.79rem;
+  color: #10b981;
+  font-weight: 700;
+}
+
+.tg-studio-expert-box {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.tg-studio-expert-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #065f46;
+  margin-bottom: 4px;
+}
+
+.tg-studio-expert-desc {
+  margin: 0 0 10px;
+  font-size: 0.76rem;
+  color: #047857;
+}
+
+.tg-studio-expert-btn {
+  display: block;
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #059669, #047857);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* 10. Bottom CTA Banner (#cta) */
+.tg-studio-cta-canvas {
+  border-radius: 16px;
+  padding: 36px 24px;
+  background: linear-gradient(135deg, #071d36 0%, #0f172a 100%);
+  color: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.tg-studio-cta-canvas.is-mobile-preview {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 28px 18px;
+}
+
+.tg-studio-cta-title {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.tg-studio-cta-desc {
+  margin: 0 auto;
+  max-width: 580px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.tg-studio-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tg-studio-cta-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.tg-studio-cta-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1120px) {
+  .tg-studio-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tg-studio-sidebar-preview-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tg-studio-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}

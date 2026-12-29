@@ -336,6 +336,16 @@ export async function updateTourPackage(
     throw new NotFoundError('Tour package not found', 'TOUR_NOT_FOUND');
   }
 
+  if (input.expectedUpdatedAt) {
+    const expectedMs = Date.parse(input.expectedUpdatedAt);
+    if (!Number.isNaN(expectedMs) && existing.updatedAt.getTime() > expectedMs + 1000) {
+      throw new ConflictError(
+        'Another team member updated this tour while you had it open. Please refresh before saving.',
+        'CONFLICT_STALE_WRITE'
+      );
+    }
+  }
+
   if (input.slug && input.slug !== existing.slug) {
     const conflict = await prisma.tourPackage.findUnique({ where: { slug: input.slug } });
     if (conflict) {
@@ -576,4 +586,182 @@ export async function softDeleteTourPackage(
     ipAddress: actor.ipAddress,
     userAgent: actor.userAgent,
   });
+}
+
+async function generateUniqueTourSlug(baseSlug: string): Promise<string> {
+  const clean = toSlug(`${baseSlug}-copy`) || 'tour-copy';
+  const taken = await prisma.tourPackage.findUnique({ where: { slug: clean }, select: { id: true } });
+  if (!taken) return clean;
+  for (let i = 2; i <= 50; i += 1) {
+    const candidate = `${clean}-${i}`;
+    const exists = await prisma.tourPackage.findUnique({ where: { slug: candidate }, select: { id: true } });
+    if (!exists) return candidate;
+  }
+  return `${clean}-${Date.now()}`;
+}
+
+export async function duplicateTourPackage(
+  id: string,
+  actor: { actorId: string; ipAddress?: string; userAgent?: string }
+) {
+  const source = await prisma.tourPackage.findFirst({
+    where: { id, deletedAt: null },
+    include: {
+      itineraries: { orderBy: { sortOrder: 'asc' } },
+      highlights: { orderBy: { sortOrder: 'asc' } },
+      inclusions: { orderBy: { sortOrder: 'asc' } },
+      exclusions: { orderBy: { sortOrder: 'asc' } },
+      packageDestinations: { orderBy: { displayOrder: 'asc' } },
+      faqs: { where: { deletedAt: null }, orderBy: { sortOrder: 'asc' } },
+    },
+  });
+  if (!source) {
+    throw new NotFoundError('Tour package not found', 'TOUR_NOT_FOUND');
+  }
+
+  const newSlug = await generateUniqueTourSlug(source.slug);
+  const newTitle = `${source.title} (Copy)`;
+
+  const created = await prisma.$transaction(async (tx) => {
+    const copy = await tx.tourPackage.create({
+      data: {
+        regionId: source.regionId,
+        category: source.category,
+        title: newTitle,
+        slug: newSlug,
+        shortDescription: source.shortDescription,
+        fullDescription: source.fullDescription,
+        durationDays: source.durationDays,
+        durationLabel: source.durationLabel,
+        priceAmount: source.priceAmount,
+        currency: source.currency,
+        difficulty: source.difficulty,
+        maxAltitudeM: source.maxAltitudeM,
+        bestSeason: source.bestSeason,
+        groupSize: source.groupSize,
+        accommodation: source.accommodation,
+        transportation: source.transportation,
+        meals: source.meals,
+        startPoint: source.startPoint,
+        endPoint: source.endPoint,
+        altitudeKey: source.altitudeKey,
+        weatherKey: source.weatherKey,
+        sectionsData: source.sectionsData === null ? Prisma.JsonNull : (source.sectionsData as Prisma.InputJsonValue),
+        featuredImageId: source.featuredImageId,
+        isFeatured: false,
+        displayOrder: source.displayOrder,
+        status: PublicationStatus.DRAFT,
+        createdById: actor.actorId,
+        updatedById: actor.actorId,
+      },
+    });
+
+    if (source.highlights.length) {
+      await tx.tourHighlight.createMany({
+        data: source.highlights.map((h) => ({ tourPackageId: copy.id, content: h.content, sortOrder: h.sortOrder })),
+      });
+    }
+    if (source.inclusions.length) {
+      await tx.tourInclusion.createMany({
+        data: source.inclusions.map((i) => ({ tourPackageId: copy.id, content: i.content, sortOrder: i.sortOrder })),
+      });
+    }
+    if (source.exclusions.length) {
+      await tx.tourExclusion.createMany({
+        data: source.exclusions.map((e) => ({ tourPackageId: copy.id, content: e.content, sortOrder: e.sortOrder })),
+      });
+    }
+    if (source.itineraries.length) {
+      await tx.tourItinerary.createMany({
+        data: source.itineraries.map((d) => ({
+          tourPackageId: copy.id,
+          dayNumber: d.dayNumber,
+          title: d.title,
+          description: d.description,
+          maxAltitudeM: d.maxAltitudeM,
+          walkingHours: d.walkingHours,
+          accommodation: d.accommodation,
+          meals: d.meals,
+          sortOrder: d.sortOrder,
+        })),
+      });
+    }
+    if (source.packageDestinations.length) {
+      await tx.packageDestination.createMany({
+        data: source.packageDestinations.map((pd) => ({
+          destinationId: pd.destinationId,
+          tourPackageId: copy.id,
+          displayOrder: pd.displayOrder,
+        })),
+      });
+    }
+    if (source.faqs.length) {
+      await tx.faq.createMany({
+        data: source.faqs.map((f) => ({
+          tourPackageId: copy.id,
+          question: f.question,
+          answer: f.answer,
+          category: f.category,
+          isFeatured: f.isFeatured,
+          status: f.status,
+          sortOrder: f.sortOrder,
+        })),
+      });
+    }
+    return copy;
+  });
+
+  await recordActivityLog({
+    actorId: actor.actorId,
+    action: 'tours.duplicate',
+    entityType: 'tour_package',
+    entityId: created.id,
+    summary: `Duplicated tour package "${source.title}" as "${created.title}"`,
+    ipAddress: actor.ipAddress,
+    userAgent: actor.userAgent,
+  });
+
+  return created;
+}
+
+export async function getTourReadiness(id: string) {
+  const tour = await prisma.tourPackage.findFirst({
+    where: { id, deletedAt: null },
+    include: {
+      _count: { select: { itineraries: true, highlights: true, inclusions: true, exclusions: true, faqs: true } },
+    },
+  });
+  if (!tour) {
+    throw new NotFoundError('Tour package not found', 'TOUR_NOT_FOUND');
+  }
+
+  const seo = await prisma.seoMetadata.findUnique({
+    where: { entityType_entityId: { entityType: SeoEntityType.TOUR_PACKAGE, entityId: tour.id } },
+  });
+
+  const sections = (tour.sectionsData || {}) as Record<string, any>;
+  const hasHeroPhoto = Boolean(tour.featuredImageId || sections?.hero?.galleryUrls?.[0]?.src);
+
+  const checks = [
+    { key: 'title', label: 'Clear tour title', passed: tour.title.trim().length >= 5, hint: 'Use a descriptive title travelers search for.' },
+    { key: 'price', label: 'Price set', passed: Number(tour.priceAmount) > 0, hint: 'Add a starting price greater than zero.' },
+    { key: 'summary', label: 'Short summary written', passed: tour.shortDescription.trim().length >= 20, hint: 'Write 1–2 inviting sentences for tour cards.' },
+    { key: 'photo', label: 'Cover photo uploaded', passed: hasHeroPhoto, hint: 'Add at least one high-quality photo.' },
+    { key: 'itinerary', label: 'Itinerary schedule added', passed: tour._count.itineraries > 0, hint: 'Add at least one day/stop.' },
+    { key: 'highlights', label: 'Tour highlights listed', passed: tour._count.highlights > 0, hint: 'List what makes this tour memorable.' },
+    { key: 'inclusions', label: 'What is included listed', passed: tour._count.inclusions > 0, hint: 'Explain what the tour price covers.' },
+    { key: 'seo', label: 'Google title & description', passed: Boolean(seo?.metaTitle?.trim() && seo?.metaDescription?.trim()), hint: 'Customize how this tour appears on Google.' },
+  ];
+
+  const passedCount = checks.filter((c) => c.passed).length;
+  return {
+    id: tour.id,
+    title: tour.title,
+    status: tour.status,
+    ready: checks.filter((c) => ['title', 'price', 'summary', 'itinerary'].includes(c.key)).every((c) => c.passed),
+    score: Math.round((passedCount / checks.length) * 100),
+    passedCount,
+    totalChecks: checks.length,
+    checks,
+  };
 }

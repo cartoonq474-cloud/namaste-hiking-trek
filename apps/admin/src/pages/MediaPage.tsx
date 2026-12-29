@@ -1,5 +1,7 @@
 import { ChangeEvent, DragEvent, FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { Modal } from '../components/Modal';
+import { ConfirmDialog } from '../components/ui/ConfirmDialog';
+import { useToast } from '../components/ui/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import { ApiError, apiRequest } from '../lib/api';
 import {
@@ -39,11 +41,15 @@ function defaultTitleFromFile(name: string): string {
 
 export function MediaPage() {
   const { hasPermission } = useAuth();
+  const toast = useToast();
   const canUpload = hasPermission('media:upload');
   const canUpdate = hasPermission('media:update');
   const canDelete = hasPermission('media:delete');
 
   const [items, setItems] = useState<MediaAssetRecord[]>([]);
+  const [missingAltOnly, setMissingAltOnly] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<MediaAssetRecord | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [stats, setStats] = useState<MediaStats>({ totalAssets: 0, totalBytes: 0, folders: [] });
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
@@ -306,16 +312,22 @@ export function MediaPage() {
     }
   }
 
-  async function handleDelete(item: MediaAssetRecord) {
-    if (!window.confirm(`Delete media asset "${item.title || item.cloudinaryPublicId}"?`)) return;
-    setError(null);
-    setNotice(null);
+  function handleDelete(item: MediaAssetRecord) {
+    setDeleteTarget(item);
+  }
+
+  async function confirmDeleteMedia() {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      await apiRequest(`/api/v1/admin/media/${item.id}`, { method: 'DELETE' });
-      setNotice('Media asset removed from Cloudinary and Media Library.');
+      await apiRequest(`/api/v1/admin/media/${deleteTarget.id}`, { method: 'DELETE' });
+      toast.success('Photo removed from your media library.');
+      setDeleteTarget(null);
       await Promise.all([loadMedia(), loadStats()]);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to delete media asset');
+      toast.error(err instanceof ApiError ? err.message : 'Could not delete this photo.');
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -323,9 +335,9 @@ export function MediaPage() {
     <div>
       <div className="cms-page-header">
         <div>
-          <h1 className="cms-page-title">Cloudinary Media Library</h1>
+          <h1 className="cms-page-title">Photos &amp; Media</h1>
           <p className="cms-page-subtitle">
-            {stats.totalAssets} asset(s) · {formatBytes(stats.totalBytes)} stored · Signed direct uploads with automatic <code>f_auto,q_auto</code> optimization.
+            {stats.totalAssets} file(s) · {formatBytes(stats.totalBytes)} stored · Automatically optimized for fast loading on phones and desktops.
           </p>
         </div>
         {canUpload && (
@@ -490,6 +502,14 @@ export function MediaPage() {
                 </button>
               );
             })}
+            <button
+              type="button"
+              className={`media-folder-pill ${missingAltOnly ? 'active' : ''}`}
+              onClick={() => setMissingAltOnly((v) => !v)}
+              title="Show images missing a Google description (alt text)"
+            >
+              Needs Alt Text
+            </button>
           </div>
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -541,9 +561,10 @@ export function MediaPage() {
           </p>
         ) : (
           <div className="media-grid">
-            {items.map((item) => {
+            {(missingAltOnly ? items.filter((it) => it.resourceType === 'image' && !it.altText?.trim()) : items).map((item) => {
               const totalRefs = item._count ? Object.values(item._count).reduce((a, b) => a + b, 0) : 0;
               const dims = item.width && item.height ? `${item.width}×${item.height}` : null;
+              const needsAlt = item.resourceType === 'image' && !item.altText?.trim();
               return (
                 <div key={item.id} className="media-card">
                   <div className="media-card-thumb-wrap">
@@ -564,8 +585,9 @@ export function MediaPage() {
                     <div style={{ fontWeight: 700, fontSize: '0.86rem', wordBreak: 'break-word' }}>
                       {item.title || item.cloudinaryPublicId}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--nht-muted)' }}>
-                      {formatBytes(item.bytes)}{dims ? ` · ${dims}` : ''} · {totalRefs > 0 ? `In use (${totalRefs})` : 'Unused'}
+                    <div style={{ fontSize: '0.75rem', color: 'var(--nht-muted)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                      <span>{formatBytes(item.bytes)}{dims ? ` · ${dims}` : ''} · {totalRefs > 0 ? `Used in ${totalRefs}` : 'Unused'}</span>
+                      {needsAlt && <span className="nht-alt-warn-pill">Needs alt text</span>}
                     </div>
                     <div className="cms-actions-row" style={{ marginTop: 'auto' }}>
                       <button
@@ -705,6 +727,18 @@ export function MediaPage() {
             </div>
           </form>
         </Modal>
+      )}
+
+      {deleteTarget && (
+        <ConfirmDialog
+          title="Delete Photo?"
+          description={`Remove "${deleteTarget.title || deleteTarget.cloudinaryPublicId}" from your media library? Make sure it is not being used on a live page.`}
+          confirmLabel="Delete Photo"
+          danger
+          busy={deleting}
+          onConfirm={() => void confirmDeleteMedia()}
+          onCancel={() => setDeleteTarget(null)}
+        />
       )}
     </div>
   );

@@ -70,7 +70,9 @@ export const createTourPackageSchema = z.object({
   seo: seoInputSchema.optional(),
 });
 
-export const updateTourPackageSchema = createTourPackageSchema.partial();
+export const updateTourPackageSchema = createTourPackageSchema.partial().extend({
+  expectedUpdatedAt: z.string().datetime().optional(),
+});
 
 export const updateTourStatusSchema = z.object({
   status: z.nativeEnum(PublicationStatus),

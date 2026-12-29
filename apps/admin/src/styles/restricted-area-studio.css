@@ -1,0 +1,940 @@
+/* ==========================================================================
+   /restricted-area-treks-nepal — Admin Dashboard Visual Section Studios (8 Sections)
+   Mirrors restricted-area-treks-nepal.html & index.css design tokens:
+   #071D36 dark navy, #0C2B4E navy, #059669 / #047857 / #6EE7B7 emerald,
+   #F8FAFC snow surface, #E2E8F0 subtle border
+   ========================================================================== */
+
+.ra-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ra-studio-surface-snow {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px 20px;
+}
+
+.ra-studio-surface-white {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px 20px;
+}
+
+.ra-studio-mobile-frame {
+  max-width: 410px;
+  margin: 0 auto;
+}
+
+.ra-studio-section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 20px;
+}
+
+.ra-studio-section-header--left {
+  text-align: left;
+  margin-left: 0;
+}
+
+.ra-studio-section-title {
+  margin: 0 0 6px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 800;
+  color: #0c2b4e;
+  line-height: 1.22;
+}
+
+.ra-studio-section-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* 1. Hero Banner (#restricted-area-hero) */
+.ra-hero-canvas {
+  position: relative;
+  border-radius: 16px;
+  min-height: 290px;
+  padding: 44px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+}
+
+.ra-hero-canvas.is-mobile-preview {
+  max-width: 400px;
+  margin: 0 auto;
+  min-height: 250px;
+  padding: 32px 18px;
+}
+
+.ra-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ra-hero-title {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.ra-hero-desc {
+  margin: 0 auto;
+  max-width: 660px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+.ra-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ra-hero-canvas.is-mobile-preview .ra-hero-actions {
+  flex-direction: column;
+  width: 100%;
+}
+
+.ra-btn-primary-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(4, 120, 87, 0.32);
+}
+
+.ra-btn-ghost-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+/* 2. Best Restricted Area Treks Grid (#best-treks) */
+.ra-trip-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ra-studio-mobile-frame .ra-trip-preview-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 1080px) {
+  .ra-trip-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .ra-trip-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ra-trip-preview-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 295px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #0c2b4e;
+  color: #ffffff;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  text-align: left;
+}
+
+.ra-trip-preview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(12, 43, 78, 0.18);
+}
+
+.ra-trip-preview-card.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.24);
+}
+
+.ra-trip-preview-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ra-trip-preview-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 29, 54, 0.28) 0%,
+    rgba(7, 29, 54, 0.35) 38%,
+    rgba(7, 29, 54, 0.92) 86%,
+    rgba(7, 29, 54, 0.97) 100%
+  );
+}
+
+.ra-trip-preview-top {
+  position: relative;
+  z-index: 2;
+  padding: 12px 12px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ra-trip-pill-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c2b4e;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ra-trip-drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(7, 29, 54, 0.65);
+  color: #e2e8f0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ra-trip-preview-body {
+  position: relative;
+  z-index: 2;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ra-trip-subregion {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #a7f3d0;
+}
+
+.ra-trip-title {
+  margin: 0;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.ra-trip-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: #f8fafc;
+}
+
+.ra-trip-stars {
+  color: #fbbf24;
+  letter-spacing: 1px;
+  font-size: 0.74rem;
+}
+
+.ra-trip-trigger-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.71rem;
+  color: #e2e8f0;
+}
+
+.ra-trip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ra-trip-price-label {
+  display: block;
+  font-size: 0.65rem;
+  color: #cbd5e1;
+}
+
+.ra-trip-price-val {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ra-trip-cta-pill {
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #059669;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ra-trip-drawer-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgba(7, 29, 54, 0.96);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ra-trip-drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ra-trip-drawer-tag {
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(110, 231, 183, 0.16);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  color: #6ee7b7;
+  font-size: 0.63rem;
+  font-weight: 700;
+}
+
+.ra-trip-drawer-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #cbd5e1;
+}
+
+.ra-trip-drawer-summary {
+  margin: 0;
+  font-size: 0.73rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+}
+
+.ra-trip-drawer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.7rem;
+}
+
+/* 3. Compare Restricted Area Treks Table (#compare-restricted-area-treks) */
+.ra-compare-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.ra-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.ra-compare-table thead th {
+  background: #0c2b4e;
+  color: #ffffff;
+  text-align: left;
+  padding: 11px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ra-compare-th-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ra-compare-th-icon {
+  color: #6ee7b7;
+  display: inline-flex;
+}
+
+.ra-compare-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.ra-compare-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ra-compare-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.ra-compare-table tbody tr:hover td {
+  background: #ecfdf5;
+}
+
+.ra-compare-table tbody tr.is-selected td {
+  background: #d1fae5;
+}
+
+.ra-compare-trek-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.ra-compare-trek-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ra-level-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ra-level-bar {
+  width: 3px;
+  border-radius: 1px;
+}
+
+/* 4. Choose Your Trek by Experience (6 cards) */
+.ra-exp-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ra-studio-mobile-frame .ra-exp-preview-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 960px) {
+  .ra-exp-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ra-exp-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  text-align: left;
+}
+
+.ra-exp-card.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+}
+
+.ra-exp-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+  background: #e2e8f0;
+}
+
+.ra-exp-body {
+  padding: 13px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ra-exp-title {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.ra-exp-desc {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.ra-text-link {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #059669;
+}
+
+/* 5. 3-Column Region Guide Grid */
+.ra-guide-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ra-studio-mobile-frame .ra-guide-preview-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 960px) {
+  .ra-guide-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ra-guide-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ra-guide-card.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+.ra-guide-heading {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0c2b4e;
+}
+
+.ra-guide-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ra-guide-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.75rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.ra-guide-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ra-season-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.74rem;
+}
+
+.ra-season-row:last-child {
+  border-bottom: none;
+}
+
+.ra-season-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ra-season-badge--excellent {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.ra-season-badge--good {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ra-season-badge--rainy {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* 6. Essential Travel Logistics (4 cards) */
+.ra-logistics-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ra-studio-mobile-frame .ra-logistics-preview-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 1120px) {
+  .ra-logistics-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ra-logistics-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.ra-logistics-card.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+.ra-logistics-card h4 {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0c2b4e;
+}
+
+.ra-logistics-card ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.73rem;
+  line-height: 1.48;
+  color: #475569;
+}
+
+/* 7. Deep Navy Trust Band (#restricted-area-trust-band) */
+.ra-trust-canvas {
+  background: linear-gradient(135deg, #0c2b4e 0%, #071d36 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 34px 24px;
+}
+
+.ra-trust-header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 24px;
+}
+
+.ra-trust-title {
+  margin: 0 0 10px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.68rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ra-trust-desc {
+  margin: 0 0 16px;
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: #cbd5e1;
+}
+
+.ra-trust-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.ra-studio-mobile-frame .ra-trust-pillars {
+  grid-template-columns: 1fr;
+}
+
+.ra-trust-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  text-align: left;
+}
+
+.ra-trust-pillar.is-selected {
+  border-color: #6ee7b7;
+  background: rgba(110, 231, 183, 0.12);
+}
+
+.ra-trust-pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(110, 231, 183, 0.14);
+  border: 1px solid rgba(110, 231, 183, 0.3);
+  color: #6ee7b7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ra-trust-pillar strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #6ee7b7;
+  margin-bottom: 3px;
+}
+
+.ra-trust-pillar span {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+/* 8. FAQ Accordion & Sticky Planner Card (#restricted-area-faq) */
+.ra-faq-preview-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ra-studio-mobile-frame .ra-faq-preview-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 900px) {
+  .ra-faq-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ra-faq-frame {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.ra-faq-item {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ra-faq-item:last-child {
+  border-bottom: none;
+}
+
+.ra-faq-item-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0c2b4e;
+}
+
+.ra-faq-item.is-open .ra-faq-item-head {
+  background: #ecfdf5;
+}
+
+.ra-faq-bubble {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ra-faq-answer {
+  padding: 0 14px 12px 48px;
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: #475569;
+  background: #ffffff;
+}
+
+.ra-planner-preview {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px 18px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ra-planner-preview.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+.ra-planner-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.ra-planner-title {
+  margin: 0 0 6px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0c2b4e;
+}
+
+.ra-planner-desc {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.ra-inline-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.ra-inline-row input {
+  flex: 1;
+}

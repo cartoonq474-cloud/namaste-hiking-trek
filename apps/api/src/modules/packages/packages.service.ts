@@ -18,6 +18,7 @@ export interface PublicTreksFilter {
   maxDays?: number;
   maxPrice?: number;
   featured?: boolean;
+  summary?: boolean;
 }
 
 export interface AdminTreksFilter extends PublicTreksFilter {
@@ -69,16 +70,45 @@ export async function listPublicTreks(filter: PublicTreksFilter) {
   };
 
   const [rows, total] = await Promise.all([
-    prisma.trekkingPackage.findMany({
-      where,
-      skip,
-      take,
-      orderBy: { [field]: direction },
-      include: {
-        region: { select: { id: true, name: true, slug: true } },
-        featuredImage: { select: { id: true, secureUrl: true, altText: true, width: true, height: true } },
-      },
-    }),
+    filter.summary
+      ? prisma.trekkingPackage.findMany({
+          where,
+          skip,
+          take,
+          orderBy: { [field]: direction },
+          select: {
+            id: true,
+            title: true,
+            slug: true,
+            shortDescription: true,
+            durationDays: true,
+            priceAmount: true,
+            currency: true,
+            difficulty: true,
+            maxAltitudeM: true,
+            isFeatured: true,
+            sectionsData: true,
+            region: { select: { id: true, name: true, slug: true } },
+            featuredImage: { select: { id: true, secureUrl: true, altText: true, width: true, height: true } },
+          },
+        }).then((list) =>
+          list.map(({ sectionsData, ...rest }) => {
+            const hero = (sectionsData as { hero?: { galleryUrls?: Array<{ src?: string }> } } | null)?.hero;
+            const rawSrc = hero?.galleryUrls?.[0]?.src || '';
+            const heroImage = rawSrc ? rawSrc.replace(/^(\.\.\/)+/, '') : null;
+            return { ...rest, heroImage };
+          })
+        )
+      : prisma.trekkingPackage.findMany({
+          where,
+          skip,
+          take,
+          orderBy: { [field]: direction },
+          include: {
+            region: { select: { id: true, name: true, slug: true } },
+            featuredImage: { select: { id: true, secureUrl: true, altText: true, width: true, height: true } },
+          },
+        }),
     prisma.trekkingPackage.count({ where }),
   ]);
 
@@ -361,6 +391,17 @@ export async function updateTrekPackage(
     throw new NotFoundError('Trekking package not found', 'TREK_NOT_FOUND');
   }
 
+  // Optimistic concurrency guard: prevent two staff from silently overwriting each other
+  if (input.expectedUpdatedAt) {
+    const expectedMs = Date.parse(input.expectedUpdatedAt);
+    if (!Number.isNaN(expectedMs) && existing.updatedAt.getTime() > expectedMs + 1000) {
+      throw new ConflictError(
+        'Another team member updated this trek while you had it open. Please refresh before saving.',
+        'CONFLICT_STALE_WRITE'
+      );
+    }
+  }
+
   if (input.slug && input.slug !== existing.slug) {
     const conflict = await prisma.trekkingPackage.findUnique({ where: { slug: input.slug } });
     if (conflict) {
@@ -595,4 +636,209 @@ export async function softDeleteTrekPackage(
     ipAddress: actor.ipAddress,
     userAgent: actor.userAgent,
   });
+}
+
+async function generateUniqueTrekSlug(baseSlug: string): Promise<string> {
+  const clean = toSlug(`${baseSlug}-copy`) || 'trek-copy';
+  const taken = await prisma.trekkingPackage.findUnique({ where: { slug: clean }, select: { id: true } });
+  if (!taken) return clean;
+  for (let i = 2; i <= 50; i += 1) {
+    const candidate = `${clean}-${i}`;
+    const exists = await prisma.trekkingPackage.findUnique({ where: { slug: candidate }, select: { id: true } });
+    if (!exists) return candidate;
+  }
+  return `${clean}-${Date.now()}`;
+}
+
+export async function duplicateTrekPackage(
+  id: string,
+  actor: { actorId: string; ipAddress?: string; userAgent?: string }
+) {
+  const source = await prisma.trekkingPackage.findFirst({
+    where: { id, deletedAt: null },
+    include: {
+      itineraries: { orderBy: { sortOrder: 'asc' } },
+      highlights: { orderBy: { sortOrder: 'asc' } },
+      inclusions: { orderBy: { sortOrder: 'asc' } },
+      exclusions: { orderBy: { sortOrder: 'asc' } },
+      packageDestinations: { orderBy: { displayOrder: 'asc' } },
+      faqs: { where: { deletedAt: null }, orderBy: { sortOrder: 'asc' } },
+    },
+  });
+  if (!source) {
+    throw new NotFoundError('Trekking package not found', 'TREK_NOT_FOUND');
+  }
+
+  const newSlug = await generateUniqueTrekSlug(source.slug);
+  const newTitle = `${source.title} (Copy)`;
+
+  const created = await prisma.$transaction(async (tx) => {
+    const copy = await tx.trekkingPackage.create({
+      data: {
+        regionId: source.regionId,
+        title: newTitle,
+        slug: newSlug,
+        shortDescription: source.shortDescription,
+        fullDescription: source.fullDescription,
+        durationDays: source.durationDays,
+        priceAmount: source.priceAmount,
+        currency: source.currency,
+        difficulty: source.difficulty,
+        maxAltitudeM: source.maxAltitudeM,
+        bestSeason: source.bestSeason,
+        groupSize: source.groupSize,
+        accommodation: source.accommodation,
+        transportation: source.transportation,
+        meals: source.meals,
+        startPoint: source.startPoint,
+        endPoint: source.endPoint,
+        altitudeKey: source.altitudeKey,
+        weatherKey: source.weatherKey,
+        sectionsData: source.sectionsData === null ? Prisma.JsonNull : (source.sectionsData as Prisma.InputJsonValue),
+        featuredImageId: source.featuredImageId,
+        isFeatured: false,
+        displayOrder: source.displayOrder,
+        status: PublicationStatus.DRAFT,
+        createdById: actor.actorId,
+        updatedById: actor.actorId,
+      },
+    });
+
+    if (source.highlights.length) {
+      await tx.trekkingHighlight.createMany({
+        data: source.highlights.map((h) => ({ trekkingPackageId: copy.id, content: h.content, sortOrder: h.sortOrder })),
+      });
+    }
+    if (source.inclusions.length) {
+      await tx.trekkingInclusion.createMany({
+        data: source.inclusions.map((i) => ({ trekkingPackageId: copy.id, content: i.content, sortOrder: i.sortOrder })),
+      });
+    }
+    if (source.exclusions.length) {
+      await tx.trekkingExclusion.createMany({
+        data: source.exclusions.map((e) => ({ trekkingPackageId: copy.id, content: e.content, sortOrder: e.sortOrder })),
+      });
+    }
+    if (source.itineraries.length) {
+      await tx.trekkingItinerary.createMany({
+        data: source.itineraries.map((d) => ({
+          trekkingPackageId: copy.id,
+          dayNumber: d.dayNumber,
+          title: d.title,
+          description: d.description,
+          maxAltitudeM: d.maxAltitudeM,
+          walkingHours: d.walkingHours,
+          accommodation: d.accommodation,
+          meals: d.meals,
+          sortOrder: d.sortOrder,
+        })),
+      });
+    }
+    if (source.packageDestinations.length) {
+      await tx.packageDestination.createMany({
+        data: source.packageDestinations.map((pd) => ({
+          destinationId: pd.destinationId,
+          trekkingPackageId: copy.id,
+          displayOrder: pd.displayOrder,
+        })),
+      });
+    }
+    if (source.faqs.length) {
+      await tx.faq.createMany({
+        data: source.faqs.map((f) => ({
+          trekkingPackageId: copy.id,
+          question: f.question,
+          answer: f.answer,
+          category: f.category,
+          isFeatured: f.isFeatured,
+          status: f.status,
+          sortOrder: f.sortOrder,
+        })),
+      });
+    }
+    return copy;
+  });
+
+  await recordActivityLog({
+    actorId: actor.actorId,
+    action: 'packages.duplicate',
+    entityType: 'trekking_package',
+    entityId: created.id,
+    summary: `Duplicated trekking package "${source.title}" as "${created.title}"`,
+    ipAddress: actor.ipAddress,
+    userAgent: actor.userAgent,
+  });
+
+  return created;
+}
+
+export async function getTrekReadiness(id: string) {
+  const trek = await prisma.trekkingPackage.findFirst({
+    where: { id, deletedAt: null },
+    include: {
+      _count: { select: { itineraries: true, highlights: true, inclusions: true, exclusions: true, faqs: true } },
+    },
+  });
+  if (!trek) {
+    throw new NotFoundError('Trekking package not found', 'TREK_NOT_FOUND');
+  }
+
+  const seo = await prisma.seoMetadata.findUnique({
+    where: { entityType_entityId: { entityType: SeoEntityType.TREKKING_PACKAGE, entityId: trek.id } },
+  });
+
+  const sections = (trek.sectionsData || {}) as Record<string, any>;
+  const hasHeroPhoto = Boolean(trek.featuredImageId || sections?.hero?.galleryUrls?.[0]?.src);
+
+  const checks = [
+    { key: 'title', label: 'Clear trip title', passed: trek.title.trim().length >= 5, hint: 'Use a descriptive title travelers search for.' },
+    { key: 'price', label: 'Price per person set', passed: Number(trek.priceAmount) > 0, hint: 'Add a starting price greater than zero.' },
+    { key: 'summary', label: 'Short summary written', passed: trek.shortDescription.trim().length >= 20, hint: 'Write 1–2 inviting sentences for trip cards.' },
+    { key: 'photo', label: 'Hero photo uploaded', passed: hasHeroPhoto, hint: 'Add at least one high-quality mountain photo.' },
+    { key: 'itinerary', label: 'Day-by-day itinerary added', passed: trek._count.itineraries > 0, hint: 'Add at least one itinerary day.' },
+    { key: 'highlights', label: 'Trip highlights listed', passed: trek._count.highlights > 0, hint: 'Add bullet points showing why this trip is special.' },
+    { key: 'inclusions', label: 'What is included listed', passed: trek._count.inclusions > 0, hint: 'Let travelers know what their price covers.' },
+    { key: 'seo', label: 'Google title & description', passed: Boolean(seo?.metaTitle?.trim() && seo?.metaDescription?.trim()), hint: 'Customize how this trek looks on Google.' },
+  ];
+
+  const passedCount = checks.filter((c) => c.passed).length;
+  return {
+    id: trek.id,
+    title: trek.title,
+    status: trek.status,
+    ready: checks.filter((c) => ['title', 'price', 'summary', 'itinerary'].includes(c.key)).every((c) => c.passed),
+    score: Math.round((passedCount / checks.length) * 100),
+    passedCount,
+    totalChecks: checks.length,
+    checks,
+  };
+}
+
+export async function bulkUpdateTrekStatus(
+  ids: string[],
+  status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED',
+  actor: { actorId: string; ipAddress?: string; userAgent?: string }
+) {
+  const uniqueIds = Array.from(new Set(ids));
+  const now = new Date();
+  const res = await prisma.trekkingPackage.updateMany({
+    where: { id: { in: uniqueIds }, deletedAt: null },
+    data: {
+      status: status as PublicationStatus,
+      ...(status === 'PUBLISHED' ? { publishedAt: now } : {}),
+      updatedById: actor.actorId,
+    },
+  });
+
+  await recordActivityLog({
+    actorId: actor.actorId,
+    action: 'packages.bulk_status',
+    entityType: 'trekking_package',
+    summary: `Updated ${res.count} trekking package(s) to ${status}`,
+    metadata: { ids: uniqueIds, status },
+    ipAddress: actor.ipAddress,
+    userAgent: actor.userAgent,
+  });
+
+  return { updatedCount: res.count, status };
 }

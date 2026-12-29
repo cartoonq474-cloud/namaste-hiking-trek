@@ -41,6 +41,7 @@ interface DetailsSectionEditorProps {
   trekTitle: string;
   durationDays: number;
   whatsappNumber: string;
+  isTour?: boolean;
   detailsHeading: string;
   onDetailsHeadingChange: (val: string) => void;
   detailsIntro: string;
@@ -171,17 +172,18 @@ function renderGuidePreviewBlocks(raw: string): ReactNode {
   });
 }
 
-function getProgressStatusLabel(readCount: number, totalCount: number): string {
+function getProgressStatusLabel(readCount: number, totalCount: number, isTour = false): string {
   if (readCount === 0) return 'Nice start — keep going';
   if (readCount <= Math.floor(totalCount / 3)) return 'Doing great — learning more';
   if (readCount < totalCount) return 'Almost there — well prepared!';
-  return 'All read — you are ready to trek!';
+  return isTour ? 'All read — you are ready to travel!' : 'All read — you are ready to trek!';
 }
 
 export function DetailsSectionEditor({
   trekTitle,
   durationDays,
   whatsappNumber,
+  isTour = false,
   detailsHeading,
   onDetailsHeadingChange,
   detailsIntro,
@@ -230,7 +232,7 @@ export function DetailsSectionEditor({
   const allVisibleExpanded =
     visibleTopics.length > 0 && visibleTopics.every(({ idx }) => Boolean(expandedCards[idx]));
 
-  const defaultHeading = `Read before you book: ${trekTitle.trim() || 'Langtang Valley Trek'}`;
+  const defaultHeading = `Read before you book: ${trekTitle.trim() || (isTour ? 'Kathmandu Lumbini Tour' : 'Langtang Valley Trek')}`;
 
   function toggleCardExpanded(idx: number) {
     setExpandedCards((prev) => ({ ...prev, [idx]: !prev[idx] }));
@@ -352,12 +354,13 @@ export function DetailsSectionEditor({
       <div className="trek-studio-section-head">
         <div>
           <h2 className="trek-studio-section-title">
-            9. Read Before You Book — Detailed Trek Guides ({topics.length}{' '}
+            9. Read Before You Book — Detailed {isTour ? 'Tour' : 'Trek'} Guides ({topics.length}{' '}
             {topics.length === 1 ? 'Topic' : 'Topics'})
           </h2>
           <div className="trek-studio-accent-bar" />
           <p className="trek-studio-section-sub">
-            Mirrors <code>#section-details</code> on <code>/treks/langtang-valley-trek/</code>: copper-underlined header, circular read-progress badge, search &amp; expand-all bar, and green-icon guide accordions.
+            Mirrors <code>#section-details</code> on{' '}
+            <code>{isTour ? '/tour/kathmandu-pokhara-chitwan-tour/' : '/treks/langtang-valley-trek/'}</code>: copper-underlined header, circular read-progress badge, search &amp; expand-all bar, and green-icon guide accordions.
           </p>
         </div>
         <div className="cms-actions-row">
@@ -432,7 +435,7 @@ export function DetailsSectionEditor({
                 {readCount}/{totalCount} read
               </span>
               <span className="trek-details-progress-status">
-                {getProgressStatusLabel(readCount, Math.max(1, totalCount))}
+                {getProgressStatusLabel(readCount, Math.max(1, totalCount), isTour)}
               </span>
             </div>
             {readCount > 0 && (
@@ -499,7 +502,11 @@ export function DetailsSectionEditor({
               className="trek-details-search-input"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search ${trekTitle.trim() || 'trek'} guides (e.g. altitude, permits, teahouses, food)...`}
+              placeholder={
+                isTour
+                  ? `Search ${trekTitle.trim() || 'tour'} guides (e.g. hotels, permits, flights, visa)...`
+                  : `Search ${trekTitle.trim() || 'trek'} guides (e.g. altitude, permits, teahouses, food)...`
+              }
               aria-label="Search guide topics"
             />
             {searchQuery && (
@@ -792,7 +799,7 @@ export function DetailsSectionEditor({
                           rows={6}
                           maxLength={8000}
                           className="trek-details-content-textarea"
-                          placeholder="Detailed practical advice for trekkers…"
+                          placeholder={isTour ? 'Detailed practical advice for travelers…' : 'Detailed practical advice for trekkers…'}
                           value={topic.content}
                           onChange={(e) => updateTopic(idx, { content: e.target.value })}
                         />

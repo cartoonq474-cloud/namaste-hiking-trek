@@ -169,4 +169,37 @@ describe('E08 Blog Management & XSS Sanitization', () => {
     expect(res.body.data.contentHtmlSanitized).toContain('Updated trail notes.');
     expect(res.body.data.contentHtmlSanitized).not.toContain('<script>');
   });
+
+  it('creates a structured editorial blog post using contentJson without requiring long contentHtml', async () => {
+    const res = await request(app)
+      .post('/api/v1/admin/blogs')
+      .set('Cookie', `nht_sid=${editorToken}`)
+      .set('X-CSRF-Token', editorCsrf)
+      .send({
+        title: 'Manaslu Circuit Permit Guide',
+        status: 'DRAFT',
+        contentJson: {
+          schemaVersion: 2,
+          editorMode: 'editorial',
+          lead: 'Everything you need to know about Manaslu RAP, MCAP, and licensed guide rules.',
+          keyTakeaways: {
+            enabled: true,
+            title: 'Key Takeaways',
+            items: ['Two trekkers minimum with a licensed guide.'],
+          },
+          sections: [
+            {
+              id: 'permits',
+              title: 'Required Permits',
+              blocks: [{ type: 'paragraph', html: 'Manaslu requires RAP, MCAP, and ACAP.' }],
+            },
+          ],
+        },
+      });
+
+    expect(res.status).toBe(201);
+    expect(res.body.data.slug).toBe('manaslu-circuit-permit-guide');
+    expect(res.body.data.contentJson.schemaVersion).toBe(2);
+    expect(res.body.data.readingTimeMin).toBeGreaterThanOrEqual(1);
+  });
 });

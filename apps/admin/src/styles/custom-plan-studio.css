@@ -1,0 +1,541 @@
+/* ==========================================================================
+   Custom Plan Page (/custom-plan) — Admin Dashboard Visual Section Studios
+   Mirrors custom-plan.html design tokens:
+     Stage Ice:   #F4F8FC / #DCEDF8
+     Deep Navy:   #0E2944 / #0F375D
+     Alpine Teal: #186766 / #1B6B6A / #E6F4F1
+     Guide Card:  linear-gradient(180deg, #EAF4FC 0%, #E0EFFA 72%, #DAEBF8 100%)
+   ========================================================================== */
+
+.cp-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cp-studio-zone {
+  border-radius: 10px;
+  cursor: pointer;
+  transition: box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.cp-studio-zone:hover {
+  box-shadow: 0 0 0 2px rgba(24, 103, 102, 0.35);
+}
+
+.cp-studio-zone.is-active {
+  box-shadow: 0 0 0 2.5px #186766;
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero Stage Preview (.inquiry-hero-stage)
+   -------------------------------------------------------------------------- */
+.cp-hero-preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #d3e5f2;
+  padding: 36px 24px 34px;
+  background-color: #f3f8fc;
+  isolation: isolate;
+}
+
+.cp-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #dcedf8;
+  background-size: cover;
+  background-position: center 34%;
+  filter: brightness(1.26) contrast(0.92) saturate(0.45);
+  opacity: 0.72;
+}
+
+.cp-hero-mist {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 28%, rgba(236, 246, 253, 0.88) 0%, rgba(236, 246, 253, 0.42) 65%, transparent 100%),
+    linear-gradient(180deg, rgba(215, 236, 250, 0.25) 0%, rgba(236, 245, 252, 0.65) 60%, #f4f8fc 100%);
+}
+
+.cp-hero-heading-wrap {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 10px 14px;
+}
+
+.cp-hero-title {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.72rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0e2944;
+}
+
+.cp-hero-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #2a4056;
+}
+
+.cp-hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 280px;
+  margin: 14px auto 0;
+  padding: 5px 10px;
+}
+
+.cp-hero-divider-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(71, 122, 124, 0.25), rgba(45, 108, 110, 0.88));
+}
+
+.cp-hero-divider-line.is-right {
+  background: linear-gradient(90deg, rgba(45, 108, 110, 0.88), rgba(71, 122, 124, 0.25));
+}
+
+.cp-hero-divider-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: contain;
+  display: block;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(14, 41, 68, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   2. Custom Inquiry Form Preview (.inquiry-form-card)
+   -------------------------------------------------------------------------- */
+.cp-stage-frame {
+  background: #f4f8fc;
+  border: 1px solid #d3e5f2;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.cp-form-card {
+  background: #ffffff;
+  border: 1px solid #dfeaef;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(14, 41, 68, 0.07);
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cp-form-zone {
+  padding: 10px;
+  margin: -4px;
+}
+
+.cp-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.cp-mock-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cp-mock-field--full {
+  grid-column: 1 / -1;
+}
+
+.cp-mock-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f2942;
+}
+
+.cp-mock-input {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cp-mock-phone {
+  display: flex;
+  align-items: stretch;
+}
+
+.cp-mock-dial {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  height: 36px;
+  border: 1px solid #cbd5e1;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  background: #f8fafc;
+  color: #0f2942;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cp-mock-phone .cp-mock-input {
+  flex: 1;
+  border-radius: 0 6px 6px 0;
+}
+
+.cp-mock-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.cp-mock-chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #155e5d;
+  background: #e6f4f1;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.cp-mock-textarea {
+  min-height: 60px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #7c8b9b;
+  font-size: 0.78rem;
+}
+
+.cp-mock-submit {
+  height: 42px;
+  border-radius: 6px;
+  background: #0f375d;
+  color: #ffffff;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cp-mock-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #2a3f54;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Destination Picker Catalog Preview (#cust-dest-menu)
+   -------------------------------------------------------------------------- */
+.cp-dest-preview-shell {
+  background: #f4f8fc;
+  border: 1px solid #d3e5f2;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.cp-dest-dropdown {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(14, 41, 68, 0.12);
+  overflow: hidden;
+}
+
+.cp-dest-search-bar {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cp-dest-search-bar input {
+  flex: 1;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f2942;
+}
+
+.cp-dest-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.cp-dest-tab {
+  padding: 4px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.14s ease;
+}
+
+.cp-dest-tab:hover {
+  border-color: #164070;
+  color: #0f375d;
+}
+
+.cp-dest-tab.is-active {
+  background: #0f375d;
+  border-color: #0f375d;
+  color: #ffffff;
+}
+
+.cp-dest-tab-count {
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+.cp-dest-list {
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.cp-dest-group-head {
+  padding: 7px 14px 5px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #186766;
+  background: #f8fbfd;
+  border-top: 1px solid #edf2f7;
+}
+
+.cp-dest-group-head:first-child {
+  border-top: none;
+}
+
+.cp-dest-row {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font-size: 0.82rem;
+  color: #0f2942;
+  cursor: pointer;
+}
+
+.cp-dest-row:hover {
+  background: #f1f5f9;
+}
+
+.cp-dest-row.is-selected {
+  background: #e8f2fa;
+  color: #0f375d;
+  font-weight: 700;
+}
+
+.cp-dest-days {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e6f4f1;
+  color: #155e5d;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cp-dest-row.is-selected .cp-dest-days {
+  background: #0f375d;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   4. Journey Guide Sidebar Card Preview (aside.inquiry-guide-card)
+   -------------------------------------------------------------------------- */
+.cp-guide-stage {
+  background: #f4f8fc;
+  border: 1px solid #d3e5f2;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.cp-guide-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 390px;
+  background: linear-gradient(180deg, #eaf4fc 0%, #e0effa 72%, #daebf8 100%);
+  border: 1px solid #d3e5f2;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(14, 41, 68, 0.08);
+  padding: 26px 24px 150px;
+}
+
+.cp-guide-card.is-white {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 75%, #eef5fb 100%);
+}
+
+.cp-guide-title {
+  margin: 0;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #0e2944;
+  line-height: 1.2;
+}
+
+.cp-guide-underline {
+  width: 44px;
+  height: 2.5px;
+  background: #1b6b6a;
+  border-radius: 2px;
+  margin: 10px 0 22px;
+}
+
+.cp-guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.cp-guide-step {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #163047;
+}
+
+.cp-guide-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #186766;
+  color: #ffffff;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cp-guide-divider {
+  height: 1px;
+  background: #c1d7e7;
+  margin: 22px 0 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.cp-guide-helper {
+  text-align: center;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #1b3852;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  padding: 6px 8px;
+}
+
+.cp-guide-quick-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.cp-guide-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #bfd7e6;
+  color: #0f375d;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.cp-guide-artwork {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 135px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cp-guide-artwork svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .cp-form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,1029 @@
+/* ==========================================================================
+   /peak-climbing-nepal — Admin Dashboard Visual Section Studios (8 Sections)
+   Mirrors peak-climbing-nepal.html design tokens:
+     Navy: #0C2B4E / #071D36
+     Emerald: #047857 / #059669 / #6EE7B7 / #ECFDF5
+     Snow surface: #F8FAFC | Border: #E2E8F0
+   ========================================================================== */
+
+.pc-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pc-studio-section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 20px;
+}
+
+.pc-studio-section-title {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #0c2b4e;
+  line-height: 1.22;
+}
+
+.pc-studio-section-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.pc-studio-canvas {
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 24px 20px;
+  background: #ffffff;
+}
+
+.pc-studio-canvas--snow {
+  background: #f8fafc;
+}
+
+.pc-studio-canvas.is-mobile-preview {
+  max-width: 410px;
+  margin: 0 auto;
+  padding: 18px 14px;
+}
+
+/* 1. Peak Climbing Hero Canvas (#peak-climbing-hero) */
+.pc-hero-canvas {
+  position: relative;
+  border-radius: 16px;
+  padding: 46px 28px;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  overflow: hidden;
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pc-hero-canvas.is-mobile-preview {
+  max-width: 410px;
+  margin: 0 auto;
+  padding: 34px 18px;
+  min-height: 250px;
+}
+
+.pc-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.pc-hero-title {
+  margin: 0 0 10px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: clamp(1.5rem, 2.7vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.pc-hero-desc {
+  margin: 0 auto;
+  max-width: 660px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+.pc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pc-hero-canvas.is-mobile-preview .pc-hero-actions {
+  flex-direction: column;
+  width: 100%;
+}
+
+.pc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #059669, #047857);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  box-shadow: 0 6px 18px rgba(4, 120, 87, 0.35);
+}
+
+.pc-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.84rem;
+  backdrop-filter: blur(6px);
+}
+
+/* 2. Best Peak Climbing Expeditions Grid (#best-treks) */
+.pc-trip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pc-studio-canvas.is-mobile-preview .pc-trip-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 1120px) {
+  .pc-trip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pc-trip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pc-trip-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  background: #0c2b4e;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 22px rgba(7, 29, 54, 0.14);
+}
+
+.pc-trip-card:hover {
+  transform: translateY(-2px);
+}
+
+.pc-trip-card.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22), 0 10px 24px rgba(7, 29, 54, 0.2);
+}
+
+.pc-trip-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pc-trip-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 29, 54, 0.34) 0%,
+    rgba(7, 29, 54, 0.2) 38%,
+    rgba(7, 29, 54, 0.86) 76%,
+    rgba(7, 29, 54, 0.96) 100%
+  );
+}
+
+.pc-trip-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.pc-trip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c2b4e;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.pc-trip-drawer-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(7, 29, 54, 0.65);
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 4px 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pc-trip-card-body {
+  position: relative;
+  z-index: 2;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pc-trip-subregion {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6ee7b7;
+}
+
+.pc-trip-title {
+  margin: 0;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.04rem;
+  font-weight: 800;
+  line-height: 1.24;
+  color: #ffffff;
+}
+
+.pc-trip-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: #e2e8f0;
+}
+
+.pc-trip-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #fbbf24;
+}
+
+.pc-trip-details-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.pc-trip-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pc-trip-price-label {
+  display: block;
+  font-size: 0.66rem;
+  color: #cbd5e1;
+}
+
+.pc-trip-price-value {
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.pc-trip-cta {
+  padding: 7px 12px;
+  border-radius: 9999px;
+  background: #059669;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Interactive Drawer Overlay inside Trip Card Preview */
+.pc-trip-drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgba(7, 29, 54, 0.95);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  color: #f8fafc;
+}
+
+.pc-trip-drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pc-trip-drawer-tag {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: rgba(110, 231, 183, 0.16);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  color: #6ee7b7;
+}
+
+.pc-trip-drawer-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.pc-trip-drawer-summary {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+}
+
+.pc-trip-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+}
+
+/* 3. Route Comparison Table Preview (#compare-peak-climbing-treks) */
+.pc-compare-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(12, 43, 78, 0.05);
+}
+
+.pc-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.pc-compare-table th {
+  background: #0c2b4e;
+  color: #ffffff;
+  padding: 12px 14px;
+  font-weight: 800;
+  font-size: 0.73rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pc-compare-th-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pc-compare-th-icon {
+  color: #6ee7b7;
+  display: inline-flex;
+}
+
+.pc-compare-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.pc-compare-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pc-compare-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.pc-compare-table tbody tr:hover td {
+  background: #ecfdf5;
+}
+
+.pc-compare-table tbody tr.is-selected td {
+  background: #d1fae5;
+}
+
+.pc-compare-trek-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #0c2b4e;
+}
+
+.pc-compare-trek-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pc-compare-challenge-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.pc-level-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 15px;
+}
+
+.pc-level-bar {
+  width: 3px;
+  border-radius: 1px;
+}
+
+/* 4. Choose by Experience Grid (.experience-grid) */
+.pc-exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pc-studio-canvas.is-mobile-preview .pc-exp-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 1000px) {
+  .pc-exp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pc-exp-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pc-exp-card:hover {
+  transform: translateY(-2px);
+}
+
+.pc-exp-card.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+}
+
+.pc-exp-img {
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+  display: block;
+  background: #e2e8f0;
+}
+
+.pc-exp-body {
+  padding: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pc-exp-title {
+  margin: 0 0 5px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0c2b4e;
+}
+
+.pc-exp-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.pc-text-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #047857;
+}
+
+/* 5. 3-Column Climbing Guide (.region-guide-grid) */
+.pc-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pc-studio-canvas.is-mobile-preview .pc-guide-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 1020px) {
+  .pc-guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pc-guide-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pc-guide-card.is-active {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+}
+
+.pc-guide-heading {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0c2b4e;
+}
+
+.pc-guide-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pc-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #334155;
+}
+
+.pc-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.45;
+}
+
+.pc-check-icon {
+  color: #059669;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pc-season-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pc-season-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.78rem;
+}
+
+.pc-season-note {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.pc-season-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pc-season-badge--excellent {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.pc-season-badge--good {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.pc-season-badge--rainy {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* 6. 4-Column Travel Logistics Grid (#peak-climbing-travel-logistics) */
+.pc-logistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pc-studio-canvas.is-mobile-preview .pc-logistics-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 1120px) {
+  .pc-logistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pc-logistics-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pc-logistics-card.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+}
+
+.pc-logistics-card h4 {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0c2b4e;
+}
+
+.pc-logistics-card ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.76rem;
+  color: #475569;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* 7. Deep Navy Trust Band (#peak-climbing-trust-band) */
+.pc-trust-canvas {
+  background: linear-gradient(135deg, #0c2b4e 0%, #071d36 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 34px 24px;
+  border: 1px solid rgba(110, 231, 183, 0.22);
+}
+
+.pc-trust-canvas.is-mobile-preview {
+  max-width: 410px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.pc-trust-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+
+.pc-trust-title {
+  margin: 0 0 10px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.pc-trust-desc {
+  margin: 0 auto 18px;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: #cbd5e1;
+}
+
+.pc-trust-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.pc-trust-canvas.is-mobile-preview .pc-trust-pillars {
+  grid-template-columns: 1fr;
+}
+
+.pc-trust-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.pc-trust-pillar.is-selected {
+  border-color: #6ee7b7;
+  background: rgba(110, 231, 183, 0.14);
+}
+
+.pc-trust-pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(110, 231, 183, 0.14);
+  border: 1px solid rgba(110, 231, 183, 0.3);
+  color: #6ee7b7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pc-trust-pillar strong {
+  display: block;
+  color: #6ee7b7;
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+}
+
+.pc-trust-pillar span {
+  font-size: 0.77rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+/* 8. FAQ Accordion & Sticky Specialist Planner (#peak-climbing-faq) */
+.pc-faq-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.pc-studio-canvas.is-mobile-preview .pc-faq-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 960px) {
+  .pc-faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pc-faq-frame {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pc-faq-item {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pc-faq-item:last-child {
+  border-bottom: none;
+}
+
+.pc-faq-item.is-selected {
+  background: #ecfdf5;
+}
+
+.pc-faq-trigger {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pc-faq-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pc-faq-bubble {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pc-faq-q {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #0c2b4e;
+  line-height: 1.35;
+}
+
+.pc-faq-a {
+  padding: 0 16px 14px 53px;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.pc-planner-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pc-planner-card.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+}
+
+.pc-planner-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.pc-planner-title {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0c2b4e;
+}
+
+.pc-planner-desc {
+  margin: 0 0 16px;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.pc-planner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #059669, #047857);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Reusable Studio Controls */
+.pc-item-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pc-item-pill {
+  padding: 5px 11px;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pc-item-pill.active {
+  background: #0c2b4e;
+  border-color: #0c2b4e;
+  color: #ffffff;
+}
+
+.pc-item-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pc-list-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pc-list-row input {
+  flex: 1;
+}

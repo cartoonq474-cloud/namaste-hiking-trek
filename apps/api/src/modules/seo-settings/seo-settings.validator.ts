@@ -70,6 +70,12 @@ export const updateRedirectSchema = z
   );
 
 export const idParamSchema = z.object({ id: z.string().uuid() });
+
+export const bulkRedirectSchema = z.object({
+  ids: z.array(z.string().uuid()).min(1).max(100),
+  action: z.enum(['activate', 'pause', 'delete']),
+});
+
 export const settingKeyParamSchema = z.object({
   key: z.string().trim().min(2).max(120).regex(/^[a-z0-9._-]+$/),
 });
@@ -78,4 +84,18 @@ export const upsertSettingSchema = z.object({
   valueJson: z.any(),
   group: z.string().trim().min(2).max(64).default('general'),
   isPublic: z.boolean().default(false),
+});
+
+export const batchUpsertSettingsSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        key: z.string().trim().min(2).max(120).regex(/^[a-z0-9._-]+$/),
+        valueJson: z.any(),
+        group: z.string().trim().min(2).max(64).default('general'),
+        isPublic: z.boolean().default(false),
+      })
+    )
+    .min(1)
+    .max(25),
 });

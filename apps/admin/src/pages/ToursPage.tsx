@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
+import { CheckSquare, Copy, Plus, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { RenderHtmlModal, RenderHtmlTarget } from '../components/RenderHtmlModal';
+import { ConfirmDialog } from '../components/ui/ConfirmDialog';
+import { QuickEditDrawer, QuickEditTarget } from '../components/ui/QuickEditDrawer';
+import { ReadinessModal } from '../components/ui/ReadinessModal';
+import { useToast } from '../components/ui/ToastContext';
 import {
   createEmptyTourStudioData,
   DestinationOption,
@@ -13,7 +19,9 @@ import {
   TrekSectionsData,
 } from '../components/TrekPackageStudio';
 import { useAuth } from '../context/AuthContext';
-import { ApiError, apiRequest } from '../lib/api';
+import { apiRequest } from '../lib/api';
+import { formatApiError, humanizeEnum } from '../lib/errorFormat';
+import { formatFrontendSyncNote, FrontendSyncPayload } from '../lib/frontendSync';
 
 interface TourRow {
   id: string;
@@ -24,8 +32,10 @@ interface TourRow {
   durationLabel?: string | null;
   priceAmount: string;
   currency: string;
+  bestSeason?: string | null;
   status: 'DRAFT' | 'PUBLISHED' | 'SCHEDULED' | 'ARCHIVED';
   isFeatured: boolean;
+  updatedAt?: string;
   region?: { id: string; name: string; slug: string } | null;
 }
 
@@ -170,23 +180,31 @@ function toTourStudioInitialData(d: TourDetail): TrekPackageStudioInitialData {
 }
 
 export function ToursPage() {
-  const { hasPermission } = useAuth();
+  const { user, hasPermission } = useAuth();
+  const toast = useToast();
+  const [searchParams] = useSearchParams();
+  const isSuperAdmin = Boolean(user?.roles.includes('super_admin'));
+
   const [rows, setRows] = useState<TourRow[]>([]);
   const [regions, setRegions] = useState<RegionOption[]>([]);
   const [destinations, setDestinations] = useState<DestinationOption[]>([]);
   const [mediaItems, setMediaItems] = useState<MediaOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(searchParams.get('q') || '');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
   // Studio view mode ('list' | 'create' | 'edit')
   const [studioMode, setStudioMode] = useState<'list' | 'create' | 'edit'>('list');
   const [studioInitial, setStudioInitial] = useState<TrekPackageStudioInitialData>(createEmptyTourStudioData());
+  const [studioUpdatedAt, setStudioUpdatedAt] = useState<string | undefined>(undefined);
   const [saving, setSaving] = useState(false);
   const [renderTarget, setRenderTarget] = useState<RenderHtmlTarget | null>(null);
+  const [quickEditTarget, setQuickEditTarget] = useState<QuickEditTarget | null>(null);
+  const [readinessTarget, setReadinessTarget] = useState<{ id: string; title: string } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<TourRow | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadTours = useCallback(async () => {
     setLoading(true);
@@ -220,71 +238,113 @@ export function ToursPage() {
 
   function openCreateStudio() {
     setError(null);
-    setNotice(null);
     setStudioInitial(createEmptyTourStudioData());
+    setStudioUpdatedAt(undefined);
     setStudioMode('create');
   }
 
   async function openEditStudio(id: string) {
     setError(null);
-    setNotice(null);
     try {
       const res = await apiRequest<TourDetail>(`/api/v1/admin/tours/${id}`);
       setStudioInitial(toTourStudioInitialData(res.data));
+      setStudioUpdatedAt(res.data.updatedAt);
       setStudioMode('edit');
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to load tour details');
+      toast.error(formatApiError(err, 'Could not load tour details.').message);
     }
   }
 
   async function handleStudioSubmit(payload: Record<string, unknown>) {
     setSaving(true);
     setError(null);
-    setNotice(null);
     try {
       if (studioMode === 'create') {
-        await apiRequest('/api/v1/admin/tours', {
+        const res = await apiRequest<{ frontendSync?: FrontendSyncPayload }>('/api/v1/admin/tours', {
           method: 'POST',
           body: payload,
         });
-        setNotice(`Created tour package "${String(payload.title)}".`);
+        const syncNote = formatFrontendSyncNote(res.data?.frontendSync);
+        const msg = `Created "${String(payload.title)}".${syncNote ? ` ${syncNote.text}` : ''}`;
+        if (syncNote?.isWarning) toast.info(msg);
+        else toast.success(msg);
       } else if (studioInitial.id) {
-        await apiRequest(`/api/v1/admin/tours/${studioInitial.id}`, {
+        const res = await apiRequest<{ frontendSync?: FrontendSyncPayload }>(`/api/v1/admin/tours/${studioInitial.id}`, {
           method: 'PATCH',
-          body: payload,
+          body: studioUpdatedAt ? { ...payload, expectedUpdatedAt: studioUpdatedAt } : payload,
         });
-        setNotice(`Saved all sections for "${String(payload.title)}".`);
+        const syncNote = formatFrontendSyncNote(res.data?.frontendSync);
+        const msg = `Saved all changes for "${String(payload.title)}".${syncNote ? ` ${syncNote.text}` : ''}`;
+        if (syncNote?.isWarning) toast.info(msg);
+        else toast.success(msg);
       }
       setStudioMode('list');
       await loadTours();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to save tour package');
+      const msg = formatApiError(err, 'Could not save this tour.').message;
+      setError(msg);
+      toast.error(msg);
     } finally {
       setSaving(false);
     }
   }
 
   async function handleStatus(id: string, nextStatus: 'DRAFT' | 'PUBLISHED') {
-    setError(null);
     try {
-      await apiRequest(`/api/v1/admin/tours/${id}/status`, {
+      const res = await apiRequest<{ frontendSync?: FrontendSyncPayload }>(`/api/v1/admin/tours/${id}/status`, {
         method: 'PATCH',
         body: { status: nextStatus },
       });
+      const syncNote = formatFrontendSyncNote(res.data?.frontendSync);
+      const base =
+        nextStatus === 'PUBLISHED'
+          ? syncNote?.written
+            ? 'Tour published and live on your website.'
+            : 'Tour marked Published in CMS.'
+          : 'Tour moved to drafts.';
+      const msg = syncNote ? `${base} ${syncNote.text}` : base;
+      if (syncNote?.isWarning) toast.info(msg);
+      else toast.success(msg);
       await loadTours();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to update tour status');
+      toast.error(formatApiError(err, 'Could not update tour status.').message);
     }
   }
 
-  async function handleDelete(id: string, tourTitle: string) {
-    if (!window.confirm(`Archive and remove "${tourTitle}"?`)) return;
-    setError(null);
+  async function handleDuplicate(tour: TourRow) {
     try {
-      await apiRequest(`/api/v1/admin/tours/${id}`, { method: 'DELETE' });
+      const res = await apiRequest<{ title: string }>(`/api/v1/admin/tours/${tour.id}/duplicate`, { method: 'POST' });
+      toast.success(`Duplicated as draft "${res.data.title}".`);
       await loadTours();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to delete tour');
+      toast.error(formatApiError(err, 'Could not duplicate this tour.').message);
+    }
+  }
+
+  async function handleConfirmDelete() {
+    if (!deleteTarget) return;
+    const removed = deleteTarget;
+    setDeleting(true);
+    try {
+      await apiRequest(`/api/v1/admin/tours/${removed.id}`, { method: 'DELETE' });
+      setDeleteTarget(null);
+      await loadTours();
+      toast.success(`Archived "${removed.title}".`, {
+        durationMs: 7000,
+        actionLabel: 'Undo',
+        onAction: () => {
+          void apiRequest(`/api/v1/admin/restore/tours/${removed.id}`, { method: 'POST' })
+            .then(() => {
+              toast.success(`Restored "${removed.title}".`);
+              return loadTours();
+            })
+            .catch(() => toast.error('Could not restore tour.'));
+        },
+      });
+    } catch (err) {
+      toast.error(formatApiError(err, 'Could not archive tour.').message);
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -308,7 +368,7 @@ export function ToursPage() {
             setStudioMode('list');
           }}
           onRenderHtml={
-            studioInitial.id
+            isSuperAdmin && studioInitial.id
               ? () => setRenderTarget({ entityType: 'tour', entityId: studioInitial.id!, title: studioInitial.title })
               : undefined
           }
@@ -329,20 +389,33 @@ export function ToursPage() {
     <div>
       <div className="cms-page-header">
         <div>
-          <h1 className="cms-page-title">Tour Packages</h1>
+          <h1 className="cms-page-title">Tours</h1>
           <p className="cms-page-subtitle">
-            Section-by-section Tour Studio for Cultural, Heritage, Wildlife, Nature, Helicopter, Jeep, Day &amp; Custom Tours.
+            Manage cultural, wildlife, heritage, helicopter, jeep, and day tours.
           </p>
         </div>
         {hasPermission('tours:create') && (
-          <button type="button" className="btn btn-primary" onClick={openCreateStudio}>
-            + New Tour Package
+          <button type="button" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={openCreateStudio}>
+            <Plus size={16} />
+            <span>New Tour</span>
           </button>
         )}
       </div>
 
       {error && <div className="alert-error">{error}</div>}
-      {notice && <div className="alert-success">{notice}</div>}
+
+      <div className="nht-pill-bar">
+        {(['', 'PUBLISHED', 'DRAFT', 'ARCHIVED'] as const).map((s) => (
+          <button
+            key={s || 'all'}
+            type="button"
+            className={`nht-pill-btn${statusFilter === s ? ' active' : ''}`}
+            onClick={() => setStatusFilter(s)}
+          >
+            {s === '' ? 'All' : humanizeEnum(s)}
+          </button>
+        ))}
+      </div>
 
       <div className="cms-card">
         <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
@@ -350,8 +423,8 @@ export function ToursPage() {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by title or slug…"
-            style={{ padding: '8px 12px', border: '1px solid var(--nht-border)', borderRadius: 8, minWidth: 260 }}
+            placeholder="Search tours by name or link…"
+            style={{ padding: '9px 12px', border: '1px solid var(--nht-border)', borderRadius: 8, flex: '1 1 260px', maxWidth: 420 }}
           />
           <select
             value={categoryFilter}
@@ -360,26 +433,18 @@ export function ToursPage() {
           >
             <option value="">All Categories</option>
             {TOUR_CATEGORIES.map((c) => (
-              <option key={c} value={c}>{c.replace('_', ' ')}</option>
+              <option key={c} value={c}>{humanizeEnum(c)}</option>
             ))}
-          </select>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            style={{ padding: '8px 12px', border: '1px solid var(--nht-border)', borderRadius: 8 }}
-          >
-            <option value="">All Statuses</option>
-            <option value="PUBLISHED">Published</option>
-            <option value="DRAFT">Draft</option>
-            <option value="SCHEDULED">Scheduled</option>
-            <option value="ARCHIVED">Archived</option>
           </select>
         </div>
 
         {loading ? (
-          <div>Loading tours…</div>
+          <div className="nht-page-loading">Loading tours…</div>
         ) : rows.length === 0 ? (
-          <p style={{ color: 'var(--nht-muted)', margin: 0 }}>No tour packages found.</p>
+          <div className="nht-empty-state">
+            <h3>No tours found</h3>
+            <p style={{ margin: 0 }}>Try clearing the search or category filter.</p>
+          </div>
         ) : (
           <table className="cms-table">
             <thead>
@@ -399,39 +464,81 @@ export function ToursPage() {
                     <div style={{ fontWeight: 600 }}>{tour.title}</div>
                     <div style={{ fontSize: '0.78rem', color: 'var(--nht-muted)' }}>/tour/{tour.slug}/</div>
                   </td>
-                  <td><span className="cms-role-pill">{tour.category.replace('_', ' ')}</span></td>
+                  <td><span className="cms-role-pill">{humanizeEnum(tour.category)}</span></td>
                   <td>{tour.durationLabel || `${tour.durationDays} days`}</td>
-                  <td>{tour.currency} {Number(tour.priceAmount).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-                  <td><span className={tour.status === 'PUBLISHED' ? 'badge-active' : 'cms-role-pill'}>{tour.status}</span></td>
+                  <td style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>
+                    {tour.currency} {Number(tour.priceAmount).toLocaleString()}
+                  </td>
+                  <td>
+                    <span className={`nht-status-pill nht-status-${tour.status.toLowerCase()}`}>
+                      {humanizeEnum(tour.status)}
+                    </span>
+                  </td>
                   <td>
                     <div className="cms-actions-row">
                       {hasPermission('tours:update') && (
-                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => void openEditStudio(tour.id)}>
-                          Edit Sections
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                          onClick={() =>
+                            setQuickEditTarget({
+                              entityKind: 'tour',
+                              id: tour.id,
+                              title: tour.title,
+                              priceAmount: String(tour.priceAmount),
+                              currency: tour.currency,
+                              durationDays: tour.durationDays,
+                              bestSeason: tour.bestSeason,
+                              status: tour.status,
+                              isFeatured: tour.isFeatured,
+                              updatedAt: tour.updatedAt,
+                            })
+                          }
+                        >
+                          <SlidersHorizontal size={13} /> Quick Edit
                         </button>
                       )}
-                      {hasPermission('tours:read') && (
+                      {hasPermission('tours:update') && (
+                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => void openEditStudio(tour.id)}>
+                          Edit
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="nht-icon-btn"
+                        title="Check publish readiness"
+                        onClick={() => setReadinessTarget({ id: tour.id, title: tour.title })}
+                      >
+                        <CheckSquare size={15} />
+                      </button>
+                      {hasPermission('tours:create') && (
+                        <button
+                          type="button"
+                          className="nht-icon-btn"
+                          title="Duplicate tour as draft"
+                          onClick={() => void handleDuplicate(tour)}
+                        >
+                          <Copy size={15} />
+                        </button>
+                      )}
+                      {isSuperAdmin && (
                         <button
                           type="button"
                           className="btn btn-secondary btn-sm"
                           onClick={() => setRenderTarget({ entityType: 'tour', entityId: tour.id, title: tour.title })}
                         >
-                          Render HTML
-                        </button>
-                      )}
-                      {hasPermission('tours:publish') && tour.status !== 'PUBLISHED' && (
-                        <button type="button" className="btn btn-primary btn-sm" onClick={() => void handleStatus(tour.id, 'PUBLISHED')}>
-                          Publish
-                        </button>
-                      )}
-                      {hasPermission('tours:update') && tour.status === 'PUBLISHED' && (
-                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => void handleStatus(tour.id, 'DRAFT')}>
-                          Unpublish
+                          Export HTML
                         </button>
                       )}
                       {hasPermission('tours:delete') && (
-                        <button type="button" className="btn btn-secondary btn-sm" style={{ color: 'var(--nht-danger)' }} onClick={() => void handleDelete(tour.id, tour.title)}>
-                          Delete
+                        <button
+                          type="button"
+                          className="nht-icon-btn"
+                          title="Archive tour"
+                          onClick={() => setDeleteTarget(tour)}
+                        >
+                          <Trash2 size={15} />
                         </button>
                       )}
                     </div>
@@ -442,6 +549,52 @@ export function ToursPage() {
           </table>
         )}
       </div>
+
+      {quickEditTarget && (
+        <QuickEditDrawer
+          target={quickEditTarget}
+          canPublish={hasPermission('tours:publish')}
+          onSaved={() => void loadTours()}
+          onOpenFullEditor={() => {
+            const id = quickEditTarget.id;
+            setQuickEditTarget(null);
+            void openEditStudio(id);
+          }}
+          onClose={() => setQuickEditTarget(null)}
+        />
+      )}
+
+      {readinessTarget && (
+        <ReadinessModal
+          entityKind="tour"
+          entityId={readinessTarget.id}
+          title={readinessTarget.title}
+          canPublish={hasPermission('tours:publish')}
+          onPublish={() => {
+            const id = readinessTarget.id;
+            setReadinessTarget(null);
+            void handleStatus(id, 'PUBLISHED');
+          }}
+          onOpenEditor={() => {
+            const id = readinessTarget.id;
+            setReadinessTarget(null);
+            void openEditStudio(id);
+          }}
+          onClose={() => setReadinessTarget(null)}
+        />
+      )}
+
+      {deleteTarget && (
+        <ConfirmDialog
+          title="Archive Tour?"
+          description={`Hide "${deleteTarget.title}" from your website? You can undo right after archiving.`}
+          confirmLabel="Archive Tour"
+          danger
+          busy={deleting}
+          onConfirm={() => void handleConfirmDelete()}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      )}
 
       {renderTarget && (
         <RenderHtmlModal

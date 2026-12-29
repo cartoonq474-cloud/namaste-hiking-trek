@@ -171,7 +171,7 @@ export const trekSectionsDataSchema = z
     packingList: z
       .object({
         heading: z.string().trim().max(220).optional().default(''),
-        rentalNotice: z.string().trim().max(300).optional().default("Don't have it? Rent it with us — USD 1/day per item"),
+        rentalNotice: z.string().trim().max(300).optional().default(''),
         intro: z.string().trim().max(600).optional().default(''),
         bottomNote: z.string().trim().max(1200).optional().default(''),
         categories: z
@@ -231,6 +231,32 @@ export const trekSectionsDataSchema = z
             sourceforge: z.string().trim().max(80).optional().default('120 Verified Reviews'),
           })
           .optional(),
+        platformReviews: z
+          .record(
+            z.enum(['google', 'tripadvisor', 'trustpilot', 'sourceforge']),
+            z.object({
+              score: z.string().trim().max(16).optional().default('4.9'),
+              countLabel: z.string().trim().max(80).optional().default(''),
+              leaveReviewLabel: z.string().trim().max(60).optional().default('Leave a Review'),
+              leaveReviewUrl: z.string().trim().max(500).optional().default(''),
+              cards: z
+                .array(
+                  z.object({
+                    authorName: z.string().trim().min(1).max(120),
+                    rating: z.string().trim().max(16).optional().default('5.0'),
+                    dateLabel: z.string().trim().max(60).optional().default(''),
+                    title: z.string().trim().max(200).optional().default(''),
+                    content: z.string().trim().min(1).max(2500),
+                    reviewUrl: z.string().trim().max(500).optional().default(''),
+                    avatarUrl: z.string().trim().max(1000).optional().default(''),
+                  })
+                )
+                .max(20)
+                .optional()
+                .default([]),
+            })
+          )
+          .optional(),
         videoReviews: z
           .array(
             z.object({
@@ -255,6 +281,7 @@ export const trekSectionsDataSchema = z
               content: z.string().trim().min(1).max(2500),
               guideName: z.string().trim().max(120).optional().default(''),
               helpfulVotes: z.number().int().min(0).max(9999).optional().default(0),
+              avatarUrl: z.string().trim().max(1000).optional().default(''),
             })
           )
           .max(12)
@@ -306,6 +333,10 @@ export const publicTreksQuerySchema = paginationQuerySchema.extend({
   maxDays: z.coerce.number().int().max(90).optional(),
   maxPrice: z.coerce.number().positive().optional(),
   featured: z
+    .enum(['true', 'false'])
+    .transform((v) => v === 'true')
+    .optional(),
+  summary: z
     .enum(['true', 'false'])
     .transform((v) => v === 'true')
     .optional(),
@@ -365,7 +396,14 @@ export const createTrekPackageSchema = z.object({
   seo: seoInputSchema.optional(),
 });
 
-export const updateTrekPackageSchema = createTrekPackageSchema.partial();
+export const updateTrekPackageSchema = createTrekPackageSchema.partial().extend({
+  expectedUpdatedAt: z.string().datetime().optional(),
+});
+
+export const bulkTrekStatusSchema = z.object({
+  ids: z.array(z.string().uuid()).min(1).max(50),
+  status: z.enum(['DRAFT', 'PUBLISHED', 'ARCHIVED']),
+});
 
 export const updateTrekStatusSchema = z.object({
   status: z.nativeEnum(PublicationStatus),

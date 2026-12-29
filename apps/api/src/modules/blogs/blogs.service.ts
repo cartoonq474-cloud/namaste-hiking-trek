@@ -16,6 +16,64 @@ function buildPublishedWhere(now: Date): Prisma.BlogPostWhereInput {
   };
 }
 
+function extractTextFromEditorialJson(contentJson: unknown): string {
+  if (!contentJson || typeof contentJson !== 'object' || Array.isArray(contentJson)) return '';
+  const doc = contentJson as Record<string, any>;
+  const parts: string[] = [];
+
+  if (typeof doc.lead === 'string') parts.push(doc.lead);
+  if (Array.isArray(doc.intro)) {
+    for (const p of doc.intro) if (typeof p === 'string') parts.push(p);
+  }
+  const tk = doc.keyTakeaways || doc.tldr;
+  if (tk && tk.enabled !== false && Array.isArray(tk.items)) {
+    if (typeof tk.title === 'string') parts.push(tk.title);
+    for (const item of tk.items) if (typeof item === 'string') parts.push(item);
+  }
+  if (Array.isArray(doc.sections)) {
+    for (const sec of doc.sections) {
+      if (typeof sec?.title === 'string') parts.push(sec.title);
+      if (Array.isArray(sec?.blocks)) {
+        for (const block of sec.blocks) {
+          if (typeof block?.html === 'string') parts.push(block.html);
+          if (typeof block?.text === 'string') parts.push(block.text);
+          if (typeof block?.heading === 'string') parts.push(block.heading);
+          if (typeof block?.description === 'string') parts.push(block.description);
+          if (Array.isArray(block?.paragraphs)) {
+            for (const p of block.paragraphs) if (typeof p === 'string') parts.push(p);
+          }
+          if (Array.isArray(block?.items)) {
+            for (const it of block.items) {
+              if (typeof it === 'string') parts.push(it);
+              else if (it && typeof it === 'object') {
+                if (typeof it.question === 'string') parts.push(it.question);
+                if (typeof it.answerHtml === 'string') parts.push(it.answerHtml);
+                else if (typeof it.answerText === 'string') parts.push(it.answerText);
+              }
+            }
+          }
+          if (Array.isArray(block?.rows)) {
+            for (const row of block.rows) {
+              if (Array.isArray(row)) {
+                for (const cell of row) if (typeof cell === 'string') parts.push(cell);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return parts.join(' ');
+}
+
+function deriveReadingTimeMinutes(sanitizedHtml: string | undefined, contentJson: unknown): number {
+  const editorialText = extractTextFromEditorialJson(contentJson);
+  const candidate = editorialText.trim().length > (sanitizedHtml || '').replace(/<[^>]+>/g, '').trim().length
+    ? editorialText
+    : sanitizedHtml || editorialText;
+  return estimateReadingTimeMinutes(candidate);
+}
+
 export async function listPublicBlogs(filter: {
   page: number;
   limit: number;
@@ -51,7 +109,7 @@ export async function listPublicBlogs(filter: {
       where,
       skip,
       take,
-      orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
+      orderBy: [{ isFeatured: 'desc' }, { publishedAt: 'desc' }, { createdAt: 'desc' }],
       select: {
         id: true,
         title: true,
@@ -60,6 +118,8 @@ export async function listPublicBlogs(filter: {
         readingTimeMin: true,
         isFeatured: true,
         publishedAt: true,
+        updatedAt: true,
+        contentJson: true,
         author: { select: { id: true, fullName: true, avatarUrl: true } },
         category: { select: { id: true, name: true, slug: true } },
         featuredImage: { select: { id: true, secureUrl: true, altText: true } },
@@ -69,7 +129,31 @@ export async function listPublicBlogs(filter: {
     prisma.blogPost.count({ where }),
   ]);
 
-  return { data: rows, meta: buildPaginationMeta(filter.page, filter.limit, total) };
+  const data = rows.map((row) => {
+    const json = row.contentJson && typeof row.contentJson === 'object' && !Array.isArray(row.contentJson)
+      ? (row.contentJson as Record<string, any>)
+      : null;
+    const coverImageUrl =
+      row.featuredImage?.secureUrl ||
+      (typeof json?.coverImageUrl === 'string' && json.coverImageUrl) ||
+      (typeof json?.coverImage === 'string' && json.coverImage) ||
+      null;
+    const authorDisplayName =
+      (json?.author && typeof json.author.name === 'string' && json.author.name) ||
+      row.author?.fullName ||
+      null;
+    const updatedDateLabel =
+      (typeof json?.updatedDate === 'string' && json.updatedDate) || null;
+    const { contentJson: _omitted, ...rest } = row;
+    return {
+      ...rest,
+      coverImageUrl,
+      authorDisplayName,
+      updatedDateLabel,
+    };
+  });
+
+  return { data, meta: buildPaginationMeta(filter.page, filter.limit, total) };
 }
 
 export async function getPublicBlogBySlug(slug: string) {
@@ -94,6 +178,7 @@ export async function getPublicBlogBySlug(slug: string) {
               status: true,
               deletedAt: true,
               publishedAt: true,
+              category: { select: { id: true, name: true, slug: true } },
               featuredImage: { select: { secureUrl: true, altText: true } },
             },
           },
@@ -123,17 +208,30 @@ export async function listAdminBlogs(filter: {
   page: number;
   limit: number;
   status?: PublicationStatus;
+  category?: string;
+  featured?: boolean;
   q?: string;
 }) {
   const { skip, take } = getPaginationOffsets(filter.page, filter.limit);
   const where: Prisma.BlogPostWhereInput = {
     deletedAt: null,
     ...(filter.status ? { status: filter.status } : {}),
+    ...(filter.featured !== undefined ? { isFeatured: filter.featured } : {}),
+    ...(filter.category
+      ? {
+          OR: [{ categoryId: filter.category }, { category: { slug: filter.category } }],
+        }
+      : {}),
     ...(filter.q
       ? {
-          OR: [
-            { title: { contains: filter.q, mode: 'insensitive' } },
-            { slug: { contains: filter.q, mode: 'insensitive' } },
+          AND: [
+            {
+              OR: [
+                { title: { contains: filter.q, mode: 'insensitive' } },
+                { slug: { contains: filter.q, mode: 'insensitive' } },
+                { excerpt: { contains: filter.q, mode: 'insensitive' } },
+              ],
+            },
           ],
         }
       : {}),
@@ -144,10 +242,12 @@ export async function listAdminBlogs(filter: {
       where,
       skip,
       take,
-      orderBy: { createdAt: 'desc' },
+      orderBy: [{ isFeatured: 'desc' }, { updatedAt: 'desc' }, { createdAt: 'desc' }],
       include: {
         author: { select: { id: true, fullName: true } },
         category: { select: { id: true, name: true, slug: true } },
+        featuredImage: { select: { id: true, secureUrl: true, title: true, altText: true } },
+        postTags: { include: { blogTag: { select: { id: true, name: true, slug: true } } } },
       },
     }),
     prisma.blogPost.count({ where }),
@@ -170,8 +270,15 @@ export async function createBlogPost(
     throw new BadRequestError('scheduledAt is required when scheduling a blog post', 'SCHEDULED_AT_REQUIRED');
   }
 
-  const sanitizedHtml = sanitizeRichHtml(input.contentHtml);
-  const readingTimeMin = estimateReadingTimeMinutes(sanitizedHtml);
+  const editorialText = extractTextFromEditorialJson(input.contentJson);
+  const rawHtml = typeof input.contentHtml === 'string' ? input.contentHtml : '';
+  const sanitizedHtml = sanitizeRichHtml(rawHtml);
+  const plainHtmlLen = sanitizedHtml.replace(/<[^>]+>/g, '').trim().length;
+  if (plainHtmlLen < 10 && editorialText.trim().length < 10) {
+    throw new BadRequestError('Article content must include at least 10 characters of text', 'CONTENT_REQUIRED');
+  }
+
+  const readingTimeMin = deriveReadingTimeMinutes(sanitizedHtml, input.contentJson);
   const now = new Date();
 
   const created = await prisma.$transaction(async (tx) => {
@@ -181,7 +288,7 @@ export async function createBlogPost(
         slug,
         excerpt: input.excerpt ?? null,
         contentJson: input.contentJson ?? { type: 'doc', content: [] },
-        contentHtmlSanitized: sanitizedHtml,
+        contentHtmlSanitized: sanitizedHtml || `<p>${editorialText.slice(0, 500)}</p>`,
         readingTimeMin,
         authorId: actor.actorId,
         categoryId: input.categoryId ?? null,
@@ -293,9 +400,27 @@ export async function getAdminBlogById(id: string) {
   const post = await prisma.blogPost.findFirst({
     where: { id, deletedAt: null },
     include: {
-      author: { select: { id: true, fullName: true } },
+      author: { select: { id: true, fullName: true, avatarUrl: true } },
       category: { select: { id: true, name: true, slug: true } },
+      featuredImage: { select: { id: true, secureUrl: true, title: true, altText: true } },
       postTags: { include: { blogTag: true } },
+      galleryImages: { orderBy: { sortOrder: 'asc' }, include: { mediaAsset: true } },
+      relatedPosts: {
+        orderBy: { sortOrder: 'asc' },
+        include: {
+          relatedPost: {
+            select: {
+              id: true,
+              title: true,
+              slug: true,
+              excerpt: true,
+              status: true,
+              category: { select: { id: true, name: true, slug: true } },
+              featuredImage: { select: { secureUrl: true, altText: true } },
+            },
+          },
+        },
+      },
     },
   });
   if (!post) throw new NotFoundError('Blog post not found', 'BLOG_NOT_FOUND');
@@ -320,10 +445,19 @@ export async function updateBlogPost(
     if (conflict) throw new ConflictError(`Blog slug '${input.slug}' already exists`, 'SLUG_EXISTS');
   }
 
+  if (input.status === PublicationStatus.SCHEDULED && !input.scheduledAt && !existing.scheduledAt) {
+    throw new BadRequestError('scheduledAt is required when scheduling a blog post', 'SCHEDULED_AT_REQUIRED');
+  }
+
   const sanitizedHtml =
     input.contentHtml !== undefined ? sanitizeRichHtml(input.contentHtml) : undefined;
-  const readingTimeMin =
-    sanitizedHtml !== undefined ? estimateReadingTimeMinutes(sanitizedHtml) : undefined;
+  const shouldRecalcReadTime = sanitizedHtml !== undefined || input.contentJson !== undefined;
+  const readingTimeMin = shouldRecalcReadTime
+    ? deriveReadingTimeMinutes(
+        sanitizedHtml ?? existing.contentHtmlSanitized ?? '',
+        input.contentJson !== undefined ? input.contentJson : existing.contentJson
+      )
+    : undefined;
 
   const updated = await prisma.$transaction(async (tx) => {
     const post = await tx.blogPost.update({
@@ -338,6 +472,9 @@ export async function updateBlogPost(
         ...(input.categoryId !== undefined ? { categoryId: input.categoryId } : {}),
         ...(input.featuredImageId !== undefined ? { featuredImageId: input.featuredImageId } : {}),
         ...(input.isFeatured !== undefined ? { isFeatured: input.isFeatured } : {}),
+        ...(input.scheduledAt !== undefined
+          ? { scheduledAt: input.scheduledAt ? new Date(input.scheduledAt) : null }
+          : {}),
         ...(input.status !== undefined
           ? {
               status: input.status,
@@ -353,6 +490,19 @@ export async function updateBlogPost(
       if (input.tagIds.length) {
         await tx.blogPostTag.createMany({
           data: input.tagIds.map((blogTagId: string) => ({ blogPostId: id, blogTagId })),
+        });
+      }
+    }
+    if (input.relatedPostIds) {
+      await tx.blogRelatedPost.deleteMany({ where: { blogPostId: id } });
+      const uniqueRelated = (input.relatedPostIds as string[]).filter((rid) => rid !== id);
+      if (uniqueRelated.length) {
+        await tx.blogRelatedPost.createMany({
+          data: uniqueRelated.map((relatedPostId, idx) => ({
+            blogPostId: id,
+            relatedPostId,
+            sortOrder: idx,
+          })),
         });
       }
     }

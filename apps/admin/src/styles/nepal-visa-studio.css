@@ -1,0 +1,785 @@
+/* ==========================================================================
+   Nepal Visa Guide Page (/nepal-visa) — Admin Dashboard Visual Section Studios
+   Mirrors nepal-visa.html & index.css design tokens
+   (#071D36 navy, #0F172A slate-900, #10B981/#059669 emerald, #EEF6FC info blue, #D97706 amber)
+   ========================================================================== */
+
+.nv-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nv-zone {
+  border-radius: 12px;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  cursor: pointer;
+}
+
+.nv-zone:hover {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+}
+
+.nv-zone.is-active {
+  box-shadow: 0 0 0 2.5px #10b981;
+}
+
+.nv-zone--dark {
+  padding: 12px 16px;
+}
+
+.nv-zone--light {
+  padding: 10px 12px;
+  margin: -10px -12px 12px;
+}
+
+.nv-preview-surface {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.nv-sec-h2 {
+  margin: 0 0 8px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.nv-sec-intro {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.62;
+}
+
+/* 1. Full-Screen Visa Hero Preview (.guide-hero-section.visa-fullscreen-hero) */
+.nv-hero-canvas {
+  border-radius: 18px;
+  min-height: 310px;
+  padding: 36px 28px 18px;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(15, 23, 42, 0.35);
+  box-shadow: 0 12px 28px rgba(7, 29, 54, 0.2);
+}
+
+.nv-hero-body {
+  max-width: 740px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nv-hero-badge {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  padding: 4px 14px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.nv-hero-title {
+  margin: 0 0 10px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.nv-hero-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  max-width: 640px;
+}
+
+.nv-hero-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.nv-hero-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: 1px solid #10b981;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nv-hero-pill-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nv-hero-footer-cue {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.nv-scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+}
+
+/* 2. Visa Fees Table & Callout (.guide-data-table + .guide-callout) */
+.nv-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.nv-fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.nv-fee-table th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.nv-fee-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.nv-fee-table tr:last-child td {
+  border-bottom: none;
+}
+
+.nv-fee-table tbody tr:hover td {
+  background: #fafcfe;
+}
+
+.nv-fee-table tbody tr.is-selected td {
+  background: #ecfdf5;
+}
+
+.nv-fee-amount {
+  color: #10b981;
+  font-weight: 800;
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+
+.nv-callout {
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.nv-callout--info {
+  background: #eef6fc;
+  color: #1e3a8a;
+}
+
+.nv-callout--info .nv-callout-icon,
+.nv-callout--info .nv-callout-title {
+  color: #1e40af;
+}
+
+.nv-callout--success {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.nv-callout--success .nv-callout-icon,
+.nv-callout--success .nv-callout-title {
+  color: #047857;
+}
+
+.nv-callout--warning {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.nv-callout--warning .nv-callout-icon,
+.nv-callout--warning .nv-callout-title {
+  color: #b45309;
+}
+
+.nv-callout--emergency {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.nv-callout--emergency .nv-callout-icon,
+.nv-callout--emergency .nv-callout-title {
+  color: #dc2626;
+}
+
+.nv-callout-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.nv-callout-title {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.nv-callout-body {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+/* 3. KTM Airport Arrival Steps (.visa-step-card) */
+.nv-steps-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nv-step-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nv-step-card:hover {
+  border-color: #10b981;
+}
+
+.nv-step-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.2);
+}
+
+.nv-step-badge {
+  background: #10b981;
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.nv-step-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.nv-step-content h4 {
+  margin: 0 0 6px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.nv-step-content p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.58;
+}
+
+.nv-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #10b981;
+  font-weight: 700;
+}
+
+/* 4. Mandatory Entry Documents Grid (.visa-req-grid) */
+.nv-req-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nv-req-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 15px 16px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nv-req-card:hover {
+  border-color: #10b981;
+}
+
+.nv-req-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.2);
+}
+
+.nv-req-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.nv-icon-emerald {
+  display: inline-flex;
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.nv-req-card-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.52;
+}
+
+/* 5. Nationalities & Exemptions (#eligibility) */
+.nv-elig-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nv-elig-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.86rem;
+  color: #334155;
+  line-height: 1.58;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nv-elig-card:hover {
+  border-color: #10b981;
+}
+
+.nv-elig-card.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.2);
+}
+
+.nv-elig-card--restricted.is-active {
+  border-color: #d97706;
+  box-shadow: 0 0 0 2.5px rgba(217, 119, 6, 0.22);
+}
+
+.nv-elig-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  vertical-align: middle;
+  color: #0f172a;
+}
+
+/* 6. Extending Your Visa Summary Card (#extension) */
+.nv-extension-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nv-extension-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nv-extension-row:hover {
+  background: #f8fafc;
+}
+
+.nv-extension-row.is-active {
+  background: #ecfdf5;
+  box-shadow: inset 0 0 0 1.5px #10b981;
+}
+
+.nv-extension-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.nv-extension-text {
+  font-size: 0.87rem;
+  color: #475569;
+  line-height: 1.58;
+}
+
+.nv-extension-text strong {
+  color: #0f172a;
+}
+
+/* 7. Visa FAQs Accordion (.faq-frame-container) */
+.nv-faq-frame {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.nv-faq-item {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.nv-faq-item:last-child {
+  border-bottom: none;
+}
+
+.nv-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nv-faq-trigger:hover {
+  background: #f8fafc;
+}
+
+.nv-faq-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nv-faq-bubble {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nv-faq-q {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.nv-faq-chevron {
+  color: #64748b;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.nv-faq-chevron.rotated {
+  transform: rotate(180deg);
+  color: #059669;
+}
+
+.nv-faq-answer {
+  padding: 0 18px 16px 58px;
+}
+
+.nv-faq-answer p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* 8. Sticky Visa Guide Sidebar (.guide-sidebar-nav) */
+.nv-sidebar-preview-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.nv-sidebar-preview-hint {
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.nv-sidebar-hint-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #047857;
+  background: #ecfdf5;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  margin-bottom: 10px;
+}
+
+.nv-sidebar-preview-hint p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.nv-sidebar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.nv-sidebar-title {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.nv-sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nv-sidebar-link {
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.nv-sidebar-link:hover {
+  background: #f8fafc;
+  color: #10b981;
+}
+
+.nv-sidebar-link.is-active {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+  font-weight: 700;
+}
+
+.nv-sidebar-link code {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.nv-sidebar-related {
+  margin-top: 16px;
+  padding: 14px 10px 6px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.nv-sidebar-related h5 {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.nv-sidebar-related-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #10b981;
+  margin-bottom: 5px;
+}
+
+.nv-related-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Shared Chip Selector & Sub-Editor Box */
+.nv-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.nv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nv-chip:hover {
+  border-color: #10b981;
+}
+
+.nv-chip.active {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.nv-chip-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.nv-chip-meta {
+  color: #059669;
+  font-weight: 800;
+}
+
+.nv-chip-truncate {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nv-editor-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.nv-editor-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+@media (max-width: 820px) {
+  .nv-req-grid,
+  .nv-sidebar-preview-stage,
+  .nv-related-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

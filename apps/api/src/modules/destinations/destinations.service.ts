@@ -159,6 +159,7 @@ export async function listAdminDestinations(filter: { page: number; limit: numbe
       orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
       include: {
         region: { select: { id: true, name: true, slug: true } },
+        featuredImage: { select: { id: true, secureUrl: true, title: true, altText: true } },
         _count: { select: { packageDestinations: true } },
       },
     }),
@@ -291,9 +292,55 @@ export async function listAdminRegions() {
     where: { deletedAt: null },
     orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
     include: {
+      featuredImage: { select: { id: true, secureUrl: true, title: true, altText: true } },
       _count: { select: { destinations: true, trekkingPackages: true, tourPackages: true } },
     },
   });
+}
+
+export async function getAdminRegionById(id: string) {
+  const region = await prisma.region.findFirst({
+    where: { id, deletedAt: null },
+    include: {
+      featuredImage: { select: { id: true, secureUrl: true, title: true, altText: true } },
+      destinations: {
+        where: { deletedAt: null },
+        orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
+        select: { id: true, name: true, slug: true, status: true, altitudeMaxM: true },
+      },
+      trekkingPackages: {
+        where: { deletedAt: null },
+        orderBy: [{ displayOrder: 'asc' }, { title: 'asc' }],
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          durationDays: true,
+          priceAmount: true,
+          currency: true,
+          difficulty: true,
+          maxAltitudeM: true,
+          shortDescription: true,
+          status: true,
+          featuredImage: { select: { id: true, secureUrl: true, title: true, altText: true } },
+        },
+      },
+      tourPackages: {
+        where: { deletedAt: null },
+        orderBy: [{ displayOrder: 'asc' }, { title: 'asc' }],
+        select: { id: true, title: true, slug: true, durationDays: true, priceAmount: true, status: true },
+      },
+      _count: { select: { destinations: true, trekkingPackages: true, tourPackages: true } },
+    },
+  });
+  if (!region) throw new NotFoundError('Region not found', 'REGION_NOT_FOUND');
+
+  const seo = await prisma.seoMetadata.findUnique({
+    where: { entityType_entityId: { entityType: SeoEntityType.REGION, entityId: region.id } },
+    include: { ogImage: { select: { id: true, secureUrl: true, title: true, altText: true } } },
+  });
+
+  return { ...region, seo };
 }
 
 export async function createRegion(
@@ -306,17 +353,41 @@ export async function createRegion(
   const existing = await prisma.region.findUnique({ where: { slug } });
   if (existing) throw new ConflictError(`Region slug '${slug}' already exists`, 'SLUG_EXISTS');
 
-  const created = await prisma.region.create({
-    data: {
-      name: input.name,
-      slug,
-      shortDescription: input.shortDescription ?? null,
-      description: input.description ?? null,
-      featuredImageId: input.featuredImageId ?? null,
-      displayOrder: input.displayOrder ?? 0,
-      status: input.status ?? PublicationStatus.DRAFT,
-      publishedAt: input.status === PublicationStatus.PUBLISHED ? new Date() : null,
-    },
+  const created = await prisma.$transaction(async (tx) => {
+    const region = await tx.region.create({
+      data: {
+        name: input.name,
+        slug,
+        shortDescription: input.shortDescription ?? null,
+        description: input.description ?? null,
+        sectionsData: input.sectionsData === null ? Prisma.JsonNull : input.sectionsData ?? undefined,
+        featuredImageId: input.featuredImageId ?? null,
+        displayOrder: input.displayOrder ?? 0,
+        status: input.status ?? PublicationStatus.DRAFT,
+        publishedAt: input.status === PublicationStatus.PUBLISHED ? new Date() : null,
+      },
+    });
+
+    if (input.seo) {
+      await tx.seoMetadata.create({
+        data: {
+          entityType: SeoEntityType.REGION,
+          entityId: region.id,
+          metaTitle: input.seo.metaTitle || null,
+          metaDescription: input.seo.metaDescription || null,
+          canonicalUrl: input.seo.canonicalUrl || null,
+          robotsDirective: input.seo.robotsDirective || null,
+          ogTitle: input.seo.ogTitle || null,
+          ogDescription: input.seo.ogDescription || null,
+          ogImageId: input.seo.ogImageId ?? null,
+          ogType: input.seo.ogType || 'website',
+          includeInSitemap: input.seo.includeInSitemap ?? true,
+          sitemapPriority: input.seo.sitemapPriority ?? 0.8,
+        },
+      });
+    }
+
+    return region;
   });
 
   await recordActivityLog({
@@ -335,7 +406,10 @@ export async function createRegion(
 export async function getAdminDestinationById(id: string) {
   const dest = await prisma.destination.findFirst({
     where: { id, deletedAt: null },
-    include: { region: { select: { id: true, name: true, slug: true } } },
+    include: {
+      region: { select: { id: true, name: true, slug: true } },
+      featuredImage: { select: { id: true, secureUrl: true, title: true, altText: true } },
+    },
   });
   if (!dest) throw new NotFoundError('Destination not found', 'DESTINATION_NOT_FOUND');
   return dest;
@@ -365,6 +439,7 @@ export async function updateDestination(
       ...(input.description !== undefined ? { description: input.description } : {}),
       ...(input.altitudeMaxM !== undefined ? { altitudeMaxM: input.altitudeMaxM } : {}),
       ...(input.bestSeason !== undefined ? { bestSeason: input.bestSeason } : {}),
+      ...(input.featuredImageId !== undefined ? { featuredImageId: input.featuredImageId } : {}),
       ...(input.isFeatured !== undefined ? { isFeatured: input.isFeatured } : {}),
       ...(input.displayOrder !== undefined ? { displayOrder: input.displayOrder } : {}),
     },
@@ -396,22 +471,54 @@ export async function updateRegion(
     if (conflict) throw new ConflictError(`Region slug '${input.slug}' already exists`, 'SLUG_EXISTS');
   }
 
-  const updated = await prisma.region.update({
-    where: { id },
-    data: {
-      ...(input.name !== undefined ? { name: input.name } : {}),
-      ...(input.slug !== undefined ? { slug: input.slug } : {}),
-      ...(input.shortDescription !== undefined ? { shortDescription: input.shortDescription } : {}),
-      ...(input.description !== undefined ? { description: input.description } : {}),
-      ...(input.displayOrder !== undefined ? { displayOrder: input.displayOrder } : {}),
-      ...(input.status !== undefined
-        ? {
-            status: input.status,
-            publishedAt:
-              input.status === PublicationStatus.PUBLISHED ? existing.publishedAt ?? new Date() : existing.publishedAt,
-          }
-        : {}),
-    },
+  const updated = await prisma.$transaction(async (tx) => {
+    const region = await tx.region.update({
+      where: { id },
+      data: {
+        ...(input.name !== undefined ? { name: input.name } : {}),
+        ...(input.slug !== undefined ? { slug: input.slug } : {}),
+        ...(input.shortDescription !== undefined ? { shortDescription: input.shortDescription } : {}),
+        ...(input.description !== undefined ? { description: input.description } : {}),
+        ...(input.sectionsData !== undefined
+          ? { sectionsData: input.sectionsData === null ? Prisma.JsonNull : input.sectionsData }
+          : {}),
+        ...(input.featuredImageId !== undefined ? { featuredImageId: input.featuredImageId } : {}),
+        ...(input.displayOrder !== undefined ? { displayOrder: input.displayOrder } : {}),
+        ...(input.status !== undefined
+          ? {
+              status: input.status,
+              publishedAt:
+                input.status === PublicationStatus.PUBLISHED ? existing.publishedAt ?? new Date() : existing.publishedAt,
+            }
+          : {}),
+      },
+    });
+
+    if (input.seo) {
+      const seoPayload = {
+        metaTitle: input.seo.metaTitle || null,
+        metaDescription: input.seo.metaDescription || null,
+        canonicalUrl: input.seo.canonicalUrl || null,
+        robotsDirective: input.seo.robotsDirective || null,
+        ogTitle: input.seo.ogTitle || null,
+        ogDescription: input.seo.ogDescription || null,
+        ogImageId: input.seo.ogImageId ?? null,
+        ogType: input.seo.ogType || 'website',
+        includeInSitemap: input.seo.includeInSitemap ?? true,
+        sitemapPriority: input.seo.sitemapPriority ?? 0.8,
+      };
+      await tx.seoMetadata.upsert({
+        where: { entityType_entityId: { entityType: SeoEntityType.REGION, entityId: region.id } },
+        update: seoPayload,
+        create: {
+          entityType: SeoEntityType.REGION,
+          entityId: region.id,
+          ...seoPayload,
+        },
+      });
+    }
+
+    return region;
   });
 
   await recordActivityLog({
@@ -425,4 +532,27 @@ export async function updateRegion(
   });
 
   return updated;
+}
+
+export async function softDeleteRegion(
+  id: string,
+  actor: { actorId: string; ipAddress?: string; userAgent?: string }
+) {
+  const existing = await prisma.region.findFirst({ where: { id, deletedAt: null } });
+  if (!existing) throw new NotFoundError('Region not found', 'REGION_NOT_FOUND');
+
+  await prisma.region.update({
+    where: { id },
+    data: { deletedAt: new Date(), status: PublicationStatus.ARCHIVED },
+  });
+
+  await recordActivityLog({
+    actorId: actor.actorId,
+    action: 'regions.delete',
+    entityType: 'region',
+    entityId: existing.id,
+    summary: `Archived & soft-deleted region "${existing.name}"`,
+    ipAddress: actor.ipAddress,
+    userAgent: actor.userAgent,
+  });
 }

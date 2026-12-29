@@ -1,0 +1,441 @@
+/* ==========================================================================
+   /terms-and-conditions Page — Admin Dashboard Visual Section Studios (9 Sections)
+   Mirrors terms-and-conditions.html exact visual design tokens:
+   - Hero (.terms-hero): linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.94))
+     over Himalayan mountain photo, white 2.75rem H1, #e2e8f0 lead, #10b981 Last Updated stamp
+   - Cards (.terms-card): #ffffff surface, 1px solid #e2e8f0, 16px radius,
+     0 4px 20px rgba(0, 0, 0, 0.04), 24px emerald (#10b981) icon + #0f172a H2, #475569 body
+   - Highlight Boxes (.terms-highlight-box): #f8fafc surface, 4px left border
+     (#10b981 emerald for Operational License, #ef4444 red for Mandatory Insurance,
+      #3b82f6 blue for Operations Team Contact, #f59e0b amber optional)
+   ========================================================================== */
+
+.terms-studio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Interactive clickable preview zone */
+.terms-studio-zone {
+  border-radius: 12px;
+  transition: box-shadow 0.16s ease, background-color 0.16s ease;
+  cursor: pointer;
+}
+
+.terms-studio-zone:hover {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.32);
+}
+
+.terms-studio-zone.is-active {
+  box-shadow: 0 0 0 2.5px #10b981;
+}
+
+.terms-studio-zone--dark {
+  padding: 10px 14px;
+}
+
+.terms-studio-zone--light {
+  padding: 8px 10px;
+}
+
+/* Viewport preview toggle bar */
+.terms-studio-viewport-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.terms-studio-viewport-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.terms-studio-viewport-btn.active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* 1. Terms Hero Banner Canvas (.terms-hero) */
+.terms-studio-hero-canvas {
+  position: relative;
+  border-radius: 16px;
+  padding: 44px 28px 34px;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.55);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  transition: max-width 0.2s ease, padding 0.2s ease;
+}
+
+.terms-studio-hero-canvas.is-mobile-preview {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 32px 18px 26px;
+}
+
+.terms-studio-hero-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.terms-studio-hero-title {
+  margin: 0 0 10px;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.terms-studio-hero-subtitle {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #e2e8f0;
+}
+
+.terms-studio-hero-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #10b981;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+/* 2-9. Terms & Conditions Elevated Document Card (.terms-card) */
+.terms-studio-canvas-shell {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.terms-studio-card {
+  max-width: 820px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: max-width 0.2s ease, padding 0.2s ease;
+}
+
+.terms-studio-card.is-mobile-preview {
+  max-width: 390px;
+  padding: 20px 18px;
+}
+
+.terms-studio-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.terms-studio-card-head-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.terms-studio-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #10b981;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.terms-studio-card-title {
+  margin: 0;
+  font-family: 'Outfit', Inter, sans-serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.terms-studio-anchor-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.terms-studio-para {
+  margin: 0;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.72;
+}
+
+.terms-studio-inline-email {
+  color: #10b981;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.terms-studio-para-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.terms-studio-para-item {
+  border-radius: 10px;
+  padding: 8px 10px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.terms-studio-para-item:hover {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.terms-studio-para-item.is-selected {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+/* Bullet List inside .terms-card */
+.terms-studio-bullet-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.terms-studio-bullet-item {
+  color: #475569;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.terms-studio-bullet-item:hover {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.terms-studio-bullet-item.is-selected {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.terms-studio-bullet-item strong {
+  color: #0f172a;
+}
+
+/* Highlight Callout Box (.terms-highlight-box) */
+.terms-studio-highlight-box {
+  background: #f8fafc;
+  border-left: 4px solid #10b981;
+  padding: 16px 18px;
+  border-radius: 0 12px 12px 0;
+  color: #334155;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  transition: box-shadow 0.16s ease, background-color 0.16s ease;
+  cursor: pointer;
+}
+
+.terms-studio-highlight-box.tone-emerald {
+  border-left-color: #10b981;
+}
+
+.terms-studio-highlight-box.tone-red {
+  border-left-color: #ef4444;
+  background: #fefafa;
+}
+
+.terms-studio-highlight-box.tone-blue {
+  border-left-color: #3b82f6;
+}
+
+.terms-studio-highlight-box.tone-amber {
+  border-left-color: #f59e0b;
+  background: #fffdf7;
+}
+
+.terms-studio-highlight-box:hover {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+
+.terms-studio-highlight-box.tone-red:hover {
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.28);
+}
+
+.terms-studio-highlight-box.tone-blue:hover {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.28);
+}
+
+.terms-studio-highlight-box.is-active {
+  box-shadow: 0 0 0 2.5px #10b981;
+}
+
+.terms-studio-highlight-box.tone-red.is-active {
+  box-shadow: 0 0 0 2.5px #ef4444;
+}
+
+.terms-studio-highlight-box.tone-blue.is-active {
+  box-shadow: 0 0 0 2.5px #3b82f6;
+}
+
+.terms-studio-highlight-box.tone-amber.is-active {
+  box-shadow: 0 0 0 2.5px #f59e0b;
+}
+
+/* Operations Team Contact rows inside Section 7 highlight box */
+.terms-studio-contact-lines {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.terms-studio-contact-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.terms-studio-contact-email {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.terms-studio-contact-whatsapp {
+  color: #10b981;
+  font-weight: 600;
+}
+
+/* Tone pill selector */
+.terms-studio-tone-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.terms-studio-tone-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.terms-studio-tone-btn.active {
+  border-color: #0f172a;
+  background: #f8fafc;
+}
+
+.terms-studio-tone-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+/* Icon picker strip */
+.terms-studio-icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.terms-studio-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.terms-studio-icon-btn:hover {
+  border-color: #10b981;
+  color: #047857;
+}
+
+.terms-studio-icon-btn.active {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+}
+
+@media (max-width: 720px) {
+  .terms-studio-card {
+    padding: 18px 16px;
+  }
+  .terms-studio-hero-canvas {
+    padding: 28px 16px 24px;
+  }
+}

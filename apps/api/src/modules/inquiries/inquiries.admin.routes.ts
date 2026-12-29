@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+import { BookingRequestStatus, InquiryStatus } from '@prisma/client';
 import { Router } from 'express';
 import { prisma } from '../../config/prisma';
 import { requireAuth } from '../../middleware/auth';
@@ -5,9 +7,15 @@ import { requireCsrf } from '../../middleware/csrf';
 import { requirePermission } from '../../middleware/rbac';
 import { validate } from '../../middleware/validate';
 import { recordActivityLog } from '../../utils/audit';
-import { NotFoundError } from '../../utils/httpError';
+import { ConflictError, NotFoundError } from '../../utils/httpError';
 import { buildPaginationMeta, getPaginationOffsets } from '../../utils/pagination';
 import { sendCreated, sendNoContent, sendSuccess } from '../../utils/response';
+
+function generateBookingReference(): string {
+  const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const randPart = crypto.randomBytes(2).toString('hex').toUpperCase();
+  return `BKG-${datePart}-${randPart}`;
+}
 import {
   adminInquiriesQuerySchema,
   assignInquirySchema,
@@ -254,6 +262,79 @@ export function createAdminInquiriesRouter(): Router {
         });
 
         sendCreated(res, note);
+      } catch (err) {
+        next(err);
+      }
+    }
+  );
+
+  router.post(
+    '/:id/convert-to-booking',
+    requirePermission('inquiries:update', 'bookings:update'),
+    validate({ params: inquiryIdParamSchema }),
+    async (req, res, next) => {
+      try {
+        const id = String(req.params.id);
+        const existing = await prisma.inquiry.findFirst({
+          where: { id, deletedAt: null },
+          include: { bookingRequests: { where: { deletedAt: null }, select: { id: true, referenceCode: true } } },
+        });
+        if (!existing) throw new NotFoundError('Inquiry not found', 'INQUIRY_NOT_FOUND');
+
+        if (existing.bookingRequests.length > 0) {
+          throw new ConflictError(
+            `This inquiry is already linked to booking ${existing.bookingRequests[0].referenceCode}`,
+            'BOOKING_ALREADY_EXISTS'
+          );
+        }
+
+        const booking = await prisma.$transaction(async (tx) => {
+          const created = await tx.bookingRequest.create({
+            data: {
+              referenceCode: generateBookingReference(),
+              inquiryId: existing.id,
+              trekkingPackageId: existing.trekkingPackageId,
+              tourPackageId: existing.tourPackageId,
+              customerName: existing.customerName,
+              email: existing.email,
+              phone: existing.phone,
+              country: existing.country,
+              preferredStartDate: existing.preferredTravelDate,
+              travelerCount: existing.travelerCount ?? 1,
+              specialRequests: existing.message,
+              status: BookingRequestStatus.REVIEWING,
+              assignedToId: existing.assignedToId ?? req.auth!.user.id,
+            },
+          });
+
+          await tx.inquiry.update({
+            where: { id: existing.id },
+            data: { status: InquiryStatus.CONFIRMED },
+          });
+
+          await tx.inquiryNote.create({
+            data: {
+              inquiryId: existing.id,
+              authorId: req.auth!.user.id,
+              note: `Converted to booking request ${created.referenceCode}.`,
+              isInternal: true,
+            },
+          });
+
+          return created;
+        });
+
+        await recordActivityLog({
+          actorId: req.auth!.user.id,
+          action: 'inquiries.convert_to_booking',
+          entityType: 'booking_request',
+          entityId: booking.id,
+          summary: `Converted inquiry ${existing.referenceCode} into booking ${booking.referenceCode}`,
+          ipAddress: req.ip,
+          userAgent: req.header('User-Agent'),
+        });
+
+        sendCreated(res, booking);
       } catch (err) {
         next(err);
       }

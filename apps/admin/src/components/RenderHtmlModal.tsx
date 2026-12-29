@@ -3,7 +3,7 @@ import { Code2, Copy, Download, Eye, HardDriveDownload, RefreshCw } from 'lucide
 import { ApiError, apiRequest } from '../lib/api';
 import { Modal } from './Modal';
 
-export type RenderHtmlEntityType = 'trek' | 'tour' | 'blog' | 'page';
+export type RenderHtmlEntityType = 'trek' | 'tour' | 'blog' | 'page' | 'region';
 
 export interface RenderHtmlTarget {
   entityType: RenderHtmlEntityType;

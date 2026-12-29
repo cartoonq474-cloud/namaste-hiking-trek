@@ -14,6 +14,7 @@ const READ_PERMISSION_MAP: Record<RenderEntityType, PermissionCode> = {
   tour: 'tours:read',
   blog: 'blogs:read',
   page: 'pages:read',
+  region: 'destinations:read',
 };
 
 const WRITE_PERMISSION_MAP: Record<RenderEntityType, PermissionCode[]> = {
@@ -21,6 +22,7 @@ const WRITE_PERMISSION_MAP: Record<RenderEntityType, PermissionCode[]> = {
   tour: ['tours:update', 'tours:publish'],
   blog: ['blogs:update', 'blogs:publish'],
   page: ['pages:update', 'pages:publish'],
+  region: ['destinations:update', 'destinations:publish'],
 };
 
 function assertRenderPermission(req: Request, entityType: RenderEntityType, writeToDisk: boolean): void {
@@ -52,7 +54,7 @@ export function createAdminRenderHtmlRouter(): Router {
     const repoRoot = resolveRepoRoot();
     sendSuccess(res, {
       canWriteToDisk: Boolean(repoRoot),
-      supportedEntityTypes: ['trek', 'tour', 'blog', 'page'],
+      supportedEntityTypes: ['trek', 'tour', 'blog', 'page', 'region'],
     });
   });
 

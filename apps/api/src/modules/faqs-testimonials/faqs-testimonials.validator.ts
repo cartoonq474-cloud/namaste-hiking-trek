@@ -5,6 +5,7 @@ import { paginationQuerySchema } from '../../utils/pagination';
 export const publicFaqsQuerySchema = z.object({
   category: z.string().trim().max(80).optional(),
   packageSlug: z.string().trim().max(160).optional(),
+  scope: z.enum(['all', 'global', 'package']).optional(),
   featured: z
     .enum(['true', 'false'])
     .transform((v) => v === 'true')
@@ -13,6 +14,8 @@ export const publicFaqsQuerySchema = z.object({
 
 export const publicTestimonialsQuerySchema = paginationQuerySchema.extend({
   packageSlug: z.string().trim().max(160).optional(),
+  sourcePlatform: z.string().trim().max(64).optional(),
+  minRating: z.coerce.number().int().min(1).max(5).optional(),
   featured: z
     .enum(['true', 'false'])
     .transform((v) => v === 'true')
@@ -34,6 +37,12 @@ export const createFaqSchema = z.object({
 
 export const updateFaqSchema = createFaqSchema.partial();
 
+export const bulkFaqActionSchema = z.object({
+  ids: z.array(z.string().uuid()).min(1).max(200),
+  action: z.enum(['publish', 'draft', 'archive', 'feature', 'unfeature', 'delete', 'set_category']),
+  category: z.string().trim().min(2).max(80).optional(),
+});
+
 export const createTestimonialSchema = z.object({
   authorName: z.string().trim().min(2).max(160),
   authorCountry: z.string().trim().max(100).nullable().optional(),
@@ -52,3 +61,8 @@ export const createTestimonialSchema = z.object({
 });
 
 export const updateTestimonialSchema = createTestimonialSchema.partial();
+
+export const bulkTestimonialActionSchema = z.object({
+  ids: z.array(z.string().uuid()).min(1).max(200),
+  action: z.enum(['publish', 'draft', 'archive', 'feature', 'unfeature', 'delete']),
+});

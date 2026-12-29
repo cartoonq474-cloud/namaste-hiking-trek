@@ -94,21 +94,94 @@ async function main() {
   }
 
   console.log('Seeding default site settings...');
-  await prisma.siteSetting.upsert({
-    where: { key: 'brand.contact' },
-    update: {},
-    create: {
+  const defaultSettings = [
+    {
       key: 'brand.contact',
       group: 'general',
       isPublic: true,
       valueJson: {
-        companyName: 'Namaste Hiking Trek',
         email: 'info@namastehikingtrek.com',
+        secondaryEmail: 'namastehikingtrek@outlook.com',
+        phone: '+977 984-9009919',
         whatsapp: '+9779849009919',
-        location: 'Kathmandu, Nepal',
+        emergencyPhone: '+977 984-9009919',
+        officeHours: 'Sun – Fri, 9:00 AM – 7:00 PM NPT',
+        googleMapsUrl:
+          'https://www.google.com/maps/search/?api=1&query=Ekata+Basti+Marg+Nayabazar+Kathmandu+44600+Nepal',
+        address: 'Ekata Basti Marg, Nayabazar (Ward-16), Kathmandu 44600, Bagmati Province, Nepal',
       },
     },
-  });
+    {
+      key: 'brand.identity',
+      group: 'brand',
+      isPublic: true,
+      valueJson: {
+        companyName: 'Namaste Hiking Trek',
+        tagline: 'Best Trekking Company in Nepal',
+        websiteUrl: 'https://www.namastehikingtrek.com',
+        establishedYear: '2016',
+        licenseNumber: 'DoT License 3556/083/84 · OCR Reg. 391349/82/83 · PAN 623606649',
+        accreditations: 'TAAN, NMA, NTB, NATHM, HRA • TripAdvisor Best of the Best 2024 & 2025',
+        footerAbout:
+          'More than a destination. Discover the people, places and moments that make a Himalayan journey unforgettable.',
+      },
+    },
+    {
+      key: 'brand.social',
+      group: 'social',
+      isPublic: true,
+      valueJson: {
+        facebook: 'https://www.facebook.com/profile.php?id=61567404111243',
+        instagram: 'https://www.instagram.com/namastehikingtrek',
+        youtube: 'https://www.youtube.com/@namastehikingtrek',
+        x: 'https://x.com/namastehiking',
+        linkedin: 'https://www.linkedin.com/company/namaste-hiking-trek',
+        pinterest: 'https://www.pinterest.com/namastehikingtrek',
+        tripadvisor:
+          'https://www.tripadvisor.com/Attraction_Review-g293890-d11885776-Reviews-Nepal_Intrepid_Treks-Kathmandu_Kathmandu_Valley_Bagmati_Zone_Central_Region.html',
+        googleReviews: 'https://share.google/ybz3bWUMXRhirCxem',
+        trustpilot: 'https://www.trustpilot.com/review/heavenhimalaya.com',
+        tiktok: '',
+      },
+    },
+    {
+      key: 'booking.defaults',
+      group: 'booking',
+      isPublic: true,
+      valueJson: {
+        defaultCurrency: 'USD',
+        responseTimeText: 'Replies within 4 hours (under 15 mins on WhatsApp)',
+        notificationEmail: 'info@namastehikingtrek.com',
+        depositPolicy:
+          '20% deposit for standard treks (30% for restricted areas & peak climbing); balance payable upon arrival in Kathmandu',
+        bookingNotice:
+          'No online payment is charged when submitting an inquiry. Our Kathmandu team replies within 4 hours with a tailored itinerary and transparent quote.',
+        acceptingBookings: true,
+        enableWhatsappWidget: true,
+      },
+    },
+    {
+      key: 'site.announcement',
+      group: 'site',
+      isPublic: true,
+      valueJson: {
+        enabled: false,
+        seasonalMode: 'festive',
+        message:
+          'Autumn 2026 & Spring 2027 Himalayan Departures Now Open — Complimentary Kathmandu Airport Pickup Included!',
+        ctaLabel: 'Explore All Treks',
+        ctaUrl: '/nepal-trekking-packages',
+      },
+    },
+  ];
+
+  for (const setting of defaultSettings) {
+    await prisma.siteSetting.upsert({
+      where: { key: setting.key },
+      update: {},
+      create: setting,
+    });
+  }
 
   // Initial Super Admin (only seeded when email + password are provided or in non-production)
   const adminEmail = process.env.SEED_ADMIN_EMAIL || (process.env.NODE_ENV !== 'production' ? 'admin@namastehikingtrek.com' : '');
