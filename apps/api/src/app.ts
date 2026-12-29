@@ -7,6 +7,7 @@ import pinoHttp from 'pino-http';
 import { buildCorsOptions } from './config/cors';
 import { env } from './config/env';
 import { logger } from './config/logger';
+import { checkDatabaseHealth } from './config/prisma';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { requestIdMiddleware } from './middleware/requestId';
 import { createHealthRouter, type ReadinessCheck } from './routes/health.routes';
@@ -54,3 +55,9 @@ export function createApp(options: CreateAppOptions = {}): Express {
 
   return app;
 }
+
+const app = createApp({
+  readinessChecks: [{ name: 'database', check: checkDatabaseHealth }],
+});
+
+export default app;
