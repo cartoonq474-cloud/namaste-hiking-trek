@@ -17865,82 +17865,27 @@ textarea {
 /* ==========================================================================
    Travel Insurance Guide Layout & Components
    ========================================================================== */
-body.ins-fullscreen-page .top-utility-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 101;
-  transition: transform 0.3s ease;
-}
-
-body.ins-fullscreen-page:has(.main-header.header-scrolled) .top-utility-bar {
-  transform: translateY(-100%);
-}
-
 body.ins-fullscreen-page .main-header {
-  position: fixed;
-  top: var(--topbar-height, 42px);
-  left: 0;
-  right: 0;
-  width: 100%;
-  background: linear-gradient(180deg, rgba(7, 19, 36, 0.72) 0%, rgba(7, 19, 36, 0.22) 72%, rgba(7, 19, 36, 0) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: top 0.3s ease, background 0.35s ease, background-color 0.35s ease, backdrop-filter 0.35s ease, border-bottom 0.35s ease, box-shadow 0.35s ease;
-}
-
-body.ins-fullscreen-page .main-header:not(.header-scrolled) .brand-title {
-  color: #FFFFFF;
-}
-
-body.ins-fullscreen-page .main-header:not(.header-scrolled) .brand-subtitle {
-  color: #34D399;
-}
-
-body.ins-fullscreen-page .main-header:not(.header-scrolled) .hamburger-bar {
   background-color: #FFFFFF;
+  border-bottom: 1px solid rgba(12, 43, 78, 0.08);
 }
 
-body.ins-fullscreen-page .main-header:has(.nav-menu.active),
 body.ins-fullscreen-page .main-header.header-scrolled {
-  top: 0;
-  background: rgba(255, 255, 255, 0.94);
+  background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(12, 43, 78, 0.09);
   box-shadow: 0 4px 24px rgba(7, 29, 54, 0.08);
 }
 
-body.ins-fullscreen-page .main-header:has(.nav-menu.active) .brand-title {
-  color: var(--color-primary-navy, #0C2B4E);
-}
-
-body.ins-fullscreen-page .main-header:has(.nav-menu.active) .brand-subtitle {
-  color: #047857;
-}
-
-body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
-  background-color: var(--color-primary-navy, #0C2B4E);
-}
-
-@media (min-width: 1025px) {
-  body.ins-fullscreen-page .main-header:not(.header-scrolled) .nav-link {
-    color: rgba(255, 255, 255, 0.92);
-  }
-  body.ins-fullscreen-page .main-header:not(.header-scrolled) .nav-link:hover,
-  body.ins-fullscreen-page .main-header:not(.header-scrolled) .nav-link.active {
-    color: #FFFFFF;
-  }
-}
-
 .ins-hero-fullscreen {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - var(--header-height, 80px) - var(--topbar-height, 42px));
+  min-height: calc(100svh - var(--header-height, 80px) - var(--topbar-height, 42px));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: calc(var(--header-height, 80px) + var(--topbar-height, 42px) + 28px) 0 36px 0;
+  padding: 52px 0 48px 0;
   background-color: #071526;
   background-image:
     linear-gradient(105deg, rgba(8, 20, 38, 0.90) 0%, rgba(12, 31, 56, 0.74) 52%, rgba(8, 20, 38, 0.86) 100%),
@@ -18505,7 +18450,7 @@ body.ins-fullscreen-page .main-header:has(.nav-menu.active) .hamburger-bar {
   }
 
   .ins-hero-fullscreen {
-    padding: calc(var(--header-height, 80px) + 24px) 0 36px 0;
+    padding: 36px 0 36px 0;
   }
 }
 

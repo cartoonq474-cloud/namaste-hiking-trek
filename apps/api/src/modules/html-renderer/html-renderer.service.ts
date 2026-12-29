@@ -2037,7 +2037,7 @@ function buildFallbackPackageTemplate(isTour: boolean): string {
   <meta name="twitter:description" content="{{TWITTER_DESCRIPTION}}">
   <meta name="twitter:image" content="{{TWITTER_IMAGE}}">
   {{JSON_LD}}
-  <link rel="stylesheet" href="../index.css?v=73">
+  <link rel="stylesheet" href="../index.css?v=74">
 </head>
 <body>
   {{SITE_HEADER}}
@@ -3679,7 +3679,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
   ${jsonLdHtml}
 
   ${fontsHtml}
-  <link rel="stylesheet" href="${rootPrefix}index.css?v=73">
+  <link rel="stylesheet" href="${rootPrefix}index.css?v=74">
   <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2">
   <link rel="stylesheet" href="${rootPrefix}css/blog-post.css?v=16">
 </head>
@@ -7338,7 +7338,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
   <meta property="og:image" content="${escapeAttr(ogImageUrl)}" />
   <link rel="icon" href="${rootPrefix}favicon.ico" sizes="any" />${fontsBlock}
-  <link rel="stylesheet" href="${rootPrefix}index.css?v=73" />
+  <link rel="stylesheet" href="${rootPrefix}index.css?v=74" />
   <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2" />${aboutHeroBtnStyle}${hasTeamPageSections ? `\n  ${TEAM_PAGE_INLINE_STYLE}` : ''}${guideProfileComposition ? `\n  ${guideProfileComposition.inlineStyle}` : ''}${hasPeakClimbingPageSections ? `\n  ${PEAK_CLIMBING_INLINE_STYLE}` : ''}${hasRestrictedAreaPageSections ? `\n  ${RESTRICTED_AREA_INLINE_STYLE}` : ''}${bundledInlineStyles}${personJsonLd}${faqJsonLd}
 </head>
 <body${mergedBodyClass ? ` class="${escapeAttr(mergedBodyClass)}"` : ''}>
@@ -8067,7 +8067,7 @@ ${faqItems
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="index.css?v=73">
+  <link rel="stylesheet" href="index.css?v=74">
   <link rel="stylesheet" href="css/festive.css?v=2">
 
   <!-- JSON-LD Structured Data Schema -->
