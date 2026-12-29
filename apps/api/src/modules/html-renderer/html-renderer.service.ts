@@ -11,6 +11,7 @@ import { getAdminRegionById } from '../destinations/destinations.service';
 import { getAdminTrekById } from '../packages/packages.service';
 import { getAdminTourById } from '../tours/tours.service';
 import { renderContactStructuredSection } from './contact.renderer';
+import { BUNDLED_PARTIALS } from './bundled-partials';
 import { renderNepalTourPackagesStructuredSection } from './nepal-tour-packages.renderer';
 import { renderAboutUsStructuredSection } from './about-us.renderer';
 import { renderBlogsPageStructuredSection } from './blogs-page.renderer';
@@ -121,10 +122,14 @@ export function resolveRepoRoot(): string | null {
 }
 
 function readRepoFile(repoRoot: string | null, relPath: string): string | null {
-  if (!repoRoot) return null;
-  const full = path.join(repoRoot, relPath);
-  if (!fs.existsSync(full)) return null;
-  return fs.readFileSync(full, 'utf8').replace(/\r\n/g, '\n');
+  if (repoRoot) {
+    const full = path.join(repoRoot, relPath);
+    if (fs.existsSync(full)) {
+      return fs.readFileSync(full, 'utf8').replace(/\r\n/g, '\n');
+    }
+  }
+  const normalized = relPath.replace(/\\/g, '/').replace(/^\/+/, '');
+  return BUNDLED_PARTIALS[normalized] ?? null;
 }
 
 function escapeHtml(raw: unknown): string {
@@ -7928,6 +7933,7 @@ export interface FrontendSyncResult {
   reason:
     | 'created'
     | 'updated'
+    | 'live_cms_synced'
     | 'unpublished_removed'
     | 'existing_custom_html'
     | 'not_published'
@@ -7988,6 +7994,24 @@ export async function syncEntityHtmlIfSafe(
 
   const repoRoot = resolveRepoRoot();
   if (!repoRoot) {
+    if (process.env.VERCEL) {
+      const expectedRel = getExpectedRelativePath(entityType, slug);
+      if (status !== PublicationStatus.PUBLISHED) {
+        return {
+          written: false,
+          removed: false,
+          path: expectedRel,
+          reason: 'not_published',
+        };
+      }
+      return {
+        written: true,
+        removed: false,
+        path: expectedRel,
+        reason: 'live_cms_synced',
+        message: `Live website synced (${expectedRel}) — changes appear on www.namastehikingtrek.com within seconds.`,
+      };
+    }
     return { written: false, removed: false, path: null, reason: 'workspace_unavailable' };
   }
 
@@ -8064,6 +8088,15 @@ export async function removeCmsGeneratedHtmlIfExists(
 
   const repoRoot = resolveRepoRoot();
   if (!repoRoot) {
+    if (process.env.VERCEL) {
+      const expectedRel = getExpectedRelativePath(entityType, slug);
+      return {
+        written: false,
+        removed: true,
+        path: expectedRel,
+        reason: 'unpublished_removed',
+      };
+    }
     return { written: false, removed: false, path: null, reason: 'workspace_unavailable' };
   }
   try {
@@ -8160,5 +8193,149 @@ export async function renderEntityHtml(
     ...rendered,
     writtenToDisk,
     writtenAbsolutePath,
+  };
+}
+
+export interface LiveRenderedHtmlResult {
+  entityType: RenderEntityType;
+  slug: string;
+  relativePath: string;
+  html: string;
+  updatedAt: Date;
+}
+
+export async function renderLiveHtmlByPath(rawPath: string): Promise<LiveRenderedHtmlResult | null> {
+  const cleaned = String(rawPath || '/')
+    .split('?')[0]
+    .split('#')[0]
+    .replace(/\/{2,}/g, '/')
+    .trim();
+
+  const withoutTrailing = cleaned.length > 1 ? cleaned.replace(/\/+$/, '') : cleaned;
+  const withoutExt = withoutTrailing.replace(/\.html$/i, '').toLowerCase();
+  const normalized = withoutExt === '' ? '/' : withoutExt;
+
+  let entityType: RenderEntityType | null = null;
+  let entityId: string | null = null;
+  let entitySlug: string | null = null;
+  let updatedAt: Date = new Date();
+
+  if (normalized === '/' || normalized === '/index') {
+    const page = await prisma.page.findFirst({
+      where: {
+        slug: { in: ['home', 'index'] },
+        status: PublicationStatus.PUBLISHED,
+        deletedAt: null,
+      },
+      select: { id: true, slug: true, updatedAt: true },
+    });
+    if (page) {
+      entityType = 'page';
+      entityId = page.id;
+      entitySlug = page.slug;
+      updatedAt = page.updatedAt;
+    }
+  } else if (normalized.startsWith('/treks/')) {
+    const slug = normalized.slice('/treks/'.length);
+    if (slug && !slug.includes('/')) {
+      const trek = await prisma.trekkingPackage.findFirst({
+        where: { slug, status: PublicationStatus.PUBLISHED, deletedAt: null },
+        select: { id: true, slug: true, updatedAt: true },
+      });
+      if (trek) {
+        entityType = 'trek';
+        entityId = trek.id;
+        entitySlug = trek.slug;
+        updatedAt = trek.updatedAt;
+      }
+    }
+  } else if (normalized.startsWith('/tour/')) {
+    const slug = normalized.slice('/tour/'.length);
+    if (slug && !slug.includes('/')) {
+      const tour = await prisma.tourPackage.findFirst({
+        where: { slug, status: PublicationStatus.PUBLISHED, deletedAt: null },
+        select: { id: true, slug: true, updatedAt: true },
+      });
+      if (tour) {
+        entityType = 'tour';
+        entityId = tour.id;
+        entitySlug = tour.slug;
+        updatedAt = tour.updatedAt;
+      }
+    }
+  } else if (normalized.startsWith('/blog/')) {
+    const slug = normalized.slice('/blog/'.length);
+    if (slug && !slug.includes('/')) {
+      const blog = await prisma.blogPost.findFirst({
+        where: { slug, status: PublicationStatus.PUBLISHED, deletedAt: null },
+        select: { id: true, slug: true, updatedAt: true },
+      });
+      if (blog) {
+        entityType = 'blog';
+        entityId = blog.id;
+        entitySlug = blog.slug;
+        updatedAt = blog.updatedAt;
+      }
+    }
+  } else if (normalized.startsWith('/team/')) {
+    const slug = normalized.slice('/team/'.length);
+    if (slug && !slug.includes('/')) {
+      const page = await prisma.page.findFirst({
+        where: { slug: `team/${slug}`, status: PublicationStatus.PUBLISHED, deletedAt: null },
+        select: { id: true, slug: true, updatedAt: true },
+      });
+      if (page) {
+        entityType = 'page';
+        entityId = page.id;
+        entitySlug = page.slug;
+        updatedAt = page.updatedAt;
+      }
+    }
+  } else {
+    const slug = normalized.replace(/^\/+/, '');
+    if (slug && !slug.includes('/')) {
+      const page = await prisma.page.findFirst({
+        where: { slug, status: PublicationStatus.PUBLISHED, deletedAt: null },
+        select: { id: true, slug: true, updatedAt: true },
+      });
+      if (page) {
+        entityType = 'page';
+        entityId = page.id;
+        entitySlug = page.slug;
+        updatedAt = page.updatedAt;
+      } else {
+        const region = await prisma.region.findFirst({
+          where: { slug, status: PublicationStatus.PUBLISHED, deletedAt: null },
+          select: { id: true, slug: true, updatedAt: true },
+        });
+        if (region) {
+          entityType = 'region';
+          entityId = region.id;
+          entitySlug = region.slug;
+          updatedAt = region.updatedAt;
+        }
+      }
+    }
+  }
+
+  if (!entityType || !entityId || !entitySlug) {
+    return null;
+  }
+
+  const rendered = await renderEntityHtml(entityType, entityId, { writeToDisk: false }, { actorId: 'live-ssr' });
+
+  if (
+    entityType === 'page' &&
+    rendered.html.includes('No visible sections configured for this static page yet.')
+  ) {
+    return null;
+  }
+
+  return {
+    entityType,
+    slug: entitySlug,
+    relativePath: rendered.relativePath,
+    html: rendered.html,
+    updatedAt,
   };
 }

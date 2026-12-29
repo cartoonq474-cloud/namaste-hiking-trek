@@ -12,6 +12,8 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { requestIdMiddleware } from './middleware/requestId';
 import { createHealthRouter, type ReadinessCheck } from './routes/health.routes';
 import { createApiV1Router } from './routes/index';
+import { createLiveHtmlRouter } from './modules/html-renderer/live-html.routes';
+import { sendSuccess } from './utils/response';
 
 export interface CreateAppOptions {
   readinessChecks?: ReadinessCheck[];
@@ -47,7 +49,19 @@ export function createApp(options: CreateAppOptions = {}): Express {
     })
   );
 
+  app.get('/', (_req, res) => {
+    sendSuccess(res, {
+      service: 'nht-api',
+      status: 'ok',
+      version: env.APP_VERSION,
+      health: '/health',
+      ready: '/health/ready',
+      api: '/api/v1',
+    });
+  });
+
   app.use('/health', createHealthRouter(options.readinessChecks));
+  app.use('/live-html', createLiveHtmlRouter());
   app.use('/api/v1', createApiV1Router());
 
   app.use(notFoundHandler);

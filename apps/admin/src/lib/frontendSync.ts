@@ -5,6 +5,7 @@ export interface FrontendSyncPayload {
   reason?:
     | 'created'
     | 'updated'
+    | 'live_cms_synced'
     | 'unpublished_removed'
     | 'existing_custom_html'
     | 'not_published'
@@ -21,7 +22,7 @@ export function formatFrontendSyncNote(sync?: FrontendSyncPayload | null): {
   if (!sync) return null;
   if (sync.written && sync.path) {
     return {
-      text: `Live page synced (${sync.path}).`,
+      text: sync.message || `Live page synced (${sync.path}).`,
       isWarning: false,
       written: true,
     };

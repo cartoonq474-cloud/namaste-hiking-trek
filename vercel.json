@@ -1,4 +1,11 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "proxy": {
+    "entrypoint": "proxy.ts",
+    "matcher": [
+      "/((?!css/|js/|images/|video/|data/|partials/|favicon\\.ico|robots\\.txt|sitemap\\.xml|site\\.webmanifest|.*\\.(?:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|eot|mp4|webm|pdf|json|xml|txt|webmanifest)$).*)"
+    ]
+  }
 }
