@@ -28,7 +28,11 @@ import {
   renderTravelGuidePageComposition,
   renderTravelGuideStructuredSection,
 } from './nepal-travel-guide.renderer';
-import { renderTreksHubStructuredSection } from './treks-hub.renderer';
+import {
+  TREKS_HUB_FILTER_INLINE_SCRIPT,
+  type TreksHubTrekItem,
+  renderTreksHubStructuredSection,
+} from './treks-hub.renderer';
 import { renderPrivacyPolicyStructuredSection } from './privacy-policy.renderer';
 import { renderTermsConditionsStructuredSection } from './terms-and-conditions.renderer';
 import {
@@ -2029,7 +2033,7 @@ function buildFallbackPackageTemplate(isTour: boolean): string {
   <meta name="twitter:description" content="{{TWITTER_DESCRIPTION}}">
   <meta name="twitter:image" content="{{TWITTER_IMAGE}}">
   {{JSON_LD}}
-  <link rel="stylesheet" href="../index.css?v=69">
+  <link rel="stylesheet" href="../index.css?v=73">
 </head>
 <body>
   {{SITE_HEADER}}
@@ -3671,7 +3675,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
   ${jsonLdHtml}
 
   ${fontsHtml}
-  <link rel="stylesheet" href="${rootPrefix}index.css?v=69">
+  <link rel="stylesheet" href="${rootPrefix}index.css?v=73">
   <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2">
   <link rel="stylesheet" href="${rootPrefix}css/blog-post.css?v=16">
 </head>
@@ -3881,7 +3885,7 @@ function renderStaticPageSection(section: {
   heading: string | null;
   subheading: string | null;
   contentJson: unknown;
-}, rootPrefix: string): string {
+}, rootPrefix: string, extraContext?: { publishedTreks?: TreksHubTrekItem[] }): string {
   const tourPackagesHtml = renderNepalTourPackagesStructuredSection(section, rootPrefix, {
     escapeHtml,
     escapeAttr,
@@ -3917,11 +3921,16 @@ function renderStaticPageSection(section: {
   });
   if (reviewsPageHtml !== null) return reviewsPageHtml;
 
-  const treksHubHtml = renderTreksHubStructuredSection(section, rootPrefix, {
-    escapeHtml,
-    escapeAttr,
-    resolveAssetUrl,
-  });
+  const treksHubHtml = renderTreksHubStructuredSection(
+    section,
+    rootPrefix,
+    {
+      escapeHtml,
+      escapeAttr,
+      resolveAssetUrl,
+    },
+    extraContext
+  );
   if (treksHubHtml !== null) return treksHubHtml;
 
   const privacyPolicyHtml = renderPrivacyPolicyStructuredSection(section, rootPrefix, {
@@ -6683,6 +6692,34 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   const { headerHtml, footerHtml } = renderSiteShell(repoRoot, rootPrefix);
 
   const visibleSections = (page.sections || []).filter((s) => s.isVisible !== false);
+  const needsPublishedTreksForHub = visibleSections.some(
+    (s) =>
+      s.contentJson &&
+      typeof s.contentJson === 'object' &&
+      String((s.contentJson as Record<string, unknown>).layoutStyle || '') === 'treks_hub_listing'
+  );
+  const publishedTreksForHub: TreksHubTrekItem[] = needsPublishedTreksForHub
+    ? await prisma.trekkingPackage.findMany({
+        where: { status: PublicationStatus.PUBLISHED, deletedAt: null },
+        orderBy: [{ isFeatured: 'desc' }, { displayOrder: 'asc' }, { title: 'asc' }],
+        select: {
+          slug: true,
+          title: true,
+          shortDescription: true,
+          durationDays: true,
+          priceAmount: true,
+          currency: true,
+          difficulty: true,
+          maxAltitudeM: true,
+          bestSeason: true,
+          sectionsData: true,
+          region: { select: { name: true, slug: true } },
+          featuredImage: { select: { secureUrl: true, altText: true } },
+        },
+      })
+    : [];
+  const staticSectionContext =
+    publishedTreksForHub.length > 0 ? { publishedTreks: publishedTreksForHub } : undefined;
   const guideProfileComposition =
     visibleSections.length > 0
       ? renderGuideProfilePageComposition(
@@ -6748,7 +6785,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
         : travelInsuranceComposition
           ? travelInsuranceComposition.bodyHtml
           : visibleSections.length > 0
-      ? visibleSections.map((s) => renderStaticPageSection(s, rootPrefix)).join('\n\n')
+      ? visibleSections.map((s) => renderStaticPageSection(s, rootPrefix, staticSectionContext)).join('\n\n')
       : `<section class="section-padding">
           <div class="container" style="max-width: 900px;">
             <h1 style="color: var(--color-primary-navy);">${escapeHtml(page.title)}</h1>
@@ -7115,7 +7152,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     pageScripts.push(`<script defer src="${rootPrefix}js/api-client.js"></script>`);
     pageScripts.push(`<script defer src="${rootPrefix}js/cms-sync.js"></script>`);
   }
-  if (faqEntries.length > 0 || hasAboutUsPageSections) {
+  if (faqEntries.length > 0 || hasAboutUsPageSections || hasTreksHubPageSections) {
     pageScripts.push(`<script defer src="${rootPrefix}js/faq-accordion.js"></script>`);
   }
   pageScripts.push(`<script defer src="${rootPrefix}js/festive.js?v=2"></script>`);
@@ -7136,7 +7173,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
   <meta property="og:image" content="${escapeAttr(ogImageUrl)}" />
   <link rel="icon" href="${rootPrefix}favicon.ico" sizes="any" />${fontsBlock}
-  <link rel="stylesheet" href="${rootPrefix}index.css?v=69" />
+  <link rel="stylesheet" href="${rootPrefix}index.css?v=73" />
   <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2" />${aboutHeroBtnStyle}${hasTeamPageSections ? `\n  ${TEAM_PAGE_INLINE_STYLE}` : ''}${guideProfileComposition ? `\n  ${guideProfileComposition.inlineStyle}` : ''}${hasPeakClimbingPageSections ? `\n  ${PEAK_CLIMBING_INLINE_STYLE}` : ''}${hasRestrictedAreaPageSections ? `\n  ${RESTRICTED_AREA_INLINE_STYLE}` : ''}${personJsonLd}${faqJsonLd}
 </head>
 <body${travelInsuranceComposition?.bodyClass ? ` class="${escapeAttr(travelInsuranceComposition.bodyClass)}"` : ''}>
@@ -7145,7 +7182,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     ${bodySectionsHtml}
   </main>
   ${footerHtml}
-  ${pageScripts.join('\n  ')}${equipmentComposition ? equipmentComposition.inlineScript : ''}
+  ${pageScripts.join('\n  ')}${hasTreksHubPageSections ? TREKS_HUB_FILTER_INLINE_SCRIPT : ''}${equipmentComposition ? equipmentComposition.inlineScript : ''}
 </body>
 </html>
 `;
@@ -7865,7 +7902,7 @@ ${faqItems
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </noscript>
   <!-- SITE_FONTS_END -->
-  <link rel="stylesheet" href="index.css?v=69">
+  <link rel="stylesheet" href="index.css?v=73">
   <link rel="stylesheet" href="css/festive.css?v=2">
 
   <!-- JSON-LD Structured Data Schema -->

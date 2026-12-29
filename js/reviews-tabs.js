@@ -488,14 +488,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (blogsShowcase) blogsShowcase.style.display = 'none';
         if (resourcesGrid) {
           resourcesGrid.style.display = 'grid';
-          resourcesGrid.innerHTML = checklistItems.map(item => `
-            <a href="${item.url}" class="resource-card" style="text-decoration:none; color:inherit;">
-              <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');"></div>
-              <div class="resource-card-content">
-                <h3 class="resource-card-title">${item.title}</h3>
-              </div>
-            </a>
-          `).join('');
+          if (resourcesGrid.children.length === 0) {
+            resourcesGrid.innerHTML = checklistItems.map(item => `
+              <a href="${item.url}" class="resource-card" style="text-decoration:none; color:inherit;">
+                <div class="resource-thumb-wrapper" style="background-image: url('${item.img}');"></div>
+                <div class="resource-card-content">
+                  <h3 class="resource-card-title">${item.title}</h3>
+                </div>
+              </a>
+            `).join('');
+          }
         }
       }
     });

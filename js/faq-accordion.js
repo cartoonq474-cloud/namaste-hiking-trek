@@ -80,6 +80,8 @@
     });
   }
 
+  window.NhtInitFaqAccordion = initFaqAccordion;
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initFaqAccordion);
   } else {

@@ -9,6 +9,169 @@ interface RenderHelpers {
   resolveAssetUrl: (raw: string | null | undefined, rootPrefix: string, fallback: string) => string;
 }
 
+export interface TreksHubTrekItem {
+  slug: string;
+  title: string;
+  shortDescription?: string | null;
+  durationDays: number;
+  priceAmount: unknown;
+  currency?: string | null;
+  difficulty?: string | null;
+  maxAltitudeM?: number | null;
+  bestSeason?: string | null;
+  sectionsData?: unknown;
+  region?: { name: string; slug: string } | null;
+  featuredImage?: { secureUrl: string; altText?: string | null } | null;
+}
+
+const CLOCK_SVG =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+const PIN_SVG =
+  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+const CLOSE_SVG =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+const PLUS_SVG =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+const STAR_SVG =
+  '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const FIVE_STARS_SVG = Array(5).fill(STAR_SVG).join('');
+
+function mapRegionKey(regionSlug: string | null | undefined): string {
+  const s = String(regionSlug || '').toLowerCase();
+  if (s.includes('everest')) return 'everest';
+  if (s.includes('annapurna')) return 'annapurna';
+  if (s.includes('langtang')) return 'langtang';
+  if (s.includes('manaslu')) return 'manaslu';
+  if (s.includes('mustang')) return 'mustang';
+  if (s.includes('dolpo')) return 'dolpo';
+  if (s.includes('kanchenjunga')) return 'kanchenjunga';
+  if (s.includes('makalu')) return 'makalu';
+  if (s.includes('dhaulagiri')) return 'dhaulagiri';
+  if (s.includes('rolwaling')) return 'rolwaling';
+  if (s.includes('ganesh')) return 'ganesh-himal';
+  return 'other';
+}
+
+function mapDurationKey(days: number): string {
+  if (days <= 7) return 'short';
+  if (days <= 12) return 'medium';
+  return 'long';
+}
+
+function mapDifficultyKey(diff: string | null | undefined): string {
+  const s = String(diff || 'moderate').toLowerCase();
+  if (s.includes('easy')) return 'easy-moderate';
+  if (s.includes('strenuous') || s.includes('extreme') || s.includes('challenging')) return 'challenging';
+  return 'moderate';
+}
+
+function mapSeasonAttr(bestSeason: string | null | undefined): string {
+  const raw = String(bestSeason || '').toLowerCase();
+  const seasons: string[] = [];
+  if (raw.includes('spring') || raw.includes('mar') || raw.includes('apr') || raw.includes('may')) seasons.push('spring');
+  if (raw.includes('autumn') || raw.includes('sep') || raw.includes('oct') || raw.includes('nov')) seasons.push('autumn');
+  if (raw.includes('winter') || raw.includes('dec') || raw.includes('jan') || raw.includes('feb')) seasons.push('winter');
+  if (raw.includes('summer') || raw.includes('monsoon') || raw.includes('jun') || raw.includes('jul') || raw.includes('aug')) seasons.push('summer');
+  return seasons.length > 0 ? seasons.join(',') : 'spring,autumn';
+}
+
+function formatTrekPrice(currency: string | null | undefined, amount: unknown): string {
+  const code = String(currency || 'USD').toUpperCase();
+  const num = Number(amount);
+  const prefix = code === 'USD' ? '$' : `${code} `;
+  if (!Number.isFinite(num) || num <= 0) return '';
+  return `${prefix}${Number.isInteger(num) ? num.toLocaleString('en-US') : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function resolveTrekCardImage(
+  trek: TreksHubTrekItem,
+  rootPrefix: string,
+  resolveAssetUrl: RenderHelpers['resolveAssetUrl']
+): string {
+  if (trek.featuredImage?.secureUrl) {
+    return resolveAssetUrl(trek.featuredImage.secureUrl, rootPrefix, 'images/hero-himalayas.jpg');
+  }
+  const sd = trek.sectionsData && typeof trek.sectionsData === 'object' ? (trek.sectionsData as Record<string, any>) : null;
+  const gallery = sd?.hero?.galleryUrls;
+  if (Array.isArray(gallery) && gallery[0]?.src) {
+    return resolveAssetUrl(String(gallery[0].src), rootPrefix, 'images/hero-himalayas.jpg');
+  }
+  return resolveAssetUrl(null, rootPrefix, 'images/hero-himalayas.jpg');
+}
+
+export const TREKS_HUB_FILTER_INLINE_SCRIPT = `
+  <script id="hub-interactions-script">
+  (function () {
+    const grid = document.getElementById('treks-container');
+    const heading = document.getElementById('treks-count-heading') || (grid && grid.closest('section') && grid.closest('section').querySelector('h2.section-title'));
+    const filterRegion = document.getElementById('filter-region');
+    const filterDuration = document.getElementById('filter-duration');
+    const filterDifficulty = document.getElementById('filter-difficulty');
+    const filterSeason = document.getElementById('filter-season');
+    const resetBtn = document.getElementById('reset-filters-btn');
+
+    if (grid) {
+      let emptyBanner = document.getElementById('treks-empty-msg');
+      if (!emptyBanner) {
+        emptyBanner = document.createElement('div');
+        emptyBanner.id = 'treks-empty-msg';
+        emptyBanner.style.cssText = 'display:none; grid-column:1/-1; text-align:center; padding:42px 24px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:16px;';
+        emptyBanner.innerHTML = '<h3 style="margin:0 0 8px 0; color:#0F172A;">No exact treks matched those filters</h3><p style="margin:0 0 16px 0; color:#64748B;">Try resetting filters or contact our team for a custom route.</p><button type="button" class="btn btn-primary" onclick="document.getElementById(\\'reset-filters-btn\\').click();">Show All Treks</button>';
+        grid.appendChild(emptyBanner);
+      }
+
+      const matchesDifficulty = (cardDiff, selected) => {
+        if (selected === 'all') return true;
+        if (selected === 'easy-moderate') return cardDiff === 'easy' || cardDiff === 'easy-moderate';
+        if (selected === 'challenging') return cardDiff === 'challenging' || cardDiff === 'strenuous' || cardDiff === 'extreme';
+        return cardDiff === selected;
+      };
+
+      const applyCardFilters = () => {
+        const cards = Array.from(grid.querySelectorAll('.trek-item'));
+        const r = filterRegion ? filterRegion.value : 'all';
+        const d = filterDuration ? filterDuration.value : 'all';
+        const df = filterDifficulty ? filterDifficulty.value : 'all';
+        const s = filterSeason ? filterSeason.value : 'all';
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const okRegion = (r === 'all' || card.dataset.region === r);
+          const okDur = (d === 'all' || card.dataset.duration === d);
+          const okDiff = matchesDifficulty(card.dataset.difficulty || '', df);
+          const cardSeasons = card.dataset.season || 'spring,autumn';
+          const okSeason = (s === 'all' || cardSeasons.includes(s));
+
+          const show = okRegion && okDur && okDiff && okSeason;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+
+        emptyBanner.style.display = visibleCount === 0 ? 'block' : 'none';
+        if (heading) {
+          heading.textContent = (r === 'all' && d === 'all' && df === 'all' && s === 'all')
+            ? 'Showing All Available Treks (' + cards.length + ')'
+            : 'Showing Matching Treks (' + visibleCount + ' of ' + cards.length + ')';
+        }
+      };
+
+      [filterRegion, filterDuration, filterDifficulty, filterSeason].forEach(sel => {
+        if (sel) sel.addEventListener('change', applyCardFilters);
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (filterRegion) filterRegion.value = 'all';
+          if (filterDuration) filterDuration.value = 'all';
+          if (filterDifficulty) filterDifficulty.value = 'all';
+          if (filterSeason) filterSeason.value = 'all';
+          applyCardFilters();
+        });
+      }
+    }
+  })();
+  </script>`;
+
 const TONE_MAP: Record<string, { bg: string; color: string }> = {
   emerald: { bg: '#ECFDF5', color: '#047857' },
   amber: { bg: '#FFF7ED', color: '#B45309' },
@@ -33,7 +196,8 @@ export function renderTreksHubStructuredSection(
     contentJson: unknown;
   },
   rootPrefix: string,
-  helpers: RenderHelpers
+  helpers: RenderHelpers,
+  context?: { publishedTreks?: TreksHubTrekItem[] }
 ): string | null {
   const data =
     section.contentJson && typeof section.contentJson === 'object'
@@ -166,12 +330,94 @@ export function renderTreksHubStructuredSection(
       const headingPrefix = String(
         data.headingPrefix || 'Showing All Available Treks'
       ).trim();
-      const countPart = data.totalCountOverride
-        ? ` (${Number(data.totalCountOverride)})`
-        : '';
+      const publishedTreks = Array.isArray(context?.publishedTreks) ? context!.publishedTreks : [];
+      const totalCount = publishedTreks.length > 0
+        ? publishedTreks.length
+        : (data.totalCountOverride ? Number(data.totalCountOverride) : 0);
+      const countPart = totalCount > 0 ? ` (${totalCount})` : '';
       const sortLabel = String(data.sortLabel || 'Sorted by Popularity').trim();
       const columns = data.columns === 2 ? 'grid-2' : 'grid-3';
       const enableSync = data.enableCmsLiveSync !== false;
+      const cardTriggerLabel = String(data.cardTriggerLabel || 'Trip highlights & details').trim();
+      const cardTrustNote = String(data.cardTrustNote || '✓ Licensed Local Operator').trim();
+      const cardCtaLabel = String(data.cardCtaLabel || 'Inquire Now').trim();
+
+      const cardsHtml = publishedTreks
+        .map((trek) => {
+          const url = `${rootPrefix}treks/${encodeURIComponent(trek.slug)}`;
+          const img = resolveTrekCardImage(trek, rootPrefix, resolveAssetUrl);
+          const title = String(trek.title || '').trim();
+          if (!title) return '';
+          const alt = String(trek.featuredImage?.altText || title).trim();
+          const days = Number(trek.durationDays) || 0;
+          const daysLabel = days ? `${days} ${days === 1 ? 'Day' : 'Days'}` : 'Custom';
+          const regionName = trek.region?.name || 'Nepal Himalaya';
+          const regionKey = mapRegionKey(trek.region?.slug || regionName);
+          const durationKey = mapDurationKey(days);
+          const diffKey = mapDifficultyKey(trek.difficulty);
+          const diffLabel = String(trek.difficulty || 'Moderate')
+            .replace(/_/g, ' ')
+            .toLowerCase()
+            .replace(/^./, (c) => c.toUpperCase());
+          const seasonAttr = mapSeasonAttr(trek.bestSeason);
+          const maxAlt = Number(trek.maxAltitudeM);
+          const maxAltLabel = Number.isFinite(maxAlt) && maxAlt > 0
+            ? `${maxAlt.toLocaleString('en-US')} m`
+            : '';
+          const priceLabel = formatTrekPrice(trek.currency, trek.priceAmount);
+          const summary = String(trek.shortDescription || '').trim().slice(0, 220);
+
+          return `<article class="trip-card trek-item" data-region="${escapeAttr(regionKey)}" data-duration="${escapeAttr(durationKey)}" data-difficulty="${escapeAttr(diffKey)}" data-season="${escapeAttr(seasonAttr)}">
+            <img class="trip-card-bg" src="${escapeAttr(img)}" alt="${escapeAttr(alt)}" loading="lazy">
+            <div class="trip-card-scrim" aria-hidden="true"></div>
+            <div class="trip-card-top">
+              <span class="trip-card-pill-light">${CLOCK_SVG}<span>${escapeHtml(daysLabel)}</span></span>
+            </div>
+            <div class="trip-card-drawer" aria-hidden="true">
+              <div class="drawer-content-stack">
+                <div class="drawer-header">
+                  <div>
+                    <div class="drawer-title">${escapeHtml(title)}</div>
+                    <div class="drawer-sub">${escapeHtml(regionName)}</div>
+                  </div>
+                  <button type="button" class="drawer-close-btn" aria-label="Close trip details">${CLOSE_SVG}</button>
+                </div>
+                <div class="drawer-tags">
+                  <span class="drawer-tag-pill">HIMALAYAN TREK</span>
+                  <span class="drawer-tag-pill">${escapeHtml(regionName.toUpperCase())}</span>
+                  <span class="drawer-tag-pill">${escapeHtml(diffLabel.toUpperCase())}</span>
+                </div>
+                <div class="drawer-stats">${maxAltLabel ? `<span>Max: <strong>${escapeHtml(maxAltLabel)}</strong></span><span>&bull;</span>` : ''}<span>Level: <strong>${escapeHtml(diffLabel)}</strong></span><span>&bull;</span><span>Duration: <strong>${escapeHtml(daysLabel)}</strong></span></div>
+                ${summary ? `<p class="drawer-summary">${escapeHtml(summary)}</p>` : ''}
+              </div>
+              <div class="drawer-footer-row">
+                <span class="drawer-trust-note">${escapeHtml(cardTrustNote)}</span>
+                <a href="${escapeAttr(url)}" class="drawer-itinerary-link">View Itinerary →</a>
+              </div>
+            </div>
+            <div class="trip-card-body">
+              <div class="trip-card-subregion">${PIN_SVG}<span>${escapeHtml(regionName)}</span></div>
+              <h3 class="trip-card-title"><a href="${escapeAttr(url)}" class="card-link-title">${escapeHtml(title)}</a></h3>
+              <div class="trip-card-rating">
+                <span class="trip-stars">${FIVE_STARS_SVG}</span>
+                <span>5.0 · Verified</span>
+              </div>
+              <button type="button" class="trip-details-trigger" aria-expanded="false">
+                <span class="trigger-label">${escapeHtml(cardTriggerLabel)}</span>
+                <span class="trip-plus-circle">${PLUS_SVG}</span>
+              </button>
+              <div class="trip-card-footer">
+                <div class="trip-price-wrap">
+                  <span class="trip-price-label">Starting from</span>
+                  <span class="trip-price-value">${escapeHtml(priceLabel || 'On Request')}</span>
+                </div>
+                <button type="button" class="trip-inquire-btn" data-inquiry-trigger data-trip-title="${escapeAttr(title)}">${escapeHtml(cardCtaLabel)}</button>
+              </div>
+            </div>
+          </article>`;
+        })
+        .filter(Boolean)
+        .join('\n          ');
 
       return `<section id="${secId}" class="section-padding">
         <div class="container">
@@ -180,7 +426,7 @@ export function renderTreksHubStructuredSection(
             <span style="color: var(--color-neutral-600); font-weight: 500;">${escapeHtml(sortLabel)}</span>
           </div>
           <div class="grid ${columns}"${enableSync ? ' id="treks-container"' : ''}>
-            <!-- Published Trek Packages populate here via static catalog & js/cms-sync.js -->
+            ${cardsHtml || '<!-- Published Trek Packages populate here via static catalog & js/cms-sync.js -->'}
           </div>
         </div>
       </section>`;

@@ -8412,13 +8412,54 @@ textarea {
 }
 
 /* Accordion Timeline Itinerary */
+.itinerary-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.itinerary-section-header-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.itinerary-section-header .trek-section-title {
+  margin-bottom: 0;
+  line-height: 1.25;
+}
+
+.itinerary-section-header .trek-section-title::after {
+  display: none;
+}
+
+.itinerary-section-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.itinerary-section-header .guides-bulk-toggle-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .itinerary-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
 .itinerary-timeline {
   display: flex;
   flex-direction: column;
   gap: 16px;
   position: relative;
-  padding-left: 20px;
-  border-left: 2px solid var(--color-neutral-100);
+  padding-left: 22px;
+  border-left: 2px solid #e2e8f0;
   margin-left: 10px;
 }
 
@@ -8428,17 +8469,17 @@ textarea {
   border-radius: var(--radius-md);
   box-shadow: none;
   transition: all var(--transition-fast);
-  overflow: hidden;
+  overflow: visible;
   position: relative;
 }
 
 .itinerary-card::before {
   content: '';
   position: absolute;
-  left: -27px;
-  top: 24px;
-  width: 12px;
-  height: 12px;
+  left: -31px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: var(--color-white);
   border: 3px solid var(--color-alpine-blue);
@@ -8461,8 +8502,14 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   cursor: pointer;
   user-select: none;
+  border-radius: 15px;
+}
+
+.itinerary-card.active .itinerary-header {
+  border-radius: 15px 15px 0 0;
 }
 
 .itinerary-header-left {
@@ -8526,6 +8573,7 @@ textarea {
 .itinerary-content {
   max-height: 0;
   overflow: hidden;
+  border-radius: 0 0 15px 15px;
   transition: max-height var(--transition-normal) ease-out;
 }
 
@@ -8621,6 +8669,8 @@ textarea {
 .gear-item-checkbox {
   width: 20px;
   height: 20px;
+  min-width: 20px;
+  flex-shrink: 0;
   border-radius: 4px;
   border: 2px solid var(--color-neutral-300);
   accent-color: #10B981;
@@ -9284,7 +9334,7 @@ textarea {
 
 .itinerary-card.active::before {
   background: #10B981 !important;
-  box-shadow: none !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18) !important;
 }
 
 .itinerary-day-title-new {
@@ -9309,6 +9359,7 @@ textarea {
 .itinerary-toggle-btn-new {
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid #e2e8f0;
   display: flex;
@@ -9330,7 +9381,13 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-top: 16px;
   margin-bottom: 20px;
+}
+
+.itinerary-content-inner > .itinerary-meta-box:first-child,
+.itinerary-content-inner > .itinerary-description:first-child {
+  margin-top: 16px;
 }
 
 .itinerary-metric-item {
@@ -9398,7 +9455,7 @@ textarea {
 
 .itinerary-photos-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
   margin-top: 18px;
 }
@@ -10061,44 +10118,230 @@ textarea {
 }
 
 /* Altitude Profile Redesign */
+.altitude-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.altitude-chart-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.altitude-chart-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.altitude-chart-select {
+  appearance: auto;
+  width: 100%;
+  max-width: 300px;
+  min-width: 180px;
+  background: #ffffff;
+  color: var(--color-primary-navy);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.altitude-chart-select:hover {
+  border-color: #94a3b8;
+}
+
+.altitude-chart-select:focus {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+}
+
+.altitude-unit-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.altitude-unit-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.altitude-unit-pills {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 30px;
+  border: 1px solid #e2e8f0;
+}
+
 .altitude-unit-toggle-btn {
   border: none;
   background: transparent;
   padding: 6px 14px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
   border-radius: 20px;
   cursor: pointer;
   transition: all var(--transition-fast);
-  color: #334155;
+  color: #475569;
+  line-height: 1.2;
+}
+
+.altitude-unit-toggle-btn:hover {
+  color: #0f172a;
 }
 
 .altitude-unit-toggle-btn.active {
-  background: #f0fdf4 !important;
-  color: #064e3b !important;
-  font-weight: 800; /* Brand green */
-  box-shadow: none;
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+  font-weight: 800;
+  box-shadow: 0 1px 2px rgba(6, 95, 70, 0.12);
 }
 
 .altitude-download-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 7px;
   border: 1.5px solid var(--color-primary-navy);
-  background: white;
+  background: #ffffff;
   color: var(--color-primary-navy);
   padding: 8px 16px;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
   border-radius: 30px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
 .altitude-download-btn:hover {
-  background: #10B981 !important; /* Brand green */
-  color: white !important;
-  border-color: #10B981 !important;
+  background: #059669 !important;
+  color: #ffffff !important;
+  border-color: #059669 !important;
+}
+
+.altitude-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.altitude-stat-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.altitude-stat-chip.is-peak {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.altitude-stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.altitude-stat-chip.is-peak .altitude-stat-label {
+  color: #047857;
+}
+
+.altitude-stat-value {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--color-primary-navy);
+}
+
+.altitude-stat-chip.is-peak .altitude-stat-value {
+  color: #065f46;
+}
+
+.altitude-chart-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+  background: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.altitude-chart-svg {
+  width: 100%;
+  max-width: 100%;
+  min-width: 560px;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .altitude-chart-header {
+    align-items: stretch;
+  }
+  .altitude-chart-controls-left,
+  .altitude-chart-select {
+    max-width: none;
+    width: 100%;
+  }
+  .altitude-chart-controls-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .altitude-stats-strip {
+    gap: 8px;
+  }
+  .altitude-stat-chip {
+    padding: 8px 10px;
+  }
+  .altitude-stat-value {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .altitude-chart-controls-right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .altitude-unit-group {
+    justify-content: space-between;
+  }
+  .altitude-download-btn {
+    width: 100%;
+  }
 }
 
 /* Weather Visualizer Redesign */
@@ -10373,6 +10616,13 @@ textarea {
   gap: 16px;
 }
 
+.dates-section-intro {
+  color: var(--color-neutral-600);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin: -10px 0 20px;
+}
+
 .dates-mode-toggle {
   display: inline-flex;
   background: #f1f5f9;
@@ -10632,6 +10882,30 @@ textarea {
   padding: 4px 10px;
   border-radius: 9999px;
   letter-spacing: 0.5px;
+}
+
+.departure-status-pill--guaranteed {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.departure-status-pill--limited {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.departure-status-pill--soldout {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.departure-spots-meta {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-neutral-600);
 }
 
 .departure-action {
@@ -15255,7 +15529,7 @@ textarea {
 
 @media (max-width: 768px) {
   .sidebar-booking-card {
-    position: static !important;
+    position: relative !important;
     top: auto !important;
   }
 }

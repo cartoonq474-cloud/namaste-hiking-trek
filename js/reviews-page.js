@@ -7,7 +7,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('review-search-input');
   const filterPills = document.querySelectorAll('.filter-pill-btn');
-  const reviewCards = document.querySelectorAll('.review-card-standalone');
+  const reviewsGrid = document.getElementById('reviews-grid-container');
   const emptyState = document.getElementById('reviews-empty-state');
   const resetFilterBtn = document.getElementById('reset-reviews-filter-btn');
 
@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function filterCards() {
     const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+    const reviewCards = document.querySelectorAll('.review-card-standalone');
     let visibleCount = 0;
 
     reviewCards.forEach(card => {
@@ -36,6 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
       emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
     }
   }
+
+  window.NhtRefreshReviewsFilter = filterCards;
 
   // 1. Region Filter Pills
   filterPills.forEach(pill => {
@@ -61,10 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Helpful Vote Counter
-  const helpfulBtns = document.querySelectorAll('.review-helpful-btn');
-  helpfulBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+  // 3. Helpful Vote Counter (delegated so CMS-synced review cards work seamlessly)
+  if (reviewsGrid) {
+    reviewsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.review-helpful-btn');
+      if (!btn) return;
       const countEl = btn.querySelector('.vote-count');
       if (countEl) {
         const currentCount = parseInt(countEl.innerText, 10) || 0;
@@ -77,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     });
-  });
+  }
 
   // 4. Video Stories Modal (Ready for .mp4 files or YouTube/Vimeo embed URLs)
   const videoModal = document.getElementById('review-video-modal');

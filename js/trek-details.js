@@ -60,7 +60,7 @@ function setupSubNavScrollSpy() {
     sections.forEach(sec => {
       const idAttr = sec.getAttribute('id');
       if (!idAttr) return;
-      const secTop = sec.offsetTop - offset;
+      const secTop = sec.getBoundingClientRect().top + scrollPos - offset;
       const secHeight = sec.offsetHeight;
       if (scrollPos >= secTop - 10 && scrollPos < secTop + secHeight) {
         activeTabId = idAttr.replace('section-', '');
@@ -164,6 +164,7 @@ function setupAccordions() {
       } else {
         toggleAllBtn.textContent = allActive ? 'Expand All' : 'Collapse All';
       }
+      toggleAllBtn.classList.toggle('expanded', !allActive);
     });
   }
 }
@@ -779,6 +780,82 @@ function setupDatesAndAvailability() {
   const departureListEl = groupView.querySelector('.dates-departure-list');
   const loadMoreWrapper = groupView.querySelector('.dates-load-more-wrapper');
   const loadMoreBtn = document.getElementById('btn-load-more-dates');
+  const useCmsDepartures = groupView.getAttribute('data-cms-departures') === 'true';
+
+  const parseCmsDepartures = () => {
+    if (!useCmsDepartures || !departureListEl) return [];
+    const rows = Array.from(departureListEl.querySelectorAll('.departure-item-row'));
+    const parsed = [];
+    for (const row of rows) {
+      const startIso = (row.getAttribute('data-start-date') || '').trim();
+      const dayPadded = (row.querySelector('.calendar-day-num')?.textContent || '--').trim();
+      const monthCode = (row.getAttribute('data-month') || row.querySelector('.calendar-month-txt')?.textContent || 'TBD').trim().toUpperCase();
+      const yearAttr = (row.getAttribute('data-year') || '').trim();
+      const yearNum = /^\d{4}$/.test(yearAttr) ? Number(yearAttr) : 0;
+      const monthIndex = MONTH_CODES.indexOf(monthCode);
+      const rangeLabel = (row.querySelector('.departure-title')?.textContent || '').trim();
+      const statusText = (row.querySelector('.departure-status-pill')?.textContent || 'AVAILABLE').trim().toUpperCase();
+      const statusTone = (row.getAttribute('data-status-tone') || '').trim();
+      const spotsLeft = (row.getAttribute('data-spots-left') || row.querySelector('.departure-spots-meta')?.textContent || '').trim();
+      const rowPrice = (row.querySelector('.departure-price .price-val')?.textContent || priceText).trim();
+      const inquiryTitle = (row.querySelector('.btn-book-now')?.getAttribute('data-trek-title') || `${trekTitle} (${rangeLabel})`).trim();
+      parsed.push({
+        startIso,
+        year: yearNum,
+        yearKey: yearNum ? String(yearNum) : 'OPEN',
+        monthIndex: monthIndex >= 0 ? monthIndex : 99,
+        monthCode,
+        dayPadded,
+        rangeLabel,
+        statusText,
+        statusTone,
+        spotsLeft,
+        priceVal: rowPrice,
+        inquiryTitle
+      });
+    }
+    return parsed;
+  };
+
+  const cmsRawDepartures = parseCmsDepartures();
+
+  const buildCmsSchedule = (todayMidnight) => {
+    if (!cmsRawDepartures.length) return [];
+    const todayTime = todayMidnight.getTime();
+    const yearMap = new Map();
+
+    for (const dep of cmsRawDepartures) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dep.startIso)) {
+        const [y, m, d] = dep.startIso.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        if (dt.getTime() <= todayTime) continue;
+      }
+
+      const yKey = dep.year || 9999;
+      if (!yearMap.has(yKey)) {
+        yearMap.set(yKey, { year: dep.year, yearKey: dep.yearKey, monthsMap: new Map() });
+      }
+      const yearBucket = yearMap.get(yKey);
+      if (!yearBucket.monthsMap.has(dep.monthIndex)) {
+        yearBucket.monthsMap.set(dep.monthIndex, {
+          monthIndex: dep.monthIndex,
+          monthCode: dep.monthCode,
+          monthShort: dep.monthIndex < 12 ? MONTH_SHORT[dep.monthIndex] : dep.monthCode,
+          departures: []
+        });
+      }
+      yearBucket.monthsMap.get(dep.monthIndex).departures.push(dep);
+    }
+
+    return Array.from(yearMap.entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([, bucket]) => ({
+        year: bucket.year,
+        yearKey: bucket.yearKey,
+        months: Array.from(bucket.monthsMap.values()).sort((a, b) => a.monthIndex - b.monthIndex)
+      }))
+      .filter((y) => y.months.length > 0);
+  };
 
   let lastDateKey = '';
   let schedule = [];
@@ -810,8 +887,10 @@ function setupDatesAndAvailability() {
       activeMonthCode = monthObj.monthCode;
     }
 
-    // Render year filter pills
-    yearTabsContainer.innerHTML = schedule.map(y => {
+    // Render year filter pills (skip placeholder year 0 for unparsed CMS dates)
+    const realYears = schedule.filter(y => y.year > 0);
+    yearTabsContainer.style.display = realYears.length ? '' : 'none';
+    yearTabsContainer.innerHTML = realYears.map(y => {
       const isActive = y.year === activeYear;
       return `<button type="button" class="dates-year-btn${isActive ? ' active' : ''}" role="tab" aria-selected="${isActive}" aria-pressed="${isActive}" data-year="${y.year}">${y.year}</button>`;
     }).join('');
@@ -848,7 +927,8 @@ function setupDatesAndAvailability() {
 
     const totalCount = monthObj.departures.length;
     if (summaryEl) {
-      summaryEl.textContent = `${totalCount} upcoming departure${totalCount === 1 ? '' : 's'} · ${monthObj.monthShort} ${activeYear}`;
+      const yearLabel = activeYear > 0 ? ` ${activeYear}` : '';
+      summaryEl.textContent = `${totalCount} upcoming departure${totalCount === 1 ? '' : 's'} · ${monthObj.monthShort}${yearLabel}`;
     }
 
     // Render departure rows (first INITIAL_VISIBLE shown unless expanded)
@@ -856,19 +936,27 @@ function setupDatesAndAvailability() {
       departureListEl.innerHTML = monthObj.departures.map((dep, idx) => {
         const isExtra = idx >= INITIAL_VISIBLE;
         const hideAttr = isExtra && !expanded ? ' style="display: none;"' : '';
+        const statusText = dep.statusText || 'AVAILABLE';
+        const statusClass = dep.statusTone
+          ? `departure-status-pill departure-status-pill--${dep.statusTone}`
+          : 'departure-status-pill';
+        const spotsHtml = dep.spotsLeft
+          ? `\n                      <span class="departure-spots-meta">${escapeAttr(dep.spotsLeft)}</span>`
+          : '';
+        const rowPrice = dep.priceVal || priceText;
         return `
-                  <div class="departure-item-row${isExtra ? ' extra-date' : ''}" data-year="${dep.year}" data-month="${dep.monthCode}"${hideAttr}>
+                  <div class="departure-item-row${isExtra ? ' extra-date' : ''}" data-year="${dep.yearKey || dep.year}" data-month="${dep.monthCode}"${dep.startIso ? ` data-start-date="${escapeAttr(dep.startIso)}"` : ''}${dep.statusTone ? ` data-status-tone="${escapeAttr(dep.statusTone)}"` : ''}${dep.spotsLeft ? ` data-spots-left="${escapeAttr(dep.spotsLeft)}"` : ''}${hideAttr}>
                     <div class="departure-date-badge">
                       <div class="calendar-ring-dots"><span></span><span></span><span></span></div>
-                      <div class="calendar-day-num">${dep.dayPadded}</div>
-                      <div class="calendar-month-txt">${dep.monthCode}</div>
+                      <div class="calendar-day-num">${escapeAttr(dep.dayPadded)}</div>
+                      <div class="calendar-month-txt">${escapeAttr(dep.monthCode)}</div>
                     </div>
                     <div class="departure-info">
                       <div class="departure-title">${escapeAttr(dep.rangeLabel)}</div>
-                      <span class="departure-status-pill">AVAILABLE</span>
+                      <span class="${escapeAttr(statusClass)}">${escapeAttr(statusText)}</span>${spotsHtml}
                     </div>
                     <div class="departure-action">
-                      <div class="departure-price"><span class="price-val">${escapeAttr(priceText)}</span> <span class="price-unit">pp</span></div>
+                      <div class="departure-price"><span class="price-val">${escapeAttr(rowPrice)}</span> <span class="price-unit">pp</span></div>
                       <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="${escapeAttr(dep.inquiryTitle)}">Book Now</button>
                     </div>
                   </div>`;
@@ -1060,7 +1148,7 @@ function setupDatesAndAvailability() {
 
     todayMidnight = freshToday;
     lastDateKey = freshKey;
-    schedule = buildUpcomingSchedule(todayMidnight);
+    schedule = useCmsDepartures ? buildCmsSchedule(todayMidnight) : buildUpcomingSchedule(todayMidnight);
     renderGroupSchedule();
 
     if (selectedStartDate && selectedStartDate.getTime() <= todayMidnight.getTime()) {
@@ -1225,6 +1313,7 @@ function setupHimalayanReviews() {
   const platformSubTabs = document.querySelectorAll('.platform-sub-tab');
   const platformCards = document.querySelectorAll('.platform-review-item');
   const summaryCount = document.getElementById('platform-summary-count');
+  const summaryScore = document.getElementById('platform-summary-score') || document.querySelector('.platform-summary-card .summary-score');
 
   const platformCounts = {
     google: '(1,549 Verified Reviews)',
@@ -1239,8 +1328,24 @@ function setupHimalayanReviews() {
       tab.classList.add('active');
 
       const targetPlatform = tab.getAttribute('data-platform');
-      if (summaryCount && platformCounts[targetPlatform]) {
-        summaryCount.textContent = platformCounts[targetPlatform];
+      const customCount = tab.getAttribute('data-count');
+      const customScore = tab.getAttribute('data-score');
+      if (summaryCount) {
+        const nextCount = customCount || platformCounts[targetPlatform];
+        if (nextCount) summaryCount.textContent = nextCount;
+      }
+      if (summaryScore && customScore) {
+        summaryScore.textContent = customScore;
+      }
+
+      const leaveBtn = document.getElementById('platform-leave-review-btn');
+      if (leaveBtn) {
+        const customLabel = tab.getAttribute('data-leave-label');
+        const customUrl = tab.getAttribute('data-leave-url');
+        if (customLabel) leaveBtn.textContent = customLabel;
+        if (leaveBtn.tagName === 'A' && customUrl) {
+          leaveBtn.setAttribute('href', customUrl);
+        }
       }
 
       platformCards.forEach(card => {
