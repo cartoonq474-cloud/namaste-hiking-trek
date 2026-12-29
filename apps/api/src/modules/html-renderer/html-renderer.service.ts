@@ -12,6 +12,7 @@ import { getAdminTrekById } from '../packages/packages.service';
 import { getAdminTourById } from '../tours/tours.service';
 import { renderContactStructuredSection } from './contact.renderer';
 import { BUNDLED_PARTIALS } from './bundled-partials';
+import { BUNDLED_PAGE_ASSETS } from './bundled-page-assets';
 import { renderNepalTourPackagesStructuredSection } from './nepal-tour-packages.renderer';
 import { renderAboutUsStructuredSection } from './about-us.renderer';
 import { renderBlogsPageStructuredSection } from './blogs-page.renderer';
@@ -7152,10 +7153,19 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     pageScripts.push(`<script defer src="${rootPrefix}js/api-client.js"></script>`);
     pageScripts.push(`<script defer src="${rootPrefix}js/cms-sync.js"></script>`);
   }
-  if (faqEntries.length > 0 || hasAboutUsPageSections || hasTreksHubPageSections) {
-    pageScripts.push(`<script defer src="${rootPrefix}js/faq-accordion.js"></script>`);
-  }
+  pageScripts.push(`<script defer src="${rootPrefix}js/faq-accordion.js"></script>`);
   pageScripts.push(`<script defer src="${rootPrefix}js/festive.js?v=2"></script>`);
+
+  const bundledPageAssets = BUNDLED_PAGE_ASSETS[isRootPage ? 'home' : page.slug];
+  const mergedBodyClass = [travelInsuranceComposition?.bodyClass, bundledPageAssets?.bodyClass]
+    .filter(Boolean)
+    .join(' ');
+  const bundledInlineStyles = bundledPageAssets?.inlineStyles
+    ? `\n  ${bundledPageAssets.inlineStyles}`
+    : '';
+  const bundledInlineScripts = bundledPageAssets?.inlineScripts
+    ? `\n  ${bundledPageAssets.inlineScripts}`
+    : '';
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -7174,15 +7184,15 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   <meta property="og:image" content="${escapeAttr(ogImageUrl)}" />
   <link rel="icon" href="${rootPrefix}favicon.ico" sizes="any" />${fontsBlock}
   <link rel="stylesheet" href="${rootPrefix}index.css?v=73" />
-  <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2" />${aboutHeroBtnStyle}${hasTeamPageSections ? `\n  ${TEAM_PAGE_INLINE_STYLE}` : ''}${guideProfileComposition ? `\n  ${guideProfileComposition.inlineStyle}` : ''}${hasPeakClimbingPageSections ? `\n  ${PEAK_CLIMBING_INLINE_STYLE}` : ''}${hasRestrictedAreaPageSections ? `\n  ${RESTRICTED_AREA_INLINE_STYLE}` : ''}${personJsonLd}${faqJsonLd}
+  <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2" />${aboutHeroBtnStyle}${hasTeamPageSections ? `\n  ${TEAM_PAGE_INLINE_STYLE}` : ''}${guideProfileComposition ? `\n  ${guideProfileComposition.inlineStyle}` : ''}${hasPeakClimbingPageSections ? `\n  ${PEAK_CLIMBING_INLINE_STYLE}` : ''}${hasRestrictedAreaPageSections ? `\n  ${RESTRICTED_AREA_INLINE_STYLE}` : ''}${bundledInlineStyles}${personJsonLd}${faqJsonLd}
 </head>
-<body${travelInsuranceComposition?.bodyClass ? ` class="${escapeAttr(travelInsuranceComposition.bodyClass)}"` : ''}>
+<body${mergedBodyClass ? ` class="${escapeAttr(mergedBodyClass)}"` : ''}>
   ${headerHtml}
   <main>
     ${bodySectionsHtml}
   </main>
   ${footerHtml}
-  ${pageScripts.join('\n  ')}${hasTreksHubPageSections ? TREKS_HUB_FILTER_INLINE_SCRIPT : ''}${equipmentComposition ? equipmentComposition.inlineScript : ''}
+  ${pageScripts.join('\n  ')}${hasTreksHubPageSections ? TREKS_HUB_FILTER_INLINE_SCRIPT : ''}${equipmentComposition ? equipmentComposition.inlineScript : ''}${bundledInlineScripts}
 </body>
 </html>
 `;
