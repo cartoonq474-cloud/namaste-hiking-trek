@@ -1398,30 +1398,101 @@ const trekAltitudeProfiles = {
   }
 };
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeSvgId(raw) {
+  const cleaned = String(raw || 'default')
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return cleaned || 'default';
+}
+
+function wrapSpotLabel(label, maxCharsPerLine = 14, maxLines = 2) {
+  const words = String(label || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [''];
+  const lines = [];
+  let current = '';
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxCharsPerLine || !current) {
+      current = candidate;
+    } else {
+      lines.push(current);
+      current = word;
+      if (lines.length === maxLines - 1) break;
+    }
+  }
+  const usedWords = lines.join(' ').split(/\s+/).filter(Boolean).length;
+  const remaining = words.slice(usedWords).join(' ');
+  if (remaining) {
+    if (lines.length < maxLines) {
+      lines.push(remaining.length > maxCharsPerLine + 4 ? `${remaining.slice(0, maxCharsPerLine + 1).trimEnd()}…` : remaining);
+    }
+  } else if (current) {
+    lines.push(current);
+  }
+  return lines.slice(0, maxLines);
+}
+
+function computeAltitudeGridTicks(minAlt, maxAlt, isFeet) {
+  const range = Math.max(1, maxAlt - minAlt);
+  const candidateSteps = isFeet
+    ? [200, 250, 500, 1000, 2000, 2500, 5000]
+    : [100, 200, 250, 400, 500, 1000, 1500, 2000];
+  let step = candidateSteps[candidateSteps.length - 1];
+  for (const s of candidateSteps) {
+    const count = Math.floor(range / s);
+    if (count >= 2 && count <= 5) {
+      step = s;
+      break;
+    }
+  }
+  const niceMin = Math.max(0, Math.floor(minAlt / step) * step);
+  const niceMax = Math.ceil(maxAlt / step) * step;
+  const ticks = [];
+  for (let v = niceMin; v <= niceMax; v += step) {
+    ticks.push(v);
+  }
+  return { niceMin, niceMax, ticks };
+}
+
 function getSplinePath(points, includeM = true) {
   if (points.length === 0) return "";
   let d = includeM ? `M ${points[0].x},${points[0].y}` : `L ${points[0].x},${points[0].y}`;
   if (points.length === 1) return d;
-  
-  const tension = 0.15;
+
+  const tension = 0.22;
   for (let i = 0; i < points.length - 1; i++) {
     const p0 = points[i - 1] || points[i];
     const p1 = points[i];
     const p2 = points[i + 1];
     const p3 = points[i + 2] || p2;
-    
+
+    const minY = Math.min(p1.y, p2.y);
+    const maxY = Math.max(p1.y, p2.y);
+    const clampY = (y) => Math.max(minY, Math.min(maxY, y));
+
     const cpX1 = p1.x + (p2.x - p0.x) * tension;
-    const cpY1 = p1.y + (p2.y - p0.y) * tension;
-    
+    const cpY1 = clampY(p1.y + (p2.y - p0.y) * tension);
+
     const cpX2 = p2.x - (p3.x - p1.x) * tension;
-    const cpY2 = p2.y - (p3.y - p1.y) * tension;
-    
-    d += ` C ${cpX1},${cpY1} ${cpX2},${cpY2} ${p2.x},${p2.y}`;
+    const cpY2 = clampY(p2.y - (p3.y - p1.y) * tension);
+
+    d += ` C ${cpX1.toFixed(2)},${cpY1.toFixed(2)} ${cpX2.toFixed(2)},${cpY2.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`;
   }
   return d;
 }
 
 let localUnitState = 'm';
+let currentTrekKey = 'ebc';
 
 function getActiveUnit() {
   if (typeof window.getCurrentUnit === 'function') return window.getCurrentUnit();
@@ -1445,9 +1516,11 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  const data = trekAltitudeProfiles[trekKey] || trekAltitudeProfiles["ebc"];
+  const resolvedKey = trekAltitudeProfiles[trekKey] ? trekKey : "ebc";
+  currentTrekKey = resolvedKey;
+  const data = trekAltitudeProfiles[resolvedKey];
   const points = data.points;
-  
+
   const unit = getActiveUnit();
   const isFeet = unit === 'ft';
   const unitLabel = isFeet ? 'ft' : 'm';
@@ -1459,151 +1532,209 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
     displayAlt: convertAlt(p)
   }));
 
-  const width = 800;
-  const height = 340;
-  const paddingLeft = 74;
-  const paddingRight = 40;
-  const paddingTop = 48;
-  const paddingBottom = 112;
-  const plotLeft = paddingLeft + 28;
-  const plotRight = width - paddingRight - 14;
+  const isSparse = convertedPoints.length <= 7;
+  const width = 820;
+  const height = isSparse ? 350 : 385;
+  const paddingLeft = 82;
+  const paddingRight = isSparse ? 64 : 44;
+  const paddingTop = 50;
+  const paddingBottom = isSparse ? 82 : 138;
+  const plotLeft = paddingLeft + (isSparse ? 24 : 24);
+  const plotRight = width - paddingRight;
+  const baseLineY = height - paddingBottom;
 
-  const maxPoint = Math.max(...convertedPoints.map(p => p.displayAlt));
-  const minPoint = Math.min(...convertedPoints.map(p => p.displayAlt));
-  const isLowBand = maxPoint < (isFeet ? 7500 : 2300);
-  const maxAlt = maxPoint + (isLowBand ? (isFeet ? 900 : 300) : (isFeet ? 1800 : 600));
-  const minAlt = Math.max(0, minPoint - (isLowBand ? (isFeet ? 450 : 150) : (isFeet ? 1200 : 400)));
+  const rawMax = Math.max(...convertedPoints.map(p => p.displayAlt));
+  const rawMin = Math.min(...convertedPoints.map(p => p.displayAlt));
+  const rawSpan = Math.max(isFeet ? 300 : 100, rawMax - rawMin);
+  const padTopVal = rawSpan * 0.16;
+  const padBottomVal = Math.max(isFeet ? 250 : 80, rawSpan * 0.12);
+  const { niceMin, niceMax, ticks } = computeAltitudeGridTicks(
+    Math.max(0, rawMin - padBottomVal),
+    rawMax + padTopVal,
+    isFeet
+  );
 
   const getX = (index) => plotLeft + (index / Math.max(1, convertedPoints.length - 1)) * (plotRight - plotLeft);
-  const getY = (alt) => height - paddingBottom - ((alt - minAlt) / Math.max(1, maxAlt - minAlt)) * (height - paddingTop - paddingBottom);
+  const getY = (alt) => baseLineY - ((alt - niceMin) / Math.max(1, niceMax - niceMin)) * (baseLineY - paddingTop);
 
   const coords = convertedPoints.map((p, i) => ({ x: getX(i), y: getY(p.displayAlt) }));
   const pathCoords = getSplinePath(coords, true);
-  const areaCoords = `${pathCoords} L ${getX(convertedPoints.length - 1)},${height - paddingBottom} L ${getX(0)},${height - paddingBottom} Z`;
+  const areaCoords = `${pathCoords} L ${getX(convertedPoints.length - 1).toFixed(2)},${baseLineY} L ${getX(0).toFixed(2)},${baseLineY} Z`;
 
-  const gridStep = isLowBand ? (isFeet ? 500 : 200) : (isFeet ? 1000 : 500);
-  const gridLine1Val = isLowBand
-    ? Math.max(gridStep, Math.round((minAlt + (maxAlt - minAlt) * 0.35) / gridStep) * gridStep)
-    : (isFeet ? 6000 : 2000);
-  const gridLine2Val = isLowBand
-    ? Math.max(gridLine1Val + gridStep, Math.round((minAlt + (maxAlt - minAlt) * 0.72) / gridStep) * gridStep)
-    : (isFeet ? 12000 : 4000);
+  const gradId = `altitudeGradient-${sanitizeSvgId(resolvedKey)}`;
+  const minAltM = Math.min(...points.map(p => p.altitudeM));
+  const maxAltM = Math.max(...points.map(p => p.altitudeM));
+  const minDisplay = isFeet ? (points.find(p => p.altitudeM === minAltM)?.altitudeFt || Math.round(minAltM * 3.28084)) : minAltM;
+  const maxDisplay = isFeet ? (points.find(p => p.altitudeM === maxAltM)?.altitudeFt || Math.round(maxAltM * 3.28084)) : maxAltM;
+
+  // Add custom option dynamically when viewing a custom CMS altitude profile
+  const customOpt =
+    resolvedKey.startsWith('custom:') && data
+      ? `<option value="${escapeHtml(resolvedKey)}" selected>${escapeHtml(data.name)} (${data.points.length} Days)</option>`
+      : '';
 
   const chartHTML = `
     <!-- Card Header Row -->
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
-      <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+    <div class="altitude-chart-header">
+      <div class="altitude-chart-controls-left">
         <!-- Trek Selector -->
-        <select id="altitude-trek-selector" class="control-select" aria-label="Select trek itinerary for altitude profile" style="background: #ffffff; color: var(--color-primary-navy); border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 0.9rem; font-weight: 600; cursor: pointer; outline: none; transition: border-color var(--transition-fast);">
-          <option value="everest-view" ${trekKey === 'everest-view' ? 'selected' : ''}>Everest View Trek (7 Days)</option>
-          <option value="ebc" ${trekKey === 'ebc' ? 'selected' : ''}>Everest Base Camp</option>
-          <option value="ebc_luxury" ${trekKey === 'ebc_luxury' ? 'selected' : ''}>Everest Base Camp Luxury</option>
-          <option value="ebc_gokyo" ${trekKey === 'ebc_gokyo' ? 'selected' : ''}>EBC via Gokyo Lakes</option>
-          <option value="ebc_cho_la" ${trekKey === 'ebc_cho_la' ? 'selected' : ''}>EBC with Cho La Pass</option>
-          <option value="three-passes" ${trekKey === 'three-passes' ? 'selected' : ''}>Everest Three High Passes</option>
-          <option value="gokyo" ${trekKey === 'gokyo' ? 'selected' : ''}>Gokyo Lakes Trek (15 Days)</option>
-          <option value="gokyo_chola" ${trekKey === 'gokyo_chola' ? 'selected' : ''}>Gokyo Lakes & Cho La</option>
-          <option value="mera-peak" ${trekKey === 'mera-peak' ? 'selected' : ''}>Mera Peak Climbing</option>
-          <option value="pikey_peak" ${trekKey === 'pikey_peak' ? 'selected' : ''}>Pikey Peak Trek</option>
-          <option value="abc" ${trekKey === 'abc' ? 'selected' : ''}>Annapurna Base Camp</option>
-          <option value="abc_luxury" ${trekKey === 'abc_luxury' ? 'selected' : ''}>Annapurna Base Camp Luxury (13 Days)</option>
-          <option value="annapurna_sanctuary" ${trekKey === 'annapurna_sanctuary' ? 'selected' : ''}>Annapurna Sanctuary (11 Days)</option>
-          <option value="poon_hill_abc" ${trekKey === 'poon_hill_abc' ? 'selected' : ''}>Poon Hill & ABC (14 Days)</option>
-          <option value="annapurna_circuit" ${trekKey === 'annapurna_circuit' ? 'selected' : ''}>Annapurna Circuit</option>
-          <option value="annapurna_circuit_tilicho" ${trekKey === 'annapurna_circuit_tilicho' ? 'selected' : ''}>Annapurna Circuit & Tilicho</option>
-          <option value="dhaulagiri_circuit" ${trekKey === 'dhaulagiri_circuit' ? 'selected' : ''}>Dhaulagiri Circuit</option>
-          <option value="mardi_himal" ${trekKey === 'mardi_himal' ? 'selected' : ''}>Mardi Himal Ridge</option>
-          <option value="khopra" ${trekKey === 'khopra' ? 'selected' : ''}>Khopra Ridge Trek</option>
-          <option value="poonhill" ${trekKey === 'poonhill' ? 'selected' : ''}>Ghorepani Poon Hill</option>
-          <option value="mohare_danda" ${trekKey === 'mohare_danda' ? 'selected' : ''}>Mohare Danda Trek</option>
-          <option value="panchase" ${trekKey === 'panchase' ? 'selected' : ''}>Panchase Hill Trek</option>
-          <option value="manaslu" ${trekKey === 'manaslu' ? 'selected' : ''}>Manaslu Circuit</option>
-          <option value="manaslu_tsum" ${trekKey === 'manaslu_tsum' ? 'selected' : ''}>Manaslu & Tsum Valley</option>
-          <option value="tsum_valley" ${trekKey === 'tsum_valley' ? 'selected' : ''}>Tsum Valley Trek</option>
-          <option value="nar_phu" ${trekKey === 'nar_phu' ? 'selected' : ''}>Nar Phu Valley Trek</option>
-          <option value="langtang" ${trekKey === 'langtang' ? 'selected' : ''}>Langtang Valley</option>
-          <option value="langtang_gosaikunda" ${trekKey === 'langtang_gosaikunda' ? 'selected' : ''}>Langtang Gosaikunda</option>
-          <option value="gosaikunda" ${trekKey === 'gosaikunda' ? 'selected' : ''}>Gosaikunda Lake Trek</option>
-          <option value="helambu" ${trekKey === 'helambu' ? 'selected' : ''}>Helambu Trek</option>
-          <option value="tamang_heritage" ${trekKey === 'tamang_heritage' ? 'selected' : ''}>Tamang Heritage Trail</option>
-          <option value="ruby_valley" ${trekKey === 'ruby_valley' ? 'selected' : ''}>Ruby Valley Trek</option>
-          <option value="mustang" ${trekKey === 'mustang' ? 'selected' : ''}>Upper Mustang</option>
-          <option value="lower_mustang" ${trekKey === 'lower_mustang' ? 'selected' : ''}>Lower Mustang</option>
-          <option value="kanchenjunga" ${trekKey === 'kanchenjunga' ? 'selected' : ''}>Kanchenjunga Base Camp Trek</option>
-          <option value="makalu" ${trekKey === 'makalu' ? 'selected' : ''}>Makalu Base Camp</option>
-          <option value="rolwaling" ${trekKey === 'rolwaling' ? 'selected' : ''}>Rolwaling & Tashi Lapcha</option>
-          <option value="rara_lake" ${trekKey === 'rara_lake' ? 'selected' : ''}>Rara Lake Trek</option>
-          <option value="chitwan" ${trekKey === 'chitwan' ? 'selected' : ''}>Chitwan National Park Safari (3 Days)</option>
-          <option value="ktm-heritage" ${trekKey === 'ktm-heritage' ? 'selected' : ''}>Kathmandu Heritage Tour (4 Days)</option>
-          <option value="golden-triangle" ${trekKey === 'golden-triangle' ? 'selected' : ''}>Nepal Golden Triangle Tour (8 Days)</option>
-          <option value="nagarkot" ${trekKey === 'nagarkot' ? 'selected' : ''}>Nagarkot &amp; Bhaktapur Tour (3 Days)</option>
-          <option value="heli-tour" ${trekKey === 'heli-tour' ? 'selected' : ''}>Nepal Luxury Helicopter Tour (5 Days)</option>
-          <option value="pokhara" ${trekKey === 'pokhara' ? 'selected' : ''}>Pokhara Valley Nature Tour (4 Days)</option>
-          <option value="lumbini" ${trekKey === 'lumbini' ? 'selected' : ''}>Lumbini Buddhist Tour (4 Days)</option>
+        <select id="altitude-trek-selector" class="control-select altitude-chart-select" aria-label="Select trek itinerary for altitude profile">
+          ${customOpt}
+          <option value="everest-view" ${resolvedKey === 'everest-view' ? 'selected' : ''}>Everest View Trek (7 Days)</option>
+          <option value="ebc" ${resolvedKey === 'ebc' ? 'selected' : ''}>Everest Base Camp</option>
+          <option value="ebc_luxury" ${resolvedKey === 'ebc_luxury' ? 'selected' : ''}>Everest Base Camp Luxury</option>
+          <option value="ebc_gokyo" ${resolvedKey === 'ebc_gokyo' ? 'selected' : ''}>EBC via Gokyo Lakes</option>
+          <option value="ebc_cho_la" ${resolvedKey === 'ebc_cho_la' ? 'selected' : ''}>EBC with Cho La Pass</option>
+          <option value="three-passes" ${resolvedKey === 'three-passes' ? 'selected' : ''}>Everest Three High Passes</option>
+          <option value="gokyo" ${resolvedKey === 'gokyo' ? 'selected' : ''}>Gokyo Lakes Trek (15 Days)</option>
+          <option value="gokyo_chola" ${resolvedKey === 'gokyo_chola' ? 'selected' : ''}>Gokyo Lakes & Cho La</option>
+          <option value="mera-peak" ${resolvedKey === 'mera-peak' ? 'selected' : ''}>Mera Peak Climbing</option>
+          <option value="pikey_peak" ${resolvedKey === 'pikey_peak' ? 'selected' : ''}>Pikey Peak Trek</option>
+          <option value="abc" ${resolvedKey === 'abc' ? 'selected' : ''}>Annapurna Base Camp</option>
+          <option value="abc_luxury" ${resolvedKey === 'abc_luxury' ? 'selected' : ''}>Annapurna Base Camp Luxury (13 Days)</option>
+          <option value="annapurna_sanctuary" ${resolvedKey === 'annapurna_sanctuary' ? 'selected' : ''}>Annapurna Sanctuary (11 Days)</option>
+          <option value="poon_hill_abc" ${resolvedKey === 'poon_hill_abc' ? 'selected' : ''}>Poon Hill & ABC (14 Days)</option>
+          <option value="annapurna_circuit" ${resolvedKey === 'annapurna_circuit' ? 'selected' : ''}>Annapurna Circuit</option>
+          <option value="annapurna_circuit_tilicho" ${resolvedKey === 'annapurna_circuit_tilicho' ? 'selected' : ''}>Annapurna Circuit & Tilicho</option>
+          <option value="dhaulagiri_circuit" ${resolvedKey === 'dhaulagiri_circuit' ? 'selected' : ''}>Dhaulagiri Circuit</option>
+          <option value="mardi_himal" ${resolvedKey === 'mardi_himal' ? 'selected' : ''}>Mardi Himal Ridge</option>
+          <option value="khopra" ${resolvedKey === 'khopra' ? 'selected' : ''}>Khopra Ridge Trek</option>
+          <option value="poonhill" ${resolvedKey === 'poonhill' ? 'selected' : ''}>Ghorepani Poon Hill</option>
+          <option value="mohare_danda" ${resolvedKey === 'mohare_danda' ? 'selected' : ''}>Mohare Danda Trek</option>
+          <option value="panchase" ${resolvedKey === 'panchase' ? 'selected' : ''}>Panchase Hill Trek</option>
+          <option value="manaslu" ${resolvedKey === 'manaslu' ? 'selected' : ''}>Manaslu Circuit</option>
+          <option value="manaslu_tsum" ${resolvedKey === 'manaslu_tsum' ? 'selected' : ''}>Manaslu & Tsum Valley</option>
+          <option value="tsum_valley" ${resolvedKey === 'tsum_valley' ? 'selected' : ''}>Tsum Valley Trek</option>
+          <option value="nar_phu" ${resolvedKey === 'nar_phu' ? 'selected' : ''}>Nar Phu Valley Trek</option>
+          <option value="langtang" ${resolvedKey === 'langtang' ? 'selected' : ''}>Langtang Valley</option>
+          <option value="langtang_gosaikunda" ${resolvedKey === 'langtang_gosaikunda' ? 'selected' : ''}>Langtang Gosaikunda</option>
+          <option value="gosaikunda" ${resolvedKey === 'gosaikunda' ? 'selected' : ''}>Gosaikunda Lake Trek</option>
+          <option value="helambu" ${resolvedKey === 'helambu' ? 'selected' : ''}>Helambu Trek</option>
+          <option value="tamang_heritage" ${resolvedKey === 'tamang_heritage' ? 'selected' : ''}>Tamang Heritage Trail</option>
+          <option value="ruby_valley" ${resolvedKey === 'ruby_valley' ? 'selected' : ''}>Ruby Valley Trek</option>
+          <option value="mustang" ${resolvedKey === 'mustang' ? 'selected' : ''}>Upper Mustang</option>
+          <option value="lower_mustang" ${resolvedKey === 'lower_mustang' ? 'selected' : ''}>Lower Mustang</option>
+          <option value="kanchenjunga" ${resolvedKey === 'kanchenjunga' ? 'selected' : ''}>Kanchenjunga Base Camp Trek</option>
+          <option value="makalu" ${resolvedKey === 'makalu' ? 'selected' : ''}>Makalu Base Camp</option>
+          <option value="rolwaling" ${resolvedKey === 'rolwaling' ? 'selected' : ''}>Rolwaling & Tashi Lapcha</option>
+          <option value="rara_lake" ${resolvedKey === 'rara_lake' ? 'selected' : ''}>Rara Lake Trek</option>
+          <option value="chitwan" ${resolvedKey === 'chitwan' ? 'selected' : ''}>Chitwan National Park Safari (3 Days)</option>
+          <option value="ktm-heritage" ${resolvedKey === 'ktm-heritage' ? 'selected' : ''}>Kathmandu Heritage Tour (4 Days)</option>
+          <option value="golden-triangle" ${resolvedKey === 'golden-triangle' ? 'selected' : ''}>Nepal Golden Triangle Tour (8 Days)</option>
+          <option value="nagarkot" ${resolvedKey === 'nagarkot' ? 'selected' : ''}>Nagarkot &amp; Bhaktapur Tour (3 Days)</option>
+          <option value="heli-tour" ${resolvedKey === 'heli-tour' ? 'selected' : ''}>Nepal Luxury Helicopter Tour (5 Days)</option>
+          <option value="pokhara" ${resolvedKey === 'pokhara' ? 'selected' : ''}>Pokhara Valley Nature Tour (4 Days)</option>
+          <option value="lumbini" ${resolvedKey === 'lumbini' ? 'selected' : ''}>Lumbini Buddhist Tour (4 Days)</option>
         </select>
+      </div>
 
+      <div class="altitude-chart-controls-right">
         <!-- Inline Unit Selector Toggle -->
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 0.8rem; font-weight: 700; color: var(--color-neutral-400); text-transform: uppercase; letter-spacing: 0.05em; user-select: none;">Altitude in:</span>
-          <div style="display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 30px; border: 1px solid #e2e8f0;">
-            <button type="button" class="altitude-unit-toggle-btn ${!isFeet ? 'active' : ''}" data-unit="m">METER</button>
-            <button type="button" class="altitude-unit-toggle-btn ${isFeet ? 'active' : ''}" data-unit="ft">FEET</button>
+        <div class="altitude-unit-group">
+          <span class="altitude-unit-label">Altitude in:</span>
+          <div class="altitude-unit-pills" role="group" aria-label="Altitude unit">
+            <button type="button" class="altitude-unit-toggle-btn ${!isFeet ? 'active' : ''}" data-unit="m" aria-pressed="${!isFeet}">METER</button>
+            <button type="button" class="altitude-unit-toggle-btn ${isFeet ? 'active' : ''}" data-unit="ft" aria-pressed="${isFeet}">FEET</button>
           </div>
         </div>
+
+        <!-- Download Export Button -->
+        <button type="button" id="altitude-download-btn" class="altitude-download-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          DOWNLOAD
+        </button>
       </div>
-      
-      <!-- Download Export Button -->
-      <button type="button" id="altitude-download-btn" class="altitude-download-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-        DOWNLOAD
-      </button>
+    </div>
+
+    <!-- Quick Elevation Summary Chips -->
+    <div class="altitude-stats-strip">
+      <div class="altitude-stat-chip">
+        <span class="altitude-stat-label">Lowest</span>
+        <span class="altitude-stat-value">${minDisplay.toLocaleString()} ${unitLabel}</span>
+      </div>
+      <div class="altitude-stat-chip is-peak">
+        <span class="altitude-stat-label">Highest</span>
+        <span class="altitude-stat-value">${maxDisplay.toLocaleString()} ${unitLabel}</span>
+      </div>
+      <div class="altitude-stat-chip">
+        <span class="altitude-stat-label">Waypoints</span>
+        <span class="altitude-stat-value">${points.length} Stops</span>
+      </div>
     </div>
 
     <!-- SVG Area Chart -->
-    <div style="overflow-x: auto; width: 100%;">
-      <svg viewBox="0 0 ${width} ${height}" class="altitude-chart-svg" style="width: 100%; max-width: 100%; min-width: 650px; height: auto; display: block; overflow: visible;">
+    <div class="altitude-chart-scroll">
+      <svg viewBox="0 0 ${width} ${height}" class="altitude-chart-svg" role="img" aria-label="Elevation profile chart for ${escapeHtml(data.name)}">
         <defs>
-          <linearGradient id="altitudeGradient-${trekKey}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+            <stop offset="65%" stop-color="#10B981" stop-opacity="0.10"/>
             <stop offset="100%" stop-color="#10B981" stop-opacity="0.01"/>
           </linearGradient>
         </defs>
-        
-        <!-- Background Grid Lines -->
-        <line x1="${paddingLeft}" y1="${getY(gridLine1Val)}" x2="${width - paddingRight}" y2="${getY(gridLine1Val)}" stroke="#E2E8F0" stroke-dasharray="4" stroke-width="1"/>
-        <line x1="${paddingLeft}" y1="${getY(gridLine2Val)}" x2="${width - paddingRight}" y2="${getY(gridLine2Val)}" stroke="#E2E8F0" stroke-dasharray="4" stroke-width="1"/>
-        
-        <!-- Grid Labels -->
-        <text x="${paddingLeft - 8}" y="${getY(gridLine1Val) + 4}" font-size="10.5" font-weight="600" text-anchor="end" fill="#94A3B8">${gridLine1Val.toLocaleString()} ${unitLabel}</text>
-        <text x="${paddingLeft - 8}" y="${getY(gridLine2Val) + 4}" font-size="10.5" font-weight="600" text-anchor="end" fill="#94A3B8">${gridLine2Val.toLocaleString()} ${unitLabel}</text>
 
-        <!-- Area & Peak Line -->
-        <path d="${areaCoords}" fill="url(#altitudeGradient-${trekKey})" />
-        <path d="${pathCoords}" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+        <!-- Clean White Background -->
+        <rect x="0" y="0" width="${width}" height="${height}" fill="#FFFFFF" rx="8"/>
+
+        <!-- Horizontal Background Grid Lines & Y-Axis Labels -->
+        ${ticks.map((val) => {
+          const y = getY(val);
+          const isBase = val === niceMin;
+          return `
+            <line x1="${paddingLeft}" y1="${y.toFixed(2)}" x2="${width - (isSparse ? 24 : 20)}" y2="${y.toFixed(2)}" stroke="${isBase ? '#CBD5E1' : '#E2E8F0'}" ${isBase ? '' : 'stroke-dasharray="4 4"'} stroke-width="${isBase ? '1.5' : '1'}"/>
+            <text x="${paddingLeft - 12}" y="${(y + 4).toFixed(2)}" font-size="11" font-weight="600" text-anchor="end" fill="#64748B">${val.toLocaleString()} ${unitLabel}</text>
+          `;
+        }).join('')}
+
+        <!-- Vertical Dotted Anchor Lines (behind curve) -->
+        ${convertedPoints.map((p, i) => `
+          <line x1="${getX(i).toFixed(2)}" y1="${getY(p.displayAlt).toFixed(2)}" x2="${getX(i).toFixed(2)}" y2="${baseLineY}" stroke="#E2E8F0" stroke-dasharray="3 3" stroke-width="1"/>
+        `).join('')}
+
+        <!-- Area Fill & Smooth Peak Line -->
+        <path d="${areaCoords}" fill="url(#${gradId})" />
+        <path d="${pathCoords}" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
         <!-- Solid X-axis Base Line -->
-        <line x1="${paddingLeft}" y1="${height - paddingBottom}" x2="${width - paddingRight}" y2="${height - paddingBottom}" stroke="#CBD5E1" stroke-width="1.5"/>
+        <line x1="${paddingLeft}" y1="${baseLineY}" x2="${width - (isSparse ? 24 : 20)}" y2="${baseLineY}" stroke="#CBD5E1" stroke-width="1.5"/>
 
-        <!-- Nodes and Labels -->
-        ${convertedPoints.map((p, i) => `
-          <!-- Vertical Dotted Anchor Lines to X-axis -->
-          <line x1="${getX(i)}" y1="${getY(p.displayAlt)}" x2="${getX(i)}" y2="${height - paddingBottom}" stroke="#F1F5F9" stroke-dasharray="2" stroke-width="1"/>
-          
-          <!-- Data Dots -->
-          <circle cx="${getX(i)}" cy="${getY(p.displayAlt)}" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"/>
-          
-          <!-- Altitude values above nodes -->
-          <text x="${getX(i)}" y="${getY(p.displayAlt) - 14}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">${p.displayAlt.toLocaleString()}${unitLabel}</text>
-          
-          <!-- Slanted Spot Names on X-axis -->
-          <g transform="translate(${getX(i)}, ${height - paddingBottom + 18})">
-            <text transform="rotate(-25)" font-size="9.5" font-weight="600" text-anchor="end" fill="#64748B">${p.spot}</text>
-          </g>
-        `).join('')}
+        <!-- Data Nodes & Labels -->
+        ${convertedPoints.map((p, i) => {
+          const x = getX(i);
+          const y = getY(p.displayAlt);
+          const isPeak = p.displayAlt === maxDisplay;
+          const xStr = x.toFixed(2);
+          const yStr = y.toFixed(2);
+          const labelLines = isSparse ? wrapSpotLabel(p.spot, 16, 2) : [];
+          return `
+            <!-- Halo & Data Dot -->
+            <circle cx="${xStr}" cy="${yStr}" r="${isPeak ? '9' : '7.5'}" fill="${isPeak ? '#10B981' : '#059669'}" fill-opacity="0.14"/>
+            <circle cx="${xStr}" cy="${yStr}" r="5.5" fill="#FFFFFF" stroke="${isPeak ? '#047857' : '#059669'}" stroke-width="2.5"/>
+
+            <!-- Altitude Value Pill Label Above Node -->
+            <g transform="translate(${xStr}, ${(y - 16).toFixed(2)})">
+              <text font-size="11.5" font-weight="800" text-anchor="middle" fill="${isPeak ? '#065F46' : '#0F172A'}">${p.displayAlt.toLocaleString()} ${unitLabel}</text>
+            </g>
+
+            <!-- X-Axis Stop Labels -->
+            ${isSparse ? `
+              <g transform="translate(${xStr}, ${baseLineY + 22})">
+                <text font-size="10.5" font-weight="700" text-anchor="middle" fill="#047857">${escapeHtml(p.day)}</text>
+                ${labelLines.map((line, li) => `
+                  <text y="${17 + li * 14}" font-size="11" font-weight="500" text-anchor="middle" fill="#475569">${escapeHtml(line)}</text>
+                `).join('')}
+              </g>
+            ` : `
+              <g transform="translate(${xStr}, ${baseLineY + 18})">
+                <text transform="rotate(-28)" font-size="9.5" font-weight="600" text-anchor="end" fill="#475569">${escapeHtml(p.spot)}</text>
+              </g>
+            `}
+          `;
+        }).join('')}
       </svg>
     </div>
   `;
@@ -1620,9 +1751,9 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
   const unitButtons = container.querySelectorAll('.altitude-unit-toggle-btn');
   unitButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      const selectedUnit = e.target.getAttribute('data-unit');
+      const selectedUnit = e.currentTarget.getAttribute('data-unit');
       setActiveUnit(selectedUnit);
-      
+
       // Also update unit selector value in header to match
       const globalUnitSelect = document.getElementById('unit-select');
       if (globalUnitSelect) {
@@ -1637,33 +1768,29 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
     downloadBtn.addEventListener('click', () => {
       const svg = container.querySelector('.altitude-chart-svg');
       if (!svg) return;
-      
+
       const svgClone = svg.cloneNode(true);
       svgClone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-      
-      // Inline styles for high-fidelity rendering on exported SVG
-      svgClone.style.background = "#FFFFFF";
-      svgClone.style.padding = "20px 10px 10px 10px";
-      svgClone.style.borderRadius = "12px";
-      
+      svgClone.setAttribute("width", String(width));
+      svgClone.setAttribute("height", String(height));
+
       svgClone.querySelectorAll('text').forEach(t => {
         t.style.fontFamily = "'Inter', system-ui, -apple-system, sans-serif";
       });
 
-      // Embed gradient definition styles in exported SVG
       const styleTag = document.createElementNS("http://www.w3.org/2000/svg", "style");
       styleTag.textContent = `
         text { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
       `;
       svgClone.insertBefore(styleTag, svgClone.firstChild);
-      
+
       const svgData = new XMLSerializer().serializeToString(svgClone);
       const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
       const svgUrl = URL.createObjectURL(svgBlob);
-      
+
       const downloadLink = document.createElement('a');
       downloadLink.href = svgUrl;
-      downloadLink.download = `${trekKey}-altitude-profile.svg`;
+      downloadLink.download = `${sanitizeSvgId(resolvedKey)}-altitude-profile.svg`;
       document.body.appendChild(downloadLink);
       downloadLink.click();
       document.body.removeChild(downloadLink);
@@ -1675,7 +1802,23 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
 function initAltitudeChart() {
   const wrapper = document.getElementById('altitude-chart-wrapper');
   if (wrapper) {
-    const key = wrapper.getAttribute('data-trek-key') || 'ebc';
+    let key = wrapper.getAttribute('data-trek-key') || 'ebc';
+    const customRaw = wrapper.getAttribute('data-custom-altitude');
+    if (customRaw) {
+      try {
+        const parsed = JSON.parse(customRaw);
+        if (parsed && Array.isArray(parsed.points) && parsed.points.length >= 2) {
+          const customKey = `custom:${sanitizeSvgId(parsed.name || key)}`;
+          trekAltitudeProfiles[customKey] = {
+            name: parsed.name || 'Custom Trek Profile',
+            points: parsed.points,
+          };
+          key = customKey;
+        }
+      } catch {
+        // Fallback to built-in trekKey profile
+      }
+    }
     renderAltitudeChart('altitude-chart-wrapper', key);
   }
 }
@@ -1689,7 +1832,9 @@ if (document.readyState === 'loading') {
 window.addEventListener('unitchange', () => {
   const wrapper = document.getElementById('altitude-chart-wrapper');
   if (wrapper) {
-    const key = wrapper.getAttribute('data-trek-key') || 'ebc';
+    const key = trekAltitudeProfiles[currentTrekKey]
+      ? currentTrekKey
+      : (wrapper.getAttribute('data-trek-key') || 'ebc');
     renderAltitudeChart('altitude-chart-wrapper', key);
   }
 });

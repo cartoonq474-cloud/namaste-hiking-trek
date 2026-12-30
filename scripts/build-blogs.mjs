@@ -321,7 +321,12 @@ function renderPost(post, partials) {
   const hasExplicitLead = typeof post.lead === 'string' && post.lead.trim().length > 0;
   const heroLeadHtml = hasExplicitLead ? post.lead.trim() : (introList[0] || '');
   const bodyIntroItems = hasExplicitLead ? introList : introList.slice(1);
-  const introHtml = bodyIntroItems.map((p) => `<p>${p}</p>`).join('\n                ');
+  const introHtml =
+    bodyIntroItems.length > 0
+      ? `<div class="bp-body-intro">\n                  ${bodyIntroItems
+          .map((p) => `<p>${p}</p>`)
+          .join('\n                  ')}\n                </div>`
+      : '';
 
   const takeaways = post.keyTakeaways || post.tldr;
   const tldrHtml = takeaways

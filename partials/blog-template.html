@@ -106,18 +106,7 @@
         <div class="bp-grid">
           <div class="bp-main-col">
             <article class="bp-article">
-              <!-- Intro + Cover + TL;DR -->
-              <div class="bp-article-head">
-                <figure class="bp-cover">
-                  <img src="{{COVER_IMAGE}}" alt="{{COVER_ALT}}" loading="eager" decoding="async">
-                </figure>
-
-                {{INTRO_HTML}}
-
-                {{TLDR_HTML}}
-              </div>
-
-              <!-- Sticky Left TOC (inline accordion below TL;DR on < 1220px) -->
+              <!-- Sticky Left TOC (inline accordion on < 1220px) -->
               <aside class="bp-toc" aria-label="Table of contents">
                 <details class="bp-toc-box" open>
                   <summary class="bp-toc-summary">
@@ -135,8 +124,18 @@
                 </details>
               </aside>
 
-              <!-- Article Body Sections -->
+              <!-- Main Article Body (Intro + Cover + TL;DR + Sections) -->
               <div class="bp-article-body">
+                <!-- Intro + Cover + TL;DR -->
+                <figure class="bp-cover">
+                  <img src="{{COVER_IMAGE}}" alt="{{COVER_ALT}}" loading="eager" decoding="async">
+                </figure>
+
+                {{INTRO_HTML}}
+
+                {{TLDR_HTML}}
+
+                <!-- Article Body Sections -->
                 {{SECTIONS_HTML}}
               </div>
 

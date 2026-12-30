@@ -7,6 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT || process.argv[2] || 5500);
+const API_PROXY_TARGET = new URL(process.env.API_PROXY_TARGET || 'http://localhost:4001');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -84,6 +85,41 @@ function sendFile(req, res, filePath, stat, statusCode = 200) {
 
 const server = http.createServer((req, res) => {
   const rawUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+
+  // Proxy /api/* requests to the local Express backend API (mirrors Vite admin proxy)
+  if (rawUrl.pathname === '/api' || rawUrl.pathname.startsWith('/api/')) {
+    const proxyHeaders = { ...req.headers, host: API_PROXY_TARGET.host };
+    const proxyReq = http.request(
+      {
+        hostname: API_PROXY_TARGET.hostname,
+        port: API_PROXY_TARGET.port || 80,
+        path: rawUrl.pathname + rawUrl.search,
+        method: req.method,
+        headers: proxyHeaders,
+      },
+      (proxyRes) => {
+        res.writeHead(proxyRes.statusCode || 502, proxyRes.headers);
+        proxyRes.pipe(res);
+      }
+    );
+    proxyReq.on('error', () => {
+      if (!res.headersSent) {
+        res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(
+          JSON.stringify({
+            success: false,
+            error: {
+              code: 'API_UNREACHABLE',
+              message: `Backend API server is not reachable at ${API_PROXY_TARGET.origin}.`,
+            },
+          })
+        );
+      }
+    });
+    req.pipe(proxyReq);
+    return;
+  }
+
   let pathname;
   try {
     pathname = decodeURIComponent(rawUrl.pathname);

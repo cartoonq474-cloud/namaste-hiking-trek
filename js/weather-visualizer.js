@@ -1197,11 +1197,11 @@ export function renderWeatherChart(containerId) {
 
   // Dimensions
   const width = isDaily ? 1140 : 800; // Fits desktop column cleanly; scrollable on narrow viewports
-  const height = 300;
+  const height = 345;
   const paddingLeft = isDaily ? 120 : 60;
   const paddingRight = 52;
   const paddingTop = 50;
-  const paddingBottom = 60;
+  const paddingBottom = 102;
 
   const allVals = points.flatMap(p => [p.min, p.max]);
   const maxVal = Math.max(...allVals) + 5;
