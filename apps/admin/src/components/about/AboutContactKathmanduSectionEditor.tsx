@@ -15,6 +15,7 @@ import {
   serializeAboutContactContent,
 } from '../../lib/aboutUsPresets';
 import type { AboutSectionEditorBaseProps } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ContactTab = 'office' | 'form';
 
@@ -200,7 +201,7 @@ export function AboutContactKathmanduSectionEditor({
           </div>
           <div className="form-field">
             <label>Invitation Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.introParagraph}
               onChange={(e) => update({ introParagraph: e.target.value })}

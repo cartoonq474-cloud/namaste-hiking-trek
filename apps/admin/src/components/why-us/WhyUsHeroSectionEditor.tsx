@@ -18,6 +18,7 @@ import {
 } from '../../lib/whyUsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import { WHY_US_ICON_OPTIONS, WhyUsIcon, WhyUsSectionEditorBaseProps } from './WhyUsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'metrics';
 
@@ -184,7 +185,7 @@ export function WhyUsHeroSectionEditor({
           </div>
           <div className="form-field">
             <label>Hero Lead Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.leadText}
               onChange={(e) => update({ leadText: e.target.value })}

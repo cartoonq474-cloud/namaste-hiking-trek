@@ -13,6 +13,7 @@ import {
   NepalVisaSectionEditorBaseProps,
   renderNepalVisaIcon,
 } from './NepalVisaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ExtTab = 'header' | 'rows';
 
@@ -181,7 +182,7 @@ export function NepalVisaExtensionSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -272,7 +273,7 @@ export function NepalVisaExtensionSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Detail Text</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={selectedRow.description}
                   onChange={(e) => updateRow(safeIdx, { description: e.target.value })}

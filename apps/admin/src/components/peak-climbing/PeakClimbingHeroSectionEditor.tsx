@@ -15,6 +15,7 @@ import {
 } from '../../lib/peakClimbingPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { PeakClimbingSectionEditorBaseProps } from './PeakClimbingSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'actions' | 'backdrop';
 
@@ -177,7 +178,7 @@ export function PeakClimbingHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Overview Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

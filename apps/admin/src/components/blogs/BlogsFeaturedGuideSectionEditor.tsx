@@ -16,6 +16,7 @@ import {
 } from '../../lib/blogsPagePresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { BlogsSectionEditorBaseProps } from './BlogsHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 interface CmsBlogOption {
   id: string;
@@ -274,7 +275,7 @@ export function BlogsFeaturedGuideSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Featured Summary Excerpt</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.excerpt}
               onChange={(e) => update({ excerpt: e.target.value })}

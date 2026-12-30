@@ -23,6 +23,7 @@ import {
   PlatformBrandIcon,
   ReviewsSectionEditorBaseProps,
 } from './ReviewsSectionHelpers';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'scorecard' | 'bars' | 'actions';
 
@@ -228,7 +229,7 @@ export function ReviewsHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Subtitle Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

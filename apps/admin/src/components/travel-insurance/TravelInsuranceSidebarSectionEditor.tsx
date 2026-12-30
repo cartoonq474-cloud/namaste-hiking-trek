@@ -23,6 +23,7 @@ import {
   TRAVEL_INSURANCE_ICON_OPTIONS,
   TravelInsuranceSectionEditorBaseProps,
 } from './TravelInsuranceSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type SidebarTab = 'nav' | 'related' | 'verify';
 
@@ -448,7 +449,7 @@ export function TravelInsuranceSidebarSectionEditor({
               </div>
               <div className="form-field">
                 <label>Card Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={data.verifyDescription}
                   onChange={(e) =>

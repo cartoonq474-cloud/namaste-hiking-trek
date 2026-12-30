@@ -9,6 +9,7 @@ import {
 } from '../../lib/teamPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { TeamSectionEditorBaseProps } from './TeamSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type CtaTab = 'copy' | 'buttons' | 'backdrop';
 
@@ -145,7 +146,7 @@ export function TeamReserveCtaSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Description Copy</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

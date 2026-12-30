@@ -9,6 +9,7 @@ import {
 } from '../../lib/trekkingRegionsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { RegionsHubSectionEditorBaseProps } from './RegionsHubSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'ctas' | 'backdrop';
 
@@ -162,7 +163,7 @@ export function RegionsHubHeroSectionEditor({
           </div>
           <div className="form-field">
             <label>Primary Lead Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}
@@ -170,7 +171,7 @@ export function RegionsHubHeroSectionEditor({
           </div>
           <div className="form-field">
             <label>Secondary Supporting Line</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subDescription}
               onChange={(e) => update({ subDescription: e.target.value })}

@@ -14,6 +14,7 @@ import {
   AboutIcon,
   AboutSectionEditorBaseProps,
 } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function AboutPricingBreakdownSectionEditor({
   heading,
@@ -121,7 +122,7 @@ export function AboutPricingBreakdownSectionEditor({
         <div className="cms-form-grid">
           <div className="form-field">
             <label>Intro Paragraph 1</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.introParagraph1}
               onChange={(e) => update({ introParagraph1: e.target.value })}
@@ -129,7 +130,7 @@ export function AboutPricingBreakdownSectionEditor({
           </div>
           <div className="form-field">
             <label>Intro Paragraph 2</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.introParagraph2}
               onChange={(e) => update({ introParagraph2: e.target.value })}

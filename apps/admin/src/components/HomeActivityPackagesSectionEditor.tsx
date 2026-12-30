@@ -41,6 +41,7 @@ import {
   serializeHomeActivityPackagesContent,
 } from '../lib/homeActivityPackagesPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'packages' | 'categories' | 'header';
 
@@ -1097,7 +1098,7 @@ export function HomeActivityPackagesSectionEditor({
 
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Drawer Summary (2–3 lines)</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={selectedPkg.summary}
                     onChange={(e) =>
@@ -1359,7 +1360,7 @@ export function HomeActivityPackagesSectionEditor({
 
           <div className="form-field">
             <label>Section Subtitle Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={sectionSubheading}
               onChange={(e) => commit(data, e.target.value)}

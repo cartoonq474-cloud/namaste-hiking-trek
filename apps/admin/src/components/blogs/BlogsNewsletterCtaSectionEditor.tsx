@@ -15,6 +15,7 @@ import {
   serializeBlogsNewsletterCtaContent,
 } from '../../lib/blogsPagePresets';
 import type { BlogsSectionEditorBaseProps } from './BlogsHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 const THEME_BG: Record<BlogsNewsletterTheme, string> = {
   navy: '#071D36',
@@ -171,7 +172,7 @@ export function BlogsNewsletterCtaSectionEditor({
 
         <div className="form-field">
           <label>Supporting Description</label>
-          <textarea
+          <RichTextarea
             rows={2}
             value={data.description}
             onChange={(e) => update({ description: e.target.value })}

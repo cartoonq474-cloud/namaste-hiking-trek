@@ -19,6 +19,7 @@ import {
   TermsIcon,
   type TermsSectionEditorBaseProps,
 } from './TermsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type NarrativeTab = 'header' | 'paragraphs' | 'highlight' | 'closing';
 
@@ -301,7 +302,7 @@ export function TermsNarrativeCardSectionEditor({
                     </button>
                   </div>
                 </div>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={p}
                   onChange={(e) =>
@@ -372,7 +373,7 @@ export function TermsNarrativeCardSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Alert / Callout Copy</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={data.highlightBody}
                   onChange={(e) => update({ highlightBody: e.target.value })}
@@ -436,7 +437,7 @@ export function TermsNarrativeCardSectionEditor({
                       </button>
                     </div>
                   </div>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={p}
                     onChange={(e) =>

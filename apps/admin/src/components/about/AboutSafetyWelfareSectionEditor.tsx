@@ -7,6 +7,7 @@ import {
   serializeAboutSafetyWelfareContent,
 } from '../../lib/aboutUsPresets';
 import type { AboutSectionEditorBaseProps } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type SafetyTab = 'safety' | 'crew';
 
@@ -163,7 +164,7 @@ export function AboutSafetyWelfareSectionEditor({
             </div>
             <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Insurance Callout Text</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={data.insuranceText}
                 onChange={(e) => update({ insuranceText: e.target.value })}
@@ -251,7 +252,7 @@ export function AboutSafetyWelfareSectionEditor({
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Closing Luggage / Staffing Note</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.crewClosingNote}
               onChange={(e) => update({ crewClosingNote: e.target.value })}

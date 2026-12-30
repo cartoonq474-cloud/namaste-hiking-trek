@@ -7,6 +7,7 @@ import {
   serializeRegionsHubRangeExplorerContent,
 } from '../../lib/trekkingRegionsPresets';
 import type { RegionsHubSectionEditorBaseProps } from './RegionsHubSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ExplorerTab = 'header' | 'zones' | 'axis';
 
@@ -208,7 +209,7 @@ export function RegionsHubRangeExplorerSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}

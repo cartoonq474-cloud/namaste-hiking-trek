@@ -15,6 +15,7 @@ import {
   serializeMedkitOverviewContent,
 } from '../../lib/medicalKitPresets';
 import type { MedicalKitSectionEditorBaseProps } from './MedicalKitSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type OverviewTab = 'header' | 'disclaimer' | 'pillars';
 
@@ -162,7 +163,7 @@ export function MedicalKitOverviewSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Band Lead Subtitle</label>
-            <textarea rows={2} value={data.lead} onChange={(e) => update({ lead: e.target.value })} />
+            <RichTextarea rows={2} value={data.lead} onChange={(e) => update({ lead: e.target.value })} />
           </div>
         </div>
       )}
@@ -179,7 +180,7 @@ export function MedicalKitOverviewSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Disclaimer Statement</label>
-            <textarea
+            <RichTextarea
               rows={4}
               value={data.disclaimerBody}
               onChange={(e) => update({ disclaimerBody: e.target.value })}
@@ -247,7 +248,7 @@ export function MedicalKitOverviewSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Card Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={pillar.description}
                   onChange={(e) => {

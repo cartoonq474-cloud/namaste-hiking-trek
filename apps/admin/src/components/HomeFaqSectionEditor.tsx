@@ -34,6 +34,7 @@ import {
   serializeHomeFaqContent,
   slugifyFaqCategoryKey,
 } from '../lib/homeFaqPresets';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'questions' | 'categories' | 'header';
 
@@ -670,7 +671,7 @@ export function HomeFaqSectionEditor({
                     {selectedItem.answer.length} / 2000 chars
                   </span>
                 </div>
-                <textarea
+                <RichTextarea
                   id="hfaq-answer"
                   rows={5}
                   maxLength={2000}

@@ -144,6 +144,7 @@ import { HomeTourPackagesSectionEditor } from '../HomeTourPackagesSectionEditor'
 import { HomeTrustedPartnerSectionEditor } from '../HomeTrustedPartnerSectionEditor';
 import { HomeTrustSafetySectionEditor } from '../HomeTrustSafetySectionEditor';
 import { MediaPickerModal, PickableMedia } from './MediaPickerModal';
+import { RichTextarea } from './RichTextEditor';
 
 export const PAGE_BLOCK_OPTIONS = [
   // Hero & Intro
@@ -2945,7 +2946,7 @@ export function PageSectionBuilder({
                           </div>
                           <div className="form-field" style={{ gridColumn: '1 / -1' }}>
                             <label>Supporting Text</label>
-                            <textarea
+                            <RichTextarea
                               rows={2}
                               value={asString(content.body)}
                               onChange={(e) => updateContent(idx, { body: e.target.value })}
@@ -2985,7 +2986,7 @@ export function PageSectionBuilder({
                         </div>
                         <div className="form-field" style={{ gridColumn: '1 / -1' }}>
                           <label>Office Address</label>
-                          <textarea rows={2} value={asString(content.address)} onChange={(e) => updateContent(idx, { address: e.target.value })} />
+                          <RichTextarea rows={2} value={asString(content.address)} onChange={(e) => updateContent(idx, { address: e.target.value })} />
                         </div>
                       </div>
                     )}
@@ -3268,7 +3269,7 @@ export function PageSectionBuilder({
                               </div>
                               <div className="form-field" style={{ gridColumn: '1 / -1' }}>
                                 <label>Description</label>
-                                <textarea
+                                <RichTextarea
                                   rows={2}
                                   value={asString(item.description)}
                                   onChange={(e) => {
@@ -3396,7 +3397,7 @@ export function PageSectionBuilder({
                               </div>
                               <div className="form-field" style={{ gridColumn: '1 / -1', marginBottom: 0 }}>
                                 <label>Description</label>
-                                <textarea
+                                <RichTextarea
                                   rows={2}
                                   value={asString(st.description)}
                                   onChange={(e) => {
@@ -3652,7 +3653,7 @@ export function PageSectionBuilder({
                             </div>
                             <div className="form-field" style={{ marginBottom: 0 }}>
                               <label>Answer</label>
-                              <textarea
+                              <RichTextarea
                                 rows={3}
                                 value={asString(faq.answer)}
                                 onChange={(e) => {
@@ -3768,7 +3769,7 @@ export function PageSectionBuilder({
                               </div>
                               <div className="form-field" style={{ gridColumn: '1 / -1' }}>
                                 <label>Short Bio</label>
-                                <textarea
+                                <RichTextarea
                                   rows={2}
                                   value={asString(m.bio)}
                                   onChange={(e) => {
@@ -3993,7 +3994,7 @@ export function PageSectionBuilder({
                               </div>
                               <div className="form-field" style={{ gridColumn: '1 / -1', marginBottom: 0 }}>
                                 <label>Summary</label>
-                                <textarea
+                                <RichTextarea
                                   rows={2}
                                   value={asString(job.summary)}
                                   onChange={(e) => {
@@ -4084,7 +4085,7 @@ export function PageSectionBuilder({
                               </div>
                               <div className="form-field" style={{ gridColumn: '1 / -1', marginBottom: 0 }}>
                                 <label>Quote</label>
-                                <textarea
+                                <RichTextarea
                                   rows={2}
                                   value={asString(rev.quote)}
                                   onChange={(e) => {
@@ -4158,7 +4159,7 @@ export function PageSectionBuilder({
                             </div>
                             <div className="form-field" style={{ marginBottom: 0 }}>
                               <label>Details</label>
-                              <textarea
+                              <RichTextarea
                                 rows={3}
                                 value={asString(c.body)}
                                 onChange={(e) => {

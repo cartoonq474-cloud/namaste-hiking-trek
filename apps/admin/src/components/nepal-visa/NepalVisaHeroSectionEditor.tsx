@@ -9,6 +9,7 @@ import {
 } from '../../lib/nepalVisaPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { NepalVisaSectionEditorBaseProps } from './NepalVisaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'actions' | 'cue' | 'backdrop';
 
@@ -178,7 +179,7 @@ export function NepalVisaHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Description Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

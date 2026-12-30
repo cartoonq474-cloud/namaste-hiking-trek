@@ -20,6 +20,7 @@ import {
   serializePeakClimbingFaqContent,
 } from '../../lib/peakClimbingPresets';
 import type { PeakClimbingSectionEditorBaseProps } from './PeakClimbingSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FaqTab = 'faqs' | 'planner';
 
@@ -291,7 +292,7 @@ export function PeakClimbingFaqSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Answer</label>
-                <textarea
+                <RichTextarea
                   rows={4}
                   value={selectedFaq.answer}
                   onChange={(e) => updateFaq(safeIdx, { answer: e.target.value })}
@@ -317,7 +318,7 @@ export function PeakClimbingFaqSectionEditor({
           </div>
           <div className="form-field">
             <label>Planner Card Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.plannerDescription}
               onChange={(e) => commit({ ...data, plannerDescription: e.target.value })}

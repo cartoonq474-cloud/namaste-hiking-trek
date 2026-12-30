@@ -17,6 +17,7 @@ import {
   WhyUsReviewsHubData,
 } from '../../lib/whyUsPresets';
 import type { WhyUsSectionEditorBaseProps } from './WhyUsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ReviewsTab = 'header' | 'filters' | 'cards';
 
@@ -299,7 +300,7 @@ export function WhyUsReviewsHubSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Subheading</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -625,7 +626,7 @@ export function WhyUsReviewsHubSectionEditor({
 
               <div className="form-field">
                 <label>Review Quote Body</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeReview.text}
                   onChange={(e) =>

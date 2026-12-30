@@ -10,6 +10,7 @@ import {
   WEATHER_MONTH_OFFSETS,
   WEATHER_MONTHLY,
 } from '../lib/visualizerPresets';
+import { RichTextarea } from './ui/RichTextEditor';
 
 export const DEFAULT_ALTITUDE_INTRO =
   'Interactive elevation map showing daily gain and acclimatization stopping points. Switch units below to convert between meters (m) and feet (ft).';
@@ -537,7 +538,7 @@ export function VisualsSectionEditor({
               <label htmlFor="st-alt-intro" className="trek-vis-micro-label">
                 Altitude Card Lead Copy
               </label>
-              <textarea
+              <RichTextarea
                 id="st-alt-intro"
                 rows={2}
                 className="trek-vis-intro-textarea"
@@ -855,7 +856,7 @@ export function VisualsSectionEditor({
                 Auto-fill from Itinerary
               </button>
             </div>
-            <textarea
+            <RichTextarea
               id="st-route-info"
               rows={3}
               className="trek-vis-route-textarea"
@@ -901,7 +902,7 @@ export function VisualsSectionEditor({
             <label htmlFor="st-w-intro" className="trek-vis-micro-label">
               Weather Section Intro Paragraph
             </label>
-            <textarea
+            <RichTextarea
               id="st-w-intro"
               rows={2}
               className="trek-vis-intro-textarea"

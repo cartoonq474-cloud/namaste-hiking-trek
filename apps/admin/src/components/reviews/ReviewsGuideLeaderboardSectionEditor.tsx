@@ -10,6 +10,7 @@ import {
 } from '../../lib/reviewsPagePresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { ReviewsSectionEditorBaseProps } from './ReviewsSectionHelpers';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function ReviewsGuideLeaderboardSectionEditor({
   heading,
@@ -262,7 +263,7 @@ export function ReviewsGuideLeaderboardSectionEditor({
 
             <div className="form-field">
               <label>Trekker Pull-Quote</label>
-              <textarea
+              <RichTextarea
                 rows={2}
                 value={activeGuide.quote}
                 onChange={(e) => updateGuide(safeIdx, { quote: e.target.value })}

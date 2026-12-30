@@ -25,6 +25,7 @@ import {
   moveArrayItem,
   type RestrictedAreaSectionEditorBaseProps,
 } from './RestrictedAreaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function RestrictedAreaBestTreksSectionEditor({
   heading,
@@ -285,7 +286,7 @@ export function RestrictedAreaBestTreksSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subtitle}
               onChange={(e) => commit({ ...data, subtitle: e.target.value })}
@@ -450,7 +451,7 @@ export function RestrictedAreaBestTreksSectionEditor({
 
           <div className="form-field">
             <label>Slide-Up Drawer Summary</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={selectedCard.summary}
               onChange={(e) => updateCard(safeIdx, { summary: e.target.value })}

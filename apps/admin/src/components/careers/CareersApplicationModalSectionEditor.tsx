@@ -7,6 +7,7 @@ import {
   serializeCareersModalContent,
 } from '../../lib/careersPresets';
 import type { CareersSectionEditorBaseProps } from './CareersSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ModalTab = 'header' | 'fields' | 'options' | 'success';
 
@@ -345,7 +346,7 @@ export function CareersApplicationModalSectionEditor({
           </div>
           <div className="form-field" style={{ marginTop: 12, marginBottom: 0 }}>
             <label>Introduction Textarea Placeholder</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.notesPlaceholder}
               onChange={(e) => update({ notesPlaceholder: e.target.value })}
@@ -418,7 +419,7 @@ export function CareersApplicationModalSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Confirmation Message</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.successMessage}
               onChange={(e) => update({ successMessage: e.target.value })}

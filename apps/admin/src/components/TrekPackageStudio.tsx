@@ -22,6 +22,7 @@ import {
 } from './ReviewsDestinationsEditor';
 import { FaqSectionEditor } from './FaqSectionEditor';
 import type { TrekFaqItem } from '../lib/faqPresets';
+import { RichTextarea } from './ui/RichTextEditor';
 
 export type { TrekFaqItem };
 
@@ -2209,7 +2210,7 @@ export function TrekPackageStudio({
                   <div className="trek-hero-intro-card">
                     <div className="form-field" style={{ marginBottom: 8 }}>
                       <label htmlFor="st-short">Hero Lead Intro Paragraph *</label>
-                      <textarea
+                      <RichTextarea
                         id="st-short"
                         required
                         minLength={10}
@@ -2233,7 +2234,7 @@ export function TrekPackageStudio({
                     </div>
                     {showLearnMore && (
                       <div className="form-field" style={{ marginTop: 8, marginBottom: 0 }}>
-                        <textarea
+                        <RichTextarea
                           id="st-more"
                           rows={2}
                           value={introMoreText}
@@ -3228,7 +3229,7 @@ export function TrekPackageStudio({
 
                     <div className="form-field" style={{ marginTop: 12, marginBottom: 14 }}>
                       <label htmlFor="st-hlintro">Highlights Section Intro Paragraph</label>
-                      <textarea
+                      <RichTextarea
                         id="st-hlintro"
                         rows={2}
                         value={highlightsIntro}
@@ -3282,7 +3283,7 @@ export function TrekPackageStudio({
                                 />
                               </div>
 
-                              <textarea
+                              <RichTextarea
                                 aria-label={`Highlight ${idx + 1} description`}
                                 className="trek-highlight-body-input"
                                 rows={3}
@@ -3414,7 +3415,7 @@ export function TrekPackageStudio({
 
                     <div className="form-field" style={{ marginTop: 12, marginBottom: 14 }}>
                       <label htmlFor="st-why-i">Why Book Intro Paragraph</label>
-                      <textarea
+                      <RichTextarea
                         id="st-why-i"
                         rows={2}
                         value={whyBookIntro}
@@ -3479,7 +3480,7 @@ export function TrekPackageStudio({
                                   )
                                 }
                               />
-                              <textarea
+                              <RichTextarea
                                 aria-label={`Reason card ${idx + 1} description`}
                                 className="trek-highlight-body-input"
                                 rows={3}
@@ -3583,7 +3584,7 @@ export function TrekPackageStudio({
                   </div>
                   <div className="form-field" style={{ marginBottom: 0, marginTop: 12 }}>
                     <label htmlFor="st-itin-intro">Itinerary Summary Intro Paragraph</label>
-                    <textarea
+                    <RichTextarea
                       id="st-itin-intro"
                       rows={2}
                       value={itineraryIntro}
@@ -4177,7 +4178,7 @@ export function TrekPackageStudio({
                       <label htmlFor="st-inc-lead" className="trek-inc-exc-lead-label">
                         Standard Package Lead Notice (<code>.inc-exc-lead-text</code>)
                       </label>
-                      <textarea
+                      <RichTextarea
                         id="st-inc-lead"
                         className="trek-inc-exc-lead-input"
                         rows={2}
@@ -4283,7 +4284,7 @@ export function TrekPackageStudio({
                                 </div>
                               </div>
 
-                              <textarea
+                              <RichTextarea
                                 aria-label={`${cfg.heading} card ${idx + 1} description`}
                                 className="trek-inc-exc-card-desc-input"
                                 rows={2}
@@ -5090,7 +5091,7 @@ export function TrekPackageStudio({
                   />
                   <div className="form-field" style={{ marginTop: 10, marginBottom: 0 }}>
                     <label htmlFor="st-book-body">Booking Section Narrative (Optional override)</label>
-                    <textarea
+                    <RichTextarea
                       id="st-book-body"
                       rows={3}
                       maxLength={2500}
@@ -5344,7 +5345,7 @@ export function TrekPackageStudio({
                     <label htmlFor="st-pack-intro" className="trek-pack-intro-label">
                       Packing Section Intro / Helper Line
                     </label>
-                    <textarea
+                    <RichTextarea
                       id="st-pack-intro"
                       rows={2}
                       className="trek-pack-intro-textarea"
@@ -5646,7 +5647,7 @@ export function TrekPackageStudio({
                       {isTour ? 'Mirrors bottom warm tour callout' : 'Mirrors bottom emerald callout'}
                     </span>
                   </div>
-                  <textarea
+                  <RichTextarea
                     id="st-pack-bottom"
                     rows={3}
                     className="trek-pack-bottom-textarea"

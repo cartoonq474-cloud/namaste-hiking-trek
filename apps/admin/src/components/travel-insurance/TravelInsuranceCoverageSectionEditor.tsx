@@ -17,6 +17,7 @@ import {
   TravelInsuranceCoverageData,
 } from '../../lib/travelInsurancePresets';
 import type { TravelInsuranceSectionEditorBaseProps } from './TravelInsuranceSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type CoverageTab = 'header' | 'items';
 
@@ -242,7 +243,7 @@ export function TravelInsuranceCoverageSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Lead Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.lead}
               onChange={(e) => update({ lead: e.target.value })}
@@ -367,7 +368,7 @@ export function TravelInsuranceCoverageSectionEditor({
 
                 <div className="form-field">
                   <label>Provision Details</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={activeItem.description}
                     onChange={(e) =>

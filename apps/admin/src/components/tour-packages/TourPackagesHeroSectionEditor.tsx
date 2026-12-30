@@ -15,6 +15,7 @@ import {
   TourPackagesHeroData,
 } from '../../lib/nepalTourPackagesPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export interface TourPackagesSectionEditorBaseProps {
   heading: string | null;
@@ -198,7 +199,7 @@ export function TourPackagesHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Lead Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

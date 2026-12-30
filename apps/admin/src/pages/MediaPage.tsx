@@ -11,6 +11,7 @@ import {
   uploadFileDirectToCloudinary,
   validateMediaFile,
 } from '../lib/mediaUpload';
+import { RichTextarea } from '../components/ui/RichTextEditor';
 
 interface MediaStats {
   totalAssets: number;
@@ -700,7 +701,7 @@ export function MediaPage() {
             </div>
             <div className="form-field">
               <label htmlFor="em-cap">Caption</label>
-              <textarea id="em-cap" rows={2} value={eCaption} onChange={(e) => setECaption(e.target.value)} />
+              <RichTextarea id="em-cap" rows={2} value={eCaption} onChange={(e) => setECaption(e.target.value)} />
             </div>
             {canUpload && (
               <div className="form-field">

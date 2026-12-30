@@ -34,6 +34,7 @@ import {
 } from '../../lib/nepalTourPackagesPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { TourPackagesSectionEditorBaseProps } from './TourPackagesHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type GridEditorTab = 'card' | 'drawer' | 'list' | 'section';
 
@@ -876,7 +877,7 @@ export function TourPackagesGridSectionEditor({
 
           <div className="form-field">
             <label>Drawer Summary Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={selectedCard.summary}
               onChange={(e) => updateCard(safeIdx, { summary: e.target.value })}
@@ -1219,7 +1220,7 @@ export function TourPackagesGridSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Modal Subtitle</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={data.inquiryModalSubtitle}
                   onChange={(e) =>

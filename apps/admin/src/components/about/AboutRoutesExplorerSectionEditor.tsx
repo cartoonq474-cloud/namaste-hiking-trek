@@ -14,6 +14,7 @@ import {
   AboutIcon,
   AboutSectionEditorBaseProps,
 } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type RoutesTab = 'tiers' | 'regions' | 'header';
 
@@ -202,7 +203,7 @@ export function AboutRoutesExplorerSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Lead Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -310,7 +311,7 @@ export function AboutRoutesExplorerSectionEditor({
               </div>
               <div className="form-field">
                 <label>Summary</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={tier.description}
                   onChange={(e) =>
@@ -549,7 +550,7 @@ export function AboutRoutesExplorerSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Footer Group-Planning Note (Italic)</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.groupNote}
               onChange={(e) => update({ groupNote: e.target.value })}

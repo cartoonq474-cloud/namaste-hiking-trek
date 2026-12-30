@@ -42,6 +42,7 @@ import {
   serializeHomePopularTreksContent,
 } from '../lib/homePopularTreksPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'cards' | 'finder' | 'header';
 
@@ -1015,7 +1016,7 @@ export function HomePopularTreksSectionEditor({
 
                 <div className="form-field">
                   <label>Drawer Summary (2–3 lines)</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={selectedCard.summary}
                     onChange={(e) => updateCard(safeSelectedIdx, { summary: e.target.value })}
@@ -1340,7 +1341,7 @@ export function HomePopularTreksSectionEditor({
             </div>
             <div className="form-field" style={{ gridColumn: '1 / -1' }}>
               <label>Section Description</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={sectionSubheading}
                 onChange={(e) => commit(data, undefined, e.target.value)}

@@ -17,6 +17,7 @@ import {
   WhyUsFaqData,
 } from '../../lib/whyUsPresets';
 import type { WhyUsSectionEditorBaseProps } from './WhyUsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function WhyUsFaqSectionEditor({
   heading,
@@ -199,7 +200,7 @@ export function WhyUsFaqSectionEditor({
             </div>
             <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Answer</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={item.answer}
                 onChange={(e) =>

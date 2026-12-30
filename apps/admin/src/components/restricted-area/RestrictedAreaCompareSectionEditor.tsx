@@ -25,6 +25,7 @@ import {
   RestrictedChallengeLevelBars,
   type RestrictedAreaSectionEditorBaseProps,
 } from './RestrictedAreaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function RestrictedAreaCompareSectionEditor({
   heading,
@@ -198,7 +199,7 @@ export function RestrictedAreaCompareSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subtitle}
               onChange={(e) => commit({ ...data, subtitle: e.target.value })}
@@ -346,7 +347,7 @@ export function RestrictedAreaCompareSectionEditor({
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Main Highlights</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={selectedRow.highlights}
               onChange={(e) => updateRow(safeIdx, { highlights: e.target.value })}

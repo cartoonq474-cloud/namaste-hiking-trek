@@ -9,6 +9,7 @@ import {
 } from '../../lib/aboutUsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { AboutSectionEditorBaseProps } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type StoryTab = 'narrative' | 'photo' | 'timeline';
 
@@ -194,7 +195,7 @@ export function AboutOurStorySectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Emerald Left-Border Mission Quote</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.missionQuote}
               onChange={(e) => update({ missionQuote: e.target.value })}
@@ -296,7 +297,7 @@ export function AboutOurStorySectionEditor({
               </div>
               <div className="form-field">
                 <label>Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={m.description}
                   onChange={(e) =>

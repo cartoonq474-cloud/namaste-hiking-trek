@@ -20,6 +20,7 @@ import {
   TreksHubListingData,
 } from '../../lib/treksHubPresets';
 import type { TreksHubSectionEditorBaseProps } from './TreksHubIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 interface CmsTrekSummary {
   id: string;
@@ -428,7 +429,7 @@ export function TreksHubListingSectionEditor({
           </div>
           <div className="form-field">
             <label>Empty Filter State Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.emptyStateDescription}
               onChange={(e) => update({ emptyStateDescription: e.target.value })}

@@ -8,6 +8,7 @@ import {
   TravelInsuranceCalloutTone,
 } from '../../lib/travelInsurancePresets';
 import type { TravelInsuranceSectionEditorBaseProps } from './TravelInsuranceSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function TravelInsuranceCalloutSectionEditor({
   heading,
@@ -120,7 +121,7 @@ export function TravelInsuranceCalloutSectionEditor({
 
         <div className="form-field">
           <label>Opening Sentence (Before Highlighted Clause)</label>
-          <textarea
+          <RichTextarea
             rows={2}
             value={data.leadText}
             onChange={(e) => update({ leadText: e.target.value })}
@@ -129,7 +130,7 @@ export function TravelInsuranceCalloutSectionEditor({
 
         <div className="form-field">
           <label>Bold Highlighted Requirement Clause</label>
-          <textarea
+          <RichTextarea
             rows={2}
             value={data.highlightClause}
             onChange={(e) => update({ highlightClause: e.target.value })}
@@ -138,7 +139,7 @@ export function TravelInsuranceCalloutSectionEditor({
 
         <div className="form-field" style={{ marginBottom: 0 }}>
           <label>Closing Consequence Note (After Highlighted Clause)</label>
-          <textarea
+          <RichTextarea
             rows={2}
             value={data.trailingText}
             onChange={(e) => update({ trailingText: e.target.value })}

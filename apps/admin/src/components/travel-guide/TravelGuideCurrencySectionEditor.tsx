@@ -8,6 +8,7 @@ import {
   TravelGuideExpenseRow,
 } from '../../lib/travelGuidePresets';
 import type { TravelGuideSectionEditorBaseProps } from './TravelGuideSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type CurrencyTab = 'header' | 'table' | 'atm';
 
@@ -195,7 +196,7 @@ export function TravelGuideCurrencySectionEditor({
           </div>
           <div className="form-field">
             <label>Currency Overview Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -305,7 +306,7 @@ export function TravelGuideCurrencySectionEditor({
           </div>
           <div className="form-field">
             <label>ATM Guidance Body</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.atmTipBody}
               onChange={(e) => update({ atmTipBody: e.target.value })}

@@ -24,6 +24,7 @@ import {
   serializeHomeHeroContent,
 } from '../lib/homeHeroPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'copy' | 'badge' | 'cta' | 'ticker' | 'media';
 
@@ -496,7 +497,7 @@ export function HomeHeroSectionEditor({
 
           <div className="form-field">
             <label>Lead Subheading Paragraph (Always Visible)</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={leadParagraph}
               onChange={(e) => commit(hero, e.target.value)}
@@ -506,7 +507,7 @@ export function HomeHeroSectionEditor({
 
           <div className="form-field">
             <label>Expandable &ldquo;Learn more&rdquo; Continuation Copy (Optional)</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={hero.extraSubheading}
               onChange={(e) => updateHero({ extraSubheading: e.target.value })}

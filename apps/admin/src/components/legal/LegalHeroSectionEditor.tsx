@@ -15,6 +15,7 @@ import {
   serializeLegalHeroContent,
 } from '../../lib/legalDocumentsPresets';
 import type { LegalSectionEditorBaseProps } from './LegalSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'trust';
 
@@ -156,7 +157,7 @@ export function LegalHeroSectionEditor({
           </div>
           <div className="form-field">
             <label>Hero Lead Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

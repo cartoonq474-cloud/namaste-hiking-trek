@@ -9,6 +9,7 @@ import {
   TravelGuideSeasonTone,
 } from '../../lib/travelGuidePresets';
 import type { TravelGuideSectionEditorBaseProps } from './TravelGuideSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type SeasonsTab = 'header' | 'cards';
 
@@ -172,7 +173,7 @@ export function TravelGuideSeasonsSectionEditor({
           </div>
           <div className="form-field">
             <label>Seasonal Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -242,7 +243,7 @@ export function TravelGuideSeasonsSectionEditor({
                 </div>
                 <div className="form-field">
                   <label>Seasonal Guidance</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={season.description}
                     onChange={(e) => updateSeason(idx, { description: e.target.value })}

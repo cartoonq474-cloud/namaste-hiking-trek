@@ -12,6 +12,7 @@ import {
   AboutIcon,
   AboutSectionEditorBaseProps,
 } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type QuickFactsTab = 'intro' | 'facts' | 'cta';
 
@@ -169,7 +170,7 @@ export function AboutQuickFactsSectionEditor({
           </div>
           <div className="form-field">
             <label>Primary Introduction Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.leadParagraph}
               onChange={(e) => update({ leadParagraph: e.target.value })}
@@ -177,7 +178,7 @@ export function AboutQuickFactsSectionEditor({
           </div>
           <div className="form-field">
             <label>Secondary Supporting Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.secondaryParagraph}
               onChange={(e) => update({ secondaryParagraph: e.target.value })}

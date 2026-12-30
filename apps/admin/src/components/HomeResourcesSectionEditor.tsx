@@ -40,6 +40,7 @@ import {
   serializeHomeResourcesContent,
 } from '../lib/homeResourcesPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'videos' | 'blogs' | 'checklists' | 'header';
 type BlogSelection = { kind: 'featured' } | { kind: 'stack'; idx: number };
@@ -1257,7 +1258,7 @@ export function HomeResourcesSectionEditor({
             <div className="home-res-subpanel-title">Blogs Showcase Header Bar &amp; CTA Pill</div>
             <div className="form-field">
               <label>Editorial Intro Subtitle (Top-left inside navy panel)</label>
-              <textarea
+              <RichTextarea
                 rows={2}
                 value={data.blogsSubtitle}
                 onChange={(e) => commit({ ...data, blogsSubtitle: e.target.value }, e.target.value)}

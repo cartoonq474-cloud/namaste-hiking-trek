@@ -23,6 +23,7 @@ import {
   moveArrayItem,
   type RestrictedAreaSectionEditorBaseProps,
 } from './RestrictedAreaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FaqFocus = 'faq' | 'planner';
 
@@ -276,7 +277,7 @@ export function RestrictedAreaFaqSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Answer</label>
-                <textarea
+                <RichTextarea
                   rows={4}
                   value={selectedFaq.answer}
                   onChange={(e) => updateFaq(safeIdx, { answer: e.target.value })}
@@ -335,7 +336,7 @@ export function RestrictedAreaFaqSectionEditor({
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Planner Card Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.plannerDescription}
               onChange={(e) => commit({ ...data, plannerDescription: e.target.value })}

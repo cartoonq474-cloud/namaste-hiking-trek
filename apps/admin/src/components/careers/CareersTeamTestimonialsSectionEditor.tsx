@@ -8,6 +8,7 @@ import {
   serializeCareersTestimonialsContent,
 } from '../../lib/careersPresets';
 import type { CareersSectionEditorBaseProps } from './CareersSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function CareersTeamTestimonialsSectionEditor({
   heading,
@@ -241,7 +242,7 @@ export function CareersTeamTestimonialsSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Quote</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={item.quote}
                   onChange={(e) =>

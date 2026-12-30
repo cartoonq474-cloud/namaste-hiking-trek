@@ -17,6 +17,7 @@ import {
 } from '../../lib/contactPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { ContactSectionEditorBaseProps } from './ContactHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type OfficeTab = 'header_photo' | 'details' | 'map';
 
@@ -236,7 +237,7 @@ export function ContactOfficeMapSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Subheading</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -357,7 +358,7 @@ export function ContactOfficeMapSectionEditor({
 
           <div className="form-field">
             <label>Directions &amp; Landmarks Text</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.directionsText}
               onChange={(e) => update({ directionsText: e.target.value })}

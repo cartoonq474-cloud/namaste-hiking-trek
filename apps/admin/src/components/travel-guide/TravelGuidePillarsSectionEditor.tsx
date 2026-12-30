@@ -13,6 +13,7 @@ import {
   TravelGuideIcon,
   TravelGuideSectionEditorBaseProps,
 } from './TravelGuideSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type PillarsTab = 'header' | 'cards';
 
@@ -161,7 +162,7 @@ export function TravelGuidePillarsSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -222,7 +223,7 @@ export function TravelGuidePillarsSectionEditor({
                 </div>
                 <div className="form-field">
                   <label>Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={card.description}
                     onChange={(e) => updatePillar(idx, { description: e.target.value })}

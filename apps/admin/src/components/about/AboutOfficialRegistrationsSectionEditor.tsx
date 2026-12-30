@@ -28,6 +28,7 @@ import {
   AboutIcon,
   AboutSectionEditorBaseProps,
 } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type RegTab = 'cards' | 'guarantee' | 'header';
 
@@ -240,7 +241,7 @@ export function AboutOfficialRegistrationsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -428,7 +429,7 @@ export function AboutOfficialRegistrationsSectionEditor({
           </div>
           <div className="form-field">
             <label>Guarantee Explanation</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.guaranteeBody}
               onChange={(e) => update({ guaranteeBody: e.target.value })}

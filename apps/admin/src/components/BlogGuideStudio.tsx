@@ -25,7 +25,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
-import { ExternalImagePairInsertPayload, RichTextEditor } from './ui/RichTextEditor';
+import {ExternalImagePairInsertPayload, RichTextEditor, RichTextarea } from './ui/RichTextEditor';
 import { slugifyText } from '../lib/errorFormat';
 import {
   BlogEditorialDocument,
@@ -1198,7 +1198,7 @@ export function BlogGuideStudio({
               {/* Hero Lead + Card Summary */}
               <div className="form-field">
                 <label htmlFor="bs-lead">Hero Lead Paragraph (shown in the top hero band)</label>
-                <textarea
+                <RichTextarea
                   id="bs-lead"
                   rows={3}
                   value={doc.lead}
@@ -1517,7 +1517,7 @@ export function BlogGuideStudio({
 
               <div className="form-field">
                 <label>Author Bio</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={doc.author.bio}
                   onChange={(e) => patchDoc({ author: { ...doc.author, bio: e.target.value } })}
@@ -1580,7 +1580,7 @@ export function BlogGuideStudio({
                       </div>
                       <div className="form-field" style={{ marginBottom: 4 }}>
                         <label>Description</label>
-                        <textarea
+                        <RichTextarea
                           rows={2}
                           value={doc.sidebarCta.description}
                           onChange={(e) =>
@@ -1757,7 +1757,7 @@ export function BlogGuideStudio({
                             }
                             placeholder="Guide title"
                           />
-                          <textarea
+                          <RichTextarea
                             rows={2}
                             value={card.description}
                             onChange={(e) =>

@@ -9,6 +9,7 @@ import {
   WhyUsTwelvePillarsData,
 } from '../../lib/whyUsPresets';
 import { WHY_US_ICON_OPTIONS, WhyUsIcon, WhyUsSectionEditorBaseProps } from './WhyUsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type PillarsTab = 'header' | 'pillars';
 
@@ -157,7 +158,7 @@ export function WhyUsTwelvePillarsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subheading</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -294,7 +295,7 @@ export function WhyUsTwelvePillarsSectionEditor({
 
               <div className="form-field">
                 <label>Description</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activePillar.description}
                   onChange={(e) =>

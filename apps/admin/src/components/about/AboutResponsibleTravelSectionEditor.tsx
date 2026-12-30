@@ -12,6 +12,7 @@ import {
   AboutIcon,
   AboutSectionEditorBaseProps,
 } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function AboutResponsibleTravelSectionEditor({
   heading,
@@ -170,7 +171,7 @@ export function AboutResponsibleTravelSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Description</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={pillar.description}
                   onChange={(e) =>

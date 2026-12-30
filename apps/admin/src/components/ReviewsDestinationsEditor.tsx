@@ -15,6 +15,7 @@ import { uploadAndRegisterMediaAsset, validateMediaFile } from '../lib/mediaUplo
 import type { DestinationOption, MediaOption } from './TrekPackageStudio';
 import { MediaPickerModal } from './ui/MediaPickerModal';
 import { useToast } from './ui/ToastContext';
+import { RichTextarea } from './ui/RichTextEditor';
 
 export interface VideoReviewCardItem {
   trekker: string;
@@ -478,7 +479,7 @@ export function ReviewsDestinationsEditor({
           onChange={(e) => onReviewsHeadingChange(e.target.value)}
           placeholder="Best Himalayan Trekking Reviews"
         />
-        <textarea
+        <RichTextarea
           id="st-rev-sub"
           aria-label="Reviews Subheading"
           rows={2}
@@ -986,7 +987,7 @@ export function ReviewsDestinationsEditor({
                               )
                             }
                           />
-                          <textarea
+                          <RichTextarea
                             style={{ gridColumn: '1 / -1' }}
                             rows={3}
                             placeholder="Full trekker review quote…"
@@ -1362,7 +1363,7 @@ export function ReviewsDestinationsEditor({
                                 value={pc.title}
                                 onChange={(e) => updatePlatformCard(idx, { title: e.target.value })}
                               />
-                              <textarea
+                              <RichTextarea
                                 style={{ gridColumn: '1 / -1' }}
                                 rows={3}
                                 placeholder="Write or paste the review text…"

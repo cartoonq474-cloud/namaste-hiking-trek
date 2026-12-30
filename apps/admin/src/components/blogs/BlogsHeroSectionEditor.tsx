@@ -16,6 +16,7 @@ import {
   serializeBlogsHeroContent,
 } from '../../lib/blogsPagePresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export interface BlogsSectionEditorBaseProps {
   heading: string | null;
@@ -206,7 +207,7 @@ export function BlogsHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Lead Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

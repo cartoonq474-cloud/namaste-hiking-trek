@@ -18,6 +18,7 @@ import {
   TravelInsuranceFaqsData,
 } from '../../lib/travelInsurancePresets';
 import type { TravelInsuranceSectionEditorBaseProps } from './TravelInsuranceSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function TravelInsuranceFaqsSectionEditor({
   heading,
@@ -290,7 +291,7 @@ export function TravelInsuranceFaqsSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Answer</label>
-                <textarea
+                <RichTextarea
                   rows={4}
                   value={activeItem.answer}
                   onChange={(e) =>

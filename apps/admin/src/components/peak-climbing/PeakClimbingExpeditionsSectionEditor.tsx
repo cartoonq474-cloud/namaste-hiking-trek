@@ -23,6 +23,7 @@ import {
 } from '../../lib/peakClimbingPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { PeakClimbingSectionEditorBaseProps } from './PeakClimbingSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type EditorTab = 'header' | 'cards';
 
@@ -339,7 +340,7 @@ export function PeakClimbingExpeditionsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.subtitle}
               onChange={(e) => commit({ ...data, subtitle: e.target.value })}
@@ -528,7 +529,7 @@ export function PeakClimbingExpeditionsSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Drawer Highlights Summary</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={selectedCard.summary}
                   onChange={(e) => updateCard(safeIdx, { summary: e.target.value })}

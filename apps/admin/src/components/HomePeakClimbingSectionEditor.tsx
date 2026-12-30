@@ -34,6 +34,7 @@ import {
   serializeHomePeakClimbingContent,
 } from '../lib/homePeakClimbingPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'cards' | 'header';
 
@@ -883,7 +884,7 @@ export function HomePeakClimbingSectionEditor({
                 {/* Expedition Summary */}
                 <div className="form-field">
                   <label>Drawer Expedition Summary</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={selectedCard.summary}
                     onChange={(e) => updateCard(safeSelectedIdx, { summary: e.target.value })}
@@ -1098,7 +1099,7 @@ export function HomePeakClimbingSectionEditor({
               </div>
               <div className="form-field" style={{ gridColumn: '1 / -1', marginBottom: 0 }}>
                 <label>Section Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={sectionSubheading}
                   onChange={(e) => commit(data, undefined, e.target.value)}

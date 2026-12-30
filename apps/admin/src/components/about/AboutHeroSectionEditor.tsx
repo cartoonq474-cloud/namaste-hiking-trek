@@ -17,6 +17,7 @@ import {
 } from '../../lib/aboutUsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { AboutSectionEditorBaseProps } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'trust' | 'portrait' | 'backdrop';
 type MediaTarget = 'portrait' | 'backdrop' | null;
@@ -203,7 +204,7 @@ export function AboutHeroSectionEditor({
           </div>
           <div className="form-field">
             <label>Hero Lead Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.lead}
               onChange={(e) => update({ lead: e.target.value })}

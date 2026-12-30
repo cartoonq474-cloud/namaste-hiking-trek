@@ -22,6 +22,7 @@ import {
   TermsIcon,
   type TermsSectionEditorBaseProps,
 } from './TermsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type GoverningTab = 'header' | 'jurisdiction' | 'operations';
 
@@ -290,7 +291,7 @@ export function TermsGoverningLawContactSectionEditor({
                     </button>
                   </div>
                 </div>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={p}
                   onChange={(e) =>

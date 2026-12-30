@@ -12,6 +12,7 @@ import {
   PrivacyIcon,
   type PrivacySectionEditorBaseProps,
 } from './PrivacySectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type BulletTab = 'header' | 'bullets' | 'callout';
 
@@ -180,7 +181,7 @@ export function PrivacyBulletCardSectionEditor({
           </div>
           <div className="form-field">
             <label>Introductory Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.introParagraph}
               onChange={(e) => update({ introParagraph: e.target.value })}
@@ -266,7 +267,7 @@ export function PrivacyBulletCardSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={item.description}
                   placeholder="Full legal name, date of birth, nationality..."
@@ -336,7 +337,7 @@ export function PrivacyBulletCardSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Callout Body</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={data.highlightBody}
                   onChange={(e) => update({ highlightBody: e.target.value })}

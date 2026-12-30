@@ -22,6 +22,7 @@ import {
   MedicalKitHeroIcon,
   MedicalKitSectionEditorBaseProps,
 } from './MedicalKitSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'cards' | 'backdrop';
 
@@ -183,7 +184,7 @@ export function MedicalKitHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Lead Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

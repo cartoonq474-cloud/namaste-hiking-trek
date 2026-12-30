@@ -40,6 +40,7 @@ import {
   REVIEW_PLATFORMS,
   TREK_FAQ_CATEGORIES,
 } from '../lib/faqPresets';
+import { RichTextarea } from '../components/ui/RichTextEditor';
 
 const SITE_BASE_URL = 'https://www.namastehikingtrek.com';
 const REVIEWS_PER_PAGE = 18;
@@ -2457,7 +2458,7 @@ export function TestimonialsFaqsPage() {
                       {testimonialModal.content.length}/5000
                     </span>
                   </div>
-                  <textarea
+                  <RichTextarea
                     id="tm-content"
                     required
                     minLength={10}
@@ -2821,7 +2822,7 @@ export function TestimonialsFaqsPage() {
                   {faqModal.answer.length}/5000
                 </span>
               </div>
-              <textarea
+              <RichTextarea
                 id="fm-a"
                 required
                 minLength={5}

@@ -42,6 +42,7 @@ import {
   serializeHomeReviewsContent,
 } from '../lib/homeReviewsPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'list' | 'platforms' | 'header';
 
@@ -1092,7 +1093,7 @@ export function HomeReviewsSectionEditor({
                       <label>
                         Review Quote (Clamps at 4 lines with &ldquo;Read more&rdquo; toggle)
                       </label>
-                      <textarea
+                      <RichTextarea
                         rows={4}
                         value={selectedPlatformCard.text}
                         onChange={(e) =>
@@ -1295,7 +1296,7 @@ export function HomeReviewsSectionEditor({
 
                     <div className="form-field" style={{ marginBottom: 0 }}>
                       <label>Customer Quote</label>
-                      <textarea
+                      <RichTextarea
                         rows={3}
                         value={selectedCustomerCard.text}
                         onChange={(e) =>
@@ -2026,7 +2027,7 @@ export function HomeReviewsSectionEditor({
 
           <div className="form-field">
             <label>Section Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={sectionSubheading}
               onChange={(e) => commit(data, undefined, e.target.value)}

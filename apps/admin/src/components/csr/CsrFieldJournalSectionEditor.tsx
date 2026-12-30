@@ -24,6 +24,7 @@ import {
   CsrIcon,
   CsrSectionEditorBaseProps,
 } from './CsrSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type JournalTab = 'entries' | 'header';
 
@@ -232,7 +233,7 @@ export function CsrFieldJournalSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => commit({ ...data, subheading: e.target.value })}
@@ -364,7 +365,7 @@ export function CsrFieldJournalSectionEditor({
 
               <div className="form-field">
                 <label>Project Story</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeEntry.body}
                   onChange={(e) => updateEntry(safeIdx, { body: e.target.value })}

@@ -7,6 +7,7 @@ import {
   serializeGuideProfileReviewsContent,
 } from '../../lib/guideProfilePresets';
 import type { GuideProfileSectionEditorBaseProps } from './GuideProfileHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function GuideProfileReviewsSectionEditor({
   heading,
@@ -221,7 +222,7 @@ export function GuideProfileReviewsSectionEditor({
 
             <div className="form-field">
               <label>Review Quote</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={activeReview.quote}
                 onChange={(e) => updateReview(safeIdx, { quote: e.target.value })}

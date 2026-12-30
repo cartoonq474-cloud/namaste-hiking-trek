@@ -28,6 +28,7 @@ import {
   serializeHomeAdventureCtaContent,
 } from '../lib/homeAdventureCtaPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'copy' | 'cta' | 'style';
 type PreviewViewport = 'desktop' | 'mobile';
@@ -349,7 +350,7 @@ export function HomeAdventureCtaSectionEditor({
                   {sectionDescription.length} chars (110–170 ideal)
                 </span>
               </div>
-              <textarea
+              <RichTextarea
                 id="home-cta-desc"
                 rows={3}
                 value={sectionDescription}

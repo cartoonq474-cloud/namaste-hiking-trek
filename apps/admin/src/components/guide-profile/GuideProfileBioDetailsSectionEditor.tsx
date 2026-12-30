@@ -7,6 +7,7 @@ import {
   serializeGuideProfileBioDetailsContent,
 } from '../../lib/guideProfilePresets';
 import type { GuideProfileSectionEditorBaseProps } from './GuideProfileHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function GuideProfileBioDetailsSectionEditor({
   heading,
@@ -127,7 +128,7 @@ export function GuideProfileBioDetailsSectionEditor({
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {data.paragraphs.map((para, idx) => (
               <div key={idx} style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={para}
                   onChange={(e) => updateParagraph(idx, e.target.value)}
@@ -195,7 +196,7 @@ export function GuideProfileBioDetailsSectionEditor({
 
         <div className="form-field">
           <label>Verified Qualifications</label>
-          <textarea
+          <RichTextarea
             rows={2}
             value={data.sidebar.qualifications}
             onChange={(e) => updateSidebar({ qualifications: e.target.value })}

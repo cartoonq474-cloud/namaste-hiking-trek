@@ -24,6 +24,7 @@ import {
   RegionsHubIcon,
   RegionsHubSectionEditorBaseProps,
 } from './RegionsHubSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ProfilesTab = 'header' | 'profile_core' | 'profile_specs' | 'profile_treks';
 
@@ -317,7 +318,7 @@ export function RegionsHubProfilesSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -414,7 +415,7 @@ export function RegionsHubProfilesSectionEditor({
 
             <div className="form-field">
               <label>Region Narrative Description</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={activeRegion.description}
                 onChange={(e) => updateRegion(safeIdx, { description: e.target.value })}

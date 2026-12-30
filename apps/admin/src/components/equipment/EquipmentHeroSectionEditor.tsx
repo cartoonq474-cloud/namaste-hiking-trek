@@ -9,6 +9,7 @@ import {
 } from '../../lib/equipmentChecklistPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { EquipmentSectionEditorBaseProps } from './EquipmentSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'actions' | 'backdrop';
 
@@ -166,7 +167,7 @@ export function EquipmentHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Description Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

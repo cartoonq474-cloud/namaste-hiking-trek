@@ -10,6 +10,7 @@ import {
   serializeGuideProfileHeroContent,
 } from '../../lib/guideProfilePresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export interface GuideProfileSectionEditorBaseProps {
   heading: string | null;
@@ -221,7 +222,7 @@ export function GuideProfileHeroSectionEditor({
 
         <div className="form-field">
           <label>Featured Quote</label>
-          <textarea
+          <RichTextarea
             rows={2}
             value={data.quote}
             onChange={(e) => update({ quote: e.target.value })}

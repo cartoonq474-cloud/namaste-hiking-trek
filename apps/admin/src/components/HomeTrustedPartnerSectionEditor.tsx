@@ -35,6 +35,7 @@ import {
   TrustedPartnerBadgeIcon,
 } from '../lib/homeTrustedPartnerPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'media' | 'story' | 'badges' | 'header';
 
@@ -837,7 +838,7 @@ export function HomeTrustedPartnerSectionEditor({
                     </div>
                   </div>
                   <div className="form-field" style={{ marginBottom: 0 }}>
-                    <textarea
+                    <RichTextarea
                       rows={pIdx === 0 ? 4 : 3}
                       value={para}
                       onChange={(e) => updateParagraph(pIdx, e.target.value)}
@@ -1052,7 +1053,7 @@ export function HomeTrustedPartnerSectionEditor({
                 )}
                 <div className="form-field" style={{ gridColumn: '1 / -1', marginBottom: 0 }}>
                   <label>Pillar Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={selectedBadge.description}
                     onChange={(e) => updateBadge(safeBadgeIdx, { description: e.target.value })}

@@ -21,6 +21,7 @@ import {
 } from '../../lib/blogsPagePresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { BlogsSectionEditorBaseProps } from './BlogsHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 interface CmsBlogRow {
   id: string;
@@ -379,7 +380,7 @@ export function BlogsArticlesGridSectionEditor({
 
             <div className="form-field">
               <label>Card Excerpt</label>
-              <textarea
+              <RichTextarea
                 rows={2}
                 value={activeCard.excerpt}
                 onChange={(e) => updateArticle(safeIdx, { excerpt: e.target.value })}

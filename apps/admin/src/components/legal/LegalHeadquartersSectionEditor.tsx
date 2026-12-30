@@ -15,6 +15,7 @@ import {
   serializeLegalHeadquartersContent,
 } from '../../lib/legalDocumentsPresets';
 import type { LegalSectionEditorBaseProps } from './LegalSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HqTab = 'premises' | 'map' | 'header';
 
@@ -191,7 +192,7 @@ export function LegalHeadquartersSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Open-Door Policy Intro</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -220,7 +221,7 @@ export function LegalHeadquartersSectionEditor({
           </div>
           <div className="form-field">
             <label>Operational Desk Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.officeDescription}
               onChange={(e) => update({ officeDescription: e.target.value })}
@@ -297,7 +298,7 @@ export function LegalHeadquartersSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Google Maps Embed URL (<code>src</code>)</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.mapEmbedUrl}
               onChange={(e) => update({ mapEmbedUrl: e.target.value })}

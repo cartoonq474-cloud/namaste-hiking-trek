@@ -15,6 +15,7 @@ import {
 } from '../../lib/restrictedAreaPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { RestrictedAreaSectionEditorBaseProps } from './RestrictedAreaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'actions' | 'backdrop';
 
@@ -170,7 +171,7 @@ export function RestrictedAreaHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Description</label>
-            <textarea
+            <RichTextarea
               rows={4}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

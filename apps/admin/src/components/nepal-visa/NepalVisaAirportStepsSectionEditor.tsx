@@ -8,6 +8,7 @@ import {
   serializeNepalVisaAirportStepsContent,
 } from '../../lib/nepalVisaPresets';
 import type { NepalVisaSectionEditorBaseProps } from './NepalVisaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type StepsTab = 'header' | 'steps';
 
@@ -204,7 +205,7 @@ export function NepalVisaAirportStepsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -297,7 +298,7 @@ export function NepalVisaAirportStepsSectionEditor({
 
               <div className="form-field">
                 <label>Main Step Instructions</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={selectedStep.description}
                   onChange={(e) => updateStep(safeIdx, { description: e.target.value })}
@@ -343,7 +344,7 @@ export function NepalVisaAirportStepsSectionEditor({
                 </div>
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Optional Second Line Text</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={selectedStep.secondaryDescription}
                     onChange={(e) => updateStep(safeIdx, { secondaryDescription: e.target.value })}

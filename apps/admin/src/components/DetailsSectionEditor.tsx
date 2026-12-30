@@ -36,6 +36,7 @@ import {
   inferGuideTopicIcon,
   slugifyGuideTopicId,
 } from '../lib/guideTopicPresets';
+import { RichTextarea } from './ui/RichTextEditor';
 
 interface DetailsSectionEditorProps {
   trekTitle: string;
@@ -459,7 +460,7 @@ export function DetailsSectionEditor({
               </label>
               <span className="trek-details-char-hint">{detailsIntro.length}/1200</span>
             </div>
-            <textarea
+            <RichTextarea
               id="st-det-intro"
               rows={2}
               maxLength={1200}
@@ -479,7 +480,7 @@ export function DetailsSectionEditor({
                 WhatsApp: <code>{whatsappNumber || '+9779849009919'}</code>
               </span>
             </div>
-            <textarea
+            <RichTextarea
               id="st-det-support"
               rows={2}
               maxLength={1200}
@@ -795,7 +796,7 @@ export function DetailsSectionEditor({
                             </button>
                           </div>
                         </div>
-                        <textarea
+                        <RichTextarea
                           rows={6}
                           maxLength={8000}
                           className="trek-details-content-textarea"

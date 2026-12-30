@@ -8,6 +8,7 @@ import {
   TravelGuideFlightsData,
 } from '../../lib/travelGuidePresets';
 import type { TravelGuideSectionEditorBaseProps } from './TravelGuideSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FlightsTab = 'narrative' | 'callout';
 
@@ -142,7 +143,7 @@ export function TravelGuideFlightsSectionEditor({
           </div>
           <div className="form-field">
             <label>VFR Mountain Flights Narrative</label>
-            <textarea
+            <RichTextarea
               rows={4}
               value={data.body}
               onChange={(e) => update({ body: e.target.value })}
@@ -178,7 +179,7 @@ export function TravelGuideFlightsSectionEditor({
           </div>
           <div className="form-field">
             <label>Callout Guidance Text</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.calloutBody}
               onChange={(e) => update({ calloutBody: e.target.value })}

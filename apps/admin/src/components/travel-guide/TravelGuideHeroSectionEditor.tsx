@@ -22,6 +22,7 @@ import {
   TravelGuideIcon,
   TravelGuideSectionEditorBaseProps,
 } from './TravelGuideSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'chips' | 'backdrop';
 
@@ -202,7 +203,7 @@ export function TravelGuideHeroSectionEditor({
           </div>
           <div className="form-field">
             <label>Lead Description Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

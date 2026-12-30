@@ -17,6 +17,7 @@ import {
   serializeLegalFaqContent,
 } from '../../lib/legalDocumentsPresets';
 import type { LegalSectionEditorBaseProps } from './LegalSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function LegalFaqSectionEditor({
   heading,
@@ -214,7 +215,7 @@ export function LegalFaqSectionEditor({
             </div>
             <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Answer</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={item.answer}
                 onChange={(e) =>

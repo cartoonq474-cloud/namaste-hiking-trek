@@ -17,6 +17,7 @@ import {
   serializeAboutFaqContent,
 } from '../../lib/aboutUsPresets';
 import type { AboutSectionEditorBaseProps } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function AboutFaqSectionEditor({
   heading,
@@ -205,7 +206,7 @@ export function AboutFaqSectionEditor({
             </div>
             <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Answer</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={item.answer}
                 onChange={(e) =>

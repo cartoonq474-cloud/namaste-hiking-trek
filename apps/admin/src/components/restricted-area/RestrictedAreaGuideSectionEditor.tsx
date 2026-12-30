@@ -25,6 +25,7 @@ import {
   moveArrayItem,
   type RestrictedAreaSectionEditorBaseProps,
 } from './RestrictedAreaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type GuideCardTab = 'why' | 'seasons' | 'altitude';
 
@@ -396,7 +397,7 @@ export function RestrictedAreaGuideSectionEditor({
               </div>
               <div className="form-field" style={{ marginTop: 8, marginBottom: 0 }}>
                 <label>Seasonal Notes</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={season.note}
                   onChange={(e) => updateSeason(idx, { note: e.target.value })}

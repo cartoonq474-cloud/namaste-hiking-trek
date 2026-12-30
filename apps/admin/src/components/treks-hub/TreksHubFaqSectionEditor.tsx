@@ -19,6 +19,7 @@ import {
   TreksHubFaqItem,
 } from '../../lib/treksHubPresets';
 import type { TreksHubSectionEditorBaseProps } from './TreksHubIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FaqTab = 'inspector' | 'categories' | 'header';
 
@@ -402,7 +403,7 @@ export function TreksHubFaqSectionEditor({
           </div>
           <div className="form-field">
             <label>Answer</label>
-            <textarea
+            <RichTextarea
               rows={4}
               value={activeItem.answer}
               onChange={(e) =>

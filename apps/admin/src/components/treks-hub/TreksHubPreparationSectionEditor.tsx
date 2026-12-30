@@ -21,6 +21,7 @@ import {
   TreksHubIcon,
   type TreksHubSectionEditorBaseProps,
 } from './TreksHubIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type PrepTab = 'cards' | 'header';
 
@@ -196,7 +197,7 @@ export function TreksHubPreparationSectionEditor({
           </div>
           <div className="form-field">
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -285,7 +286,7 @@ export function TreksHubPreparationSectionEditor({
               </div>
               <div className="form-field">
                 <label>Card Description</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeCard.description}
                   onChange={(e) => updateCard(safeIdx, { description: e.target.value })}

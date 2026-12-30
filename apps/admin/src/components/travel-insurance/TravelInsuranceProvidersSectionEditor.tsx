@@ -21,6 +21,7 @@ import {
   TRAVEL_INSURANCE_ICON_OPTIONS,
   TravelInsuranceSectionEditorBaseProps,
 } from './TravelInsuranceSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ProvidersTab = 'providers' | 'header';
 
@@ -216,7 +217,7 @@ export function TravelInsuranceProvidersSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Lead Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.lead}
               onChange={(e) => update({ lead: e.target.value })}
@@ -361,7 +362,7 @@ export function TravelInsuranceProvidersSectionEditor({
 
                 <div className="form-field">
                   <label>Policy &amp; Altitude Notes</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={activeProvider.description}
                     onChange={(e) =>

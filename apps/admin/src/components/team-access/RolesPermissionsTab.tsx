@@ -24,6 +24,7 @@ import {
 import { Modal } from '../Modal';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
 import { useToast } from '../ui/ToastContext';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 interface RolesPermissionsTabProps {
   roles: RoleSummary[];
@@ -498,7 +499,7 @@ export function RolesPermissionsTab({
             </div>
             <div className="form-field">
               <label htmlFor="new-role-desc">Description</label>
-              <textarea
+              <RichTextarea
                 id="new-role-desc"
                 rows={2}
                 placeholder="Explain what this role is responsible for in the team…"
@@ -568,7 +569,7 @@ export function RolesPermissionsTab({
             )}
             <div className="form-field">
               <label htmlFor="edit-role-desc">Role Summary / Description</label>
-              <textarea
+              <RichTextarea
                 id="edit-role-desc"
                 rows={3}
                 value={editingRoleMeta.description}

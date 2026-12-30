@@ -14,6 +14,7 @@ import {
   serializeContactHeroContent,
 } from '../../lib/contactPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export interface ContactSectionEditorBaseProps {
   heading: string | null;
@@ -185,7 +186,7 @@ export function ContactHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Supporting Subtitle Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.subtitle}
               onChange={(e) => update({ subtitle: e.target.value })}

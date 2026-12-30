@@ -19,6 +19,7 @@ import {
   TermsIcon,
   type TermsSectionEditorBaseProps,
 } from './TermsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type BulletTab = 'header' | 'bullets' | 'highlight';
 
@@ -241,7 +242,7 @@ export function TermsBulletCardSectionEditor({
 
           <div className="form-field">
             <label>Introductory Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.introParagraph}
               onChange={(e) => update({ introParagraph: e.target.value })}
@@ -323,7 +324,7 @@ export function TermsBulletCardSectionEditor({
                 </div>
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Clause Details</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={item.description}
                     onChange={(e) =>
@@ -396,7 +397,7 @@ export function TermsBulletCardSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Callout Body</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={data.highlightBody}
                   onChange={(e) => update({ highlightBody: e.target.value })}

@@ -24,6 +24,7 @@ import {
   TreksHubIcon,
   type TreksHubSectionEditorBaseProps,
 } from './TreksHubIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type SeasonsTab = 'cards' | 'header';
 
@@ -212,7 +213,7 @@ export function TreksHubSeasonsSectionEditor({
           </div>
           <div className="form-field">
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -325,7 +326,7 @@ export function TreksHubSeasonsSectionEditor({
               </div>
               <div className="form-field">
                 <label>Season Description</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeSeason.description}
                   onChange={(e) => updateSeason(safeIdx, { description: e.target.value })}

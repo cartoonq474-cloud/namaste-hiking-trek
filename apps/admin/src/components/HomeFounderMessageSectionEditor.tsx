@@ -29,6 +29,7 @@ import {
   serializeHomeFounderContent,
 } from '../lib/homeFounderMessagePresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'portrait' | 'letter' | 'promise' | 'actions';
 
@@ -687,7 +688,7 @@ export function HomeFounderMessageSectionEditor({
 
           <div className="form-field">
             <label>Opening Story Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={4}
               value={data.storyParagraph}
               onChange={(e) => updateData({ storyParagraph: e.target.value })}
@@ -825,7 +826,7 @@ export function HomeFounderMessageSectionEditor({
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Mission &amp; Safety Promise Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={4}
               value={data.promiseParagraph}
               onChange={(e) => updateData({ promiseParagraph: e.target.value })}
@@ -868,7 +869,7 @@ export function HomeFounderMessageSectionEditor({
 
           <div className="form-field">
             <label>Mountain Promise Callout Text (Italicized with Checkmark)</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.promiseCallout}
               onChange={(e) => updateData({ promiseCallout: e.target.value })}

@@ -42,6 +42,7 @@ import {
   TrustSafetyIconKey,
 } from '../lib/homeTrustSafetyPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'points' | 'photo' | 'header';
 
@@ -618,7 +619,7 @@ export function HomeTrustSafetySectionEditor({
 
                 <div className="form-field" style={{ gridColumn: '1 / -1' }}>
                   <label>Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={selectedPoint.description}
                     onChange={(e) => updatePoint(safeSelectedIdx, { description: e.target.value })}
@@ -949,7 +950,7 @@ export function HomeTrustSafetySectionEditor({
             </div>
             <div className="form-field" style={{ gridColumn: '1 / -1' }}>
               <label>Lead Description Paragraph</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={sectionSubheading}
                 onChange={(e) => commit(data, e.target.value)}

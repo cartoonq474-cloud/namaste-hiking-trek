@@ -20,6 +20,7 @@ import {
   PeakTrustIcon,
   type PeakClimbingSectionEditorBaseProps,
 } from './PeakClimbingSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type TrustTab = 'copy' | 'pillars';
 
@@ -209,7 +210,7 @@ export function PeakClimbingTrustBandSectionEditor({
           </div>
           <div className="form-field">
             <label>Leadership Statement</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => commit({ ...data, description: e.target.value })}
@@ -310,7 +311,7 @@ export function PeakClimbingTrustBandSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Pillar Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={selectedPillar.description}
                   onChange={(e) => updatePillar(safeIdx, { description: e.target.value })}

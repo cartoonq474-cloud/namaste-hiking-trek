@@ -15,6 +15,7 @@ import {
 } from '../../lib/csrPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { CsrSectionEditorBaseProps } from './CsrSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'actions' | 'backdrop';
 
@@ -174,7 +175,7 @@ export function CsrHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Manifesto Description</label>
-            <textarea
+            <RichTextarea
               rows={4}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

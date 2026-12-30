@@ -12,6 +12,7 @@ import {
   PrivacyIcon,
   type PrivacySectionEditorBaseProps,
 } from './PrivacySectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type RightsTab = 'rights' | 'officer';
 
@@ -191,7 +192,7 @@ export function PrivacyRightsContactSectionEditor({
                 </button>
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={p}
                   onChange={(e) =>

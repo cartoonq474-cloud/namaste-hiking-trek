@@ -19,6 +19,7 @@ import {
 } from '../../lib/csrPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import { CSR_TONE_STYLES, CsrSectionEditorBaseProps } from './CsrSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type RecordsTab = 'records' | 'verification' | 'header';
 
@@ -191,7 +192,7 @@ export function CsrPrimaryRecordsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => commit({ ...data, subheading: e.target.value })}
@@ -220,7 +221,7 @@ export function CsrPrimaryRecordsSectionEditor({
           </div>
           <div className="form-field">
             <label>Verification Note</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.modalVerifyNote}
               onChange={(e) => commit({ ...data, modalVerifyNote: e.target.value })}
@@ -365,7 +366,7 @@ export function CsrPrimaryRecordsSectionEditor({
 
               <div className="form-field">
                 <label>Card Summary Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={activeRecord.description}
                   onChange={(e) => updateRecord(safeIdx, { description: e.target.value })}
@@ -444,7 +445,7 @@ export function CsrPrimaryRecordsSectionEditor({
 
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Modal Verification Scope Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={activeRecord.modalDescription}
                     onChange={(e) => updateRecord(safeIdx, { modalDescription: e.target.value })}

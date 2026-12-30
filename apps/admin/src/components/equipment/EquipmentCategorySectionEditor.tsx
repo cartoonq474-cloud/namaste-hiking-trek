@@ -19,6 +19,7 @@ import {
   EquipmentIcon,
   EquipmentSectionEditorBaseProps,
 } from './EquipmentSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 interface CategoryStudioCoreProps {
   data: EquipmentCategoryData;
@@ -270,7 +271,7 @@ function CategoryStudioCore({ data, onUpdate }: CategoryStudioCoreProps) {
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Category Intro Note (Optional — shown below header)</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -419,7 +420,7 @@ function CategoryStudioCore({ data, onUpdate }: CategoryStudioCoreProps) {
 
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Item Guidance / Trail Tip</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={selectedItem.description}
                     onChange={(e) =>

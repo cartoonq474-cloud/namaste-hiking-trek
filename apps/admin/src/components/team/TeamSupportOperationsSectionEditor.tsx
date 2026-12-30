@@ -20,6 +20,7 @@ import {
 } from '../../lib/teamPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import { TEAM_ICON_OPTIONS, TeamIcon, TeamSectionEditorBaseProps } from './TeamSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type EditorTab = 'specialists' | 'operations' | 'header';
 
@@ -300,7 +301,7 @@ export function TeamSupportOperationsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -410,7 +411,7 @@ export function TeamSupportOperationsSectionEditor({
 
               <div className="form-field">
                 <label>Short Bio Paragraph</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={activeSpecialist.bio}
                   onChange={(e) => updateSpecialist(safeSpecIdx, { bio: e.target.value })}
@@ -537,7 +538,7 @@ export function TeamSupportOperationsSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={activeOps.description}
                   onChange={(e) => updateOps(safeOpsIdx, { description: e.target.value })}

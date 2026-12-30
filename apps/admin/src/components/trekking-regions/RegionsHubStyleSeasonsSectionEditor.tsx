@@ -14,6 +14,7 @@ import {
   RegionsHubSectionEditorBaseProps,
   SeasonToneIcon,
 } from './RegionsHubSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type StyleSeasonsTab = 'styles' | 'seasons';
 
@@ -258,7 +259,7 @@ export function RegionsHubStyleSeasonsSectionEditor({
 
               <div className="form-field">
                 <label>Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={activeStyle.description}
                   onChange={(e) =>

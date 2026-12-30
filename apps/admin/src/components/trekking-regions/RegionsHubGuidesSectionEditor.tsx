@@ -9,6 +9,7 @@ import {
 } from '../../lib/trekkingRegionsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { RegionsHubSectionEditorBaseProps } from './RegionsHubSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type GuidesTab = 'header' | 'guides';
 
@@ -280,7 +281,7 @@ export function RegionsHubGuidesSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>First-Person Trail Perspective Quote</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeGuide.quote}
                   onChange={(e) =>

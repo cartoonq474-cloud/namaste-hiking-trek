@@ -8,6 +8,7 @@ import {
   serializeCustomPlanHeroContent,
 } from '../../lib/customPlanPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export interface CustomPlanSectionEditorBaseProps {
   heading: string | null;
@@ -171,7 +172,7 @@ export function CustomPlanHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Supporting Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subtitle}
               onChange={(e) => update({ subtitle: e.target.value })}

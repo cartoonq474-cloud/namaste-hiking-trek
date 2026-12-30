@@ -44,6 +44,7 @@ import {
   serializeHomeHowItWorksContent,
 } from '../lib/homeHowItWorksPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'steps' | 'header' | 'media';
 type MediaTarget = 'videoThumb' | 'background' | null;
@@ -588,7 +589,7 @@ export function HomeHowItWorksSectionEditor({
                   </div>
                   <div className="form-field" style={{ gridColumn: '1 / -1', marginBottom: 0 }}>
                     <label>Step Description (Concise 1–2 lines)</label>
-                    <textarea
+                    <RichTextarea
                       rows={2}
                       value={selectedStep.description}
                       onChange={(e) =>
@@ -793,7 +794,7 @@ export function HomeHowItWorksSectionEditor({
             </div>
             <div className="form-field">
               <label>Section Description</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={sectionSubheading}
                 onChange={(e) => commit(data, e.target.value)}

@@ -16,6 +16,7 @@ import {
   serializeMedkitAltitudeContent,
 } from '../../lib/medicalKitPresets';
 import type { MedicalKitSectionEditorBaseProps } from './MedicalKitSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type AltitudeTab = 'header' | 'diamox' | 'alert' | 'emergency';
 
@@ -233,7 +234,7 @@ export function MedicalKitAltitudeMedsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Band Lead Subtitle</label>
-            <textarea rows={2} value={data.lead} onChange={(e) => update({ lead: e.target.value })} />
+            <RichTextarea rows={2} value={data.lead} onChange={(e) => update({ lead: e.target.value })} />
           </div>
         </div>
       )}
@@ -330,7 +331,7 @@ export function MedicalKitAltitudeMedsSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Tile Content</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={tile.text}
                   onChange={(e) => {
@@ -369,7 +370,7 @@ export function MedicalKitAltitudeMedsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Alert Message</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.allergyAlertText}
               onChange={(e) => update({ allergyAlertText: e.target.value })}
@@ -446,7 +447,7 @@ export function MedicalKitAltitudeMedsSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Emergency Usage Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={drug.description}
                   onChange={(e) => {
@@ -474,7 +475,7 @@ export function MedicalKitAltitudeMedsSectionEditor({
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Emerald Guide Monitoring Footer Note (Pulse Oximeter &amp; Satellite Comms)</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.guideFooterNote}
               onChange={(e) => update({ guideFooterNote: e.target.value })}

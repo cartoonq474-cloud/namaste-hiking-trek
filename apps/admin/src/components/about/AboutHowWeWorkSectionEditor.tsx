@@ -7,6 +7,7 @@ import {
   serializeAboutHowWeWorkContent,
 } from '../../lib/aboutUsPresets';
 import type { AboutSectionEditorBaseProps } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function AboutHowWeWorkSectionEditor({
   heading,
@@ -159,7 +160,7 @@ export function AboutHowWeWorkSectionEditor({
               </div>
               <div className="form-field">
                 <label>Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={step.description}
                   onChange={(e) =>

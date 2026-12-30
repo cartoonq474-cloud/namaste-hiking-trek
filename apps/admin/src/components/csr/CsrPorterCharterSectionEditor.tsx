@@ -13,6 +13,7 @@ import {
   serializeCsrPorterCharterContent,
 } from '../../lib/csrPresets';
 import type { CsrSectionEditorBaseProps } from './CsrSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type PorterTab = 'scale' | 'gear' | 'protections' | 'header';
 
@@ -185,7 +186,7 @@ export function CsrPorterCharterSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Charter Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -214,7 +215,7 @@ export function CsrPorterCharterSectionEditor({
           </div>
           <div className="form-field">
             <label>Load Policy Explanation</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.scaleDescription}
               onChange={(e) => update({ scaleDescription: e.target.value })}
@@ -347,7 +348,7 @@ export function CsrPorterCharterSectionEditor({
                 </div>
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={prot.description}
                     onChange={(e) => {

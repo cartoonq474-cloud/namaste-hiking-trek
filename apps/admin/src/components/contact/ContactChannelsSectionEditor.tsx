@@ -26,6 +26,7 @@ import {
   serializeContactChannelsContent,
 } from '../../lib/contactPresets';
 import type { ContactSectionEditorBaseProps } from './ContactHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ChannelsTab = 'cards' | 'mobile_bar';
 
@@ -340,7 +341,7 @@ export function ContactChannelsSectionEditor({
 
                 <div className="form-field">
                   <label>Short Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={ch.description}
                     onChange={(e) => updateChannel(idx, { description: e.target.value })}

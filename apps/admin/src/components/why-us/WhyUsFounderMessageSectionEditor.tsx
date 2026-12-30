@@ -10,6 +10,7 @@ import {
 } from '../../lib/whyUsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import { WHY_US_ICON_OPTIONS, WhyUsIcon, WhyUsSectionEditorBaseProps } from './WhyUsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FounderTab = 'quote' | 'portrait' | 'meta';
 
@@ -158,7 +159,7 @@ export function WhyUsFounderMessageSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Founder Blockquote Statement</label>
-            <textarea
+            <RichTextarea
               rows={4}
               value={data.quote}
               onChange={(e) => update({ quote: e.target.value })}

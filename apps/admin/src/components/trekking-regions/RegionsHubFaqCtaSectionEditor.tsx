@@ -16,6 +16,7 @@ import {
   serializeRegionsHubFaqCtaContent,
 } from '../../lib/trekkingRegionsPresets';
 import type { RegionsHubSectionEditorBaseProps } from './RegionsHubSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FaqCtaTab = 'faqs' | 'cta';
 
@@ -237,7 +238,7 @@ export function RegionsHubFaqCtaSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Answer</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeFaq.answer}
                   onChange={(e) =>
@@ -281,7 +282,7 @@ export function RegionsHubFaqCtaSectionEditor({
           </div>
           <div className="form-field">
             <label>CTA Supporting Copy</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.ctaDescription}
               onChange={(e) => update({ ctaDescription: e.target.value })}

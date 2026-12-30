@@ -12,6 +12,7 @@ import {
   PrivacyIcon,
   type PrivacySectionEditorBaseProps,
 } from './PrivacySectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type NarrativeTab = 'header' | 'paragraphs' | 'callout';
 
@@ -239,7 +240,7 @@ export function PrivacyNarrativeCardSectionEditor({
                 </div>
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={para}
                   onChange={(e) =>
@@ -306,7 +307,7 @@ export function PrivacyNarrativeCardSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Callout Body</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={data.highlightBody}
                   onChange={(e) => update({ highlightBody: e.target.value })}

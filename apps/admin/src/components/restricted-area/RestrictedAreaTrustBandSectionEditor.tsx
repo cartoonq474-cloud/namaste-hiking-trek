@@ -23,6 +23,7 @@ import {
   renderRestrictedTrustIcon,
   type RestrictedAreaSectionEditorBaseProps,
 } from './RestrictedAreaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function RestrictedAreaTrustBandSectionEditor({
   heading,
@@ -209,7 +210,7 @@ export function RestrictedAreaTrustBandSectionEditor({
 
         <div className="form-field" style={{ marginBottom: 0 }}>
           <label>Lead Description</label>
-          <textarea
+          <RichTextarea
             rows={3}
             value={data.description}
             onChange={(e) => commit({ ...data, description: e.target.value })}
@@ -293,7 +294,7 @@ export function RestrictedAreaTrustBandSectionEditor({
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Pillar Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={selectedPillar.description}
               onChange={(e) => updatePillar(safeIdx, { description: e.target.value })}

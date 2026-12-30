@@ -24,6 +24,7 @@ import {
   PeakCompareIcon,
   type PeakClimbingSectionEditorBaseProps,
 } from './PeakClimbingSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type CompareTab = 'header' | 'rows';
 
@@ -263,7 +264,7 @@ export function PeakClimbingCompareSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subtitle}
               onChange={(e) => commit({ ...data, subtitle: e.target.value })}
@@ -429,7 +430,7 @@ export function PeakClimbingCompareSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Main Highlights</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={selectedRow.highlights}
                   onChange={(e) => updateRow(safeIdx, { highlights: e.target.value })}

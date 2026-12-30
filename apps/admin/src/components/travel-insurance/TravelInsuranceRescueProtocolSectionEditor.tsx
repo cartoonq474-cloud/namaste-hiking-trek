@@ -15,6 +15,7 @@ import {
   TravelInsuranceRescueProtocolData,
 } from '../../lib/travelInsurancePresets';
 import type { TravelInsuranceSectionEditorBaseProps } from './TravelInsuranceSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type RescueTab = 'steps' | 'header';
 
@@ -202,7 +203,7 @@ export function TravelInsuranceRescueProtocolSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Lead Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.lead}
               onChange={(e) => update({ lead: e.target.value })}
@@ -342,7 +343,7 @@ export function TravelInsuranceRescueProtocolSectionEditor({
 
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Step Protocol Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={activeStep.description}
                     onChange={(e) =>

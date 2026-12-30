@@ -35,6 +35,7 @@ import {
   TOUR_PACKAGE_ROUTE_SUGGESTIONS,
 } from '../lib/homeTourPackagesPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'cards' | 'header';
 
@@ -997,7 +998,7 @@ export function HomeTourPackagesSectionEditor({
 
                 <div className="form-field">
                   <label>Drawer Summary (2–3 sentences)</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={selectedCard.summary}
                     onChange={(e) => updateCard(safeSelectedIdx, { summary: e.target.value })}
@@ -1305,7 +1306,7 @@ export function HomeTourPackagesSectionEditor({
             </div>
             <div className="form-field" style={{ gridColumn: '1 / -1' }}>
               <label>Section Subtitle / Description</label>
-              <textarea
+              <RichTextarea
                 rows={2}
                 value={sectionSubheading}
                 onChange={(e) => commit(data, e.target.value)}

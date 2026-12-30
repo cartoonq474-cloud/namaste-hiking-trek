@@ -12,6 +12,7 @@ import {
   PrivacyIcon,
   type PrivacySectionEditorBaseProps,
 } from './PrivacySectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type CommitmentTab = 'header' | 'paragraphs' | 'guarantee';
 
@@ -243,7 +244,7 @@ export function PrivacyCommitmentSectionEditor({
                 </div>
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={para}
                   onChange={(e) =>
@@ -310,7 +311,7 @@ export function PrivacyCommitmentSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Guarantee Statement</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={data.highlightBody}
                   onChange={(e) => update({ highlightBody: e.target.value })}

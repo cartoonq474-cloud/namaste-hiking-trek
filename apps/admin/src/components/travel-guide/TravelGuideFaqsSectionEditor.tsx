@@ -17,6 +17,7 @@ import {
   TravelGuideFaqsData,
 } from '../../lib/travelGuidePresets';
 import type { TravelGuideSectionEditorBaseProps } from './TravelGuideSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FaqTab = 'header' | 'items';
 
@@ -241,7 +242,7 @@ export function TravelGuideFaqsSectionEditor({
                 </div>
                 <div className="form-field">
                   <label>Answer</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={item.answer}
                     onChange={(e) => updateItem(idx, { answer: e.target.value })}

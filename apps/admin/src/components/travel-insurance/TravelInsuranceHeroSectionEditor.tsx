@@ -27,6 +27,7 @@ import {
   TRAVEL_INSURANCE_ICON_OPTIONS,
   TravelInsuranceSectionEditorBaseProps,
 } from './TravelInsuranceSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'actions' | 'specs' | 'alert' | 'backdrop';
 
@@ -278,7 +279,7 @@ export function TravelInsuranceHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Description Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}
@@ -527,7 +528,7 @@ export function TravelInsuranceHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Warning Body Text</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.alertBody}
               onChange={(e) => update({ alertBody: e.target.value })}

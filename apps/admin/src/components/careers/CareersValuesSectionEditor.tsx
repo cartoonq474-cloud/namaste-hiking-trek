@@ -12,6 +12,7 @@ import {
   CareersIcon,
   CareersSectionEditorBaseProps,
 } from './CareersSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function CareersValuesSectionEditor({
   heading,
@@ -211,7 +212,7 @@ export function CareersValuesSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Description</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={val.description}
                   onChange={(e) =>

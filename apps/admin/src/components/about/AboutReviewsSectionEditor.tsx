@@ -9,6 +9,7 @@ import {
   serializeAboutReviewsContent,
 } from '../../lib/aboutUsPresets';
 import type { AboutSectionEditorBaseProps } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ReviewsTab = 'cards' | 'scores' | 'protocol';
 
@@ -381,7 +382,7 @@ export function AboutReviewsSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Review Quote</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeReview.quote}
                   onChange={(e) => updateReview(safeIdx, { quote: e.target.value })}
@@ -403,7 +404,7 @@ export function AboutReviewsSectionEditor({
           </div>
           <div className="form-field">
             <label>Paragraph 1 (Problem Context)</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.protocolParagraph1}
               onChange={(e) => update({ protocolParagraph1: e.target.value })}
@@ -411,7 +412,7 @@ export function AboutReviewsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Paragraph 2 (Namaste Hiking Trek Contingency Action)</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.protocolParagraph2}
               onChange={(e) => update({ protocolParagraph2: e.target.value })}

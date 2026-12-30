@@ -19,6 +19,7 @@ import {
 } from '../../lib/whyUsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { WhyUsSectionEditorBaseProps } from './WhyUsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type CertTab = 'header' | 'authorities' | 'bonded';
 
@@ -194,7 +195,7 @@ export function WhyUsCertificationsHubSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subheading</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -314,7 +315,7 @@ export function WhyUsCertificationsHubSectionEditor({
                 </div>
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Statutory Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={a.description}
                     onChange={(e) =>
@@ -364,7 +365,7 @@ export function WhyUsCertificationsHubSectionEditor({
           </div>
           <div className="form-field">
             <label>Bonded Protection Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.bondedDescription}
               onChange={(e) => update({ bondedDescription: e.target.value })}

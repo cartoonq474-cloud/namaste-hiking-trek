@@ -16,6 +16,7 @@ import {
   serializeCsrTrailVoicesContent,
 } from '../../lib/csrPresets';
 import type { CsrSectionEditorBaseProps } from './CsrSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type VoicesTab = 'voices' | 'header';
 
@@ -171,7 +172,7 @@ export function CsrTrailVoicesSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => commit({ ...data, subheading: e.target.value })}
@@ -304,7 +305,7 @@ export function CsrTrailVoicesSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Testimonial Quote</label>
-                <textarea
+                <RichTextarea
                   rows={4}
                   value={activeVoice.quote}
                   onChange={(e) => updateVoice(safeIdx, { quote: e.target.value })}

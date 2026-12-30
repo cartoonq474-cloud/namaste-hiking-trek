@@ -19,6 +19,7 @@ import {
   TermsIcon,
   type TermsSectionEditorBaseProps,
 } from './TermsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ContractTab = 'header' | 'paragraphs' | 'highlight';
 
@@ -250,7 +251,7 @@ export function TermsContractCardSectionEditor({
                     </button>
                   </div>
                 </div>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={p}
                   onChange={(e) =>
@@ -321,7 +322,7 @@ export function TermsContractCardSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Callout Statement</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={data.highlightBody}
                   onChange={(e) => update({ highlightBody: e.target.value })}

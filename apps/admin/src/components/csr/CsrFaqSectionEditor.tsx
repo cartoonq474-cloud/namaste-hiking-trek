@@ -17,6 +17,7 @@ import {
   serializeCsrFaqContent,
 } from '../../lib/csrPresets';
 import type { CsrSectionEditorBaseProps } from './CsrSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function CsrFaqSectionEditor({
   heading,
@@ -213,7 +214,7 @@ export function CsrFaqSectionEditor({
             </div>
             <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Answer</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={item.answer}
                 onChange={(e) => {

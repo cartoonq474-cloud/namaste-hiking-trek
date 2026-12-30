@@ -12,6 +12,7 @@ import { apiRequest } from '../lib/api';
 import { formatApiError, humanizeEnum, slugifyText } from '../lib/errorFormat';
 import { formatFrontendSyncNote, FrontendSyncPayload } from '../lib/frontendSync';
 import type { RegionSectionsData } from '../lib/regionPresets';
+import { RichTextarea } from '../components/ui/RichTextEditor';
 
 const SITE_BASE_URL = 'https://www.namastehikingtrek.com';
 
@@ -677,11 +678,11 @@ export function DestinationsPage() {
             </div>
             <div className="form-field">
               <label htmlFor="ed-short">Short Summary</label>
-              <textarea id="ed-short" rows={2} value={dShort} onChange={(e) => setDShort(e.target.value)} />
+              <RichTextarea id="ed-short" rows={2} value={dShort} onChange={(e) => setDShort(e.target.value)} />
             </div>
             <div className="form-field">
               <label htmlFor="ed-desc">Full Description</label>
-              <textarea id="ed-desc" rows={4} value={dDesc} onChange={(e) => setDDesc(e.target.value)} />
+              <RichTextarea id="ed-desc" rows={4} value={dDesc} onChange={(e) => setDDesc(e.target.value)} />
             </div>
             <div className="cms-modal-footer">
               <button type="button" className="btn btn-secondary" onClick={() => setEditDest(null)}>Cancel</button>

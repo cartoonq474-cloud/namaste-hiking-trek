@@ -20,6 +20,7 @@ import {
   LegalIcon,
   LegalSectionEditorBaseProps,
 } from './LegalSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ProtectionTab = 'pillars' | 'header';
 
@@ -164,7 +165,7 @@ export function LegalTravelerProtectionSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Intro</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -268,7 +269,7 @@ export function LegalTravelerProtectionSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Explanation Paragraph</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activePillar.description}
                   onChange={(e) => updatePillar(safeIdx, { description: e.target.value })}

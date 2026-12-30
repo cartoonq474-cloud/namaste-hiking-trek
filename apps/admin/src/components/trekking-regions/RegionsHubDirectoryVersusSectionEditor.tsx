@@ -7,6 +7,7 @@ import {
   serializeRegionsHubDirectoryVersusContent,
 } from '../../lib/trekkingRegionsPresets';
 import type { RegionsHubSectionEditorBaseProps } from './RegionsHubSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type DirVersusTab = 'directory' | 'versus';
 
@@ -339,7 +340,7 @@ export function RegionsHubDirectoryVersusSectionEditor({
           </div>
           <div className="form-field">
             <label>Comparison Intro Copy</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.versusIntro}
               onChange={(e) => update({ versusIntro: e.target.value })}

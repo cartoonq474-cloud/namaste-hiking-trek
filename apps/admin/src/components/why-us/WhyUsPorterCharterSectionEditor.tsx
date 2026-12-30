@@ -8,6 +8,7 @@ import {
   WhyUsPorterCharterData,
 } from '../../lib/whyUsPresets';
 import type { WhyUsSectionEditorBaseProps } from './WhyUsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type PorterTab = 'copy' | 'commitments' | 'bars';
 
@@ -237,7 +238,7 @@ export function WhyUsPorterCharterSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -308,7 +309,7 @@ export function WhyUsPorterCharterSectionEditor({
                 </div>
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={c.description}
                     onChange={(e) =>

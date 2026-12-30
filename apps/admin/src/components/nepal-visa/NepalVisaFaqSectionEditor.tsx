@@ -17,6 +17,7 @@ import {
   serializeNepalVisaFaqsContent,
 } from '../../lib/nepalVisaPresets';
 import type { NepalVisaSectionEditorBaseProps } from './NepalVisaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FaqTab = 'header' | 'items';
 
@@ -268,7 +269,7 @@ export function NepalVisaFaqSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Answer</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={selectedItem.answer}
                   onChange={(e) => updateItem(safeIdx, { answer: e.target.value })}

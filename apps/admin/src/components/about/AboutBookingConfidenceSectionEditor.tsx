@@ -14,6 +14,7 @@ import {
   AboutIcon,
   AboutSectionEditorBaseProps,
 } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function AboutBookingConfidenceSectionEditor({
   heading,
@@ -179,7 +180,7 @@ export function AboutBookingConfidenceSectionEditor({
             </div>
             <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Policy Description</label>
-              <textarea
+              <RichTextarea
                 rows={2}
                 value={card.text}
                 onChange={(e) =>
@@ -216,7 +217,7 @@ export function AboutBookingConfidenceSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Weather Alert Details</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.weatherText}
               onChange={(e) => update({ weatherText: e.target.value })}

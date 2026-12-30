@@ -18,6 +18,7 @@ import {
   serializeMedkitFaqCtaContent,
 } from '../../lib/medicalKitPresets';
 import type { MedicalKitSectionEditorBaseProps } from './MedicalKitSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FaqTab = 'header' | 'faqs' | 'cta';
 
@@ -213,7 +214,7 @@ export function MedicalKitFaqCtaSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Lead Subtitle</label>
-            <textarea rows={2} value={data.lead} onChange={(e) => update({ lead: e.target.value })} />
+            <RichTextarea rows={2} value={data.lead} onChange={(e) => update({ lead: e.target.value })} />
           </div>
         </div>
       )}
@@ -277,7 +278,7 @@ export function MedicalKitFaqCtaSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Answer</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={item.answer}
                   onChange={(e) => {
@@ -326,7 +327,7 @@ export function MedicalKitFaqCtaSectionEditor({
           </div>
           <div className="form-field">
             <label>CTA Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.cta.description}
               onChange={(e) => updateCta({ description: e.target.value })}

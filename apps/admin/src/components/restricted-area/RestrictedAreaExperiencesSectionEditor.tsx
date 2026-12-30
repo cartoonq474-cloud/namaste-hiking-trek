@@ -23,6 +23,7 @@ import {
   moveArrayItem,
   type RestrictedAreaSectionEditorBaseProps,
 } from './RestrictedAreaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function RestrictedAreaExperiencesSectionEditor({
   heading,
@@ -190,7 +191,7 @@ export function RestrictedAreaExperiencesSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subtitle}
               onChange={(e) => commit({ ...data, subtitle: e.target.value })}
@@ -299,7 +300,7 @@ export function RestrictedAreaExperiencesSectionEditor({
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Card Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={selectedCard.description}
               onChange={(e) => updateCard(safeIdx, { description: e.target.value })}

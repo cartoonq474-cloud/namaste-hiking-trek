@@ -17,6 +17,7 @@ import {
   serializeContactFaqCtaContent,
 } from '../../lib/contactPresets';
 import type { ContactSectionEditorBaseProps } from './ContactHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FaqTab = 'questions' | 'cta_card';
 
@@ -257,7 +258,7 @@ export function ContactFaqCtaSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Answer</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={item.answer}
                   onChange={(e) =>
@@ -307,7 +308,7 @@ export function ContactFaqCtaSectionEditor({
           </div>
           <div className="form-field">
             <label>CTA Supporting Copy</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.ctaBody}
               onChange={(e) => update({ ctaBody: e.target.value })}

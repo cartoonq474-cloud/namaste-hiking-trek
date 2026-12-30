@@ -11,6 +11,7 @@ import {
 } from '../../lib/teamPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import { TEAM_ICON_OPTIONS, TeamIcon, TeamSectionEditorBaseProps } from './TeamSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'metrics' | 'backdrop';
 
@@ -198,7 +199,7 @@ export function TeamHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Subtitle Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

@@ -25,6 +25,7 @@ import {
   TrekFaqCategoryKey,
   TrekFaqItem,
 } from '../lib/faqPresets';
+import { RichTextarea } from './ui/RichTextEditor';
 
 interface FaqSectionEditorProps {
   trekTitle: string;
@@ -334,7 +335,7 @@ export function FaqSectionEditor({
 
         <div className="form-field" style={{ marginTop: 10, marginBottom: 0 }}>
           <label htmlFor="st-faq-intro">Optional Intro Note (shown above FAQ layout if provided)</label>
-          <textarea
+          <RichTextarea
             id="st-faq-intro"
             rows={2}
             maxLength={1200}
@@ -727,7 +728,7 @@ export function FaqSectionEditor({
                                 <label htmlFor={`faq-a-${index}`}>Answer *</label>
                                 <span className="trek-faq-char-count">{item.answer.length}/5000</span>
                               </div>
-                              <textarea
+                              <RichTextarea
                                 id={`faq-a-${index}`}
                                 rows={4}
                                 maxLength={5000}

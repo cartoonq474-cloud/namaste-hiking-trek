@@ -7,6 +7,7 @@ import {
   TravelGuideCtaData,
 } from '../../lib/travelGuidePresets';
 import type { TravelGuideSectionEditorBaseProps } from './TravelGuideSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type CtaTab = 'copy' | 'buttons';
 
@@ -142,7 +143,7 @@ export function TravelGuideCtaSectionEditor({
           </div>
           <div className="form-field">
             <label>Supporting Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

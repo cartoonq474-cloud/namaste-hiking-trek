@@ -33,6 +33,7 @@ import {
   REGION_FILTER_OPTIONS,
   ReviewsSectionEditorBaseProps,
 } from './ReviewsSectionHelpers';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type GridTab = 'reviews' | 'controls';
 type PhotoPickerMode = { type: 'guideAvatar' } | { type: 'trailPhoto'; photoIdx: number } | null;
@@ -618,7 +619,7 @@ export function ReviewsVerifiedGridSectionEditor({
 
               <div className="form-field">
                 <label>Full Trekker Review</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeReview.reviewText}
                   onChange={(e) => updateReview(safeIdx, { reviewText: e.target.value })}

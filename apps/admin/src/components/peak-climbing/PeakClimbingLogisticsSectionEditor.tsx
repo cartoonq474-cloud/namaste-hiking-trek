@@ -22,6 +22,7 @@ import {
   PeakLogisticsIcon,
   type PeakClimbingSectionEditorBaseProps,
 } from './PeakClimbingSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type LogisticsTab = 'header' | 'cards';
 
@@ -241,7 +242,7 @@ export function PeakClimbingLogisticsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subtitle}
               onChange={(e) => commit({ ...data, subtitle: e.target.value })}

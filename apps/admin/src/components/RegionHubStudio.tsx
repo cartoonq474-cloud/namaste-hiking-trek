@@ -54,6 +54,7 @@ import {
   TRUST_ICON_OPTIONS,
   TrustIconKey,
 } from '../lib/regionPresets';
+import { RichTextarea } from './ui/RichTextEditor';
 
 export interface LinkedTrekPreview {
   id: string;
@@ -709,7 +710,7 @@ export function RegionHubStudio({ region, saving, onCancel, onSave, onRenderHtml
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label htmlFor="rs-hero-desc">Hero Subtitle / Short Summary</label>
-                <textarea
+                <RichTextarea
                   id="rs-hero-desc"
                   rows={3}
                   value={sections.hero.description || ''}
@@ -869,7 +870,7 @@ export function RegionHubStudio({ region, saving, onCancel, onSave, onRenderHtml
                           </div>
                           <div className="form-field" style={{ marginBottom: 0 }}>
                             <label>Drawer Summary</label>
-                            <textarea rows={2} value={card.summary} onChange={(e) => patchCard({ summary: e.target.value })} />
+                            <RichTextarea rows={2} value={card.summary} onChange={(e) => patchCard({ summary: e.target.value })} />
                           </div>
                           <details className="region-studio-advanced-details">
                             <summary>Card Labels, Alt Text &amp; Drawer Copy</summary>
@@ -1260,7 +1261,7 @@ export function RegionHubStudio({ region, saving, onCancel, onSave, onRenderHtml
                           </div>
                           <div className="form-field" style={{ marginBottom: 0 }}>
                             <label>Description</label>
-                            <textarea rows={2} value={card.description} onChange={(e) => patchCard({ description: e.target.value })} />
+                            <RichTextarea rows={2} value={card.description} onChange={(e) => patchCard({ description: e.target.value })} />
                           </div>
                           <div className="form-field" style={{ marginBottom: 0 }}>
                             <label>Image Path / URL</label>
@@ -1713,7 +1714,7 @@ export function RegionHubStudio({ region, saving, onCancel, onSave, onRenderHtml
               </div>
               <div className="form-field">
                 <label>Description</label>
-                <textarea rows={2} value={sections.trustBand.description || ''} onChange={(e) => updateTrustBand({ description: e.target.value })} />
+                <RichTextarea rows={2} value={sections.trustBand.description || ''} onChange={(e) => updateTrustBand({ description: e.target.value })} />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
@@ -1838,7 +1839,7 @@ export function RegionHubStudio({ region, saving, onCancel, onSave, onRenderHtml
                           </div>
                           <div className="form-field" style={{ marginBottom: 0 }}>
                             <label>Answer</label>
-                            <textarea rows={2} value={faq.answer} onChange={(e) => patchFaq({ answer: e.target.value })} />
+                            <RichTextarea rows={2} value={faq.answer} onChange={(e) => patchFaq({ answer: e.target.value })} />
                           </div>
                         </div>
                       );
@@ -1860,7 +1861,7 @@ export function RegionHubStudio({ region, saving, onCancel, onSave, onRenderHtml
                   </div>
                   <div className="form-field" style={{ marginBottom: 10 }}>
                     <label>Card Description</label>
-                    <textarea rows={2} value={sections.faq.plannerDescription || ''} onChange={(e) => updateFaq({ plannerDescription: e.target.value })} />
+                    <RichTextarea rows={2} value={sections.faq.plannerDescription || ''} onChange={(e) => updateFaq({ plannerDescription: e.target.value })} />
                   </div>
                   <div className="form-field" style={{ marginBottom: 12 }}>
                     <label>Button Label</label>
@@ -2025,7 +2026,7 @@ export function RegionHubStudio({ region, saving, onCancel, onSave, onRenderHtml
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label htmlFor="rs-schema-desc">JSON-LD CollectionPage Description</label>
-                <textarea
+                <RichTextarea
                   id="rs-schema-desc"
                   rows={2}
                   value={sections.seoExtra?.schemaDescription || ''}

@@ -18,6 +18,7 @@ import {
   RegionsHubIcon,
   RegionsHubSectionEditorBaseProps,
 } from './RegionsHubSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type CompTab = 'header' | 'rows';
 
@@ -209,7 +210,7 @@ export function RegionsHubComparisonTableSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}

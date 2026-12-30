@@ -19,6 +19,7 @@ import {
 } from '../../lib/csrPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { CsrSectionEditorBaseProps } from './CsrSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type GalleryTab = 'photos' | 'header';
 
@@ -190,7 +191,7 @@ export function CsrEducationGallerySectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Gallery Intro Description</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => commit({ ...data, subheading: e.target.value })}
@@ -402,7 +403,7 @@ export function CsrEducationGallerySectionEditor({
                 </div>
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Lightbox Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={activePhoto.modalDescription}
                     onChange={(e) => updatePhoto(safeIdx, { modalDescription: e.target.value })}

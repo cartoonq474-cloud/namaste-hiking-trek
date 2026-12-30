@@ -18,6 +18,16 @@ function escapeAttr(val) {
     .replace(/>/g, '&gt;');
 }
 
+function sanitizeRichInline(val) {
+  const str = String(val ?? '');
+  if (!/<[a-z!/]/i.test(str)) return escapeAttr(str);
+  return str
+    .replace(/<(script|style|iframe|object|embed|form)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/javascript:/gi, '')
+    .replace(/^<p>([\s\S]*)<\/p>$/i, '$1');
+}
+
 function normalizeDuration(raw) {
   if (typeof raw === 'number') {
     return `${raw} ${raw === 1 ? 'Day' : 'Days'}`;
@@ -59,7 +69,7 @@ export function renderTripCard(item, options = {}) {
   const safeUrl = escapeAttr(item.url || '#');
   const safeImage = escapeAttr(item.image || '');
   const safeSubregion = escapeAttr(item.subregion || '');
-  const safeSummary = escapeAttr(item.summary || 'Unforgettable Himalayan journey with licensed local guides.');
+  const safeSummary = sanitizeRichInline(item.summary || 'Unforgettable Himalayan journey with licensed local guides.');
 
   const tags = Array.isArray(item.tags) ? item.tags : [];
   const highlights = Array.isArray(item.highlights) ? item.highlights : [];

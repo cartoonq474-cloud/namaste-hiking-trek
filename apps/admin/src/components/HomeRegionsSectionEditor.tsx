@@ -31,6 +31,7 @@ import {
   serializeHomeRegionsContent,
 } from '../lib/homeRegionsPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type RowKey = 'row1' | 'row2';
 type EditorTab = 'inspector' | 'row1' | 'row2' | 'header';
@@ -822,7 +823,7 @@ export function HomeRegionsSectionEditor({
 
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Hover Overlay Summary (2–3 lines)</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={selectedCard.summary}
                     onChange={(e) =>

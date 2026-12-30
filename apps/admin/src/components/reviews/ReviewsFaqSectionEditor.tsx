@@ -17,6 +17,7 @@ import {
   serializeReviewsFaqContent,
 } from '../../lib/reviewsPagePresets';
 import type { ReviewsSectionEditorBaseProps } from './ReviewsSectionHelpers';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function ReviewsFaqSectionEditor({
   heading,
@@ -216,7 +217,7 @@ export function ReviewsFaqSectionEditor({
             </div>
             <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Answer</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={item.answer}
                 onChange={(e) =>

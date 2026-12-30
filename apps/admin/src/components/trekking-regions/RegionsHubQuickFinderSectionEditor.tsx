@@ -7,6 +7,7 @@ import {
   serializeRegionsHubQuickFinderContent,
 } from '../../lib/trekkingRegionsPresets';
 import type { RegionsHubSectionEditorBaseProps } from './RegionsHubSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FinderTab = 'header' | 'options';
 
@@ -146,7 +147,7 @@ export function RegionsHubQuickFinderSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}

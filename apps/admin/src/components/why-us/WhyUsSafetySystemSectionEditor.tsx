@@ -9,6 +9,7 @@ import {
   WhyUsTone,
 } from '../../lib/whyUsPresets';
 import { WHY_US_ICON_OPTIONS, WhyUsIcon, WhyUsSectionEditorBaseProps } from './WhyUsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type SafetyTab = 'header' | 'steps' | 'rescue';
 
@@ -173,7 +174,7 @@ export function WhyUsSafetySystemSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subheading</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -294,7 +295,7 @@ export function WhyUsSafetySystemSectionEditor({
                 </div>
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Description</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={s.description}
                     onChange={(e) =>
@@ -359,7 +360,7 @@ export function WhyUsSafetySystemSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Rescue Callout Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.calloutDescription}
               onChange={(e) => update({ calloutDescription: e.target.value })}

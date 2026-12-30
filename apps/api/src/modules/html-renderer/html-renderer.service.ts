@@ -140,7 +140,7 @@ function readRepoFile(repoRoot: string | null, relPath: string): string | null {
   return BUNDLED_PARTIALS[normalized] ?? null;
 }
 
-function escapeHtml(raw: unknown): string {
+function escapePlainHtml(raw: unknown): string {
   return String(raw ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -149,8 +149,135 @@ function escapeHtml(raw: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
+const RICH_HTML_ALLOWED_TAGS = new Set([
+  'p', 'br', 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'ins',
+  'sub', 'sup', 'span', 'font', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+  'ul', 'ol', 'li', 'blockquote', 'pre', 'code', 'hr', 'a', 'img',
+  'figure', 'figcaption', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td',
+  'colgroup', 'col', 'video', 'source', 'iframe',
+]);
+
+const RICH_HTML_VOID_TAGS = new Set(['br', 'hr', 'img', 'col', 'source']);
+
+const SAFE_CSS_PROPS = new Set([
+  'color', 'background-color', 'background', 'text-align', 'font-weight',
+  'font-style', 'text-decoration', 'font-size', 'line-height',
+  'margin', 'margin-top', 'margin-bottom', 'margin-left', 'margin-right',
+  'padding', 'padding-top', 'padding-bottom', 'padding-left', 'padding-right',
+  'border', 'border-left', 'border-top', 'border-right', 'border-bottom',
+  'border-radius', 'width', 'max-width', 'height', 'position', 'top', 'left',
+  'overflow', 'object-position', 'display',
+]);
+
+function sanitizeRichCssStyle(rawStyle: string): string {
+  const safeDecls: string[] = [];
+  for (const part of rawStyle.split(';')) {
+    const colon = part.indexOf(':');
+    if (colon === -1) continue;
+    const prop = part.slice(0, colon).trim().toLowerCase();
+    const val = part.slice(colon + 1).trim();
+    if (!SAFE_CSS_PROPS.has(prop) || !val) continue;
+    if (/expression\s*\(|javascript:|vbscript:|url\s*\(|@import|behavior:/i.test(val)) continue;
+    safeDecls.push(`${prop}:${val}`);
+  }
+  return safeDecls.join(';');
+}
+
+function isSafeRichUrl(rawUrl: string, kind: 'href' | 'src' | 'iframe'): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+  if (/^(?:javascript|vbscript|data):/i.test(trimmed)) return false;
+  if (kind === 'iframe') {
+    return /^https:\/\/(?:www\.youtube(?:-nocookie)?\.com\/embed\/|player\.vimeo\.com\/video\/)/i.test(trimmed);
+  }
+  if (kind === 'href') {
+    return /^(?:https?:\/\/|\/|mailto:|tel:|#)/i.test(trimmed);
+  }
+  return /^(?:https?:\/\/|\/|[a-zA-Z0-9_./-]+)/.test(trimmed);
+}
+
+function sanitizeParagraphRichHtml(raw: string): string {
+  let html = raw
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(script|style|object|applet|form|textarea|select|input|button|meta|link|base)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(script|style|object|embed|applet|form|input|button|meta|link|base)\b[^>]*\/?>/gi, '');
+
+  html = html.replace(/<(\/?)([a-z][a-z0-9]*)([^>]*)>/gi, (_full, slash: string, rawTag: string, rawAttrs: string) => {
+    const tag = rawTag.toLowerCase();
+    if (!RICH_HTML_ALLOWED_TAGS.has(tag)) return '';
+    if (slash) {
+      return RICH_HTML_VOID_TAGS.has(tag) ? '' : `</${tag}>`;
+    }
+
+    const attrsOut: string[] = [];
+    let hasBlankTarget = false;
+    let hasRel = false;
+    let hasValidIframeSrc = false;
+
+    const attrRe = /([a-z][a-z0-9-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/gi;
+    let m: RegExpExecArray | null;
+    while ((m = attrRe.exec(rawAttrs)) !== null) {
+      const name = m[1].toLowerCase();
+      const val = m[2] ?? m[3] ?? m[4] ?? '';
+      if (name.startsWith('on')) continue;
+
+      if (name === 'href' && tag === 'a') {
+        if (isSafeRichUrl(val, 'href')) attrsOut.push(`href="${escapePlainHtml(val.trim())}"`);
+      } else if (name === 'src' && (tag === 'img' || tag === 'video' || tag === 'source' || tag === 'iframe')) {
+        const kind = tag === 'iframe' ? 'iframe' : 'src';
+        if (isSafeRichUrl(val, kind)) {
+          attrsOut.push(`src="${escapePlainHtml(val.trim())}"`);
+          if (tag === 'iframe') hasValidIframeSrc = true;
+        }
+      } else if (name === 'style') {
+        const cleanStyle = sanitizeRichCssStyle(val);
+        if (cleanStyle) attrsOut.push(`style="${escapePlainHtml(cleanStyle)}"`);
+      } else if (name === 'target' && tag === 'a') {
+        if (val === '_blank' || val === '_self') {
+          attrsOut.push(`target="${val}"`);
+          if (val === '_blank') hasBlankTarget = true;
+        }
+      } else if (name === 'rel' && tag === 'a') {
+        attrsOut.push(`rel="${escapePlainHtml(val)}"`);
+        hasRel = true;
+      } else if (
+        ['class', 'alt', 'title', 'align', 'color', 'colspan', 'rowspan', 'width', 'height', 'loading', 'decoding', 'allow'].includes(name)
+      ) {
+        attrsOut.push(`${name}="${escapePlainHtml(val)}"`);
+      } else if (name === 'controls' && tag === 'video') {
+        attrsOut.push('controls');
+      } else if (name === 'allowfullscreen' && tag === 'iframe') {
+        attrsOut.push('allowfullscreen');
+      }
+    }
+
+    if (tag === 'iframe' && !hasValidIframeSrc) return '';
+    if (hasBlankTarget && !hasRel) attrsOut.push('rel="noopener noreferrer"');
+
+    const attrStr = attrsOut.length ? ` ${attrsOut.join(' ')}` : '';
+    return `<${tag}${attrStr}>`;
+  });
+
+  // Unwrap a single redundant plain <p>...</p> so inline <p class="...">${escapeHtml(...)}</p> stays valid HTML
+  const trimmed = html.trim();
+  const singleP = trimmed.match(/^<p>([\s\S]*)<\/p>$/i);
+  if (singleP && !/<\/?p\b/i.test(singleP[1]) && !/<(?:div|ul|ol|table|blockquote|pre|h[1-6]|figure|hr)\b/i.test(singleP[1])) {
+    return singleP[1];
+  }
+  return html;
+}
+
+function escapeHtml(raw: unknown): string {
+  const str = String(raw ?? '');
+  if (!str) return '';
+  if (/<[a-z!/]/i.test(str)) {
+    return sanitizeParagraphRichHtml(str);
+  }
+  return escapePlainHtml(str);
+}
+
 function escapeAttr(raw: unknown): string {
-  return escapeHtml(raw);
+  return escapePlainHtml(raw);
 }
 
 function formatInlineGuideText(raw: string): string {
@@ -3648,7 +3775,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
   <meta name="robots" content="${escapeAttr(robots)}">
   <meta name="googlebot" content="${escapeAttr(robots)}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(seoTitle)}</title>
+  <title>${escapePlainHtml(seoTitle)}</title>
   <meta name="description" content="${escapeAttr(seoDescription)}">
   <link rel="canonical" href="${escapeAttr(canonicalUrl)}">
 
@@ -7388,7 +7515,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="${escapeAttr(robots)}" />
   <meta name="googlebot" content="${escapeAttr(robots)}" />
-  <title>${escapeHtml(seoTitle)}</title>
+  <title>${escapePlainHtml(seoTitle)}</title>
   <meta name="description" content="${escapeAttr(seoDescription)}" />
   <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
   <meta property="og:type" content="${escapeAttr(seo?.ogType || (guideProfileComposition ? 'profile' : 'website'))}" />
@@ -8093,7 +8220,7 @@ ${faqItems
   <meta name="robots" content="${escapeAttr(robots)}">
   <meta name="googlebot" content="${escapeAttr(robots)}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(seoTitle)}</title>
+  <title>${escapePlainHtml(seoTitle)}</title>
   <meta name="description" content="${escapeAttr(seoDesc)}">
   <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
 

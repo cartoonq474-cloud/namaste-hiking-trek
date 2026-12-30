@@ -19,6 +19,7 @@ import {
   EquipmentRecommendationIcon,
   EquipmentSectionEditorBaseProps,
 } from './EquipmentSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type RentalTab = 'rows' | 'header' | 'callout';
 
@@ -317,7 +318,7 @@ export function EquipmentRentalGuideSectionEditor({
 
           <div className="form-field">
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -581,7 +582,7 @@ export function EquipmentRentalGuideSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Callout Description</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.calloutBody}
               onChange={(e) => update({ calloutBody: e.target.value })}

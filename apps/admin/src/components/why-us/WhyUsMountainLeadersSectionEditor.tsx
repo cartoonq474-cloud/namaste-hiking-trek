@@ -19,6 +19,7 @@ import {
 } from '../../lib/whyUsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import { WHY_US_ICON_OPTIONS, WhyUsIcon, WhyUsSectionEditorBaseProps } from './WhyUsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type LeadersTab = 'header' | 'guides';
 
@@ -184,7 +185,7 @@ export function WhyUsMountainLeadersSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Subheading</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -320,7 +321,7 @@ export function WhyUsMountainLeadersSectionEditor({
                 </div>
                 <div className="form-field">
                   <label>Trail Credentials &amp; Bio</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={g.bio}
                     onChange={(e) =>

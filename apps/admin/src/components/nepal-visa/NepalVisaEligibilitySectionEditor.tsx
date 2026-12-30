@@ -14,6 +14,7 @@ import {
   NepalVisaSectionEditorBaseProps,
   renderNepalVisaIcon,
 } from './NepalVisaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type EligTab = 'header' | 'rules';
 
@@ -207,7 +208,7 @@ export function NepalVisaEligibilitySectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -325,7 +326,7 @@ export function NepalVisaEligibilitySectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Policy Details</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={selectedRule.description}
                   onChange={(e) => updateRule(safeIdx, { description: e.target.value })}

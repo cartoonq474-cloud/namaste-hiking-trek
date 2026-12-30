@@ -22,6 +22,7 @@ import {
 } from '../../lib/teamPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import { TEAM_ICON_OPTIONS, TeamIcon, TeamSectionEditorBaseProps } from './TeamSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 interface TeamProfileGridSectionEditorProps extends TeamSectionEditorBaseProps {
   variant: 'team_leadership_grid' | 'team_guides_grid';
@@ -330,7 +331,7 @@ export function TeamProfileGridSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -563,7 +564,7 @@ export function TeamProfileGridSectionEditor({
 
               <div className="form-field" style={{ marginTop: 12 }}>
                 <label>Personal Quote (Copper-Orange Left Border Callout)</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={activeMember.quote}
                   onChange={(e) => updateMember(safeIdx, { quote: e.target.value })}

@@ -19,6 +19,7 @@ import {
   serializeNepalVisaFeesContent,
 } from '../../lib/nepalVisaPresets';
 import type { NepalVisaSectionEditorBaseProps } from './NepalVisaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type FeesTab = 'header' | 'tiers' | 'callout';
 
@@ -222,7 +223,7 @@ export function NepalVisaFeesSectionEditor({
           </div>
           <div className="form-field">
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -373,7 +374,7 @@ export function NepalVisaFeesSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Advice Copy</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.calloutBody}
               onChange={(e) => update({ calloutBody: e.target.value })}

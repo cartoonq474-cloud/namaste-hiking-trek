@@ -16,6 +16,7 @@ import {
 } from '../../lib/privacyPolicyPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { PrivacySectionEditorBaseProps } from './PrivacySectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'updated' | 'backdrop';
 
@@ -178,7 +179,7 @@ export function PrivacyHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Lead Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.subtitle}
               onChange={(e) => update({ subtitle: e.target.value })}

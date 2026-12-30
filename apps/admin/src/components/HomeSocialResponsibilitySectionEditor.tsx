@@ -44,6 +44,7 @@ import {
   serializeHomeSocialResponsibilityContent,
 } from '../lib/homeSocialResponsibilityPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'gallery' | 'pillars' | 'header';
 
@@ -695,7 +696,7 @@ export function HomeSocialResponsibilitySectionEditor({
                   </div>
                   <div className="form-field" style={{ gridColumn: '1 / -1' }}>
                     <label>Hover-Reveal Description</label>
-                    <textarea
+                    <RichTextarea
                       rows={3}
                       value={selectedCard.description}
                       onChange={(e) => updateCard(safeCardIdx, { description: e.target.value })}
@@ -995,7 +996,7 @@ export function HomeSocialResponsibilitySectionEditor({
                   <Bold size={12} /> Use <code>**Fund Name**</code> to bold phrases
                 </span>
               </div>
-              <textarea
+              <RichTextarea
                 rows={4}
                 value={sectionSubheading}
                 onChange={(e) => commit(data, undefined, e.target.value)}

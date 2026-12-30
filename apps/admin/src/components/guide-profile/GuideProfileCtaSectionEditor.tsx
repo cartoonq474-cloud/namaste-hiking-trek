@@ -8,6 +8,7 @@ import {
 } from '../../lib/guideProfilePresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { GuideProfileSectionEditorBaseProps } from './GuideProfileHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function GuideProfileCtaSectionEditor({
   heading,
@@ -92,7 +93,7 @@ export function GuideProfileCtaSectionEditor({
 
         <div className="form-field">
           <label>Description</label>
-          <textarea
+          <RichTextarea
             rows={2}
             value={data.description}
             onChange={(e) => update({ description: e.target.value })}

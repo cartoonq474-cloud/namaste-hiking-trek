@@ -36,6 +36,7 @@ import {
   TEAM_PROFILE_ROUTE_SUGGESTIONS,
 } from '../lib/homeTeamSpecialistsPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'inspector' | 'roster' | 'support' | 'header';
 type MediaTarget = { kind: 'member'; index: number } | { kind: 'supportAvatar' } | null;
@@ -614,7 +615,7 @@ export function HomeTeamSpecialistsSectionEditor({
                   <label>
                     Hover-Reveal Bio ({selectedMember.bio.length} chars — ideal 110–180 chars)
                   </label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={selectedMember.bio}
                     onChange={(e) => updateMember(safeSelectedIdx, { bio: e.target.value })}
@@ -1131,7 +1132,7 @@ export function HomeTeamSpecialistsSectionEditor({
 
             <div className="form-field" style={{ gridColumn: '1 / -1', marginBottom: 0 }}>
               <label>Section Subtitle</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={sectionSubheading}
                 onChange={(e) => commit(data, e.target.value)}

@@ -23,6 +23,7 @@ import {
   serializeHomeNewsletterCtaContent,
 } from '../lib/homeNewsletterCtaPresets';
 import { MediaPickerModal, PickableMedia } from './ui/MediaPickerModal';
+import { RichTextarea } from './ui/RichTextEditor';
 
 type EditorTab = 'copy_form' | 'laptop' | 'backdrop';
 type MediaTarget = 'laptopScreen' | 'brandLogo' | 'backdrop' | null;
@@ -424,7 +425,7 @@ export function HomeNewsletterCtaSectionEditor({
             </div>
             <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Supporting Description</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={data.description}
                 onChange={(e) => updateData({ description: e.target.value })}

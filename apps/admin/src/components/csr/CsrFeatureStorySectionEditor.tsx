@@ -16,6 +16,7 @@ import {
 } from '../../lib/csrPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { CsrSectionEditorBaseProps } from './CsrSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type StoryTab = 'narrative' | 'aid' | 'photos';
 type PhotoPickerTarget = { kind: 'main' } | { kind: 'secondary'; idx: number } | null;
@@ -229,7 +230,7 @@ export function CsrFeatureStorySectionEditor({
                   <Trash2 size={13} />
                 </button>
               </div>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={p}
                 onChange={(e) => {

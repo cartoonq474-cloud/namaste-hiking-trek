@@ -20,6 +20,7 @@ import {
   serializePeakClimbingGuideContent,
 } from '../../lib/peakClimbingPresets';
 import type { PeakClimbingSectionEditorBaseProps } from './PeakClimbingSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type GuideTab = 'why' | 'seasons' | 'altitude';
 
@@ -390,7 +391,7 @@ export function PeakClimbingGuideSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Weather &amp; Climbing Note</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={season.note}
                   onChange={(e) => updateSeason(idx, { note: e.target.value })}

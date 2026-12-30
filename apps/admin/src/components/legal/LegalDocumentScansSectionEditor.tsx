@@ -24,6 +24,7 @@ import {
 } from '../../lib/legalDocumentsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { LegalSectionEditorBaseProps } from './LegalSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ScansTab = 'cards' | 'modal' | 'header';
 
@@ -294,7 +295,7 @@ export function LegalDocumentScansSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -337,7 +338,7 @@ export function LegalDocumentScansSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Verification Guidance Copy</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.modalVerificationText}
               onChange={(e) => update({ modalVerificationText: e.target.value })}
@@ -490,7 +491,7 @@ export function LegalDocumentScansSectionEditor({
 
               <div className="form-field">
                 <label>Card Summary Paragraph</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={activeCard.cardDescription}
                   onChange={(e) => updateCard(safeIdx, { cardDescription: e.target.value })}
@@ -581,7 +582,7 @@ export function LegalDocumentScansSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Full Statutory Description (shown inside inspection modal)</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeCard.modalDescription}
                   onChange={(e) => updateCard(safeIdx, { modalDescription: e.target.value })}

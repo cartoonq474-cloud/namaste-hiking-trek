@@ -22,6 +22,7 @@ import {
   LegalIcon,
   LegalSectionEditorBaseProps,
 } from './LegalSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type MatrixTab = 'rows' | 'header';
 
@@ -224,7 +225,7 @@ export function LegalLicenseMatrixSectionEditor({
           </div>
           <div className="form-field">
             <label>Section Intro</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -416,7 +417,7 @@ export function LegalLicenseMatrixSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Registered Statutory Scope</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={activeRow.statutoryScope}
                   onChange={(e) => updateRow(safeIdx, { statutoryScope: e.target.value })}

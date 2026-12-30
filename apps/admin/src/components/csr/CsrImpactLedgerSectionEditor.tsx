@@ -20,6 +20,7 @@ import {
   CsrIcon,
   CsrSectionEditorBaseProps,
 } from './CsrSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type LedgerTab = 'metrics' | 'header';
 
@@ -272,7 +273,7 @@ export function CsrImpactLedgerSectionEditor({
 
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Supporting Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={activeItem.description}
                   onChange={(e) => updateItem(safeIdx, { description: e.target.value })}

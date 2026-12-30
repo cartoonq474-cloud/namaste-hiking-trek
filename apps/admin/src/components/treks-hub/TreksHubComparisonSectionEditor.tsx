@@ -31,6 +31,7 @@ import {
   TreksHubIcon,
   type TreksHubSectionEditorBaseProps,
 } from './TreksHubIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type CompTab = 'rows' | 'header';
 
@@ -248,7 +249,7 @@ export function TreksHubComparisonSectionEditor({
           </div>
           <div className="form-field">
             <label>Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -408,7 +409,7 @@ export function TreksHubComparisonSectionEditor({
               <div className="cms-form-grid">
                 <div className="form-field">
                   <label>Key Highlights</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={activeRow.keyHighlights}
                     onChange={(e) => updateRow(safeIdx, { keyHighlights: e.target.value })}
@@ -416,7 +417,7 @@ export function TreksHubComparisonSectionEditor({
                 </div>
                 <div className="form-field">
                   <label>Trail &amp; Access</label>
-                  <textarea
+                  <RichTextarea
                     rows={2}
                     value={activeRow.trailAccess}
                     onChange={(e) => updateRow(safeIdx, { trailAccess: e.target.value })}

@@ -13,6 +13,7 @@ import {
   TravelGuideIcon,
   TravelGuideSectionEditorBaseProps,
 } from './TravelGuideSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type EtiquetteTab = 'header' | 'cards';
 
@@ -158,7 +159,7 @@ export function TravelGuideEtiquetteSectionEditor({
           </div>
           <div className="form-field">
             <label>Cultural Overview Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -219,7 +220,7 @@ export function TravelGuideEtiquetteSectionEditor({
                 </div>
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Cultural Guidance</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={card.description}
                     onChange={(e) => updateCard(idx, { description: e.target.value })}

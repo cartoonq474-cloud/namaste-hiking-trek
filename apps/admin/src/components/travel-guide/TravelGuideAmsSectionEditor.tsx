@@ -13,6 +13,7 @@ import {
   TravelGuideIcon,
   TravelGuideSectionEditorBaseProps,
 } from './TravelGuideSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type AmsTab = 'header' | 'warning' | 'rules';
 
@@ -185,7 +186,7 @@ export function TravelGuideAmsSectionEditor({
           </div>
           <div className="form-field">
             <label>AMS Intro Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.intro}
               onChange={(e) => update({ intro: e.target.value })}
@@ -206,7 +207,7 @@ export function TravelGuideAmsSectionEditor({
           </div>
           <div className="form-field">
             <label>Warning Guidance Body</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.warningBody}
               onChange={(e) => update({ warningBody: e.target.value })}
@@ -267,7 +268,7 @@ export function TravelGuideAmsSectionEditor({
                 </div>
                 <div className="form-field" style={{ marginBottom: 0 }}>
                   <label>Rule Explanation</label>
-                  <textarea
+                  <RichTextarea
                     rows={3}
                     value={rule.description}
                     onChange={(e) => updateRule(idx, { description: e.target.value })}

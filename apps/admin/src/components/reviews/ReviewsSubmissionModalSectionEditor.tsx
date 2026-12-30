@@ -7,6 +7,7 @@ import {
   serializeReviewsSubmissionModalContent,
 } from '../../lib/reviewsPagePresets';
 import type { ReviewsSectionEditorBaseProps } from './ReviewsSectionHelpers';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type ModalTab = 'header' | 'fields' | 'dropdowns' | 'success';
 
@@ -437,7 +438,7 @@ export function ReviewsSubmissionModalSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Success Confirmation Message</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.successMessage}
               onChange={(e) => update({ successMessage: e.target.value })}

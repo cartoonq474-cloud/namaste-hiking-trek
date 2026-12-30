@@ -24,6 +24,7 @@ import {
   MedicalKitNoteIcon,
   MedicalKitSectionEditorBaseProps,
 } from './MedicalKitSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 interface MedicalKitCategoryGridSectionEditorProps extends MedicalKitSectionEditorBaseProps {
   kind: MedicalKitGridSectionKind;
@@ -227,7 +228,7 @@ export function MedicalKitCategoryGridSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Band Lead Subtitle</label>
-            <textarea rows={2} value={data.lead} onChange={(e) => update({ lead: e.target.value })} />
+            <RichTextarea rows={2} value={data.lead} onChange={(e) => update({ lead: e.target.value })} />
           </div>
         </div>
       )}
@@ -330,7 +331,7 @@ export function MedicalKitCategoryGridSectionEditor({
 
               <div className="form-field">
                 <label>Usage &amp; Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={card.description}
                   onChange={(e) => updateCard(idx, { description: e.target.value })}

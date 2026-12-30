@@ -9,6 +9,7 @@ import {
   TeamPorterWelfareData,
 } from '../../lib/teamPresets';
 import { TEAM_ICON_OPTIONS, TeamIcon, TeamSectionEditorBaseProps } from './TeamSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type EditorTab = 'header' | 'standards';
 
@@ -179,7 +180,7 @@ export function TeamPorterWelfareSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -270,7 +271,7 @@ export function TeamPorterWelfareSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Description</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={activeItem.description}
                   onChange={(e) => updateStandard(safeIdx, { description: e.target.value })}

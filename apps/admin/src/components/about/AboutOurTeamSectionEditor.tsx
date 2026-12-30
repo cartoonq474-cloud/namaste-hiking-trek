@@ -23,6 +23,7 @@ import {
 } from '../../lib/aboutUsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { AboutSectionEditorBaseProps } from './AboutSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type TeamTab = 'founder' | 'roster' | 'training' | 'header';
 type MediaTarget = { kind: 'founder' } | { kind: 'member'; index: number } | null;
@@ -281,7 +282,7 @@ export function AboutOurTeamSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subheading</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subheading}
               onChange={(e) => update({ subheading: e.target.value })}
@@ -346,7 +347,7 @@ export function AboutOurTeamSectionEditor({
           <div className="cms-form-grid">
             <div className="form-field">
               <label>Bio Paragraph 1</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={data.founder.bioParagraph1}
                 onChange={(e) => updateFounder({ bioParagraph1: e.target.value })}
@@ -354,7 +355,7 @@ export function AboutOurTeamSectionEditor({
             </div>
             <div className="form-field">
               <label>Bio Paragraph 2</label>
-              <textarea
+              <RichTextarea
                 rows={3}
                 value={data.founder.bioParagraph2}
                 onChange={(e) => updateFounder({ bioParagraph2: e.target.value })}
@@ -510,7 +511,7 @@ export function AboutOurTeamSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Short Bio</label>
-                <textarea
+                <RichTextarea
                   rows={3}
                   value={activeMember.bio}
                   onChange={(e) => updateMember(safeIdx, { bio: e.target.value })}
@@ -532,7 +533,7 @@ export function AboutOurTeamSectionEditor({
           </div>
           <div className="form-field">
             <label>Primary Training Paragraph (NATHM, TAAN, NMA)</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.trainingBody}
               onChange={(e) => update({ trainingBody: e.target.value })}
@@ -540,7 +541,7 @@ export function AboutOurTeamSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Secondary Operational Note</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.trainingNote}
               onChange={(e) => update({ trainingNote: e.target.value })}

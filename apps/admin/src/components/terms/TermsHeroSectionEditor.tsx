@@ -16,6 +16,7 @@ import {
 } from '../../lib/termsConditionsPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { TermsSectionEditorBaseProps } from './TermsSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'stamp' | 'backdrop';
 
@@ -174,7 +175,7 @@ export function TermsHeroSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Lead Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.subtitle}
               onChange={(e) => update({ subtitle: e.target.value })}

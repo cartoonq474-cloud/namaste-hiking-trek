@@ -23,6 +23,7 @@ import {
   renderRestrictedLogisticsIcon,
   type RestrictedAreaSectionEditorBaseProps,
 } from './RestrictedAreaSectionIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 export function RestrictedAreaLogisticsSectionEditor({
   heading,
@@ -189,7 +190,7 @@ export function RestrictedAreaLogisticsSectionEditor({
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Subtitle</label>
-            <textarea
+            <RichTextarea
               rows={2}
               value={data.subtitle}
               onChange={(e) => commit({ ...data, subtitle: e.target.value })}

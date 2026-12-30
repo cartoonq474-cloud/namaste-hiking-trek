@@ -16,6 +16,7 @@ import {
 } from '../../lib/treksHubPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { TreksHubSectionEditorBaseProps } from './TreksHubIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type HeroTab = 'copy' | 'breadcrumb' | 'backdrop';
 
@@ -180,7 +181,7 @@ export function TreksHubHeroSectionEditor({
           </div>
           <div className="form-field">
             <label>Lead Subtitle Paragraph</label>
-            <textarea
+            <RichTextarea
               rows={3}
               value={data.description}
               onChange={(e) => update({ description: e.target.value })}

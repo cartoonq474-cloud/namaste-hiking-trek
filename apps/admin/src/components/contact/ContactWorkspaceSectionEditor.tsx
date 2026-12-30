@@ -31,6 +31,7 @@ import {
 } from '../../lib/contactPresets';
 import { MediaPickerModal, PickableMedia } from '../ui/MediaPickerModal';
 import type { ContactSectionEditorBaseProps } from './ContactHeroSectionEditor';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 type WorkspaceTab = 'form' | 'team' | 'steps' | 'links';
 
@@ -603,7 +604,7 @@ export function ContactWorkspaceSectionEditor({
               </div>
               <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Step Explanation</label>
-                <textarea
+                <RichTextarea
                   rows={2}
                   value={step.description}
                   onChange={(e) => updateStep(idx, { description: e.target.value })}

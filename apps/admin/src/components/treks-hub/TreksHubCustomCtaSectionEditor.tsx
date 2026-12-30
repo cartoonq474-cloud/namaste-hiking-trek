@@ -8,6 +8,7 @@ import {
   TreksHubCustomCtaData,
 } from '../../lib/treksHubPresets';
 import type { TreksHubSectionEditorBaseProps } from './TreksHubIcons';
+import { RichTextarea } from '../ui/RichTextEditor';
 
 const CTA_THEME_BG: Record<TreksHubCtaTheme, string> = {
   dark_navy: '#071D36',
@@ -135,7 +136,7 @@ export function TreksHubCustomCtaSectionEditor({
 
         <div className="form-field">
           <label>Supporting Copy</label>
-          <textarea
+          <RichTextarea
             rows={2}
             value={data.description}
             onChange={(e) => update({ description: e.target.value })}
