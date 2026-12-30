@@ -4282,11 +4282,85 @@ function renderStaticPageSection(section: {
             </div>`
           : '';
 
-        return `<section id="section-${escapeAttr(section.sectionKey)}" class="hero-container-light" style="background-image: url('${escapeAttr(posterImg)}');">
+        const isDefaultPoster = posterImg.endsWith('images/hero-clip1-frame0.webp');
+        const customPosterAttr = !isDefaultPoster && posterImg
+          ? ` style="background: #000000 url('${escapeAttr(posterImg)}') center/cover no-repeat;"`
+          : '';
+        const skylineHtml =
+          data.hideSkyline === true
+            ? ''
+            : `
+    <div class="container">
+      <section id="himalayan-skyline" class="skyline-widget-section">
+        <div class="skyline-scroll-wrap">
+          <div class="skyline-container">
+            <img loading="lazy" src="${escapeAttr(resolveAssetUrl('images/himalayan-peaks-skyline-exact.png', rootPrefix, 'images/himalayan-peaks-skyline-exact.png'))}" class="skyline-mountain-img" alt="Himalayan Mountain Peaks Elevation Skyline Diagram" width="1024" height="341">
+            <svg class="skyline-label-overlay" viewBox="0 0 1024 206" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <style>
+                .skyline-text-primary { font-family: var(--font-heading); font-size: 7.2px; font-weight: 700; fill: #0F172A; stroke: #FFFFFF; stroke-width: 2.2px; paint-order: stroke fill; stroke-linejoin: round; stroke-linecap: round; }
+                .skyline-text-sub { font-family: var(--font-body); font-size: 6.2px; font-weight: 500; fill: #475569; stroke: #FFFFFF; stroke-width: 1.8px; paint-order: stroke fill; stroke-linejoin: round; stroke-linecap: round; }
+              </style>
+              <g transform="translate(16.5, 4)">
+                <text x="48" y="90" text-anchor="end" class="skyline-text-primary">ISLAND PEAK</text>
+                <text x="48" y="100" text-anchor="end" class="skyline-text-sub">6189m/20305ft.</text>
+                <text x="124" y="68" text-anchor="end" class="skyline-text-primary">HIMLUNG HIMAL</text>
+                <text x="124" y="78" text-anchor="end" class="skyline-text-sub">7126m/23379ft.</text>
+                <text x="212" y="68" text-anchor="end" class="skyline-text-primary">BARUNTSE</text>
+                <text x="212" y="78" text-anchor="end" class="skyline-text-sub">7129m/23389ft.</text>
+                <text x="272" y="68" text-anchor="end" class="skyline-text-primary">DHAULAGIRI I</text>
+                <text x="272" y="78" text-anchor="end" class="skyline-text-sub">8167m/26795ft.</text>
+                <text x="343" y="58" text-anchor="end" class="skyline-text-primary">MAKALU</text>
+                <text x="343" y="68" text-anchor="end" class="skyline-text-sub">8485m/27838ft.</text>
+                <text x="388" y="40" text-anchor="end" class="skyline-text-primary">KANCHENJUNGA</text>
+                <text x="388" y="50" text-anchor="end" class="skyline-text-sub">8586m/28169ft.</text>
+                <text x="458" y="30" text-anchor="start" class="skyline-text-primary">EVEREST (SAGARMATHA)</text>
+                <text x="458" y="40" text-anchor="start" class="skyline-text-sub">8848.86m/29032ft.</text>
+                <text x="510" y="40" text-anchor="start" class="skyline-text-primary">K2 (CHHOGOORI)</text>
+                <text x="510" y="50" text-anchor="start" class="skyline-text-sub">8611m/28251ft.</text>
+                <text x="563" y="48" text-anchor="start" class="skyline-text-primary">LHOTSE</text>
+                <text x="563" y="58" text-anchor="start" class="skyline-text-sub">8516m/27940ft.</text>
+                <text x="621" y="60" text-anchor="start" class="skyline-text-primary">CHO OYU</text>
+                <text x="621" y="70" text-anchor="start" class="skyline-text-sub">8188m/26864ft.</text>
+                <text x="675" y="68" text-anchor="start" class="skyline-text-primary">MANASLU</text>
+                <text x="675" y="78" text-anchor="start" class="skyline-text-sub">8163m/26781ft.</text>
+                <text x="761" y="78" text-anchor="start" class="skyline-text-primary">ANNAPURNA I</text>
+                <text x="761" y="88" text-anchor="start" class="skyline-text-sub">8091m/26545ft.</text>
+                <text x="843" y="88" text-anchor="start" class="skyline-text-primary">MERA PEAK</text>
+                <text x="843" y="98" text-anchor="start" class="skyline-text-sub">6476m/21240ft.</text>
+                <text x="929" y="100" text-anchor="start" class="skyline-text-primary">LOBUCHE</text>
+                <text x="929" y="110" text-anchor="start" class="skyline-text-sub">6119m/20075ft.</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="skyline-mobile-hint"><span>↔ Swipe to explore peaks &amp; elevations</span></div>
+      </section>
+    </div>`;
+
+        return `<section id="section-${escapeAttr(section.sectionKey)}" class="hero-container-light"${customPosterAttr}>
           <div class="hero-video-bg-wrap" aria-hidden="true">
             <video id="hero-bg-video-1" class="hero-bg-video active" autoplay muted playsinline webkit-playsinline preload="none" poster="${escapeAttr(posterImg)}"></video>
             <video id="hero-bg-video-2" class="hero-bg-video" muted playsinline webkit-playsinline preload="none"></video>
           </div>
+          <script>
+            (function () {
+              var v1 = document.getElementById('hero-bg-video-1');
+              if (!v1) return;
+              var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+              var sd = c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g');
+              if (rm || sd) return;
+              var mob = window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || (c && c.effectiveType === '3g');
+              v1.defaultMuted = true;
+              v1.muted = true;
+              v1.playsInline = true;
+              v1.preload = 'auto';
+              v1.src = mob ? '${escapeAttr(rootPrefix)}video/mobile/clip-1.mp4' : '${escapeAttr(rootPrefix)}video/desktop/clip-1.mp4';
+              v1.dataset.heroBootstrapped = '1';
+              var p = v1.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            })();
+          </script>
           <div class="container">
             ${badgeHtml}
             ${h1Html ? `<h1 class="hero-title">${h1Html}</h1>` : ''}
@@ -4298,7 +4372,7 @@ function renderStaticPageSection(section: {
             ${videoThumbHtml || proofHtml ? `<div class="hero-bottom-bar">${videoThumbHtml}${proofHtml}</div>` : ''}
             ${tickerHtml}
           </div>
-        </section>`;
+        </section>${skylineHtml}`;
       }
 
       const ctaText = typeof data.ctaLabel === 'string' && data.ctaLabel.trim()
@@ -7424,12 +7498,12 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   const pageScripts: string[] = [
     `<script src="${rootPrefix}js/form-delivery.js"></script>`,
     `<script type="module" src="${rootPrefix}js/inquiry-modal.js"></script>`,
-    `<script defer src="${rootPrefix}js/header-scroll.js"></script>`,
+    `<script defer src="${rootPrefix}js/header-scroll.js?v=2"></script>`,
     `<script defer src="${rootPrefix}js/mega-menu.js"></script>`,
     `<script defer src="${rootPrefix}js/footer-interactions.js"></script>`,
   ];
   if (hasHomeHeroShowcase) {
-    pageScripts.push(`<script defer src="${rootPrefix}js/hero-video.js"></script>`);
+    pageScripts.push(`<script defer src="${rootPrefix}js/hero-video.js?v=6"></script>`);
     pageScripts.push(`<script defer src="${rootPrefix}js/hero-expand.js"></script>`);
   }
   if (hasHomeActivityPackages) {
@@ -7465,7 +7539,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     pageScripts.push(`<script defer src="${rootPrefix}js/trek-gallery-scroll.js"></script>`);
   }
   if (hasHomeReviewsShowcase || hasHomeResources) {
-    pageScripts.push(`<script defer src="${rootPrefix}js/reviews-tabs.js"></script>`);
+    pageScripts.push(`<script defer src="${rootPrefix}js/reviews-tabs.js?v=13"></script>`);
   }
   if (hasReviewsPageSections) {
     pageScripts.push(`<script defer src="${rootPrefix}js/reviews-page.js"></script>`);
@@ -7497,8 +7571,12 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     ? `\n  ${bundledPageAssets.inlineScripts}`
     : '';
 
-  const aboutInquiryWidgetScript = hasAboutUsPageSections
-    ? `\n  <script type="module">
+  const effectiveAboutHeroBtnStyle =
+    hasAboutUsPageSections && !bundledPageAssets?.inlineStyles ? aboutHeroBtnStyle : '';
+
+  const aboutInquiryWidgetScript =
+    hasAboutUsPageSections && !(bundledPageAssets?.inlineScripts || '').includes('initInquiryFormWidget')
+      ? `\n  <script type="module">
     import { injectInquiryWidgetStyles, initInquiryFormWidget } from './${rootPrefix}js/inquiry-form-widget.js';
     injectInquiryWidgetStyles();
     const aboutLeadForm = document.getElementById('lead-inquiry-form');
@@ -7506,7 +7584,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
       initInquiryFormWidget('about-inq', aboutLeadForm);
     }
   </script>`
-    : '';
+      : '';
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -7525,7 +7603,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   <meta property="og:image" content="${escapeAttr(ogImageUrl)}" />
   <link rel="icon" href="${rootPrefix}favicon.ico" sizes="any" />${fontsBlock}
   <link rel="stylesheet" href="${rootPrefix}index.css?v=74" />
-  <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2" />${aboutHeroBtnStyle}${hasTeamPageSections ? `\n  ${TEAM_PAGE_INLINE_STYLE}` : ''}${guideProfileComposition ? `\n  ${guideProfileComposition.inlineStyle}` : ''}${hasPeakClimbingPageSections ? `\n  ${PEAK_CLIMBING_INLINE_STYLE}` : ''}${hasRestrictedAreaPageSections ? `\n  ${RESTRICTED_AREA_INLINE_STYLE}` : ''}${bundledInlineStyles}${personJsonLd}${faqJsonLd}
+  <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2" />${effectiveAboutHeroBtnStyle}${hasTeamPageSections ? `\n  ${TEAM_PAGE_INLINE_STYLE}` : ''}${guideProfileComposition ? `\n  ${guideProfileComposition.inlineStyle}` : ''}${hasPeakClimbingPageSections ? `\n  ${PEAK_CLIMBING_INLINE_STYLE}` : ''}${hasRestrictedAreaPageSections ? `\n  ${RESTRICTED_AREA_INLINE_STYLE}` : ''}${bundledInlineStyles}${personJsonLd}${faqJsonLd}
 </head>
 <body${mergedBodyClass ? ` class="${escapeAttr(mergedBodyClass)}"` : ''}>
   ${headerHtml}

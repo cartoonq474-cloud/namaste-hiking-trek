@@ -7,7 +7,8 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const CONFIG = [
-  { slug: 'home', file: 'index.html', styles: true, scripts: true, bodyClass: false },
+  { slug: 'home', file: 'index.html', styles: true, scripts: false, bodyClass: false },
+  { slug: 'about-us', file: 'about-us.html', styles: true, scripts: true, bodyClass: true },
   { slug: 'why-us', file: 'why-us.html', styles: true, scripts: true, bodyClass: false },
   { slug: 'csr', file: 'csr.html', styles: true, scripts: true, bodyClass: false },
   { slug: 'contact', file: 'contact.html', styles: true, scripts: true, bodyClass: true },
