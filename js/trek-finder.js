@@ -1,7 +1,7 @@
 /**
  * Interactive Trek Finder & Search Filter (Unified Full-Bleed Card Design)
  */
-import { renderTripCard, initTripCardDrawers } from './trip-card.js?v=3';
+import { renderTripCard, initTripCardDrawers } from './trip-card.js?v=4';
 
 export const sampleTreks = [
   {
@@ -150,11 +150,28 @@ export const sampleTreks = [
   }
 ];
 
-export function initTrekFinder(containerId, treks = sampleTreks) {
+export function initTrekFinder(containerId, treksOverride = null) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
   initTripCardDrawers();
+
+  let cmsTreks = null;
+  const cmsDataEl = document.getElementById('popular-treks-cms-data');
+  if (!treksOverride && cmsDataEl && cmsDataEl.textContent) {
+    try {
+      const parsed = JSON.parse(cmsDataEl.textContent);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        cmsTreks = parsed;
+      }
+    } catch {
+      cmsTreks = null;
+    }
+  }
+
+  const treks = Array.isArray(treksOverride) && treksOverride.length > 0
+    ? treksOverride
+    : (cmsTreks || sampleTreks);
 
   const isTreksPage = window.location.pathname.includes('treks') || window.location.pathname.includes('nepal-trekking-packages');
   const linkPrefix = /^\/(?:treks|tour|team)\//.test(window.location.pathname) ? '../' : '';
@@ -162,7 +179,7 @@ export function initTrekFinder(containerId, treks = sampleTreks) {
   // Dynamic Image Path Normalizer to resolve relative paths across root and subfolder depths
   const getTrekImageSrc = (img) => {
     if (!img) return `${linkPrefix}images/hero-himalayas.jpg`;
-    if (img.startsWith('http://') || img.startsWith('https://')) return img;
+    if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('/')) return img;
     const cleanPath = img.replace(/^(\.\.\/)+/, '');
     return `${linkPrefix}${cleanPath}`;
   };
@@ -177,21 +194,27 @@ export function initTrekFinder(containerId, treks = sampleTreks) {
       id: t.id,
       region: t.region,
       title: t.title,
-      url: `${linkPrefix}treks/${t.slug}`,
+      url: t.url || `${linkPrefix}treks/${t.slug}`,
       image: getTrekImageSrc(t.image),
-      alt: t.title,
-      duration: `${t.durationDays} Days`,
-      subregion: t.subregion || `${t.region.toUpperCase()} REGION`,
+      alt: t.alt || t.title,
+      duration: `${t.durationDays} ${Number(t.durationDays) === 1 ? 'Day' : 'Days'}`,
+      subregion: t.subregion || `${String(t.region || '').toUpperCase()} REGION`,
+      rating: t.rating,
       reviews: t.reviews,
       price: t.basePriceUSD,
       tags: t.tags,
       altitude: `${Number(t.maxAltitudeM).toLocaleString('en-US')} m`,
       difficulty: t.difficulty,
-      summary: t.summary
-    }, { itineraryLabel: 'View Itinerary →' })).join('');
+      summary: t.summary,
+      badge: t.badge,
+      ctaLabel: t.ctaLabel
+    }, { itineraryLabel: t.itineraryLabel || 'View Itinerary →' })).join('');
   };
 
-  renderCards(treks);
+  // Preserve server-rendered CMS cards on initial load; only render on load if container is empty
+  if (!container.querySelector('.trip-card')) {
+    renderCards(treks);
+  }
 
   // Bind Destination Pill Bar Buttons
   const pillBtns = document.querySelectorAll('.dest-pill-btn');

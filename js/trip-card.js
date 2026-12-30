@@ -63,10 +63,12 @@ export function renderTripCard(item, options = {}) {
 
   const tags = Array.isArray(item.tags) ? item.tags : [];
   const highlights = Array.isArray(item.highlights) ? item.highlights : [];
-  const reviewsCount = item.reviews ?? 0;
+  const reviewsCount = Number(item.reviews ?? 0) || 0;
+  const ratingScore = item.rating ? String(item.rating).trim() : '5.0';
   const ratingDisplay = item.ratingText
     ? escapeAttr(item.ratingText)
-    : (reviewsCount > 0 ? `5.0 · ${reviewsCount} reviews` : '5.0 · Verified');
+    : (reviewsCount > 0 ? `${escapeAttr(ratingScore)} · ${reviewsCount} reviews` : `${escapeAttr(ratingScore)} · Verified`);
+  const ctaLabel = escapeAttr(item.ctaLabel || 'Inquire Now');
 
   const primaryStat = item.altitude
     ? `<span>Max: <strong>${escapeAttr(item.altitude)}</strong></span>`
@@ -152,7 +154,7 @@ export function renderTripCard(item, options = {}) {
             <span class="trip-price-label">Starting from</span>
             <span class="trip-price-value">${escapeAttr(priceText)}</span>
           </div>
-          <button type="button" class="trip-card-cta open-inquiry-btn" data-trek-title="${safeTitle}">Inquire Now</button>
+          <button type="button" class="trip-card-cta open-inquiry-btn" data-trek-title="${safeTitle}">${ctaLabel}</button>
         </div>
       </div>
     </article>

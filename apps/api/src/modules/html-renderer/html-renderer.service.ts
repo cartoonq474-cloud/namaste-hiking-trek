@@ -4808,6 +4808,34 @@ function renderStaticPageSection(section: {
                 .join('')}</div>`
             : '';
 
+        const cmsCategoriesData: Record<string, Array<Record<string, unknown>>> = {};
+        categories.forEach((cat: any, idx: number) => {
+          const catKey = String(cat?.key || `cat-${idx + 1}`).trim();
+          const catPkgs = Array.isArray(cat?.packages) ? cat.packages : [];
+          cmsCategoriesData[catKey] = catPkgs.map((pkg: any) => {
+            const name = String(pkg?.name || pkg?.title || '').trim();
+            return {
+              name,
+              region: String(pkg?.region || pkg?.subregion || '').trim(),
+              duration: String(pkg?.duration || '').trim(),
+              price: String(pkg?.price || '').trim(),
+              altitude: String(pkg?.altitude || '').trim(),
+              difficulty: String(pkg?.difficulty || 'moderate').trim(),
+              summary: String(pkg?.summary || '').trim(),
+              url: String(pkg?.url || 'nepal-trekking-packages').trim(),
+              image: resolveAssetUrl(String(pkg?.imageUrl || pkg?.image || ''), rootPrefix, 'images/hero-himalayas.jpg'),
+              alt: String(pkg?.imageAlt || name || 'Himalayan Package'),
+              tags: Array.isArray(pkg?.tags) ? pkg.tags.filter((t: unknown) => typeof t === 'string' && t.trim()) : [],
+              rating: String(pkg?.rating || '5.0').trim(),
+              reviews: Number(pkg?.reviews) || 0,
+              badge: String(pkg?.badge || 'Licensed Local Operator').trim(),
+              ctaLabel: String(pkg?.ctaLabel || 'Inquire Now').trim(),
+              detailsLinkLabel: String(pkg?.detailsLinkLabel || 'View Details →').trim(),
+            };
+          });
+        });
+        const cmsCategoriesJson = JSON.stringify(cmsCategoriesData).replace(/</g, '\\u003c');
+
         const sectionId =
           section.sectionKey === 'activity-packages' || section.sectionKey === 'activity_packages'
             ? 'activity-packages'
@@ -4824,12 +4852,13 @@ function renderStaticPageSection(section: {
                 ${sidebarHtml}
               </div>
               <div>
-                <div id="act-packages-grid" class="act-packages-grid">
+                <div id="act-packages-grid" class="act-packages-grid" data-cms-rendered="true">
                   ${cardsHtml}
                 </div>
                 ${dotsHtml}
               </div>
             </div>
+            <script type="application/json" id="act-packages-cms-data">${cmsCategoriesJson}</script>
           </div>
         </section>`;
       }
@@ -5091,6 +5120,35 @@ function renderStaticPageSection(section: {
           })
           .join('\n');
 
+        const cmsPopularTreksData = cards.map((card: any, idx: number) => {
+          const title = String(card?.title || '').trim();
+          const slug = String(card?.slug || '').replace(/^\/+|treks\//gi, '').trim();
+          const href = slug ? `${rootPrefix}treks/${slug}` : `${rootPrefix}nepal-trekking-packages`;
+          return {
+            id: slug || `popular-trek-${idx + 1}`,
+            slug,
+            url: href,
+            title,
+            region: String(card?.region || 'everest'),
+            subregion: String(card?.subregion || 'Nepal Himalaya'),
+            durationDays: Number(card?.durationDays) || 12,
+            difficulty: String(card?.difficulty || 'moderate'),
+            maxAltitudeM: Number(card?.maxAltitudeM) || 4500,
+            basePriceUSD: Number(card?.basePriceUSD) || 0,
+            summary: String(card?.summary || ''),
+            bestSeason: Array.isArray(card?.bestSeason) && card.bestSeason.length > 0 ? card.bestSeason : ['spring', 'autumn'],
+            image: resolveAssetUrl(String(card?.imageUrl || ''), rootPrefix, 'images/hero-himalayas.jpg'),
+            alt: String(card?.imageAlt || title || 'Nepal Trekking Package'),
+            tags: Array.isArray(card?.tags) ? card.tags.filter((t: unknown) => typeof t === 'string' && t.trim()) : [],
+            rating: String(card?.ratingScore || '5.0'),
+            reviews: Number(card?.reviews) || 0,
+            badge: String(card?.trustNote || 'Licensed Local Operator'),
+            itineraryLabel: String(card?.itineraryLabel || 'View Itinerary →'),
+            ctaLabel: String(card?.ctaLabel || 'Inquire Now'),
+          };
+        });
+        const cmsPopularTreksJson = JSON.stringify(cmsPopularTreksData).replace(/</g, '\\u003c');
+
         return `<section id="popular-treks" class="section-padding">
           <div class="container">
             <div class="section-header text-center" style="margin-bottom: 12px;">
@@ -5100,10 +5158,11 @@ function renderStaticPageSection(section: {
             <div class="text-center" style="margin-bottom: 40px;">
               <div class="dest-pill-nav">${pillsHtml}</div>
             </div>
-            <div id="treks-grid-container" class="grid grid-3">
+            <div id="treks-grid-container" class="grid grid-3" data-cms-rendered="true">
               ${cardsHtml}
             </div>
             ${bottomCtaLabel ? `<div class="section-cta-link-row"><a href="${escapeAttr(bottomCtaUrl)}" class="btn-section-outline">${escapeHtml(bottomCtaLabel)}</a></div>` : ''}
+            <script type="application/json" id="popular-treks-cms-data">${cmsPopularTreksJson}</script>
           </div>
         </section>`;
       }
@@ -7247,7 +7306,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     pageScripts.push(`<script defer src="${rootPrefix}js/hero-expand.js"></script>`);
   }
   if (hasHomeActivityPackages) {
-    pageScripts.push(`<script type="module" src="${rootPrefix}js/activity-packages.js?v=4"></script>`);
+    pageScripts.push(`<script type="module" src="${rootPrefix}js/activity-packages.js?v=7"></script>`);
   }
   if (
     hasHomePeakClimbing ||
@@ -7258,10 +7317,10 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     hasTreksHubPageSections ||
     hasTourPackagesPageSections
   ) {
-    pageScripts.push(`<script type="module" src="${rootPrefix}js/trip-card.js"></script>`);
+    pageScripts.push(`<script type="module" src="${rootPrefix}js/trip-card.js?v=4"></script>`);
   }
   if (hasHomePopularTreks || hasTreksHubPageSections) {
-    pageScripts.push(`<script type="module" src="${rootPrefix}js/trek-finder.js"></script>`);
+    pageScripts.push(`<script type="module" src="${rootPrefix}js/trek-finder.js?v=21"></script>`);
   }
   if (hasHomePeakClimbing) {
     pageScripts.push(`<script type="module" src="${rootPrefix}js/peak-climbing-carousel.js?v=2"></script>`);

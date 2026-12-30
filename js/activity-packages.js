@@ -1,5 +1,5 @@
 // Activity Packages Category Switcher with Unified Full-Bleed Card Design
-import { renderTripCard, initTripCardDrawers } from './trip-card.js?v=3';
+import { renderTripCard, initTripCardDrawers } from './trip-card.js?v=4';
 
 document.addEventListener('DOMContentLoaded', () => {
   const categoryBtns = document.querySelectorAll('.act-category-btn');
@@ -9,7 +9,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!categoryBtns.length || !packagesContainer) return;
   initTripCardDrawers();
 
-  const activityData = {
+  let cmsActivityData = null;
+  const cmsDataEl = document.getElementById('act-packages-cms-data');
+  if (cmsDataEl && cmsDataEl.textContent) {
+    try {
+      const parsed = JSON.parse(cmsDataEl.textContent);
+      if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+        cmsActivityData = parsed;
+      }
+    } catch {
+      cmsActivityData = null;
+    }
+  }
+
+  const fallbackActivityData = {
     trekking: [
       {
         image: "images/treks/everest-base-camp/everest-base-camp-trekkers-team-circle-02.jpg",
@@ -217,28 +230,34 @@ document.addEventListener('DOMContentLoaded', () => {
     ]
   };
 
+  const activityData = cmsActivityData || fallbackActivityData;
+
   function renderCategoryPackages(categoryKey) {
-    const packages = activityData[categoryKey] || activityData.trekking;
+    const firstKey = Object.keys(activityData)[0];
+    const packages = activityData[categoryKey] || (firstKey ? activityData[firstKey] : []) || [];
 
     packagesContainer.style.opacity = '0';
     packagesContainer.style.transition = 'opacity 0.2s ease';
     setTimeout(() => {
       packagesContainer.innerHTML = packages.map((pkg) => renderTripCard({
-        title: pkg.name,
+        title: pkg.name || pkg.title || '',
         url: pkg.url,
-        image: pkg.image,
-        alt: pkg.name,
+        image: pkg.image || pkg.imageUrl,
+        alt: pkg.alt || pkg.imageAlt || pkg.name || pkg.title || '',
         duration: pkg.duration,
-        subregion: pkg.region,
+        subregion: pkg.region || pkg.subregion,
+        rating: pkg.rating,
         reviews: pkg.reviews,
         price: pkg.price,
         tags: pkg.tags,
         altitude: pkg.altitude,
         difficulty: pkg.difficulty,
-        summary: pkg.summary
+        summary: pkg.summary,
+        badge: pkg.badge,
+        ctaLabel: pkg.ctaLabel
       }, {
         extraClass: 'act-trip-card',
-        itineraryLabel: 'View Details →'
+        itineraryLabel: pkg.detailsLinkLabel || 'View Details →'
       })).join('');
 
       packagesContainer.style.opacity = '1';
@@ -258,6 +277,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Initial render
-  renderCategoryPackages('trekking');
+  // Preserve server-rendered CMS cards on initial load; only render on load if grid is empty
+  if (!packagesContainer.querySelector('.trip-card')) {
+    const activeBtn = document.querySelector('.act-category-btn.active') || categoryBtns[0];
+    const initialCatKey = (activeBtn && activeBtn.getAttribute('data-act-cat')) || 'trekking';
+    renderCategoryPackages(initialCatKey);
+  }
 });
