@@ -1,18 +1,31 @@
 /**
- * Namaste Hiking Trek — Christmas / Holiday Festive Layer
+ * Namaste Hiking Trek — Seasonal Winter, New Year & Christmas Layer
  *
- * MASTER SWITCH:
- * Change `FESTIVE_ENABLED` to `false` to disable ALL Christmas decorations,
- * snowfall, Santa hats, snow caps, hanging baubles, and toggle pill site-wide.
+ * MASTER SWITCHES:
+ * - `SNOW_ENABLED`: Full-screen falling snow + floating "Snow on / Snow off" pill
+ * - `SNOW_CAPS_ENABLED`: Snow caps on primary CTA buttons
+ * - `NEW_YEAR_ENABLED`: Hanging "Happy New Year" & "2027" hero cards (homepage only)
+ * - `CHRISTMAS_ENABLED`: Santa, "Merry Christmas!" bubble, header & card Santa hats,
+ *   hanging baubles, Christmas trees, gift side props, and footer snow-drift border
  */
 (function () {
   'use strict';
 
-  const FESTIVE_ENABLED = true;
-  if (!FESTIVE_ENABLED) return;
+  const SNOW_ENABLED = true;
+  const SNOW_CAPS_ENABLED = true;
+  const NEW_YEAR_ENABLED = true;
+  const CHRISTMAS_ENABLED = false;
+
+  const NEW_YEAR_LEFT_LABEL = 'Happy New Year';
+  const NEW_YEAR_RIGHT_LABEL = '2027';
+
+  if (!SNOW_ENABLED && !SNOW_CAPS_ENABLED && !NEW_YEAR_ENABLED && !CHRISTMAS_ENABLED) return;
 
   const html = document.documentElement;
-  html.classList.add('nht-festive');
+  if (SNOW_ENABLED) html.classList.add('nht-snow');
+  if (SNOW_CAPS_ENABLED) html.classList.add('nht-snow-caps');
+  if (NEW_YEAR_ENABLED && !CHRISTMAS_ENABLED) html.classList.add('nht-new-year');
+  if (CHRISTMAS_ENABLED) html.classList.add('nht-festive');
 
   // Resolve asset base relative to this script so root and nested pages both work.
   const currentScript =
@@ -470,21 +483,59 @@
     syncSnowState();
   }
 
-  function init() {
-    if (document.querySelector('.mobile-sticky-bottom-bar, .mobile-book-cta')) {
-      html.classList.add('nht-has-mobile-bar');
+  function decorateNewYearHero() {
+    const homeHero = document.querySelector('.hero-container-light');
+    if (!homeHero || homeHero.dataset.nyDecorated === '1') return;
+    homeHero.dataset.nyDecorated = '1';
+
+    if (window.getComputedStyle(homeHero).position === 'static') {
+      homeHero.style.position = 'relative';
     }
 
-    decorateHero();
-    decorateSections();
-    applyCardHats();
-    initSnow();
+    const createOrnament = (sideClass, fileName, width, height) => {
+      const wrap = document.createElement('div');
+      wrap.className = `ny-hang ${sideClass}`;
+      wrap.setAttribute('aria-hidden', 'true');
 
-    // Catch dynamically hydrated trip-card grids
-    window.addEventListener('load', () => {
+      const img = document.createElement('img');
+      img.className = 'ny-ornament-img';
+      img.src = `${ASSET_BASE}${fileName}`;
+      img.alt = '';
+      img.width = width;
+      img.height = height;
+      img.decoding = 'async';
+
+      wrap.appendChild(img);
+      return wrap;
+    };
+
+    homeHero.appendChild(createOrnament('ny-left', 'ny-hny-medallion.svg', 192, 97));
+    homeHero.appendChild(createOrnament('ny-right', 'ny-2027-ornament.svg', 186, 96));
+  }
+
+  function init() {
+    if (SNOW_ENABLED) {
+      if (document.querySelector('.mobile-sticky-bottom-bar, .mobile-book-cta')) {
+        html.classList.add('nht-has-mobile-bar');
+      }
+      initSnow();
+    }
+
+    if (NEW_YEAR_ENABLED && !CHRISTMAS_ENABLED) {
+      decorateNewYearHero();
+    }
+
+    if (CHRISTMAS_ENABLED) {
+      decorateHero();
+      decorateSections();
       applyCardHats();
-      window.setTimeout(applyCardHats, 600);
-    });
+
+      // Catch dynamically hydrated trip-card grids
+      window.addEventListener('load', () => {
+        applyCardHats();
+        window.setTimeout(applyCardHats, 600);
+      });
+    }
   }
 
   if (document.readyState === 'loading') {

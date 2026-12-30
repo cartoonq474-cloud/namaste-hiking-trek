@@ -1,11 +1,15 @@
 /* ==========================================================================
-   Namaste Hiking Trek — Christmas / Holiday Festive Layer
-   Scoped under html.nht-festive so js/festive.js (FESTIVE_ENABLED) toggles
-   the entire seasonal theme on or off with a single line.
+   Namaste Hiking Trek — Seasonal Winter, New Year & Christmas Layer
+   Controlled by independent switches in js/festive.js:
+   - html.nht-snow       (SNOW_ENABLED)      Falling snow + toggle pill
+   - html.nht-snow-caps  (SNOW_CAPS_ENABLED) Snow caps on primary CTA buttons
+   - html.nht-new-year   (NEW_YEAR_ENABLED)  Hanging "Happy New Year" & "2027" cards
+   - html.nht-festive    (CHRISTMAS_ENABLED) Santa, hats, baubles, trees, gifts,
+                                             footer snow-drift border
    ========================================================================== */
 
 /* 1. Full-screen Canvas Snowfall */
-html.nht-festive .xmas-snow {
+html.nht-snow .xmas-snow {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -15,12 +19,12 @@ html.nht-festive .xmas-snow {
   transition: opacity 0.4s ease;
 }
 
-html.nht-festive.nht-snow-off .xmas-snow {
+html.nht-snow.nht-snow-off .xmas-snow {
   opacity: 0;
 }
 
 /* 2. Floating "Snow on / Snow off" Toggle Pill */
-html.nht-festive .xmas-toggle {
+html.nht-snow .xmas-toggle {
   position: fixed;
   left: 18px;
   bottom: 18px;
@@ -44,17 +48,17 @@ html.nht-festive .xmas-toggle {
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, color 0.2s ease;
 }
 
-html.nht-festive .xmas-toggle:hover {
+html.nht-snow .xmas-toggle:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(7, 29, 54, 0.2);
 }
 
-html.nht-festive .xmas-toggle:focus-visible {
+html.nht-snow .xmas-toggle:focus-visible {
   outline: 2px solid #059669;
   outline-offset: 2px;
 }
 
-html.nht-festive .xmas-toggle-icon {
+html.nht-snow .xmas-toggle-icon {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
@@ -62,21 +66,21 @@ html.nht-festive .xmas-toggle-icon {
   transition: transform 0.45s ease, color 0.25s ease;
 }
 
-html.nht-festive .xmas-toggle:hover .xmas-toggle-icon {
+html.nht-snow .xmas-toggle:hover .xmas-toggle-icon {
   transform: rotate(45deg);
 }
 
-html.nht-festive body.mobile-nav-lock .xmas-toggle {
+html.nht-snow body.mobile-nav-lock .xmas-toggle {
   opacity: 0;
   pointer-events: none;
 }
 
-html.nht-festive.nht-snow-off .xmas-toggle {
+html.nht-snow.nht-snow-off .xmas-toggle {
   color: #475569;
   border-color: rgba(100, 116, 139, 0.25);
 }
 
-html.nht-festive.nht-snow-off .xmas-toggle-icon {
+html.nht-snow.nht-snow-off .xmas-toggle-icon {
   color: #94A3B8;
 }
 
@@ -292,7 +296,7 @@ html.nht-festive .xmas-side-right {
 }
 
 /* 6. Snow-Capped CTA Buttons */
-html.nht-festive :is(
+html.nht-snow-caps :is(
   .btn-primary,
   .btn-cta-green,
   .btn-footer-custom,
@@ -305,7 +309,7 @@ html.nht-festive :is(
   overflow: visible;
 }
 
-html.nht-festive :is(
+html.nht-snow-caps :is(
   .btn-primary,
   .btn-cta-green,
   .btn-footer-custom,
@@ -328,7 +332,7 @@ html.nht-festive :is(
   filter: drop-shadow(0 2px 2px rgba(7, 29, 54, 0.34));
 }
 
-html.nht-festive :is(
+html.nht-snow-caps :is(
   .btn-primary,
   .btn-cta-green,
   .btn-footer-custom,
@@ -351,7 +355,7 @@ html.nht-festive :is(
 }
 
 /* Keep snow caps flush inside the flat top edge of rounded pill CTAs */
-html.nht-festive :is(
+html.nht-snow-caps :is(
   .btn-cta-green,
   .btn-footer-custom,
   .btn-cta-pill-green,
@@ -364,7 +368,7 @@ html.nht-festive :is(
     url('../images/xmas/snow-mid.svg') center top / 44px 12px no-repeat;
 }
 
-html.nht-festive :is(
+html.nht-snow-caps :is(
   .btn-cta-green,
   .btn-footer-custom,
   .btn-cta-pill-green,
@@ -376,7 +380,7 @@ html.nht-festive :is(
 }
 
 /* Keep navbar, mobile drawer, sticky bar, and modal buttons clean */
-html.nht-festive .main-header :is(
+html.nht-snow-caps .main-header :is(
   .btn-primary,
   .btn-cta-green,
   .btn-footer-custom,
@@ -385,7 +389,7 @@ html.nht-festive .main-header :is(
   .btn-support-green,
   .btn-plan-trip-cyan
 )::before,
-html.nht-festive .main-header :is(
+html.nht-snow-caps .main-header :is(
   .btn-primary,
   .btn-cta-green,
   .btn-footer-custom,
@@ -394,7 +398,7 @@ html.nht-festive .main-header :is(
   .btn-support-green,
   .btn-plan-trip-cyan
 )::after,
-html.nht-festive .mobile-sticky-bottom-bar :is(
+html.nht-snow-caps .mobile-sticky-bottom-bar :is(
   .btn-primary,
   .btn-cta-green,
   .btn-footer-custom,
@@ -403,7 +407,7 @@ html.nht-festive .mobile-sticky-bottom-bar :is(
   .btn-support-green,
   .btn-plan-trip-cyan
 )::before,
-html.nht-festive .mobile-sticky-bottom-bar :is(
+html.nht-snow-caps .mobile-sticky-bottom-bar :is(
   .btn-primary,
   .btn-cta-green,
   .btn-footer-custom,
@@ -412,7 +416,7 @@ html.nht-festive .mobile-sticky-bottom-bar :is(
   .btn-support-green,
   .btn-plan-trip-cyan
 )::after,
-html.nht-festive .modal-overlay :is(
+html.nht-snow-caps .modal-overlay :is(
   .btn-primary,
   .btn-cta-green,
   .btn-footer-custom,
@@ -421,7 +425,7 @@ html.nht-festive .modal-overlay :is(
   .btn-support-green,
   .btn-plan-trip-cyan
 )::before,
-html.nht-festive .modal-overlay :is(
+html.nht-snow-caps .modal-overlay :is(
   .btn-primary,
   .btn-cta-green,
   .btn-footer-custom,
@@ -430,8 +434,8 @@ html.nht-festive .modal-overlay :is(
   .btn-support-green,
   .btn-plan-trip-cyan
 )::after,
-html.nht-festive .mobile-drawer-cta::before,
-html.nht-festive .mobile-drawer-cta::after {
+html.nht-snow-caps .mobile-drawer-cta::before,
+html.nht-snow-caps .mobile-drawer-cta::after {
   content: none !important;
 }
 
@@ -630,7 +634,7 @@ html.nht-festive .main-header .logo-brand:hover .logo-text-group::after {
     height: 32px;
   }
 
-  html.nht-festive .xmas-toggle {
+  html.nht-snow .xmas-toggle {
     left: 10px;
     bottom: 12px;
     padding: 6px 11px;
@@ -638,7 +642,7 @@ html.nht-festive .main-header .logo-brand:hover .logo-text-group::after {
     opacity: 0.92;
   }
 
-  html.nht-festive.nht-has-mobile-bar .xmas-toggle {
+  html.nht-snow.nht-has-mobile-bar .xmas-toggle {
     bottom: 76px;
   }
 }
@@ -652,14 +656,131 @@ html.nht-festive .main-header .logo-brand:hover .logo-text-group::after {
   }
 }
 
-/* 10. Accessibility: Reduced Motion */
+/* 10. New Year Hanging Hero Ornaments (Happy New Year & 2027) */
+html.nht-new-year .ny-hang {
+  position: absolute;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 0;
+  animation: ny-swing 5.2s ease-in-out infinite;
+}
+
+html.nht-new-year .ny-hang::before {
+  content: "";
+  display: block;
+  width: 1.5px;
+  height: var(--ny-len, 44px);
+  background: linear-gradient(to bottom, rgba(254, 249, 195, 0.95), #D4AF37 70%, rgba(212, 175, 55, 0.72));
+  box-shadow: 0 0 6px rgba(253, 230, 138, 0.4);
+}
+
+html.nht-new-year .ny-ornament-img {
+  display: block;
+  height: auto;
+  margin-top: -5px;
+  filter: drop-shadow(0 14px 24px rgba(42, 2, 14, 0.45));
+}
+
+html.nht-new-year .ny-left {
+  left: 3%;
+  --ny-len: 24px;
+  animation-delay: -0.7s;
+}
+
+html.nht-new-year .ny-left .ny-ornament-img {
+  width: 192px;
+  filter: drop-shadow(0 8px 18px rgba(7, 29, 54, 0.45));
+}
+
+html.nht-new-year .ny-right {
+  right: 3%;
+  --ny-len: 28px;
+  animation-delay: -2.6s;
+  align-items: flex-start;
+  transform-origin: 40% 0;
+}
+
+html.nht-new-year .ny-right::before {
+  margin-left: 40%;
+  transform: translateX(-50%);
+}
+
+html.nht-new-year .ny-right .ny-ornament-img {
+  width: 186px;
+  filter: drop-shadow(0 8px 18px rgba(7, 29, 54, 0.5));
+}
+
+@keyframes ny-swing {
+  0%, 100% {
+    transform: rotate(2.8deg);
+  }
+  50% {
+    transform: rotate(-2.8deg);
+  }
+}
+
+@media (max-width: 1180px) {
+  html.nht-new-year .ny-left {
+    left: 2.5%;
+    --ny-len: 16px;
+  }
+
+  html.nht-new-year .ny-left .ny-ornament-img {
+    width: 152px;
+  }
+
+  html.nht-new-year .ny-right {
+    right: 2.5%;
+    --ny-len: 20px;
+  }
+
+  html.nht-new-year .ny-right .ny-ornament-img {
+    width: 148px;
+  }
+}
+
+@media (max-width: 768px) {
+  html.nht-new-year .hero-container-light {
+    padding-top: 80px;
+  }
+
+  html.nht-new-year .ny-left {
+    left: 10px;
+    --ny-len: 8px;
+  }
+
+  html.nht-new-year .ny-left .ny-ornament-img {
+    width: 108px;
+  }
+
+  html.nht-new-year .ny-right {
+    right: 10px;
+    --ny-len: 10px;
+  }
+
+  html.nht-new-year .ny-right .ny-ornament-img {
+    width: 104px;
+  }
+
+  html.nht-new-year .ny-ornament-img {
+    filter: drop-shadow(0 8px 14px rgba(42, 2, 14, 0.4));
+  }
+}
+
+/* 11. Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html.nht-festive .xmas-hang,
   html.nht-festive .xmas-float,
   html.nht-festive .xmas-side,
   html.nht-festive .xmas-hat-card:hover::after,
   html.nht-festive .xmas-hat-card.xmas-hat-inside:hover::after,
-  html.nht-festive .main-header .logo-brand:hover .logo-text-group::after {
+  html.nht-festive .main-header .logo-brand:hover .logo-text-group::after,
+  html.nht-new-year .ny-hang {
     animation: none !important;
   }
 }
