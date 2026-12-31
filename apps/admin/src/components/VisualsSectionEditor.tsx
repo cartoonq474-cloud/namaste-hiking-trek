@@ -11,6 +11,7 @@ import {
   WEATHER_MONTHLY,
 } from '../lib/visualizerPresets';
 import { RichTextarea } from './ui/RichTextEditor';
+import { InlineMediaPicker, isImageMediaOption } from './ui/InlineMediaPicker';
 
 export const DEFAULT_ALTITUDE_INTRO =
   'Interactive elevation map showing daily gain and acclimatization stopping points. Switch units below to convert between meters (m) and feet (ft).';
@@ -45,6 +46,8 @@ interface VisualsSectionEditorProps {
   itineraries: ItineraryDayItem[];
   galleryUrls: Array<{ src: string; alt: string }>;
   mediaItems: MediaOption[];
+  defaultUploadFolder?: string;
+  onMediaUploaded?: (asset: MediaOption) => void;
   resolvePreviewSrc: (src: string) => string;
 }
 
@@ -223,8 +226,11 @@ export function VisualsSectionEditor({
   itineraries,
   galleryUrls,
   mediaItems,
+  defaultUploadFolder = 'nht/treks',
+  onMediaUploaded,
   resolvePreviewSrc,
 }: VisualsSectionEditorProps) {
+  const imageMediaItems = useMemo(() => mediaItems.filter(isImageMediaOption), [mediaItems]);
   const [altUnit, setAltUnit] = useState<'m' | 'ft'>('m');
   const [altDataSource, setAltDataSource] = useState<'auto' | 'preset' | 'itinerary'>('auto');
   const [weatherTab, setWeatherTab] = useState<'daily' | 'monthly'>('daily');
@@ -1265,7 +1271,7 @@ export function VisualsSectionEditor({
                   className="btn btn-secondary btn-sm"
                   onClick={() => setShowMapMediaPicker(true)}
                 >
-                  Choose from Media Library ({mediaItems.length})
+                  Choose from Media Library ({imageMediaItems.length})
                 </button>
               </div>
             )}
@@ -1291,7 +1297,7 @@ export function VisualsSectionEditor({
                     className="btn btn-secondary btn-sm"
                     onClick={() => setShowMapMediaPicker((v) => !v)}
                   >
-                    {showMapMediaPicker ? 'Hide Media Library' : `Choose from Media Library (${mediaItems.length})`}
+                    {showMapMediaPicker ? 'Hide Media Library' : `Choose from Media Library (${imageMediaItems.length})`}
                   </button>
                   {mapImageSrc.trim() && (
                     <button
@@ -1361,45 +1367,19 @@ export function VisualsSectionEditor({
               )}
 
               {showMapMediaPicker && (
-                <div style={{ marginTop: 12, borderTop: '1px solid var(--nht-border)', paddingTop: 10 }}>
-                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--nht-muted)' }}>
-                    Click a Media Library asset to use as the Route Map:
-                  </div>
-                  {mediaItems.length === 0 ? (
-                    <div style={{ fontSize: '0.8rem', color: 'var(--nht-muted)', marginTop: 6 }}>
-                      No Cloudinary assets found in Media Library yet. Upload images in the Media Library page or paste an image URL above.
-                    </div>
-                  ) : (
-                    <div className="trek-media-picker-grid">
-                      {mediaItems.map((m) => (
-                        <button
-                          key={m.id}
-                          type="button"
-                          className="trek-media-picker-item"
-                          onClick={() => {
-                            setMapImgBroken(false);
-                            onMapImageSrcChange(m.secureUrl);
-                            onMapImageAltChange(m.altText || m.title || mapImageAlt || `${cleanTitle} Map`);
-                            setShowMapMediaPicker(false);
-                          }}
-                        >
-                          <img src={m.variants?.thumb || m.secureUrl} alt={m.altText || m.title || 'Media asset'} />
-                          <div
-                            style={{
-                              padding: '4px 6px',
-                              fontSize: '0.68rem',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                            }}
-                          >
-                            {m.title || m.altText || 'Image'}
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <InlineMediaPicker
+                  selectedUrl={mapImageSrc}
+                  initialItems={imageMediaItems}
+                  targetLabel="Route Map"
+                  defaultUploadFolder={defaultUploadFolder}
+                  onUploaded={onMediaUploaded}
+                  onSelect={(m) => {
+                    setMapImgBroken(false);
+                    onMapImageSrcChange(m.secureUrl);
+                    onMapImageAltChange(m.altText || m.title || mapImageAlt || `${cleanTitle} Map`);
+                    setShowMapMediaPicker(false);
+                  }}
+                />
               )}
             </div>
           </div>

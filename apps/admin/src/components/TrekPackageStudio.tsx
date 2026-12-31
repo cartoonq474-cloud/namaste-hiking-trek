@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { DetailsSectionEditor } from './DetailsSectionEditor';
 import {
   DEFAULT_DETAILS_SUPPORT_NOTE,
@@ -23,6 +23,7 @@ import {
 import { FaqSectionEditor } from './FaqSectionEditor';
 import type { TrekFaqItem } from '../lib/faqPresets';
 import { RichTextarea } from './ui/RichTextEditor';
+import { InlineMediaPicker, isImageMediaOption } from './ui/InlineMediaPicker';
 
 export type { TrekFaqItem };
 
@@ -43,6 +44,8 @@ export interface MediaOption {
   secureUrl: string;
   title: string | null;
   altText: string | null;
+  folder?: string | null;
+  resourceType?: 'image' | 'video';
   variants?: { thumb?: string; card?: string };
 }
 
@@ -249,6 +252,7 @@ interface TrekPackageStudioProps {
   regions: RegionOption[];
   destinations: DestinationOption[];
   mediaItems?: MediaOption[];
+  onMediaUploaded?: (asset: MediaOption) => void;
   availablePackages?: AvailablePackageOption[];
   saving: boolean;
   canPublish: boolean;
@@ -1223,6 +1227,7 @@ export function TrekPackageStudio({
   regions,
   destinations,
   mediaItems = [],
+  onMediaUploaded,
   availablePackages = [],
   saving,
   canPublish,
@@ -1231,6 +1236,8 @@ export function TrekPackageStudio({
   onSubmit,
 }: TrekPackageStudioProps) {
   const isTour = entityKind === 'tour';
+  const defaultUploadFolder = isTour ? 'nht/tours' : 'nht/treks';
+  const imageMediaItems = useMemo(() => mediaItems.filter(isImageMediaOption), [mediaItems]);
   const routeSegment = isTour ? 'tour' : 'treks';
   const [editorMode, setEditorMode] = useState<'guided' | 'all'>('guided');
   const [guidedStep, setGuidedStep] = useState<GuidedStepId>('basics');
@@ -2340,7 +2347,7 @@ export function TrekPackageStudio({
                     </strong>
                     <div className="cms-actions-row">
                       <button type="button" className="btn btn-secondary btn-sm" onClick={() => setShowMediaPicker((v) => !v)}>
-                        {showMediaPicker ? 'Hide Media Library' : `Choose from Media Library (${mediaItems.length})`}
+                        {showMediaPicker ? 'Hide Media Library' : `Choose from Media Library (${imageMediaItems.length})`}
                       </button>
                       {activeGallerySlot > 0 && activeGallerySlot < galleryUrls.length && (
                         <button type="button" className="btn btn-secondary btn-sm" onClick={() => makeMainSlot(activeGallerySlot)}>
@@ -2411,38 +2418,20 @@ export function TrekPackageStudio({
                   )}
 
                   {showMediaPicker && (
-                    <div style={{ marginTop: 12, borderTop: '1px solid var(--nht-border)', paddingTop: 10 }}>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--nht-muted)' }}>
-                        Click a Media Library asset to insert into Slot #{activeGallerySlot + 1}:
-                      </div>
-                      {mediaItems.length === 0 ? (
-                        <div style={{ fontSize: '0.8rem', color: 'var(--nht-muted)', marginTop: 6 }}>
-                          No Cloudinary assets found in Media Library yet. Upload images in the Media Library page or paste an image URL above.
-                        </div>
-                      ) : (
-                        <div className="trek-media-picker-grid">
-                          {mediaItems.map((m) => (
-                            <button
-                              key={m.id}
-                              type="button"
-                              className="trek-media-picker-item"
-                              onClick={() => {
-                                updateGallerySlot(activeGallerySlot, {
-                                  src: m.secureUrl,
-                                  alt: m.altText || m.title || activeSlot.alt,
-                                });
-                                setShowMediaPicker(false);
-                              }}
-                            >
-                              <img src={m.variants?.thumb || m.secureUrl} alt={m.altText || m.title || 'Media asset'} />
-                              <div style={{ padding: '4px 6px', fontSize: '0.68rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                {m.title || m.altText || 'Image'}
-                              </div>
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                    <InlineMediaPicker
+                      selectedUrl={activeSlot.src}
+                      initialItems={imageMediaItems}
+                      targetLabel={`Gallery Slot #${activeGallerySlot + 1}`}
+                      defaultUploadFolder={defaultUploadFolder}
+                      onUploaded={onMediaUploaded}
+                      onSelect={(m) => {
+                        updateGallerySlot(activeGallerySlot, {
+                          src: m.secureUrl,
+                          alt: m.altText || m.title || activeSlot.alt,
+                        });
+                        setShowMediaPicker(false);
+                      }}
+                    />
                   )}
                 </div>
               </section>
@@ -3955,7 +3944,7 @@ export function TrekPackageStudio({
                                           className="btn btn-secondary btn-sm"
                                           onClick={() => setShowItinMediaPicker((v) => !v)}
                                         >
-                                          {showItinMediaPicker ? 'Hide Media Library' : `Media Library (${mediaItems.length})`}
+                                          {showItinMediaPicker ? 'Hide Media Library' : `Media Library (${imageMediaItems.length})`}
                                         </button>
                                         {activePhoto.src && (
                                           <button
@@ -4030,38 +4019,20 @@ export function TrekPackageStudio({
                                     )}
 
                                     {showItinMediaPicker && (
-                                      <div style={{ marginTop: 10, borderTop: '1px solid var(--nht-border)', paddingTop: 10 }}>
-                                        {mediaItems.length === 0 ? (
-                                          <div style={{ fontSize: '0.8rem', color: 'var(--nht-muted)' }}>
-                                            No Media Library assets loaded yet.
-                                          </div>
-                                        ) : (
-                                          <div className="trek-media-picker-grid">
-                                            {mediaItems.map((m) => (
-                                              <button
-                                                key={m.id}
-                                                type="button"
-                                                className="trek-media-picker-item"
-                                                onClick={() => {
-                                                  updateDayPhoto(idx, activePhotoTarget.photoIdx, {
-                                                    src: m.secureUrl,
-                                                    alt: m.altText || m.title || activePhoto.alt,
-                                                  });
-                                                  setShowItinMediaPicker(false);
-                                                }}
-                                              >
-                                                <img
-                                                  src={m.variants?.thumb || m.secureUrl}
-                                                  alt={m.altText || m.title || 'Media asset'}
-                                                />
-                                                <div style={{ padding: '4px 6px', fontSize: '0.68rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                                  {m.title || m.altText || 'Image'}
-                                                </div>
-                                              </button>
-                                            ))}
-                                          </div>
-                                        )}
-                                      </div>
+                                      <InlineMediaPicker
+                                        selectedUrl={activePhoto.src}
+                                        initialItems={imageMediaItems}
+                                        targetLabel={`Day ${day.dayNumber} · Photo #${activePhotoTarget.photoIdx + 1}`}
+                                        defaultUploadFolder={defaultUploadFolder}
+                                        onUploaded={onMediaUploaded}
+                                        onSelect={(m) => {
+                                          updateDayPhoto(idx, activePhotoTarget.photoIdx, {
+                                            src: m.secureUrl,
+                                            alt: m.altText || m.title || activePhoto.alt,
+                                          });
+                                          setShowItinMediaPicker(false);
+                                        }}
+                                      />
                                     )}
                                   </div>
                                 )}
@@ -5710,7 +5681,9 @@ export function TrekPackageStudio({
               onMapImageAltChange={setMapImageAlt}
               itineraries={itineraries}
               galleryUrls={galleryUrls}
-              mediaItems={mediaItems}
+              mediaItems={imageMediaItems}
+              defaultUploadFolder={defaultUploadFolder}
+              onMediaUploaded={onMediaUploaded}
               resolvePreviewSrc={resolvePreviewSrc}
             />
           )}
@@ -5753,7 +5726,7 @@ export function TrekPackageStudio({
               destinationIds={destinationIds}
               onDestinationIdsChange={setDestinationIds}
               availablePackages={availablePackages}
-              mediaItems={mediaItems}
+              mediaItems={imageMediaItems}
               resolvePreviewSrc={resolvePreviewSrc}
             />
           )}

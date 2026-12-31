@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   AlignCenter,
   AlignJustify,
@@ -34,6 +35,7 @@ import {
   X,
 } from 'lucide-react';
 import { convertPlainTextToHtml, sanitizePastedHtml } from '../../lib/pasteSanitizer';
+import { MediaPickerModal, PickableMedia } from './MediaPickerModal';
 
 export interface ExternalImageInsertPayload {
   url: string;
@@ -200,6 +202,7 @@ export function RichTextEditor({
   const savedRangeRef = useRef<Range | null>(null);
   const lastEmittedRef = useRef<string | null>(null);
   const [showSource, setShowSource] = useState(false);
+  const [showMediaPicker, setShowMediaPicker] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [blockFormat, setBlockFormat] = useState('p');
   const [openMenu, setOpenMenu] = useState<'color' | 'highlight' | 'table' | null>(null);
@@ -476,10 +479,15 @@ export function RichTextEditor({
       return;
     }
     saveSelection();
-    const url = window.prompt('Enter image URL (https:// or images/...):');
-    if (!url || !url.trim()) return;
-    const alt = window.prompt('Enter image alt text (optional):', '') || '';
-    const snippet = buildFigureHtml(url.trim(), alt.trim());
+    setShowMediaPicker(true);
+  }
+
+  function handleBuiltInMediaPicked(item: PickableMedia) {
+    setShowMediaPicker(false);
+    const url = (item.secureUrl || '').trim();
+    if (!url) return;
+    const alt = (item.altText || item.title || '').trim();
+    const snippet = buildFigureHtml(url, alt);
     if (showSource) {
       emitChange(`${value}\n${snippet}`);
       return;
@@ -1183,7 +1191,7 @@ export function RichTextEditor({
           <button
             type="button"
             className="nht-rte-btn"
-            title={onInsertImageRequest ? 'Insert Photo from Media Library' : 'Insert Image URL'}
+            title="Insert Photo from Media Library"
             disabled={!isEditable}
             onMouseDown={(e) => {
               e.preventDefault();
@@ -1502,6 +1510,18 @@ export function RichTextEditor({
           )}
         </div>
       )}
+      {showMediaPicker &&
+        createPortal(
+          <div className="nht-rte-media-portal">
+            <MediaPickerModal
+              title="Insert Photo from Media Library"
+              allowUrlInput
+              onSelect={handleBuiltInMediaPicked}
+              onClose={() => setShowMediaPicker(false)}
+            />
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

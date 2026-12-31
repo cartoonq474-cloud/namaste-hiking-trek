@@ -1424,44 +1424,312 @@ a {
 .trek-hero-slot-inspector {
   background: #f8fafc;
   border: 1px solid var(--nht-border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 14px 16px;
+}
+
+.trek-mp-shell {
+  margin-top: 12px;
+  border-top: 1px solid var(--nht-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trek-mp-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trek-mp-search {
+  position: relative;
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 0 10px;
+  height: 36px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.trek-mp-search:focus-within {
+  border-color: var(--nht-emerald);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+}
+
+.trek-mp-search-icon {
+  color: #64748b;
+  flex-shrink: 0;
+  margin-right: 7px;
+}
+
+.trek-mp-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.82rem;
+  color: var(--nht-navy);
+  padding: 0;
+  height: 100%;
+  box-shadow: none;
+}
+
+.trek-mp-search-clear {
+  border: none;
+  background: #f1f5f9;
+  color: #475569;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.trek-mp-search-clear:hover {
+  background: #e2e8f0;
+  color: var(--nht-navy);
+}
+
+.trek-mp-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  white-space: nowrap;
+}
+
+.trek-mp-folders {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.trek-mp-folder-pill {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.trek-mp-folder-pill:hover {
+  border-color: #cbd5e1;
+  color: var(--nht-navy);
+  background: #f8fafc;
+}
+
+.trek-mp-folder-pill.active {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+}
+
+.trek-mp-count {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
 }
 
 .trek-media-picker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  align-content: start;
   gap: 10px;
-  margin-top: 10px;
-  max-height: 220px;
+  max-height: 312px;
   overflow-y: auto;
-  padding: 4px;
+  padding: 4px 6px 6px 4px;
+  scroll-padding-top: 6px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  transition: opacity 0.15s ease;
+}
+
+.trek-media-picker-grid.is-refreshing {
+  opacity: 0.65;
 }
 
 .trek-media-picker-item {
-  border: 1px solid var(--nht-border);
-  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 9px;
   overflow: hidden;
   background: #ffffff;
   cursor: pointer;
   padding: 0;
   text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
-.trek-media-picker-item:hover,
+.trek-media-picker-item:hover {
+  border-color: #10b981;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
 .trek-media-picker-item.active {
   border-color: var(--nht-emerald);
-}
-
-.trek-media-picker-item.active {
   box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25);
 }
 
-.trek-media-picker-item img {
+.trek-mp-thumb {
+  position: relative;
   width: 100%;
-  height: 70px;
+  aspect-ratio: 16 / 10;
+  background: #e2e8f0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.trek-mp-thumb img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.trek-mp-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  background: #f1f5f9;
+}
+
+.trek-mp-selected-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--nht-emerald);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+}
+
+.trek-mp-folder-badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  pointer-events: none;
+}
+
+.trek-media-picker-item:hover .trek-mp-folder-badge,
+.trek-media-picker-item.active .trek-mp-folder-badge {
+  opacity: 1;
+}
+
+.trek-mp-caption {
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--nht-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #ffffff;
+}
+
+.trek-mp-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.trek-mp-skeleton-card {
+  height: 112px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: trek-mp-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes trek-mp-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.trek-mp-empty {
+  padding: 22px 14px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+}
+
+.trek-mp-error {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.trek-mp-reset-link {
+  border: none;
+  background: none;
+  color: var(--nht-emerald);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  font-size: inherit;
+}
+
+.trek-mp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trek-mp-footer-meta {
+  font-size: 0.74rem;
+  color: #64748b;
+  font-weight: 500;
 }
 
 /* Section 2: Key Trip Facts Grid matching /treks/langtang-valley-trek/ */

@@ -215,16 +215,19 @@ export function PackagesPage() {
 
   useEffect(() => {
     void loadPackages();
+  }, [loadPackages]);
+
+  useEffect(() => {
     apiRequest<RegionOption[]>('/api/v1/admin/regions')
       .then((res) => setRegions(res.data))
       .catch(() => {});
     apiRequest<DestinationOption[]>('/api/v1/admin/destinations?page=1&limit=100')
       .then((res) => setDestinations(res.data))
       .catch(() => {});
-    apiRequest<MediaOption[]>('/api/v1/admin/media?page=1&limit=100')
+    apiRequest<MediaOption[]>('/api/v1/admin/media?page=1&limit=100&resourceType=image')
       .then((res) => setMediaItems(res.data))
       .catch(() => {});
-  }, [loadPackages]);
+  }, []);
 
   function openCreateStudio() {
     setError(null);
@@ -377,6 +380,9 @@ export function PackagesPage() {
           regions={regions}
           destinations={destinations}
           mediaItems={mediaItems}
+          onMediaUploaded={(asset) =>
+            setMediaItems((prev) => [asset, ...prev.filter((m) => m.id !== asset.id)])
+          }
           availablePackages={rows}
           saving={saving}
           canPublish={hasPermission('packages:publish')}
