@@ -385,7 +385,7 @@ export const FIXED_DEPARTURE_TREKS = [
     "url": "treks/dhaulagiri-circuit-trek"
   },
   {
-    "slug": "everest-base-camp-via-gokyo-lakes",
+    "slug": "everest-base-camp-via-gokyo-lake-trek",
     "title": "Everest Base Camp via Gokyo Lakes Trek",
     "regionKey": "everest",
     "regionLabel": "Everest Region",
@@ -401,7 +401,7 @@ export const FIXED_DEPARTURE_TREKS = [
     "seasonLabel": "Mar–May & Sep–Nov",
     "scheduleProfile": "expedition",
     "coverImg": "images/treks/gokyo-lakes/gokyo-trek-alpine-lake-mountain-reflection-10.jpg",
-    "url": "treks/everest-base-camp-via-gokyo-lakes"
+    "url": "treks/everest-base-camp-via-gokyo-lake-trek"
   },
   {
     "slug": "everest-view-trek",
@@ -423,7 +423,7 @@ export const FIXED_DEPARTURE_TREKS = [
     "url": "treks/everest-view-trek"
   },
   {
-    "slug": "gokyo-lakes-and-cho-la-pass",
+    "slug": "ebc-via-gokyo-lake-and-cho-la-pass-trek",
     "title": "Gokyo Lakes & Cho La Pass Trek",
     "regionKey": "everest",
     "regionLabel": "Everest Region",
@@ -439,7 +439,7 @@ export const FIXED_DEPARTURE_TREKS = [
     "seasonLabel": "Mar–May & Sep–Nov",
     "scheduleProfile": "expedition",
     "coverImg": "images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg",
-    "url": "treks/gokyo-lakes-and-cho-la-pass"
+    "url": "treks/ebc-via-gokyo-lake-and-cho-la-pass-trek"
   },
   {
     "slug": "gosaikunda-lake-trek",

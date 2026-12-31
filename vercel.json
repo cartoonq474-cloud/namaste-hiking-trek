@@ -2,6 +2,48 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/treks/everest-base-camp-via-gokyo-lakes",
+      "destination": "/treks/everest-base-camp-via-gokyo-lake-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/treks/everest-base-camp-via-gokyo-lakes.html",
+      "destination": "/treks/everest-base-camp-via-gokyo-lake-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/trek/everest-base-camp-via-gokyo-lakes",
+      "destination": "/treks/everest-base-camp-via-gokyo-lake-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/trek/everest-base-camp-via-gokyo-lakes.html",
+      "destination": "/treks/everest-base-camp-via-gokyo-lake-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/treks/gokyo-lakes-and-cho-la-pass",
+      "destination": "/treks/ebc-via-gokyo-lake-and-cho-la-pass-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/treks/gokyo-lakes-and-cho-la-pass.html",
+      "destination": "/treks/ebc-via-gokyo-lake-and-cho-la-pass-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/trek/gokyo-lakes-and-cho-la-pass",
+      "destination": "/treks/ebc-via-gokyo-lake-and-cho-la-pass-trek",
+      "statusCode": 301
+    },
+    {
+      "source": "/trek/gokyo-lakes-and-cho-la-pass.html",
+      "destination": "/treks/ebc-via-gokyo-lake-and-cho-la-pass-trek",
+      "statusCode": 301
+    }
+  ],
   "proxy": {
     "entrypoint": "proxy.ts",
     "matcher": [

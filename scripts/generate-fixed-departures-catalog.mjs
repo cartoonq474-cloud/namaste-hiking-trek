@@ -33,11 +33,11 @@ const REGION_BY_SLUG = new Map([
   ['everest-base-camp-trek', { key: 'everest', label: 'Everest Region' }],
   ['everest-base-camp-luxury-trek', { key: 'everest', label: 'Everest Region' }],
   ['everest-base-camp-with-cho-la-pass-trek', { key: 'everest', label: 'Everest Region' }],
-  ['everest-base-camp-via-gokyo-lakes', { key: 'everest', label: 'Everest Region' }],
+  ['everest-base-camp-via-gokyo-lake-trek', { key: 'everest', label: 'Everest Region' }],
   ['everest-three-high-passes-trek', { key: 'everest', label: 'Everest Region' }],
   ['everest-view-trek', { key: 'everest', label: 'Everest Region' }],
   ['gokyo-lakes-trek', { key: 'everest', label: 'Everest Region' }],
-  ['gokyo-lakes-and-cho-la-pass', { key: 'everest', label: 'Everest Region' }],
+  ['ebc-via-gokyo-lake-and-cho-la-pass-trek', { key: 'everest', label: 'Everest Region' }],
   ['pikey-peak-trek', { key: 'everest', label: 'Everest Region' }],
   ['mera-peak-climbing', { key: 'everest', label: 'Everest Region' }],
 
@@ -138,8 +138,8 @@ const EXPEDITION_SLUGS = new Set([
   'rolwaling-valley-trek',
   'everest-three-high-passes-trek',
   'everest-base-camp-with-cho-la-pass-trek',
-  'everest-base-camp-via-gokyo-lakes',
-  'gokyo-lakes-and-cho-la-pass',
+  'everest-base-camp-via-gokyo-lake-trek',
+  'ebc-via-gokyo-lake-and-cho-la-pass-trek',
   'manaslu-tsum-valley-trek',
 ]);
 

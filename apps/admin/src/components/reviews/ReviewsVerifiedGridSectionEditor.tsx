@@ -562,7 +562,7 @@ export function ReviewsVerifiedGridSectionEditor({
                   <input
                     value={activeReview.trekUrl}
                     onChange={(e) => updateReview(safeIdx, { trekUrl: e.target.value })}
-                    placeholder="treks/everest-base-camp-via-gokyo-lakes"
+                    placeholder="treks/everest-base-camp-via-gokyo-lake-trek"
                   />
                 </div>
                 <div className="form-field">

@@ -500,7 +500,7 @@ export const DEFAULT_REVIEWS_VIDEO_STORIES_DATA: ReviewsVideoStoriesData = {
       videoSrc: '',
       modalTitle: 'Everest Base Camp & Gokyo Lakes',
       modalSubtitle: 'Guided by Kamal Gurung and Bir Gurung ("Prince")',
-      trekUrl: 'treks/everest-base-camp-via-gokyo-lakes',
+      trekUrl: 'treks/everest-base-camp-via-gokyo-lake-trek',
     },
     {
       author: 'Ibrahim A.',
@@ -668,7 +668,7 @@ export const DEFAULT_REVIEWS_VERIFIED_GRID_DATA: ReviewsVerifiedGridData = {
       avatarGradient: 'linear-gradient(135deg, #10B981, #059669)',
       tripDateMeta: 'EBC & Gokyo Lakes • Sep 2024',
       trekLabel: 'EBC & Gokyo Lakes Trek ↗',
-      trekUrl: 'treks/everest-base-camp-via-gokyo-lakes',
+      trekUrl: 'treks/everest-base-camp-via-gokyo-lake-trek',
       guideLabel: 'Lead Guide: Surya Bahadur Kumal ↗',
       guideUrl: 'team/surya-bahadur-kumal',
       guideAvatarUrl: 'images/team/surya-bahadur-kumal.avif',

@@ -102,7 +102,7 @@ export const sampleTreks = [
   },
   {
     id: "gokyo-lakes",
-    slug: "gokyo-lakes-and-cho-la-pass",
+    slug: "ebc-via-gokyo-lake-and-cho-la-pass-trek",
     title: "Gokyo Lakes & Cho La Pass Trek",
     region: "everest",
     subregion: "Solukhumbu, Everest Region",

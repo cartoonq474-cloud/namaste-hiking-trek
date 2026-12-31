@@ -221,6 +221,8 @@ export const WAVE2_SPECS = [
   },
 
   // ==================== 4. EBC VIA GOKYO LAKES TREK (18 Days) ====================
+  // Note: slug intentionally matches existing PNG asset filename images/maps/everest-base-camp-via-gokyo-lakes-map.png
+  // (public page URL migrated to /treks/everest-base-camp-via-gokyo-lake-trek)
   {
     slug: 'everest-base-camp-via-gokyo-lakes',
     title: 'EBC VIA GOKYO LAKES — 18 DAYS',
@@ -342,6 +344,8 @@ export const WAVE2_SPECS = [
   },
 
   // ==================== 6. GOKYO LAKES & CHO LA PASS (19 Days) ====================
+  // Note: slug intentionally matches existing PNG asset filename images/maps/gokyo-lakes-and-cho-la-pass-map.png
+  // (public page URL migrated to /treks/ebc-via-gokyo-lake-and-cho-la-pass-trek)
   {
     slug: 'gokyo-lakes-and-cho-la-pass',
     title: 'GOKYO LAKES & CHO LA PASS — 19 DAYS',

@@ -57,7 +57,7 @@ const KNOWN_REVIEWS = {
   'annapurna-circuit-trek': 118,
   'manaslu-circuit-trek': 64,
   'mardi-himal-trek': 48,
-  'gokyo-lakes-and-cho-la-pass': 76,
+  'ebc-via-gokyo-lake-and-cho-la-pass-trek': 76,
   'everest-base-camp-with-cho-la-pass-trek': 76,
   'langtang-valley-trek': 84,
   'langtang-gosaikunda-trek': 142,

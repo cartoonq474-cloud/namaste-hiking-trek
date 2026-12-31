@@ -61,7 +61,7 @@ const MISSING_TREK_CARDS = [
   },
   {
     num: 36,
-    slug: 'gokyo-lakes-and-cho-la-pass',
+    slug: 'ebc-via-gokyo-lake-and-cho-la-pass-trek',
     title: 'Gokyo Lakes &amp; Cho La Pass Trek',
     altAttr: 'Gokyo Lakes &amp; Cho La Pass Trek',
     badge: 'Everest Region',

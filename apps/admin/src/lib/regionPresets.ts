@@ -475,7 +475,7 @@ export function buildEverestRegionPreset(): Required<RegionSectionsData> {
         },
         {
           title: 'Gokyo Lakes & Cho La Pass Trek',
-          url: 'treks/gokyo-lakes-and-cho-la-pass',
+          url: 'treks/ebc-via-gokyo-lake-and-cho-la-pass-trek',
           imageSrc: 'images/treks/everest-cho-la-pass/everest-cho-la-pass-ama-dablam-mountain-view-08.jpg',
           imageAlt: 'Gokyo Lakes & Cho La Pass Trek',
           durationLabel: '19 Days',
@@ -491,7 +491,7 @@ export function buildEverestRegionPreset(): Required<RegionSectionsData> {
         },
         {
           title: 'Everest Base Camp via Gokyo Lakes Trek',
-          url: 'treks/everest-base-camp-via-gokyo-lakes',
+          url: 'treks/everest-base-camp-via-gokyo-lake-trek',
           imageSrc: 'images/treks/gokyo-lakes/gokyo-trek-hiker-lake-view-05.jpg',
           imageAlt: 'Everest Base Camp via Gokyo Lakes Trek',
           durationLabel: '18 Days',
