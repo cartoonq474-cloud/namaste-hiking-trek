@@ -4392,11 +4392,58 @@ export function TrekPackageStudio({
               rowOrderInMonth.set(item.idx, nextOrder);
             }
 
+            const todayStart = new Date();
+            todayStart.setHours(0, 0, 0, 0);
+            const pastDepartureCount = parsedDepartures.filter(
+              (item) => item.parsed.dateObj && item.parsed.dateObj.getTime() < todayStart.getTime()
+            ).length;
+            const allDeparturesInPast = departures.length > 0 && pastDepartureCount === departures.length;
+
             const yearsList = Array.from(yearsSet).sort();
-            const yearBadgeLabel = yearsList.length === 0 ? '2026' : yearsList.length === 1 ? yearsList[0] : `${yearsList[0]}–${yearsList[yearsList.length - 1].slice(-2)}`;
+            const yearBadgeLabel =
+              yearsList.length === 0
+                ? String(todayStart.getFullYear())
+                : yearsList.length === 1
+                  ? yearsList[0]
+                  : `${yearsList[0]}–${yearsList[yearsList.length - 1].slice(-2)}`;
             const tripDaysNum = Math.max(1, Number(durationDays) || 11);
             const defaultPriceStr = priceAmount.trim() ? `$${formatBookingPrice(priceAmount)}` : '$590';
             const canAddDeparture = departures.length < 40;
+
+            const rollPastDeparturesForward = () => {
+              const todayTime = todayStart.getTime();
+              setDepartures(
+                departures.map((dep) => {
+                  const parsed = parseDepartureDateParts(dep.startDate, dep.endDate);
+                  if (!parsed.dateObj || parsed.dateObj.getTime() >= todayTime) return dep;
+                  const origYear = parsed.dateObj.getFullYear();
+                  const origMonth = parsed.dateObj.getMonth();
+                  const origDay = parsed.dateObj.getDate();
+                  let shiftYears = 0;
+                  let nextDate = new Date(origYear, origMonth, origDay);
+                  while (nextDate.getTime() < todayTime && shiftYears < 10) {
+                    shiftYears += 1;
+                    const targetYear = origYear + shiftYears;
+                    const maxDay = new Date(targetYear, origMonth + 1, 0).getDate();
+                    nextDate = new Date(targetYear, origMonth, Math.min(origDay, maxDay));
+                  }
+                  if (shiftYears === 0) return dep;
+                  const shiftTextYears = (s: string) =>
+                    s.replace(/\b(20\d{2})\b/g, (_, yr) => String(Number(yr) + shiftYears));
+                  const nextStart = /\b20\d{2}\b/.test(dep.startDate)
+                    ? shiftTextYears(dep.startDate)
+                    : dep.startDate;
+                  const nextEnd = /\b20\d{2}\b/.test(dep.endDate)
+                    ? shiftTextYears(dep.endDate)
+                    : computeEndDateFromStart(nextDate, tripDaysNum);
+                  return {
+                    ...dep,
+                    startDate: nextStart,
+                    endDate: nextEnd,
+                  };
+                })
+              );
+            };
 
             const addBlankDeparture = () => {
               if (!canAddDeparture) return;
@@ -4427,7 +4474,10 @@ export function TrekPackageStudio({
                   if (!dt) return latest;
                   return !latest || dt > latest ? dt : latest;
                 }, null);
-                const baseDate = lastParsed ? new Date(lastParsed.getTime()) : new Date();
+                const baseDate =
+                  lastParsed && lastParsed.getTime() >= todayStart.getTime()
+                    ? new Date(lastParsed.getTime())
+                    : new Date(todayStart.getTime());
                 start = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + 7);
               }
               const startStr = formatShortMonthDay(start);
@@ -4663,6 +4713,23 @@ export function TrekPackageStudio({
                         <option value="SOLD OUT" />
                       </datalist>
 
+                      {pastDepartureCount > 0 && (
+                        <div className="trek-dates-past-banner">
+                          <span>
+                            {allDeparturesInPast
+                              ? `All ${pastDepartureCount} departure dates are in the past. The live site automatically rolls them forward to the next upcoming year until you update them.`
+                              : `${pastDepartureCount} of ${departures.length} departure dates are in the past and are hidden on the live site.`}
+                          </span>
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            onClick={rollPastDeparturesForward}
+                          >
+                            Roll Past Dates to Upcoming
+                          </button>
+                        </div>
+                      )}
+
                       {departures.length === 0 ? (
                         <div className="trek-dates-empty">
                           <div className="trek-dates-empty-title">No group departures scheduled yet</div>
@@ -4686,6 +4753,7 @@ export function TrekPackageStudio({
                             const statusTone = getDepartureStatusTone(dep.status);
                             const monthPos = rowOrderInMonth.get(idx) || 1;
                             const isExtraFold = parsed.monthAbbr !== 'TBD' && monthPos > 4;
+                            const isPastRow = Boolean(parsed.dateObj && parsed.dateObj.getTime() < todayStart.getTime());
                             return (
                               <div key={idx} className={`trek-departure-row ${isExtraFold ? 'is-extra-fold' : ''}`}>
                                 {/* Calendar Leaf Badge mirroring .departure-date-badge */}
@@ -4794,6 +4862,11 @@ export function TrekPackageStudio({
                                     </span>
                                     {dep.spotsLeft?.trim() && (
                                       <span className="trek-departure-spots-tag">{dep.spotsLeft}</span>
+                                    )}
+                                    {isPastRow && (
+                                      <span className="trek-departure-past-tag" title="This date is in the past">
+                                        Past date
+                                      </span>
                                     )}
                                     {isExtraFold && (
                                       <span className="trek-departure-fold-tag" title={`On the live ${isTour ? 'tour' : 'trek'} page, the 5th+ departure in a month is revealed via Load more dates`}>

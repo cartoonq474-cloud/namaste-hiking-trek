@@ -4541,4 +4541,121 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('.hero-trust-grid {');
     expect(htmlOut).toContain('Lal Gurung');
   });
+
+  it('rolls past-only CMS departure dates forward to upcoming years and filters past rows when upcoming dates exist', async () => {
+    const now = new Date();
+    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const pastYear = now.getFullYear() - 1;
+    const expectedAugYear = new Date(now.getFullYear(), 7, 5).getTime() >= todayMidnight ? now.getFullYear() : now.getFullYear() + 1;
+    const expectedDecYear = new Date(now.getFullYear(), 11, 1).getTime() >= todayMidnight ? now.getFullYear() : now.getFullYear() + 1;
+
+    mockPrisma.trekkingPackage.findFirst.mockResolvedValueOnce({
+      id: trekId,
+      title: 'Everest Base Camp Trek',
+      slug: 'everest-base-camp-trek',
+      shortDescription: 'Classic Himalayan trek.',
+      fullDescription: 'Classic Himalayan trek.',
+      durationDays: 14,
+      priceAmount: '1345.00',
+      currency: 'USD',
+      difficulty: 'CHALLENGING',
+      maxAltitudeM: 5364,
+      bestSeason: 'Spring & Autumn',
+      groupSize: '1-12',
+      accommodation: 'Teahouses',
+      transportation: 'Flight',
+      meals: 'B, L, D',
+      startPoint: 'Lukla',
+      endPoint: 'Lukla',
+      altitudeKey: 'ebc',
+      weatherKey: 'ebc',
+      status: PublicationStatus.PUBLISHED,
+      region: { id: 'reg-ebc', name: 'Everest Region', slug: 'everest-region-treks' },
+      featuredImage: null,
+      itineraries: [{ dayNumber: 1, title: 'Arrive Kathmandu', description: 'Arrival.' }],
+      highlights: [],
+      inclusions: [],
+      exclusions: [],
+      galleryImages: [],
+      packageDestinations: [],
+      faqs: [],
+      sectionsData: {
+        bookingDates: {
+          heading: 'Booking Dates & Availability for EBC trek',
+          departures: [
+            { startDate: 'Aug 5', endDate: `Aug 18, ${pastYear}`, status: 'AVAILABLE', spotsLeft: 'Available', price: '$1,345' },
+            { startDate: 'Dec 1', endDate: `Dec 14, ${pastYear}`, status: 'GUARANTEED', spotsLeft: '4 spots left', price: '$1,395' },
+          ],
+        },
+      },
+    });
+
+    const rolledRes = await request(app)
+      .post('/api/v1/admin/render-html')
+      .set('Cookie', `nht_sid=${fullToken}`)
+      .set('X-CSRF-Token', fullCsrf)
+      .send({ entityType: 'trek', entityId: trekId, writeToDisk: false });
+
+    expect(rolledRes.status).toBe(200);
+    const rolledHtml: string = rolledRes.body.data.html;
+    expect(rolledHtml).toContain('data-cms-departures="true"');
+    expect(rolledHtml).toContain(`data-start-date="${expectedAugYear}-08-05"`);
+    expect(rolledHtml).toContain(`Aug 5 – Aug 18, ${expectedAugYear} (14 Days)`);
+    expect(rolledHtml).toContain(`data-start-date="${expectedDecYear}-12-01"`);
+    expect(rolledHtml).toContain(`Dec 1 – Dec 14, ${expectedDecYear} (14 Days)`);
+    expect(rolledHtml).not.toContain(`data-start-date="${pastYear}-08-05"`);
+
+    const futureYear = now.getFullYear() + 2;
+    mockPrisma.trekkingPackage.findFirst.mockResolvedValueOnce({
+      id: trekId,
+      title: 'Everest Base Camp Trek',
+      slug: 'everest-base-camp-trek',
+      shortDescription: 'Classic Himalayan trek.',
+      fullDescription: 'Classic Himalayan trek.',
+      durationDays: 14,
+      priceAmount: '1345.00',
+      currency: 'USD',
+      difficulty: 'CHALLENGING',
+      maxAltitudeM: 5364,
+      bestSeason: 'Spring & Autumn',
+      groupSize: '1-12',
+      accommodation: 'Teahouses',
+      transportation: 'Flight',
+      meals: 'B, L, D',
+      startPoint: 'Lukla',
+      endPoint: 'Lukla',
+      altitudeKey: 'ebc',
+      weatherKey: 'ebc',
+      status: PublicationStatus.PUBLISHED,
+      region: { id: 'reg-ebc', name: 'Everest Region', slug: 'everest-region-treks' },
+      featuredImage: null,
+      itineraries: [{ dayNumber: 1, title: 'Arrive Kathmandu', description: 'Arrival.' }],
+      highlights: [],
+      inclusions: [],
+      exclusions: [],
+      galleryImages: [],
+      packageDestinations: [],
+      faqs: [],
+      sectionsData: {
+        bookingDates: {
+          departures: [
+            { startDate: 'Aug 5', endDate: `Aug 18, ${pastYear}`, status: 'AVAILABLE', price: '$1,345' },
+            { startDate: `${futureYear}-04-10`, endDate: `${futureYear}-04-23`, status: 'GUARANTEED', price: '$1,420' },
+          ],
+        },
+      },
+    });
+
+    const mixedRes = await request(app)
+      .post('/api/v1/admin/render-html')
+      .set('Cookie', `nht_sid=${fullToken}`)
+      .set('X-CSRF-Token', fullCsrf)
+      .send({ entityType: 'trek', entityId: trekId, writeToDisk: false });
+
+    expect(mixedRes.status).toBe(200);
+    const mixedHtml: string = mixedRes.body.data.html;
+    expect(mixedHtml).toContain(`data-start-date="${futureYear}-04-10"`);
+    expect(mixedHtml).toContain(`Apr 10 – Apr 23, ${futureYear} (14 Days)`);
+    expect(mixedHtml).not.toContain(`data-start-date="${pastYear}-08-05"`);
+  });
 });

@@ -597,15 +597,29 @@ function renderDatesSectionHtml(params: {
   const entityLabel = isTour ? 'Tour' : 'Trek';
   const initialVisible = 4;
 
-  const parsedDepartures = rawDepartures
+  const shiftYearTokens = (text: string, deltaYears: number): string =>
+    deltaYears ? text.replace(/\b(20\d{2})\b/g, (_, yr) => String(Number(yr) + deltaYears)) : text;
+
+  const rawParsedDepartures = rawDepartures
     .filter((d) => String(d?.startDate || '').trim() || String(d?.endDate || '').trim())
     .map((d) => {
       const startRaw = String(d.startDate || '').trim();
       const endRaw = String(d.endDate || '').trim();
-      const startYearMatch = endRaw.match(/\b(20\d{2})\b/);
-      const fallbackYear = startYearMatch ? Number(startYearMatch[1]) : undefined;
-      const startParsed = parseIsoOrTextDate(startRaw, fallbackYear);
+      const startHasExplicitYear = /\b20\d{2}\b/.test(startRaw);
+      const endYearMatch = endRaw.match(/\b(20\d{2})\b/);
+      const fallbackYear = endYearMatch ? Number(endYearMatch[1]) : undefined;
+      let startParsed = parseIsoOrTextDate(startRaw, fallbackYear);
       const endParsed = parseIsoOrTextDate(endRaw, startParsed?.year || fallbackYear);
+
+      // Handle cross-year ranges like "Dec 25" -> "Jan 7, 2027" where startDate omits the year
+      if (!startHasExplicitYear && startParsed && endParsed && startParsed.year === endParsed.year && startParsed.monthIndex > endParsed.monthIndex) {
+        const adjustedYear = endParsed.year - 1;
+        startParsed = {
+          ...startParsed,
+          year: adjustedYear,
+          iso: `${adjustedYear}-${String(startParsed.monthIndex + 1).padStart(2, '0')}-${String(startParsed.day).padStart(2, '0')}`,
+        };
+      }
 
       let rangeLabel = '';
       if (startParsed && endParsed) {
@@ -642,14 +656,61 @@ function renderDatesSectionHtml(params: {
         spotsLeft,
         priceVal,
       };
-    })
-    .sort((a, b) => {
-      const yA = a.year ? Number(a.year) : 9999;
-      const yB = b.year ? Number(b.year) : 9999;
-      if (yA !== yB) return yA - yB;
-      if (a.monthIndex !== b.monthIndex) return a.monthIndex - b.monthIndex;
-      return a.dayValue - b.dayValue;
     });
+
+  const now = new Date();
+  const todayMidnightTime = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  // Keep a 1-day buffer on the server so visitors in western timezones still see today's departure
+  const serverCutoffTime = todayMidnightTime - 86_400_000;
+
+  const upcomingServerDepartures = rawParsedDepartures.filter((dep) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dep.isoStart)) return true;
+    const [y, m, d] = dep.isoStart.split('-').map(Number);
+    return new Date(y, m - 1, d).getTime() >= serverCutoffTime;
+  });
+
+  // If every configured departure in CMS has already passed, roll them forward to the next
+  // upcoming year so SSR HTML and live pages continue showing bookable group departures.
+  const effectiveServerDepartures =
+    upcomingServerDepartures.length > 0
+      ? upcomingServerDepartures
+      : rawParsedDepartures.map((dep) => {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dep.isoStart)) return dep;
+          const [origYear, monthNum, origDay] = dep.isoStart.split('-').map(Number);
+          let shiftYears = 0;
+          let targetYear = origYear;
+          let clampedDay = origDay;
+          let candidate = new Date(targetYear, monthNum - 1, clampedDay);
+
+          while (candidate.getTime() < todayMidnightTime && shiftYears < 10) {
+            shiftYears += 1;
+            targetYear = origYear + shiftYears;
+            const maxDayInMonth = new Date(targetYear, monthNum, 0).getDate();
+            clampedDay = Math.min(origDay, maxDayInMonth);
+            candidate = new Date(targetYear, monthNum - 1, clampedDay);
+          }
+
+          if (shiftYears === 0) return dep;
+
+          const nextIso = `${targetYear}-${String(monthNum).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
+          return {
+            ...dep,
+            year: String(targetYear),
+            dayValue: clampedDay,
+            dayNum: String(clampedDay).padStart(2, '0'),
+            isoStart: nextIso,
+            displayTitle: shiftYearTokens(dep.displayTitle, shiftYears),
+            inquiryTitle: shiftYearTokens(dep.inquiryTitle, shiftYears),
+          };
+        });
+
+  const parsedDepartures = effectiveServerDepartures.sort((a, b) => {
+    const yA = a.year ? Number(a.year) : 9999;
+    const yB = b.year ? Number(b.year) : 9999;
+    if (yA !== yB) return yA - yB;
+    if (a.monthIndex !== b.monthIndex) return a.monthIndex - b.monthIndex;
+    return a.dayValue - b.dayValue;
+  });
 
   const hasCmsDepartures = parsedDepartures.length > 0;
 

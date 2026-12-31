@@ -819,18 +819,61 @@ function setupDatesAndAvailability() {
 
   const cmsRawDepartures = parseCmsDepartures();
 
+  const shiftYearTokens = (text, deltaYears) => {
+    if (!deltaYears) return String(text || '');
+    return String(text || '').replace(/\b(20\d{2})\b/g, (_, yr) => String(Number(yr) + deltaYears));
+  };
+
+  const rollDepartureForwardToUpcoming = (dep, todayTime) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dep.startIso)) return dep;
+    const [origYear, monthNum, origDay] = dep.startIso.split('-').map(Number);
+    let shiftYears = 0;
+    let targetYear = origYear;
+    let clampedDay = origDay;
+    let candidate = new Date(targetYear, monthNum - 1, clampedDay);
+
+    while (candidate.getTime() < todayTime && shiftYears < 10) {
+      shiftYears += 1;
+      targetYear = origYear + shiftYears;
+      const maxDayInMonth = new Date(targetYear, monthNum, 0).getDate();
+      clampedDay = Math.min(origDay, maxDayInMonth);
+      candidate = new Date(targetYear, monthNum - 1, clampedDay);
+    }
+
+    if (shiftYears === 0) return dep;
+
+    const nextStartIso = `${targetYear}-${String(monthNum).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
+    const nextDayPadded = String(clampedDay).padStart(2, '0');
+    return {
+      ...dep,
+      startIso: nextStartIso,
+      year: targetYear,
+      yearKey: String(targetYear),
+      dayPadded: nextDayPadded,
+      rangeLabel: shiftYearTokens(dep.rangeLabel, shiftYears),
+      inquiryTitle: shiftYearTokens(dep.inquiryTitle, shiftYears)
+    };
+  };
+
   const buildCmsSchedule = (todayMidnight) => {
     if (!cmsRawDepartures.length) return [];
     const todayTime = todayMidnight.getTime();
+
+    const upcomingDeps = cmsRawDepartures.filter((dep) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dep.startIso)) return true;
+      const [y, m, d] = dep.startIso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.getTime() >= todayTime;
+    });
+
+    // If all CMS-configured departures are in the past (e.g., last year's schedule still in Admin),
+    // automatically roll them forward to the next upcoming year so the frontend never goes blank.
+    const effectiveDeps = upcomingDeps.length > 0
+      ? upcomingDeps
+      : cmsRawDepartures.map((dep) => rollDepartureForwardToUpcoming(dep, todayTime));
+
     const yearMap = new Map();
-
-    for (const dep of cmsRawDepartures) {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(dep.startIso)) {
-        const [y, m, d] = dep.startIso.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
-        if (dt.getTime() <= todayTime) continue;
-      }
-
+    for (const dep of effectiveDeps) {
       const yKey = dep.year || 9999;
       if (!yearMap.has(yKey)) {
         yearMap.set(yKey, { year: dep.year, yearKey: dep.yearKey, monthsMap: new Map() });
@@ -852,7 +895,16 @@ function setupDatesAndAvailability() {
       .map(([, bucket]) => ({
         year: bucket.year,
         yearKey: bucket.yearKey,
-        months: Array.from(bucket.monthsMap.values()).sort((a, b) => a.monthIndex - b.monthIndex)
+        months: Array.from(bucket.monthsMap.values())
+          .sort((a, b) => a.monthIndex - b.monthIndex)
+          .map((m) => ({
+            ...m,
+            departures: m.departures.sort((a, b) => {
+              const aDay = parseInt(a.dayPadded, 10) || 99;
+              const bDay = parseInt(b.dayPadded, 10) || 99;
+              return aDay - bDay;
+            })
+          }))
       }))
       .filter((y) => y.months.length > 0);
   };
