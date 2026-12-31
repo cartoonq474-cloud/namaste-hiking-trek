@@ -15,6 +15,7 @@ const GuidesPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ defaul
 const MediaPage = lazy(() => import('./pages/MediaPage').then((m) => ({ default: m.MediaPage })));
 const InquiriesPage = lazy(() => import('./pages/InquiriesPage').then((m) => ({ default: m.InquiriesPage })));
 const BookingsPage = lazy(() => import('./pages/BookingsPage').then((m) => ({ default: m.BookingsPage })));
+const DeparturesPage = lazy(() => import('./pages/DeparturesPage').then((m) => ({ default: m.DeparturesPage })));
 const TestimonialsFaqsPage = lazy(() =>
   import('./pages/TestimonialsFaqsPage').then((m) => ({ default: m.TestimonialsFaqsPage }))
 );
@@ -57,6 +58,7 @@ export function App() {
                 <Route path="/media" element={<MediaPage />} />
                 <Route path="/inquiries" element={<InquiriesPage />} />
                 <Route path="/bookings" element={<BookingsPage />} />
+                <Route path="/departures" element={<DeparturesPage />} />
                 <Route path="/testimonials-faqs" element={<TestimonialsFaqsPage />} />
                 <Route path="/seo" element={<SeoPage />} />
                 <Route path="/settings" element={<SettingsPage />} />

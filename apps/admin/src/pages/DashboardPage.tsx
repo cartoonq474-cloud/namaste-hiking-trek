@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   CalendarCheck,
+  CalendarDays,
   Clock,
   Compass,
   FileEdit,
@@ -174,6 +175,12 @@ export function DashboardPage() {
           <button type="button" className="nht-quick-action-btn" onClick={() => navigate('/inquiries')}>
             <Mail size={16} />
             <span>View Inquiries</span>
+          </button>
+        )}
+        {(hasPermission('packages:read') || hasPermission('tours:read')) && (
+          <button type="button" className="nht-quick-action-btn" onClick={() => navigate('/departures')}>
+            <CalendarDays size={16} />
+            <span>Manage Departures</span>
           </button>
         )}
         {hasPermission('packages:create') && (

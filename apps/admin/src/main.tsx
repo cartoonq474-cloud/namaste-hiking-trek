@@ -27,6 +27,7 @@ import './styles/team-access.css';
 import './styles/medical-kit-studio.css';
 import './styles/travel-insurance-studio.css';
 import './styles/restricted-area-studio.css';
+import './styles/departures.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

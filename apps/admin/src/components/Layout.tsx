@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   CalendarCheck,
+  CalendarDays,
   Compass,
   FileText,
   Globe,
@@ -63,6 +64,15 @@ const NAV_ITEMS: NavItem[] = [
     badgeKey: 'pendingBookingRequests',
     badgeTone: 'amber',
     keywords: 'reservations quotes requests',
+  },
+  {
+    to: '/departures',
+    label: 'Departures',
+    icon: CalendarDays,
+    permission: 'packages:read',
+    anyPermissions: ['packages:read', 'tours:read'],
+    section: 'Daily Operations',
+    keywords: 'departures dates schedule group joining availability spots fixed dates',
   },
   { to: '/packages', label: 'Treks', icon: Mountain, permission: 'packages:read', section: 'Trips & Places', keywords: 'trekking packages everest annapurna' },
   { to: '/tours', label: 'Tours', icon: Compass, permission: 'tours:read', section: 'Trips & Places', keywords: 'tour packages cultural safari heli' },

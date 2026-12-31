@@ -10,6 +10,7 @@ import { createPublicBlogsRouter } from '../modules/blogs/blogs.public.routes';
 import { createAdminBookingsRouter } from '../modules/bookings/bookings.admin.routes';
 import { createPublicBookingsRouter } from '../modules/bookings/bookings.public.routes';
 import { createDashboardRouter } from '../modules/dashboard/dashboard.routes';
+import { createAdminDeparturesRouter } from '../modules/departures/departures.admin.routes';
 import {
   createAdminDestinationsRouter,
   createAdminRegionsRouter,
@@ -91,6 +92,7 @@ export function createApiV1Router(): Router {
   router.use('/admin/media', createAdminMediaRouter());
   router.use('/admin/inquiries', createAdminInquiriesRouter());
   router.use('/admin/bookings', createAdminBookingsRouter());
+  router.use('/admin/departures', createAdminDeparturesRouter());
   router.use('/admin/faqs', createAdminFaqsRouter());
   router.use('/admin/testimonials', createAdminTestimonialsRouter());
   router.use('/admin/seo', createAdminSeoRouter());
