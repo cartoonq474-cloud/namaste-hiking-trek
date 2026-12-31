@@ -1289,7 +1289,7 @@ function setupHimalayanReviews() {
         player.pause();
         player.currentTime = 0;
       }
-      document.body.style.overflow = 'auto';
+      document.body.style.removeProperty('overflow');
     };
 
     videoCards.forEach(card => {

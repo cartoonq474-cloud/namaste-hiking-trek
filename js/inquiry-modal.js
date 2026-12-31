@@ -28,7 +28,7 @@ function getActiveTrekTitle(triggerBtn) {
   return 'Custom Himalayan Trip';
 }
 
-function renderModalContents(modalOverlay, closeModalFn) {
+function renderModalContents(modalOverlay, closeModalFn, onRestoreFn) {
   injectInquiryWidgetStyles();
   modalOverlay.innerHTML = `
     <div class="modal-card nht-inquiry-modal-card">
@@ -48,7 +48,7 @@ function renderModalContents(modalOverlay, closeModalFn) {
 
   const formEl = modalOverlay.querySelector('#custom-inquiry-form');
   const widgetApi = initInquiryFormWidget('modal-inq', formEl);
-  bindModalForm(formEl, closeModalFn, () => renderModalContents(modalOverlay, closeModalFn));
+  bindModalForm(formEl, closeModalFn, onRestoreFn);
 
   return widgetApi;
 }
@@ -129,22 +129,57 @@ export function setupInquiryModal() {
     currentTrekTitle = '';
     if (widgetApi) widgetApi.closeAllMenus();
     modalOverlay.classList.remove('active');
-    document.body.style.overflow = 'auto';
+    document.body.style.removeProperty('overflow');
   };
 
-  widgetApi = renderModalContents(modalOverlay, closeModal);
+  const restoreModal = () => {
+    widgetApi = renderModalContents(modalOverlay, closeModal, restoreModal);
+  };
 
-  const openModal = (title = 'Custom Himalayan Trip') => {
-    currentTrekTitle = title;
+  widgetApi = renderModalContents(modalOverlay, closeModal, restoreModal);
+
+  const openModal = (title = 'Custom Himalayan Trip', opts = {}) => {
+    const mode = opts.bookingMode || '';
+    const startDate = opts.startDate || '';
+    const rangeLabel = opts.departureRange || '';
+    const priceLabel = opts.departurePrice || '';
+
+    currentTrekTitle = rangeLabel ? `${title} (${rangeLabel})` : title;
+
     const modalTitleEl = modalOverlay.querySelector('#modal-trek-title');
     if (modalTitleEl) {
-      modalTitleEl.textContent = title && title !== 'Custom Himalayan Trip'
-        ? `Inquire about: ${title}`
-        : 'Plan Your Himalayan Adventure';
+      if (mode === 'hold' && title && title !== 'Custom Himalayan Trip') {
+        modalTitleEl.textContent = `24-Hour Free Hold: ${title}`;
+      } else if (mode === 'book' && title && title !== 'Custom Himalayan Trip') {
+        modalTitleEl.textContent = `Book Fixed Departure: ${title}`;
+      } else {
+        modalTitleEl.textContent = title && title !== 'Custom Himalayan Trip'
+          ? `Inquire about: ${title}`
+          : 'Plan Your Himalayan Adventure';
+      }
     }
+
     if (widgetApi && title && title !== 'Custom Himalayan Trip') {
       widgetApi.setDestinationByTitle(title);
     }
+
+    if (widgetApi && startDate && typeof widgetApi.setDateByIso === 'function') {
+      widgetApi.setDateByIso(startDate);
+    }
+
+    if (widgetApi && (mode === 'hold' || mode === 'book') && typeof widgetApi.setInterestValue === 'function') {
+      widgetApi.setInterestValue('Group or Private Departure', 'Group or Private Departure');
+    }
+
+    if (widgetApi && (mode === 'hold' || mode === 'book') && typeof widgetApi.setMessageValue === 'function') {
+      const priceBit = priceLabel ? ` at ${priceLabel} per person` : '';
+      const dateBit = rangeLabel ? ` (${rangeLabel})` : (startDate ? ` starting ${startDate}` : '');
+      const prefillMsg = mode === 'hold'
+        ? `Hi Namaste Hiking Trek team, please place a free 24-hour hold (no deposit) for the fixed departure of ${title}${dateBit}${priceBit}. I'd like to confirm seat availability before paying the deposit.`
+        : `Hi Namaste Hiking Trek team, I would like to book the fixed departure of ${title}${dateBit}${priceBit}. Please send me seat confirmation and booking instructions.`;
+      widgetApi.setMessageValue(prefillMsg);
+    }
+
     modalOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
   };
@@ -156,7 +191,12 @@ export function setupInquiryModal() {
       const btn = e.target.closest('.open-inquiry-btn, .open-inquiry-modal-btn, .open-inquiry-modal-trigger, .btn-journey-pill, [data-inquiry-type]');
       if (btn) {
         e.preventDefault();
-        openModal(getActiveTrekTitle(btn));
+        openModal(getActiveTrekTitle(btn), {
+          startDate: btn.getAttribute('data-start-date') || '',
+          bookingMode: btn.getAttribute('data-booking-mode') || '',
+          departureRange: btn.getAttribute('data-departure-range') || '',
+          departurePrice: btn.getAttribute('data-departure-price') || '',
+        });
       }
     });
 
@@ -168,6 +208,12 @@ export function setupInquiryModal() {
       if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
         if (widgetApi && widgetApi.hasOpenMenu()) return;
         closeModal();
+      }
+    });
+
+    window.addEventListener('pageshow', () => {
+      if (!modalOverlay.classList.contains('active')) {
+        document.body.style.removeProperty('overflow');
       }
     });
   }

@@ -2181,6 +2181,24 @@ export function initInquiryFormWidget(prefix, formEl) {
 
   return {
     setDestinationByTitle,
+    setDateByIso: (isoOrText) => {
+      const parsed = parseTypedDate(isoOrText);
+      if (parsed) {
+        viewYear = parsed.getFullYear();
+        viewMonth = parsed.getMonth();
+        setSelectedDate(parsed);
+        return true;
+      }
+      return false;
+    },
+    setMessageValue: (text) => {
+      const notesEl = formEl.querySelector(`#${p}-notes`) || formEl.querySelector('textarea[name="message"]');
+      if (notesEl) {
+        notesEl.value = text || '';
+        return true;
+      }
+      return false;
+    },
     setInterestValue: (val, label) => {
       if (interestPicker) interestPicker.setValue(val, label);
     },
