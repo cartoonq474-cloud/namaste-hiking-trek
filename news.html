@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News &amp; Trail Updates — Namaste Hiking Trek</title>
+  <link rel="canonical" href="https://www.namastehikingtrek.com/news">
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="description" content="Official Nepal trekking news, trail advisories, permit announcements, Lukla flight schedules, seasonal departure updates, and community dispatches from Namaste Hiking Trek.">
+  <!-- SITE_FONTS_START -->
+  <!-- Brand Typography: Outfit (Display & Headings) & Inter (UI & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  </noscript>
+  <!-- SITE_FONTS_END -->
+  <link rel="stylesheet" href="index.css?v=69">
+  <link rel="stylesheet" href="css/festive.css?v=3">
+  <style>
+    /* ==========================================================================
+       News Page — Scoped Editorial Hero, Featured Card & Filterable Grid
+       ========================================================================== */
+    .news-hero {
+      position: relative;
+      background:
+        linear-gradient(125deg, rgba(7, 29, 54, 0.90) 0%, rgba(12, 43, 78, 0.84) 55%, rgba(7, 29, 54, 0.94) 100%),
+        url('images/himalayan-bg.jpg') center/cover no-repeat;
+      color: #FFFFFF;
+      padding: clamp(64px, 9vh, 96px) 0;
+      overflow: hidden;
+    }
+    .news-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .news-hero::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.35), transparent);
+    }
+    .news-hero .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+    }
+    .news-hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .news-hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.65rem, 3.4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin: 0 0 16px 0;
+    }
+    @media (min-width: 768px) {
+      .news-hero-title {
+        white-space: nowrap;
+      }
+    }
+    .news-hero-title span {
+      color: var(--color-brand-emerald-light, #6EE7B7);
+    }
+    .news-hero-desc {
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.68;
+      color: #E2E8F0;
+      max-width: 700px;
+      margin: 0 auto 28px auto;
+    }
+    .news-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 0;
+    }
+    .news-hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 9999px;
+      background: var(--cta-primary-bg, linear-gradient(135deg, #059669, #047857));
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(4, 120, 87, 0.35);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+    .news-hero-btn-primary:hover {
+      background: var(--cta-primary-hover, linear-gradient(135deg, #047857, #065F46));
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(4, 120, 87, 0.42);
+      color: #FFFFFF;
+    }
+    .news-hero-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+    .news-hero-btn-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+      color: #FFFFFF;
+    }
+
+    /* Featured News Card */
+    .news-featured-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      overflow: hidden;
+      padding: 0;
+    }
+    .news-featured-media {
+      height: 100%;
+      min-height: 320px;
+      max-height: 410px;
+      overflow: hidden;
+    }
+    .news-featured-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .news-featured-body {
+      padding: 36px 36px 36px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .news-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(4, 120, 87, 0.10);
+      color: #047857;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .news-featured-title {
+      font-size: 1.8rem;
+      line-height: 1.22;
+      margin-bottom: 12px;
+      color: var(--color-primary-navy);
+    }
+    .news-featured-desc {
+      color: var(--color-neutral-600);
+      font-size: 0.96rem;
+      line-height: 1.62;
+      margin-bottom: 14px;
+    }
+    .news-featured-meta {
+      color: var(--color-neutral-500);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    /* Section Header & Filter Pills */
+    .news-list-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .news-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .news-filter-btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle, #CBD5E1);
+      background: #FFFFFF;
+      color: var(--color-primary-navy, #0C2B4E);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+    .news-filter-btn:hover {
+      border-color: #047857;
+      color: #047857;
+    }
+    .news-filter-btn[aria-pressed="true"] {
+      background: #047857;
+      border-color: #047857;
+      color: #FFFFFF;
+    }
+
+    /* News Card Grid */
+    .news-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 100%;
+    }
+    .news-card[hidden] {
+      display: none;
+    }
+    .news-card-media {
+      height: 196px;
+      overflow: hidden;
+    }
+    .news-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .news-card:hover .news-card-media img {
+      transform: scale(1.04);
+    }
+    .news-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .news-card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .news-card-cat {
+      font-size: 0.78rem;
+      color: var(--color-copper-orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .news-card-date {
+      font-size: 0.78rem;
+      color: var(--color-neutral-500);
+      font-weight: 600;
+    }
+    .news-card-title {
+      font-size: 1.2rem;
+      line-height: 1.32;
+      margin: 0 0 10px 0;
+      color: var(--color-primary-navy);
+    }
+    .news-card-excerpt {
+      font-size: 0.89rem;
+      line-height: 1.58;
+      color: var(--color-neutral-600);
+      margin: 0 0 18px 0;
+      flex: 1;
+    }
+    .news-card-link {
+      color: var(--color-copper-orange);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      align-self: flex-start;
+    }
+    .news-card-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 860px) {
+      .news-featured-card {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .news-featured-media {
+        min-height: 240px;
+        max-height: 300px;
+      }
+      .news-featured-body {
+        padding: 26px 24px 28px 24px;
+      }
+      .news-featured-title {
+        font-size: 1.5rem;
+      }
+    }
+    @media (max-width: 560px) {
+      .news-hero {
+        padding: 48px 0;
+      }
+      .news-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <!-- SITE_HEADER_START -->
+  <div class="top-utility-bar" role="region" aria-label="Quick contact and links">
+    <div class="container top-utility-bar-inner">
+      <div class="top-bar-left">
+        <a href="mailto:info@namastehikingtrek.com" class="top-bar-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>info@namastehikingtrek.com</span>
+        </a>
+        <a href="tel:+9779849009919" class="top-bar-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span class="top-bar-support-label">24/7 Support:</span>
+          <span>+977 984-9009919</span>
+        </a>
+      </div>
+
+      <div class="top-bar-right">
+        <a href="fixed-departures" class="top-bar-cta-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Fixed Departures</span>
+        </a>
+
+        <a href="custom-plan" class="top-bar-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Group Booking</span>
+        </a>
+
+        <a href="contact#office-location" class="top-bar-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Find Us</span>
+        </a>
+
+        <span class="top-bar-divider" aria-hidden="true"></span>
+
+        <!-- Placeholder review links pointing to /reviews — swap href with direct Google Business Profile & TripAdvisor URLs when ready -->
+        <a href="reviews" data-platform-placeholder="google" class="top-bar-link top-bar-review-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Reviews</span>
+        </a>
+
+        <a href="reviews" data-platform-placeholder="tripadvisor" class="top-bar-link top-bar-review-link">
+          <svg width="17" height="17" viewBox="0 0 713.5 713.5" aria-hidden="true">
+            <circle fill="#34E0A1" cx="356.749" cy="356.748" r="356.748"/>
+            <path fill="#000000" d="M577.095,287.152l43.049-46.836h-95.465c-47.792-32.646-105.51-51.659-167.931-51.659c-62.342,0-119.899,19.054-167.612,51.659H93.432l43.049,46.836c-26.387,24.075-42.929,58.754-42.929,97.259c0,72.665,58.914,131.578,131.579,131.578c34.519,0,65.968-13.313,89.446-35.077l42.172,45.919l42.172-45.879c23.478,21.764,54.887,35.037,89.406,35.037c72.665,0,131.658-58.913,131.658-131.578C620.024,345.866,603.483,311.188,577.095,287.152z M225.17,473.458c-49.188,0-89.047-39.859-89.047-89.047s39.86-89.048,89.047-89.048c49.187,0,89.047,39.86,89.047,89.048S274.357,473.458,225.17,473.458z M356.788,381.82c0-58.595-42.61-108.898-98.853-130.383c30.413-12.716,63.776-19.771,98.813-19.771s68.439,7.055,98.853,19.771C399.399,272.962,356.788,323.226,356.788,381.82z M488.367,473.458c-49.188,0-89.048-39.859-89.048-89.047s39.86-89.048,89.048-89.048s89.047,39.86,89.047,89.048S537.554,473.458,488.367,473.458z M488.367,337.694c-25.79,0-46.677,20.887-46.677,46.677c0,25.789,20.887,46.676,46.677,46.676c25.789,0,46.676-20.887,46.676-46.676C535.042,358.621,514.156,337.694,488.367,337.694z M271.846,384.411c0,25.789-20.887,46.676-46.676,46.676s-46.676-20.887-46.676-46.676c0-25.79,20.887-46.677,46.676-46.677C250.959,337.694,271.846,358.621,271.846,384.411z"/>
+          </svg>
+          <span>Tripadvisor</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <header class="main-header">
+    <div class="container flex-between">
+      <a href="https://www.namastehikingtrek.com/" class="logo-brand" aria-label="Namaste Hiking Trek">
+        <img src="images/logo.png" alt="Namaste Hiking Trek Logo" width="52" height="52">
+        <div class="logo-text-group">
+          <span class="brand-title">NAMASTE</span>
+          <span class="brand-subtitle">HIKING TREK</span>
+        </div>
+      </a>
+
+      <!-- Hamburger Menu Button -->
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav>
+        <ul class="nav-menu">
+          <!-- Mega Menu Dropdown for Nepal Treks -->
+          <li class="nav-item-dropdown mega-nav-item">
+            <div class="nav-link-row">
+              <a href="nepal-trekking-packages" class="nav-link">Nepal Treks <span class="nav-link-arrow-desktop">▾</span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Nepal Treks submenu">▾</button>
+            </div>
+            <!-- Mobile Accordion Menu for All Treks -->
+            <div class="mobile-accordion-menu">
+              <a href="nepal-trekking-packages" class="mobile-accordion-overview-link">Explore All 34+ Trek Packages →</a>
+              <div class="mobile-accordion-group-title">Popular Himalayan Treks</div>
+              <a href="treks/mera-peak-climbing" class="nav-dropdown-link"><span>Mera Peak Climbing</span> <span class="days-badge">18 DAYS</span></a>
+              <a href="treks/everest-base-camp-trek" class="nav-dropdown-link"><span>Everest Base Camp Trek</span> <span class="days-badge">14 DAYS</span></a>
+              <a href="treks/everest-base-camp-luxury-trek" class="nav-dropdown-link"><span>Everest Base Camp Luxury Trek</span> <span class="days-badge">16 DAYS</span></a>
+              <a href="treks/annapurna-base-camp-luxury-trek" class="nav-dropdown-link"><span>Annapurna Base Camp Luxury Trek</span> <span class="days-badge">13 DAYS</span></a>
+              <a href="treks/everest-base-camp-with-cho-la-pass-trek" class="nav-dropdown-link"><span>EBC with Cho La Pass Trek</span> <span class="days-badge">18 DAYS</span></a>
+              <a href="treks/annapurna-circuit-trek" class="nav-dropdown-link"><span>Annapurna Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
+              <a href="treks/manaslu-circuit-trek" class="nav-dropdown-link"><span>Manaslu Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
+              <a href="treks/annapurna-base-camp-trek" class="nav-dropdown-link"><span>Annapurna Base Camp Trek</span> <span class="days-badge">12 DAYS</span></a>
+              <a href="treks/langtang-valley-trek" class="nav-dropdown-link"><span>Langtang Valley Trek</span> <span class="days-badge">11 DAYS</span></a>
+              <a href="treks/ghorepani-poon-hill-trek" class="nav-dropdown-link"><span>Ghorepani Poon Hill Trek</span> <span class="days-badge">4 DAYS</span></a>
+              <a href="treks/mardi-himal-trek" class="nav-dropdown-link"><span>Mardi Base Camp Trek</span> <span class="days-badge">6 DAYS</span></a>
+              <a href="treks/everest-three-high-passes-trek" class="nav-dropdown-link"><span>Everest Three Passes Trek</span> <span class="days-badge">19 DAYS</span></a>
+              <a href="treks/kanchenjunga-base-camp-trek" class="nav-dropdown-link"><span>Kanchenjunga Base Camp Trek</span> <span class="days-badge">26 DAYS</span></a>
+            </div>
+            <div class="mega-menu-dropdown">
+              <div class="mega-menu-container">
+                
+                <!-- Left Sidebar Navigation -->
+                <div class="mega-menu-sidebar">
+                  <div class="mega-sidebar-item active" data-target="tab-popular">Popular Treks in Nepal</div>
+                  <div class="mega-sidebar-item" data-target="tab-annapurna">Annapurna</div>
+                  <div class="mega-sidebar-item" data-target="tab-everest">Everest</div>
+                  <div class="mega-sidebar-item" data-target="tab-manaslu">Manaslu</div>
+                  <div class="mega-sidebar-item" data-target="tab-langtang">Langtang</div>
+                  <div class="mega-sidebar-item" data-target="tab-kanchenjunga">Kanchenjunga</div>
+                  <div class="mega-sidebar-item" data-target="tab-dolpo">Dolpo</div>
+                  <div class="mega-sidebar-item" data-target="tab-makalu">Makalu</div>
+                  <div class="mega-sidebar-item" data-target="tab-rolwaling">Rolwaling</div>
+                  <div class="mega-sidebar-item" data-target="tab-farwest">Far West</div>
+                  <div class="mega-sidebar-item" data-target="tab-ganesh">Ganesh Himal</div>
+                </div>
+
+                <!-- Right Content Area -->
+                <div class="mega-menu-content-wrap">
+                  <div class="mega-top-bar">
+                    <a href="custom-plan" class="mega-talk-pill" style="display: inline-block; text-decoration: none;">Confused? Let's Talk ↗</a>
+                  </div>
+
+                  <!-- Tab 1: Popular Treks in Nepal (Default 4-Column Grid) -->
+                  <div class="mega-tab-content active" id="tab-popular">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">Two weeks Trek</div>
+                        <a href="treks/everest-base-camp-trek" class="mega-trek-link"><span>Everest Base Camp Trek</span> <span class="days-badge">14 DAYS</span></a>
+                        <a href="treks/manaslu-circuit-trek" class="mega-trek-link"><span>Manaslu Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
+                        <a href="treks/annapurna-circuit-trek" class="mega-trek-link"><span>Annapurna Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
+                        <a href="treks/annapurna-base-camp-trek" class="mega-trek-link"><span>Annapurna Base Camp Trek</span> <span class="days-badge">12 DAYS</span></a>
+                      </div>
+
+                      <div class="mega-col">
+                        <div class="mega-col-title">One week Treks</div>
+                        <a href="treks/langtang-valley-trek" class="mega-trek-link"><span>Langtang Valley Trek</span> <span class="days-badge">11 DAYS</span></a>
+                        <a href="treks/ghorepani-poon-hill-trek" class="mega-trek-link"><span>Ghorepani Poon Hill Trek</span> <span class="days-badge">4 DAYS</span></a>
+                        <a href="treks/mardi-himal-trek" class="mega-trek-link"><span>Mardi Base Camp Trek</span> <span class="days-badge">6 DAYS</span></a>
+                        <a href="treks/everest-view-trek" class="mega-trek-link"><span>Everest View Trek</span> <span class="days-badge">7 DAYS</span></a>
+                      </div>
+
+                      <div class="mega-col">
+                        <div class="mega-col-title">Remote and Unexplored</div>
+                        <a href="treks/kanchenjunga-base-camp-trek" class="mega-trek-link"><span>Kanchenjunga Base Camp Trek</span> <span class="days-badge">26 DAYS</span></a>
+                        <a href="treks/manaslu-tsum-valley-trek" class="mega-trek-link"><span>Manaslu Tsum Valley Trek</span> <span class="days-badge">18 DAYS</span></a>
+                        <a href="treks/nar-phu-valley-trek" class="mega-trek-link"><span>Narphu Valley Trek</span> <span class="days-badge">16 DAYS</span></a>
+                      </div>
+
+                      <div class="mega-col">
+                        <div class="mega-col-title">Camping Off the Grid – Extreme Wilderness</div>
+                        <a href="treks/dhaulagiri-circuit-trek" class="mega-trek-link"><span>Dhaulagiri Circuit Trek</span> <span class="days-badge">16 DAYS</span></a>
+                        <a href="treks/rolwaling-valley-trek" class="mega-trek-link"><span>Sherpani Col Pass Trek</span> <span class="days-badge">22 DAYS</span></a>
+                        <a href="dolpo-region-treks" class="mega-trek-link"><span>Upper Dolpo Circuit Trek</span> <span class="days-badge">24 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 2: Annapurna -->
+                  <div class="mega-tab-content" id="tab-annapurna">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">Classic Treks</div>
+                        <a href="treks/annapurna-base-camp-luxury-trek" class="mega-trek-link" style="color: #047857; font-weight: 700;"><span>Annapurna Base Camp Luxury Trek</span> <span class="days-badge" style="background: var(--color-copper-orange); color: white;">13 DAYS</span></a>
+                        <a href="treks/annapurna-base-camp-trek" class="mega-trek-link"><span>Annapurna Base Camp Trek</span> <span class="days-badge">12 DAYS</span></a>
+                        <a href="treks/annapurna-sanctuary-trek" class="mega-trek-link"><span>Annapurna Sanctuary Trek</span> <span class="days-badge">11 DAYS</span></a>
+                        <a href="treks/annapurna-circuit-trek" class="mega-trek-link"><span>Annapurna Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
+                        <a href="treks/annapurna-circuit-trek-with-tilicho-lake" class="mega-trek-link"><span>Annapurna Circuit with Tilicho Lake</span> <span class="days-badge">15 DAYS</span></a>
+                      </div>
+                      <div class="mega-col">
+                        <div class="mega-col-title">Short & Panoramic</div>
+                        <a href="treks/ghorepani-poon-hill-trek" class="mega-trek-link"><span>Ghorepani Poon Hill Trek</span> <span class="days-badge">4 DAYS</span></a>
+                        <a href="treks/mardi-himal-trek" class="mega-trek-link"><span>Mardi Himal Ridge Trek</span> <span class="days-badge">6 DAYS</span></a>
+                        <a href="treks/khopra-ridge-trek" class="mega-trek-link"><span>Khopra Ridge & Mohare Danda</span> <span class="days-badge">12 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 3: Everest -->
+                  <div class="mega-tab-content" id="tab-everest">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">High Expedition</div>
+                        <a href="treks/mera-peak-climbing" class="mega-trek-link"><span>Mera Peak Climbing</span> <span class="days-badge">18 DAYS</span></a>
+                        <a href="treks/everest-base-camp-trek" class="mega-trek-link"><span>Everest Base Camp Trek</span> <span class="days-badge">14 DAYS</span></a>
+                        <a href="treks/everest-base-camp-luxury-trek" class="mega-trek-link"><span>Everest Base Camp Luxury Trek</span> <span class="days-badge">16 DAYS</span></a>
+                        <a href="treks/everest-three-high-passes-trek" class="mega-trek-link"><span>Everest Three Passes Trek</span> <span class="days-badge">19 DAYS</span></a>
+                        <a href="treks/everest-base-camp-with-cho-la-pass-trek" class="mega-trek-link"><span>Everest Base Camp with Cho La Pass</span> <span class="days-badge">19 DAYS</span></a>
+                      </div>
+                      <div class="mega-col">
+                        <div class="mega-col-title">Scenic & Cultural</div>
+                        <a href="treks/gokyo-lakes-trek" class="mega-trek-link"><span>Gokyo Lakes Trek</span> <span class="days-badge">12 DAYS</span></a>
+                        <a href="treks/everest-view-trek" class="mega-trek-link"><span>Everest View Trek</span> <span class="days-badge">7 DAYS</span></a>
+                        <a href="treks/pikey-peak-trek" class="mega-trek-link"><span>Pikey Peak Panorama Trek</span> <span class="days-badge">9 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 4: Manaslu -->
+                  <div class="mega-tab-content" id="tab-manaslu">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">Circuit & Passes</div>
+                        <a href="treks/manaslu-circuit-trek" class="mega-trek-link"><span>Manaslu Circuit Trek</span> <span class="days-badge">13 DAYS</span></a>
+                        <a href="treks/manaslu-tsum-valley-trek" class="mega-trek-link"><span>Manaslu & Tsum Valley Combo</span> <span class="days-badge">18 DAYS</span></a>
+                      </div>
+                      <div class="mega-col">
+                        <div class="mega-col-title">Restricted Valley</div>
+                        <a href="treks/tsum-valley-trek" class="mega-trek-link"><span>Hidden Tsum Valley Trek</span> <span class="days-badge">18 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 5: Langtang -->
+                  <div class="mega-tab-content" id="tab-langtang">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">Valley & Lakes</div>
+                        <a href="treks/langtang-valley-trek" class="mega-trek-link"><span>Langtang Valley Trek</span> <span class="days-badge">11 DAYS</span></a>
+                        <a href="treks/gosaikunda-lake-trek" class="mega-trek-link"><span>Sacred Gosaikunda Lake Trek</span> <span class="days-badge">7 DAYS</span></a>
+                      </div>
+                      <div class="mega-col">
+                        <div class="mega-col-title">Heritage & Ridge</div>
+                        <a href="treks/tamang-heritage-trail-trek" class="mega-trek-link"><span>Tamang Heritage Trail</span> <span class="days-badge">11 DAYS</span></a>
+                        <a href="treks/helambu-trek" class="mega-trek-link"><span>Helambu Circuit Trek</span> <span class="days-badge">9 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 6: Kanchenjunga -->
+                  <div class="mega-tab-content" id="tab-kanchenjunga">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">Far Eastern Wilderness</div>
+                        <a href="treks/kanchenjunga-base-camp-trek" class="mega-trek-link"><span>Kanchenjunga Base Camp Trek</span> <span class="days-badge">26 DAYS</span></a>
+                        <a href="kanchenjunga-region-treks" class="mega-trek-link"><span>Kanchenjunga North & South</span> <span class="days-badge">22 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 7: Dolpo -->
+                  <div class="mega-tab-content" id="tab-dolpo">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">Trans-Himalayan Plateau</div>
+                        <a href="dolpo-region-treks" class="mega-trek-link"><span>Upper Dolpo Circuit Trek</span> <span class="days-badge">24 DAYS</span></a>
+                        <a href="dolpo-region-treks" class="mega-trek-link"><span>Lower Dolpo & Phoksundo Lake</span> <span class="days-badge">15 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 8: Makalu -->
+                  <div class="mega-tab-content" id="tab-makalu">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">High Alpine Sanctuary</div>
+                        <a href="treks/makalu-base-camp-trek" class="mega-trek-link"><span>Makalu Base Camp Trek</span> <span class="days-badge">16 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 9: Rolwaling -->
+                  <div class="mega-tab-content" id="tab-rolwaling">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">Glacial Pass Expedition</div>
+                        <a href="treks/rolwaling-valley-trek" class="mega-trek-link"><span>Rolwaling & Tashi Lapcha Pass</span> <span class="days-badge">19 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 10: Far West & Mustang -->
+                  <div class="mega-tab-content" id="tab-farwest">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">Forbidden Kingdom & Rara</div>
+                        <a href="treks/upper-mustang-trek" class="mega-trek-link"><span>Upper Mustang Kingdom Trek</span> <span class="days-badge">14 DAYS</span></a>
+                        <a href="treks/rara-lake-trek" class="mega-trek-link"><span>Rara Lake Wilderness Trek</span> <span class="days-badge">17 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 11: Ganesh Himal -->
+                  <div class="mega-tab-content" id="tab-ganesh">
+                    <div class="mega-content-grid">
+                      <div class="mega-col">
+                        <div class="mega-col-title">Ruby Valley & Foothills</div>
+                        <a href="treks/ruby-valley-trek" class="mega-trek-link"><span>Ganesh Himal Ruby Valley Trek</span> <span class="days-badge">11 DAYS</span></a>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Standard Tour Packages Dropdown -->
+          <li class="nav-item-dropdown">
+            <div class="nav-link-row">
+              <a href="nepal-tour-packages" class="nav-link">Nepal Tours <span class="nav-link-arrow-desktop">▾</span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Nepal Tours submenu">▾</button>
+            </div>
+            <div class="nav-dropdown-menu">
+              <a href="tour/kathmandu-pokhara-chitwan-tour" class="nav-dropdown-link">Best of Nepal (8 Days)</a>
+              <a href="tour/kathmandu-cultural-heritage-tour" class="nav-dropdown-link">Kathmandu Heritage (4 Days)</a>
+              <a href="tour/pokhara-valley-nature-tour" class="nav-dropdown-link">Pokhara Scenic (4 Days)</a>
+              <a href="tour/chitwan-national-park-safari" class="nav-dropdown-link">Chitwan Jungle Safari (3 Days)</a>
+              <a href="tour/nagarkot-sunrise-bhaktapur-tour" class="nav-dropdown-link">Nagarkot Sunrise (3 Days)</a>
+              <a href="tour/lumbini-birthplace-of-buddha-tour" class="nav-dropdown-link">Lumbini Buddhist Tour (4 Days)</a>
+              <a href="tour/nepal-luxury-helicopter-tour" class="nav-dropdown-link">Luxury Helicopter Tour (5 Days)</a>
+            </div>
+          </li>
+
+          <!-- Travel Guide Dropdown -->
+          <li class="nav-item-dropdown">
+            <div class="nav-link-row">
+              <a href="nepal-travel-guide" class="nav-link">Travel Guide <span class="nav-link-arrow-desktop">▾</span></a>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Travel Guide submenu">▾</button>
+            </div>
+            <div class="nav-dropdown-menu">
+              <a href="nepal-visa" class="nav-dropdown-link">Nepal Visa</a>
+              <a href="equipment-checklist" class="nav-dropdown-link">Equipment Checklist</a>
+              <a href="travel-insurance" class="nav-dropdown-link">Travel Insurance</a>
+              <a href="recommended-medical-kit" class="nav-dropdown-link">Recommended Medical Kit</a>
+            </div>
+          </li>
+
+          <!-- Company Info Dropdown (Non-page Trigger) -->
+          <li class="nav-item-dropdown">
+            <div class="nav-link-row">
+              <span class="nav-link">Company Info <span class="nav-link-arrow-desktop">▾</span></span>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Company Info submenu">▾</button>
+            </div>
+            <div class="nav-dropdown-menu">
+              <a href="why-us" class="nav-dropdown-link">Why Us</a>
+              <a href="about-us" class="nav-dropdown-link">About Us</a>
+              <a href="csr" class="nav-dropdown-link">CSR</a>
+              <a href="legal-documents" class="nav-dropdown-link">Legal Documents</a>
+              <a href="team" class="nav-dropdown-link">Meet Our Team</a>
+              <a href="careers" class="nav-dropdown-link">Careers & Jobs</a>
+              <a href="reviews" class="nav-dropdown-link">Reviews & Testimonials</a>
+            </div>
+          </li>
+
+          <!-- Resources Dropdown (Non-page Trigger) -->
+          <li class="nav-item-dropdown">
+            <div class="nav-link-row">
+              <span class="nav-link">Resources <span class="nav-link-arrow-desktop">▾</span></span>
+              <button type="button" class="mobile-dropdown-arrow" aria-label="Toggle Resources submenu">▾</button>
+            </div>
+            <div class="nav-dropdown-menu">
+              <a href="blogs" class="nav-dropdown-link">Blog</a>
+              <a href="news" class="nav-dropdown-link">News</a>
+            </div>
+          </li>
+          <li><a href="contact" class="nav-link">Contact Us</a></li>
+
+          <!-- Mobile Drawer Action Strip -->
+          <li class="mobile-nav-drawer-actions">
+            <a href="fixed-departures" class="btn btn-outline mobile-drawer-cta" style="justify-content: center;">
+              <span>Fixed Departures</span>
+            </a>
+            <a href="custom-plan" class="btn btn-primary mobile-drawer-cta">
+              <span>Plan Your Trip</span> <span>↗</span>
+            </a>
+            <a href="https://wa.me/9779849009919" target="_blank" class="mobile-drawer-whatsapp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="custom-plan" class="btn btn-primary">Plan Your Trip</a>
+      </div>
+    </div>
+  </header>
+  <!-- SITE_HEADER_END -->
+
+  <main>
+    <!-- Editorial Hero Banner -->
+    <section class="news-hero">
+      <div class="container">
+        <div class="news-hero-inner">
+          <h1 class="news-hero-title">
+            Himalayan Trekking News &amp; <span>Trail Updates</span>
+          </h1>
+          <p class="news-hero-desc">
+            Official trail advisories, Nepal permit announcements, Lukla flight schedules, seasonal departure news, and community dispatches from our Kathmandu operations desk.
+          </p>
+
+          <div class="news-hero-actions">
+            <a href="news/nepal-trekking-permits-and-flight-logistics-update-2027" class="news-hero-btn-primary">
+              <span>Read Latest Advisory</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#latest-news" class="news-hero-btn-glass">
+              <span>Browse All Dispatches</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured News Story -->
+    <section id="featured-news" class="section-padding" style="padding-bottom: 40px;">
+      <div class="container">
+        <article class="card news-featured-card">
+          <div class="news-featured-media">
+            <img src="images/treks/everest-base-camp/everest-base-camp-ama-dablam-view-pangboche-33.jpg" alt="View of Ama Dablam along the Everest Base Camp trail near Pangboche, Nepal">
+          </div>
+          <div class="news-featured-body">
+            <span class="news-badge">Trail &amp; Permits</span>
+            <h2 class="news-featured-title">
+              Nepal Trekking Permits, Lukla Flight Logistics &amp; Spring 2027 Trail Update
+            </h2>
+            <p class="news-featured-desc">
+              Essential pre-season advisory covering Everest, Annapurna, Manaslu, and Langtang permits, Ramechhap (Manthali) peak-season Lukla transfers, and buffer-day planning.
+            </p>
+            <p class="news-featured-meta">
+              By Lal Gurung · Published Jan 1, 2027
+            </p>
+            <div>
+              <a href="news/nepal-trekking-permits-and-flight-logistics-update-2027" class="btn btn-primary" style="padding: 10px 22px;">Read Full Story →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Latest News & Dispatches Grid -->
+    <section id="latest-news" class="section-padding" style="padding-top: 20px;">
+      <div class="container">
+        <div class="news-list-header">
+          <h2 class="section-title" style="font-size: 1.8rem; margin: 0;">Latest News &amp; Dispatches</h2>
+          <div class="news-filter-bar" role="group" aria-label="Filter news by category">
+            <button type="button" class="news-filter-btn" data-filter="all" aria-pressed="true">All News</button>
+            <button type="button" class="news-filter-btn" data-filter="trail-permits" aria-pressed="false">Trail &amp; Permits</button>
+            <button type="button" class="news-filter-btn" data-filter="seasonal-updates" aria-pressed="false">Seasonal Updates</button>
+            <button type="button" class="news-filter-btn" data-filter="company-community" aria-pressed="false">Company &amp; Community</button>
+          </div>
+        </div>
+
+        <div class="grid grid-3" id="news-container">
+
+          <!-- Dispatch 1 -->
+          <article class="card news-card" data-category="trail-permits">
+            <div class="news-card-media">
+              <img src="images/treks/everest-base-camp/everest-base-camp-ama-dablam-view-pangboche-33.jpg" alt="Ama Dablam view near Pangboche on the Everest Base Camp trail" loading="lazy">
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-meta-row">
+                <span class="news-card-cat">Trail &amp; Permits</span>
+                <span class="news-card-date">Jan 1, 2027</span>
+              </div>
+              <h3 class="news-card-title">Nepal Trekking Permits, Lukla Flight Logistics &amp; Spring 2027 Trail Update</h3>
+              <p class="news-card-excerpt">
+                Region-by-region permit checklists, peak-season Manthali flight guidance, and licensed guide requirements before you fly to Kathmandu.
+              </p>
+              <a href="news/nepal-trekking-permits-and-flight-logistics-update-2027" class="news-card-link">Read Story →</a>
+            </div>
+          </article>
+
+          <!-- Dispatch 2 -->
+          <article class="card news-card" data-category="seasonal-updates">
+            <div class="news-card-media">
+              <img src="images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-manang-gate-15.jpg" alt="Trekking group arriving at the Manang village gate on the Annapurna Circuit" loading="lazy">
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-meta-row">
+                <span class="news-card-cat">Seasonal Updates</span>
+                <span class="news-card-date">Dec 28, 2026</span>
+              </div>
+              <h3 class="news-card-title">Spring 2027 Fixed Departures Open for Everest, Annapurna &amp; Manaslu</h3>
+              <p class="news-card-excerpt">
+                Small-group departure windows for March–May 2027, route highlights, and solo-traveler booking options across Nepal's top trails.
+              </p>
+              <a href="news/spring-2027-fixed-departures-everest-annapurna-manaslu" class="news-card-link">Read Story →</a>
+            </div>
+          </article>
+
+          <!-- Dispatch 3 -->
+          <article class="card news-card" data-category="company-community">
+            <div class="news-card-media">
+              <img src="images/csr/csr-winter-jackets-team.webp" alt="Namaste Hiking Trek team distributing winter jackets during community outreach" loading="lazy">
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-meta-row">
+                <span class="news-card-cat">Company &amp; Community</span>
+                <span class="news-card-date">Dec 18, 2026</span>
+              </div>
+              <h3 class="news-card-title">Namaste Hiking Trek Completes Annual Winter Jackets &amp; School Supplies Drive</h3>
+              <p class="news-card-excerpt">
+                Our team delivered warm jackets and classroom stationery to rural students while reinforcing ethical porter welfare standards.
+              </p>
+              <a href="news/winter-school-supplies-and-porter-welfare-drive-dhading" class="news-card-link">Read Story →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section style="background-color: var(--color-primary-dark); color: white; padding: 60px 0; text-align: center;">
+      <div class="container">
+        <h2 style="font-size: 1.8rem; color: white; margin-bottom: 10px;">Subscribe to Himalayan Trail Updates</h2>
+        <p style="color: var(--color-neutral-300); max-width: 600px; margin: 0 auto 24px auto;">
+          Get seasonal trail alerts, permit news, Lukla flight advisories, and departure announcements delivered straight to your inbox.
+        </p>
+        <form id="news-newsletter-form" style="display: flex; justify-content: center; gap: 12px; max-width: 500px; margin: 0 auto;">
+          <input type="email" name="email" data-field-label="Email Address" placeholder="Enter your email address" class="form-input" style="background: white;" required>
+          <button type="submit" class="btn btn-primary" style="white-space: nowrap;">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inquiry Modal -->
+  <div id="inquiry-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <h3 style="font-size: 1.5rem; margin-bottom: 6px;">Ask Our Kathmandu Operations Desk</h3>
+      <p style="font-size: 0.9rem; color: var(--color-neutral-600); margin-bottom: 20px;">
+        Need clarification on current trail conditions, permits, or flight transfers? Send us a quick message.
+      </p>
+      <form id="inquiry-form">
+        <div class="filter-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="inq-name">Full Name *</label>
+            <input type="text" id="inq-name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inq-email">Email Address *</label>
+            <input type="email" id="inq-email" class="form-input" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Submit Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Luxury Footer -->
+  <!-- SITE_FOOTER_START -->
+  <footer class="site-luxury-footer">
+
+    <!-- Layer 0 / Pre-Footer: Associations Bar (Authentic Industry & Regulatory Accreditations) -->
+    <div class="footer-associations-bar">
+      <div class="container">
+        <h2 class="associations-title">We're Associated With</h2>
+        <p class="associations-subtitle">Officially licensed, accredited, and affiliated with national tourism boards and global sustainable adventure alliances • <a href="legal-documents" style="color: #047857; font-weight: 700; text-decoration: underline; margin-left: 4px;">View Legal Certificates & Licenses ↗</a></p>
+        <div class="associations-grid">
+
+          <!-- 1. Government of Nepal -->
+          <a href="https://www.tourismdepartment.gov.np/" target="_blank" rel="noopener" class="association-card" title="Government of Nepal - Department of Tourism">
+            <img loading="lazy" src="images/associations/logo-nepal-gov.svg" alt="Government of Nepal - Department of Tourism" class="assoc-logo-img">
+          </a>
+
+          <!-- 2. Nepal Tourism Board -->
+          <a href="https://ntb.gov.np/" target="_blank" rel="noopener" class="association-card" title="Nepal Tourism Board (NTB)">
+            <img loading="lazy" src="images/associations/logo-ntb.svg" alt="Nepal Tourism Board (NTB)" class="assoc-logo-img">
+          </a>
+
+          <!-- 3. TAAN -->
+          <a href="https://www.taan.org.np/" target="_blank" rel="noopener" class="association-card" title="Trekking Agencies' Association of Nepal (TAAN)">
+            <img loading="lazy" src="images/associations/logo-taan.jpg" alt="TAAN - Trekking Agencies' Association of Nepal" class="assoc-logo-img assoc-logo-taan">
+          </a>
+
+          <!-- 4. NMA -->
+          <a href="https://www.nepalmountaineering.org/" target="_blank" rel="noopener" class="association-card" title="Nepal Mountaineering Association (NMA)">
+            <img loading="lazy" src="images/associations/logo-nma.png" alt="NMA - Nepal Mountaineering Association" class="assoc-logo-img assoc-logo-nma">
+          </a>
+
+          <!-- 5. NATHM -->
+          <a href="https://nathm.gov.np/" target="_blank" rel="noopener" class="association-card" title="Nepal Academy of Tourism and Hotel Management (NATHM)">
+            <img loading="lazy" src="images/associations/logo-nathm.jpg" alt="NATHM - Guide Training &amp; Licensing" class="assoc-logo-img">
+          </a>
+
+          <!-- 6. HRA -->
+          <a href="https://www.himalayanrescue.org/" target="_blank" rel="noopener" class="association-card" title="Himalayan Rescue Association Nepal (HRA)">
+            <img loading="lazy" src="images/associations/logo-hra.png" alt="HRA - Himalayan Rescue Association Nepal" class="assoc-logo-img">
+          </a>
+
+          <!-- 7. Travelife Certified -->
+          <a href="https://www.travelife.info/" target="_blank" rel="noopener" class="association-card" title="Travelife Certified - Sustainability in Tourism">
+            <img loading="lazy" src="images/associations/logo-travelife.png" alt="Travelife Certified - Excellence in Sustainability" class="assoc-logo-img">
+          </a>
+
+          <!-- 8. ATTA -->
+          <a href="https://www.adventuretravel.biz/" target="_blank" rel="noopener" class="association-card" title="Adventure Travel Trade Association (ATTA Member)">
+            <img loading="lazy" src="images/associations/logo-atta.png" alt="ATTA - Adventure Travel Trade Association" class="assoc-logo-img">
+          </a>
+
+          <!-- 9. KEEP -->
+          <a href="https://keepnepal.org/" target="_blank" rel="noopener" class="association-card" title="Kathmandu Environmental Education Project (KEEP)">
+            <img loading="lazy" src="images/associations/logo-keep.svg" alt="KEEP - Kathmandu Environmental Education Project" class="assoc-logo-img">
+          </a>
+
+          <!-- 10. PATA -->
+          <a href="https://pata.org.np/" target="_blank" rel="noopener" class="association-card" title="Pacific Asia Travel Association (PATA Nepal Chapter)">
+            <img loading="lazy" src="images/associations/logo-pata.png" alt="PATA - Pacific Asia Travel Association Nepal Chapter" class="assoc-logo-img">
+          </a>
+
+          <!-- 11. ATCF -->
+          <a href="https://adventuretravelconservationfund.org/" target="_blank" rel="noopener" class="association-card" title="Adventure Travel Conservation Fund (ATCF)">
+            <img loading="lazy" src="images/associations/logo-atcf.png" alt="ATCF - Adventure Travel Conservation Fund" class="assoc-logo-img assoc-logo-atcf">
+          </a>
+
+          <!-- 12. Sustainable Travel International -->
+          <a href="https://sustainabletravel.org/" target="_blank" rel="noopener" class="association-card" title="Sustainable Travel International">
+            <img loading="lazy" src="images/associations/logo-sustainable-travel.svg" alt="Sustainable Travel International" class="assoc-logo-img">
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 1: Pre-Footer Mountain Hero CTA -->
+    <section class="footer-hero-cta">
+      <!-- Vector Panoramic Geometric Origami Mountains Overlay -->
+      <div class="footer-mountain-bg" aria-hidden="true"></div>
+
+      <div class="footer-hero-container">
+        <div class="footer-hero-eyebrow">
+          <span class="footer-hero-dash"></span>
+          <span>Your Himalayan Journey Starts Here</span>
+        </div>
+        <h2 class="footer-hero-title">
+          The mountains are calling.
+          <span class="title-accent">Make the journey yours.</span>
+        </h2>
+        <p class="footer-hero-subtitle">
+          The perfect trek isn't one-size-fits-all. Find your trail, travel at your pace, and experience the Himalayas your way.
+        </p>
+        <div class="footer-hero-actions">
+          <a href="custom-plan" class="btn-footer-custom" style="text-decoration: none;">
+            <span>Plan Your Custom Trek</span>
+            <span>↗</span>
+          </a>
+          <a href="nepal-trekking-packages" class="btn-footer-explore">
+            <span>Explore All Treks</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <!-- Recommended On Platform Trust Bar (8 Real Logos) -->
+        <div class="footer-recommended-strip">
+          <span class="recommended-label">Recommended on:</span>
+          <div class="recommended-logos-row">
+            <!-- 1. TripAdvisor -->
+            <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer" class="rec-logo-item" title="Recommended on TripAdvisor">
+              <img loading="lazy" decoding="async" width="140" height="28" src="images/recommended/tripadvisor.svg" alt="TripAdvisor" class="rec-logo-img" style="height: 28px;">
+            </a>
+
+            <!-- 2. Google -->
+            <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer" class="rec-logo-item" title="Recommended on Google">
+              <img loading="lazy" decoding="async" width="80" height="25" src="images/recommended/google.svg" alt="Google" class="rec-logo-img" style="height: 25px;">
+            </a>
+
+            <!-- 3. Bookmundi -->
+            <a href="https://www.bookmundi.com/" target="_blank" rel="noopener noreferrer" class="rec-logo-item" title="Recommended on Bookmundi">
+              <img loading="lazy" decoding="async" width="120" height="28" src="images/recommended/bookmundi.svg" alt="Bookmundi" class="rec-logo-img" style="height: 28px;">
+            </a>
+
+            <!-- 4. MyRealTrip -->
+            <a href="https://www.myrealtrip.com/" target="_blank" rel="noopener noreferrer" class="rec-logo-item" title="Recommended on MyRealTrip">
+              <img loading="lazy" decoding="async" width="110" height="24" src="images/recommended/myrealtrip.svg" alt="MyRealTrip" class="rec-logo-img" style="height: 24px;">
+            </a>
+
+            <!-- 5. GetYourGuide -->
+            <a href="https://www.getyourguide.com/" target="_blank" rel="noopener noreferrer" class="rec-logo-item" title="Recommended on GetYourGuide">
+              <img loading="lazy" decoding="async" width="120" height="24" src="images/recommended/getyourguide.svg" alt="GetYourGuide" class="rec-logo-img" style="height: 24px;">
+            </a>
+
+            <!-- 6. TourRadar -->
+            <a href="https://www.tourradar.com/" target="_blank" rel="noopener noreferrer" class="rec-logo-item" title="Recommended on TourRadar">
+              <img loading="lazy" decoding="async" width="115" height="25" src="images/recommended/tourradar.svg" alt="TourRadar" class="rec-logo-img" style="height: 25px;">
+            </a>
+
+            <!-- 7. Trustpilot -->
+            <a href="https://www.trustpilot.com/" target="_blank" rel="noopener noreferrer" class="rec-logo-item" title="Recommended on Trustpilot">
+              <img loading="lazy" decoding="async" width="100" height="25" src="images/recommended/trustpilot.svg" alt="Trustpilot" class="rec-logo-img" style="height: 25px;">
+            </a>
+
+            <!-- 8. Viator -->
+            <a href="https://www.viator.com/" target="_blank" rel="noopener noreferrer" class="rec-logo-item" title="Recommended on Viator">
+              <img loading="lazy" decoding="async" width="90" height="25" src="images/recommended/viator.svg" alt="Viator" class="rec-logo-img" style="height: 25px;">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layer 2: 3-Column Value & Quick Assistance Bar -->
+    <section class="footer-value-bar">
+      <div class="footer-value-grid">
+        <!-- Item 1: Local Perspective -->
+        <a href="about-us" class="footer-value-item">
+          <div class="footer-value-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </div>
+          <div>
+            <div class="footer-value-title">Explore with local perspective</div>
+            <div class="footer-value-sub">Experience more than the viewpoint</div>
+          </div>
+        </a>
+
+        <!-- Item 2: Right Route -->
+        <a href="trekking-regions-nepal" class="footer-value-item">
+          <div class="footer-value-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+              <line x1="8" y1="2" x2="8" y2="18"></line>
+              <line x1="16" y1="6" x2="16" y2="22"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="footer-value-title">Find the right route for you</div>
+            <div class="footer-value-sub">Compare regions, routes and seasons</div>
+          </div>
+        </a>
+
+        <!-- Item 3: Questions -->
+        <a href="https://wa.me/9779849009919" target="_blank" rel="noopener" class="footer-value-item">
+          <div class="footer-value-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="footer-value-title">Questions before you go?</div>
+            <div class="footer-value-sub">Connect with our trekking team</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Layer 3: Brand Lockup & 4-Column Directory -->
+    <div class="footer-main-directory">
+
+      <!-- Brand Column -->
+      <div class="footer-brand-box">
+        <a href="https://www.namastehikingtrek.com/" class="footer-logo-link">
+          <img src="images/logo.png" alt="Namaste Hiking Trek Logo" class="footer-logo-img" width="46" height="46">
+          <div class="footer-logo-text">
+            <span class="footer-logo-main">NAMASTE</span>
+            <span class="footer-logo-sub">HIKING TREK</span>
+          </div>
+        </a>
+        <p class="footer-brand-mission">
+          More than a destination. Discover the people, places and moments that make a Himalayan journey unforgettable.
+        </p>
+
+        <a href="https://wa.me/9779849009919" target="_blank" rel="noopener" class="footer-contact-link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Speak with our team ↗</span>
+        </a>
+
+        <a href="custom-plan" class="footer-contact-link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Send a trek inquiry ↗</span>
+        </a>
+
+        <a href="mailto:info@namastehikingtrek.com" class="footer-contact-link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>info@namastehikingtrek.com</span>
+        </a>
+
+        <!-- Social Media Badges (Real Logos & Authentic Brand Colors) -->
+        <div class="footer-social-row">
+          <!-- 1. Facebook -->
+          <a href="https://www.facebook.com/profile.php?id=61567404111243" target="_blank" rel="noopener noreferrer" class="footer-social-badge social-facebook" title="Facebook" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="11" fill="#FFFFFF"/>
+              <path d="M13.4 20v-7.3h2.4l.4-2.8h-2.8V8.1c0-.8.2-1.4 1.4-1.4h1.5V4.2c-.3 0-1.1-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.4V20h3z" fill="#3B5998"/>
+            </svg>
+          </a>
+
+          <!-- 2. X (Twitter) -->
+          <a href="https://x.com/namastehiking" target="_blank" rel="noopener noreferrer" class="footer-social-badge social-x" title="X (Twitter)" aria-label="X (Twitter)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+
+          <!-- 3. Instagram -->
+          <a href="https://www.instagram.com/namastehikingtrek" target="_blank" rel="noopener noreferrer" class="footer-social-badge social-instagram" title="Instagram" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2.5"></line>
+            </svg>
+          </a>
+
+          <!-- 4. LinkedIn -->
+          <a href="https://www.linkedin.com/company/namaste-hiking-trek" target="_blank" rel="noopener noreferrer" class="footer-social-badge social-linkedin" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+
+          <!-- 5. YouTube -->
+          <a href="https://www.youtube.com/@namastehikingtrek" target="_blank" rel="noopener noreferrer" class="footer-social-badge social-youtube" title="YouTube" aria-label="YouTube">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+
+          <!-- 6. Pinterest -->
+          <a href="https://www.pinterest.com/namastehikingtrek" target="_blank" rel="noopener noreferrer" class="footer-social-badge social-pinterest" title="Pinterest" aria-label="Pinterest">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 1: Popular Treks -->
+      <div class="footer-nav-col">
+        <h4 class="footer-col-title">Popular treks</h4>
+        <button class="footer-accordion-btn" aria-expanded="false">
+          <span>Popular treks</span>
+          <span class="accordion-toggle-icon">+</span>
+        </button>
+        <ul class="footer-links-list">
+          <li><a href="treks/everest-base-camp-trek">Everest Base Camp Trek</a></li>
+          <li><a href="treks/annapurna-base-camp-trek">Annapurna Base Camp Trek</a></li>
+          <li><a href="treks/annapurna-circuit-trek">Annapurna Circuit Trek</a></li>
+          <li><a href="treks/manaslu-circuit-trek">Manaslu Circuit Trek</a></li>
+          <li><a href="treks/langtang-valley-trek">Langtang Valley Trek</a></li>
+          <li><a href="nepal-trekking-packages" class="footer-explore-all">View all trek packages →</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Trekking Regions -->
+      <div class="footer-nav-col">
+        <h4 class="footer-col-title"><a href="trekking-regions-nepal" class="footer-col-title-link">Trekking regions</a></h4>
+        <div class="footer-accordion-header">
+          <a href="trekking-regions-nepal" class="footer-accordion-link">Trekking regions</a>
+          <button type="button" class="footer-accordion-btn" aria-expanded="false" aria-label="Toggle Trekking regions links">
+            <span class="accordion-toggle-icon">+</span>
+          </button>
+        </div>
+        <ul class="footer-links-list">
+          <li><a href="everest-region-treks">Everest Region</a></li>
+          <li><a href="annapurna-region-treks">Annapurna Region</a></li>
+          <li><a href="manaslu-region-treks">Manaslu Region</a></li>
+          <li><a href="langtang-region-treks">Langtang Region</a></li>
+          <li><a href="mustang-region-treks">Mustang Region</a></li>
+          <li><a href="dolpo-region-treks">Dolpo Region</a></li>
+          <li><a href="kanchenjunga-region-treks">Kanchenjunga Region</a></li>
+          <li><a href="makalu-region-treks">Makalu Region</a></li>
+          <li><a href="rolwaling-region-treks">Rolwaling Region</a></li>
+          <li><a href="ganesh-himal-region-treks">Ganesh Himal Region</a></li>
+          <li><a href="restricted-area-treks-nepal">Restricted Area Treks</a></li>
+          <li><a href="peak-climbing-nepal">Peak Climbing</a></li>
+          <li><a href="trekking-regions-nepal" class="footer-explore-all">All destinations →</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Plan Your Trek -->
+      <div class="footer-nav-col">
+        <h4 class="footer-col-title">Plan your trek</h4>
+        <button class="footer-accordion-btn" aria-expanded="false">
+          <span>Plan your trek</span>
+          <span class="accordion-toggle-icon">+</span>
+        </button>
+        <ul class="footer-links-list">
+          <li><a href="fixed-departures">Fixed Departures</a></li>
+          <li><a href="nepal-travel-guide">Nepal Travel Guide</a></li>
+          <li><a href="nepal-visa">Nepal Visa Guide</a></li>
+          <li><a href="equipment-checklist">Trekking Packing List</a></li>
+          <li><a href="recommended-medical-kit">Medical Kit &amp; Altitude</a></li>
+          <li><a href="travel-insurance">Travel Insurance</a></li>
+          <li><a href="nepal-travel-guide" class="footer-explore-all">Travel resources →</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Company & Support -->
+      <div class="footer-nav-col">
+        <h4 class="footer-col-title">Company &amp; support</h4>
+        <button class="footer-accordion-btn" aria-expanded="false">
+          <span>Company &amp; support</span>
+          <span class="accordion-toggle-icon">+</span>
+        </button>
+        <ul class="footer-links-list">
+          <li><a href="about-us">Our Story</a></li>
+          <li><a href="why-us">Why Us</a></li>
+          <li><a href="team">Meet Our Team</a></li>
+          <li><a href="csr">CSR</a></li>
+          <li><a href="legal-documents">Official Registrations & Legal Docs</a></li>
+          <li><a href="reviews">Traveler Reviews</a></li>
+          <li><a href="about-us#sustainability">Responsible Travel</a></li>
+          <li><a href="news">News &amp; Trail Updates</a></li>
+          <li><a href="contact">Contact Us</a></li>
+          <li><a href="nepal-travel-guide#faq" class="footer-explore-all">Frequently asked questions →</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Layer 4: Floating "The Trail Notes" Card -->
+    <div class="footer-newsletter-wrapper">
+      <div class="footer-newsletter-card">
+        <div>
+          <div class="footer-news-eyebrow">The Trail Notes</div>
+          <h3 class="footer-news-title">A little more Himalaya in your inbox.</h3>
+          <p class="footer-news-sub">Seasonal trekking ideas, practical travel advice and inspiring mountain stories. Unsubscribe anytime.</p>
+        </div>
+        <div class="footer-news-form-col">
+          <label for="newsletter-email" class="footer-news-label">Email address</label>
+          <form id="trail-notes-form" class="footer-news-form" novalidate>
+            <input type="email" id="newsletter-email" class="footer-news-input" placeholder="Your email address" required>
+            <button type="submit" class="footer-news-btn">
+              <span>Get Trail Notes</span>
+              <span>→</span>
+            </button>
+          </form>
+          <span class="footer-news-footnote">Only helpful travel emails. No spam.</span>
+          <div id="newsletter-feedback" class="footer-feedback-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 5: Trust & Values Strip -->
+    <div class="footer-trust-strip">
+      <div class="footer-trust-header">
+        <span class="footer-trust-eyebrow">Travel With Confidence</span>
+        <span class="footer-trust-sub">Know who you're traveling with.</span>
+      </div>
+      <div class="footer-trust-badges">
+        <!-- Badge 1: Stories -->
+        <a href="reviews" class="footer-trust-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Traveler stories ↗</span>
+        </a>
+
+        <!-- Badge 2: Team -->
+        <a href="team" class="footer-trust-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Meet the team ↗</span>
+        </a>
+
+        <!-- Badge 3: Responsible -->
+        <a href="about-us#sustainability" class="footer-trust-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 22s8-4 12-4 8 4 8 4"></path>
+            <path d="M12 2v14"></path>
+            <path d="M4.93 10.93a10 10 0 0 1 14.14 0"></path>
+          </svg>
+          <span>Responsible travel ↗</span>
+        </a>
+
+        <!-- Badge 4: Terms -->
+        <a href="terms-and-conditions" class="footer-trust-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span>Booking terms ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Layer 6: Sub-Footer Legal & Ambient Watermark -->
+    <div class="footer-bottom-wrapper">
+      <div class="footer-bottom-bar">
+        <div>&copy; 2026 Namaste Hiking Trek. All rights reserved.</div>
+        <div class="footer-bottom-legal">
+          <a href="privacy-policy">Privacy</a>
+          <a href="terms-and-conditions">Terms</a>
+          <a href="terms-and-conditions#cancellation">Booking &amp; cancellation</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </div>
+      </div>
+      <!-- Giant Ambient Watermark -->
+      <div class="footer-ambient-watermark">NAMASTE</div>
+    </div>
+
+  </footer>
+
+  <!-- Floating WhatsApp Support Button (Bottom-Right) -->
+  <a id="nht-wa-float"
+     class="nht-wa-float"
+     href="https://wa.me/9779849009919"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Need help? Chat with Lal Gurung and Kamal Gurung on WhatsApp (Online now)">
+    <span class="nht-wa-pill" aria-hidden="true">
+      <span class="nht-wa-avatars">
+        <img class="nht-wa-avatar nht-wa-avatar--front" src="images/team/lal-gurung-avatar.webp" alt="Lal Gurung" width="44" height="44" loading="lazy" decoding="async">
+        <img class="nht-wa-avatar nht-wa-avatar--back" src="images/team/kamal-gurung-avatar.webp" alt="Kamal Gurung" width="44" height="44" loading="lazy" decoding="async">
+      </span>
+      <span class="nht-wa-copy">
+        <span class="nht-wa-title">Need help?</span>
+        <span class="nht-wa-status"><span class="nht-wa-dot"></span><span>Online now</span></span>
+      </span>
+    </span>
+    <span class="nht-wa-circle" aria-hidden="true">
+      <svg class="nht-wa-icon" viewBox="0 0 256 258" width="31" height="31" fill="none" aria-hidden="true">
+        <path fill="#ffffff" d="M1.07 127.416c-.007 22.457 5.86 44.38 17.014 63.704L0 257.147l67.571-17.717c18.618 10.151 39.58 15.503 60.91 15.511h.055c70.248 0 127.434-57.168 127.464-127.423c.012-34.048-13.236-66.065-37.3-90.15C194.633 13.286 162.633.014 128.536 0C58.276 0 1.099 57.16 1.071 127.416m40.24 60.376l-2.523-4.005c-10.606-16.864-16.204-36.352-16.196-56.363C22.614 69.029 70.138 21.52 128.576 21.52c28.3.012 54.896 11.044 74.9 31.06c20.003 20.018 31.01 46.628 31.003 74.93c-.026 58.395-47.551 105.91-105.943 105.91h-.042c-19.013-.01-37.66-5.116-53.922-14.765l-3.87-2.295l-40.098 10.513z"/>
+        <path fill="#ffffff" d="M96.678 74.148c-2.386-5.303-4.897-5.41-7.166-5.503c-1.858-.08-3.982-.074-6.104-.074c-2.124 0-5.575.799-8.492 3.984c-2.92 3.188-11.148 10.892-11.148 26.561s11.413 30.813 13.004 32.94c1.593 2.123 22.033 35.307 54.405 48.073c26.904 10.609 32.379 8.499 38.218 7.967c5.84-.53 18.844-7.702 21.497-15.139c2.655-7.436 2.655-13.81 1.859-15.142c-.796-1.327-2.92-2.124-6.105-3.716s-18.844-9.298-21.763-10.361c-2.92-1.062-5.043-1.592-7.167 1.597c-2.124 3.184-8.223 10.356-10.082 12.48c-1.857 2.129-3.716 2.394-6.9.801c-3.187-1.598-13.444-4.957-25.613-15.806c-9.468-8.442-15.86-18.867-17.718-22.056c-1.858-3.184-.199-4.91 1.398-6.497c1.431-1.427 3.186-3.719 4.78-5.578c1.588-1.86 2.118-3.187 3.18-5.311c1.063-2.126.531-3.986-.264-5.579c-.798-1.593-6.987-17.343-9.819-23.64"/>
+      </svg>
+    </span>
+  </a>
+  <!-- SITE_FOOTER_END -->
+
+  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.news-filter-btn'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#news-container .news-card'));
+      if (!buttons.length || !cards.length) return;
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter') || 'all';
+          buttons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var category = card.getAttribute('data-category') || '';
+            card.hidden = filter !== 'all' && category !== filter;
+          });
+        });
+      });
+    })();
+  </script>
+  <script src="js/form-delivery.js"></script>
+  <script type="module" src="js/inquiry-modal.js"></script>
+  <script src="js/header-scroll.js"></script>
+  <script src="js/mega-menu.js"></script>
+  <script src="js/footer-interactions.js"></script>
+  <script src="js/faq-accordion.js"></script>
+  <script src="js/festive.js?v=3" defer></script>
+</body>
+</html>

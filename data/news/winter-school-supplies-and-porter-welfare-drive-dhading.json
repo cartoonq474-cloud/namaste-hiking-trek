@@ -1,0 +1,143 @@
+{
+  "slug": "winter-school-supplies-and-porter-welfare-drive-dhading",
+  "category": "Company & Community",
+  "title": "Namaste Hiking Trek Completes Annual Winter Jackets & School Supplies Drive",
+  "seoTitle": "Namaste Hiking Trek Completes Annual Winter Jackets & School Supplies Drive — Namaste Hiking Trek",
+  "seoDescription": "Our team delivered warm winter jackets, notebooks, and classroom stationery to rural students while reinforcing TAAN-aligned ethical porter welfare standards.",
+  "author": {
+    "name": "Lal Gurung",
+    "shortName": "Lal",
+    "role": "Founder & Head of Trekking Operations",
+    "badge": "NATHM Licensed Guide",
+    "credentials": [
+      "20+ Years Experience",
+      "100+ Everest Treks",
+      "80+ Annapurna Treks"
+    ],
+    "avatar": "../images/team/lal-gurung.avif",
+    "profileUrl": "../team/lal-gurung",
+    "bio": "Born in Dhading, Lal Gurung began his mountain career over two decades ago and has led 100+ Everest and 80+ Annapurna expeditions. As a NATHM-licensed guide and founder of Namaste Hiking Trek, he oversees route planning, safety briefings, and high-altitude logistics across Nepal."
+  },
+  "updatedDate": "18 December 2026",
+  "isoDate": "2026-12-18",
+  "coverImage": "../images/csr/csr-winter-jackets-team.webp",
+  "coverAlt": "Namaste Hiking Trek team preparing warm winter jackets for rural school students",
+  "intro": [
+    "As winter temperatures settled across the mid-hills of Nepal, our guides and Kathmandu office team wrapped up our annual community outreach drive—delivering insulated winter jackets, notebooks, and essential classroom stationery to local students.",
+    "Alongside our education initiatives, we continue to strengthen fair-wage, equipment, and insurance protections for every porter and support crew member walking our trails."
+  ],
+  "keyTakeaways": {
+    "title": "Key Takeaways",
+    "items": [
+      "<strong>Direct community delivery:</strong> Team members personally handed over winter jackets and stationery kits to students and teachers—zero middlemen.",
+      "<strong>Year-round education focus:</strong> Support prioritizes practical classroom needs that help children stay comfortable and focused through cold winter mornings.",
+      "<strong>Ethical porter welfare:</strong> Fair wages, comprehensive insurance, warm mountain gear, and strict safe-load limits apply to every trek we operate.",
+      "<strong>Every journey gives back:</strong> A portion of company proceeds directly sustains rural education and responsible tourism programs."
+    ]
+  },
+  "sections": [
+    {
+      "id": "classroom-support",
+      "title": "Supporting rural Himalayan classrooms",
+      "tocTitle": "Supporting rural classrooms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "In hill communities far from urban supply hubs, simple items like warm outer layers, writing pads, and pens make an immediate difference during winter term. Working closely with local teachers and families, our crew identified the sizes and stationery materials needed before coordinating direct delivery."
+        },
+        {
+          "type": "figurePair",
+          "items": [
+            {
+              "src": "../images/csr/csr-classroom-stationery-distribution.webp",
+              "alt": "Distribution of classroom stationery kits to students in rural Nepal",
+              "caption": "Distributing notebooks, pencils, and classroom supplies directly to students."
+            },
+            {
+              "src": "../images/csr-school-supplies.jpg",
+              "alt": "School supplies prepared for local students during community outreach",
+              "caption": "Essential school supply bundles organized by our Kathmandu team."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "Seeing our field guides transition seamlessly from leading high-altitude expeditions to sitting down with students in their home region reflects the heart of what Namaste Hiking Trek stands for: genuine connection with the people who make Nepal unforgettable."
+        }
+      ]
+    },
+    {
+      "id": "porter-welfare",
+      "title": "Ethical porter welfare & responsible trekking standards",
+      "tocTitle": "Porter welfare standards",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "html": "Responsible travel starts with the people carrying the journey. Aligned with Trekking Agencies' Association of Nepal (TAAN) eco-trekking principles and Leave No Trace practices, our operating standards protect both our crew and Nepal's fragile alpine ecosystems."
+        },
+        {
+          "type": "checks",
+          "items": [
+            "<strong>Fair, timely compensation:</strong> Guides, assistant guides, and porters receive transparent, competitive wages paid on schedule.",
+            "<strong>Full field insurance:</strong> Every staff member is insured for medical treatment and emergency mountain evacuation.",
+            "<strong>Proper mountain clothing &amp; shelter:</strong> Crews are equipped with appropriate insulated layers, footwear, sunglasses, and lodge accommodation.",
+            "<strong>Respectful load limits:</strong> We enforce responsible duffel weight limits so porters travel safely across steep passes and long ascents.",
+            "<strong>Leave No Trace on trail:</strong> Reusable water-refill routines and proper waste carry-out habits minimize plastic along trekking corridors."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-treks-contribute",
+      "title": "How every trek contributes",
+      "tocTitle": "How every trek contributes",
+      "blocks": [
+        {
+          "type": "framework",
+          "heading": "Community-First Tourism in Practice",
+          "paragraphs": [
+            "When travelers choose a locally owned, government-licensed Nepali operator, their trip stays directly inside the communities that host them—from family-run teahouses and local mule drivers to licensed guides from Dhading, Solukhumbu, and Annapurna.",
+            "Thank you to every guest who trekked with us over the past year and helped make our winter school supplies and jacket drive possible. To learn more about our ongoing projects, visit our <a href=\"../csr\">Corporate Social Responsibility (CSR) page</a>."
+          ]
+        },
+        {
+          "type": "inlineCta",
+          "eyebrow": "Travel Responsibly",
+          "heading": "Want to learn more about our local initiatives?",
+          "description": "Read how Namaste Hiking Trek pairs licensed mountain leadership with direct school and community support across Nepal.",
+          "buttonLabel": "Connect With Our Team",
+          "links": [
+            { "label": "Explore CSR Initiatives", "href": "../csr" },
+            { "label": "Our Story & Values", "href": "../about-us" }
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedNews": [
+    {
+      "href": "../news/nepal-trekking-permits-and-flight-logistics-update-2027",
+      "image": "../images/treks/everest-base-camp/everest-base-camp-ama-dablam-view-pangboche-33.jpg",
+      "alt": "View of Ama Dablam near Pangboche in the Everest region",
+      "category": "Trail & Permits",
+      "title": "Nepal Trekking Permits, Lukla Flight Logistics & Spring 2027 Trail Update",
+      "description": "Essential permit, Lukla flight, and trail safety guidance for the upcoming trekking season."
+    },
+    {
+      "href": "../news/spring-2027-fixed-departures-everest-annapurna-manaslu",
+      "image": "../images/treks/annapurna-circuit/annapurna-circuit-tilicho-lake-trekking-group-manang-gate-15.jpg",
+      "alt": "Trekkers arriving at the Manang valley gate on the Annapurna Circuit",
+      "category": "Seasonal Updates",
+      "title": "Spring 2027 Fixed Departures Open for Everest, Annapurna & Manaslu",
+      "description": "Small-group departure windows and route highlights for March–May 2027."
+    },
+    {
+      "href": "../csr",
+      "image": "../images/csr/csr-classroom-stationery-distribution.webp",
+      "alt": "Students receiving stationery during Namaste Hiking Trek CSR program",
+      "category": "Impact",
+      "title": "Namaste Hiking Trek CSR & Responsible Travel",
+      "description": "Explore our education sponsorships, relief efforts, and environmental commitments."
+    }
+  ]
+}

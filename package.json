@@ -18,6 +18,8 @@
     "build:admin": "npm --workspace @nht/admin run build",
     "typecheck:admin": "npm --workspace @nht/admin run typecheck",
     "import:blogs": "node scripts/import-blogs.mjs",
+    "build:blogs": "node scripts/build-blogs.mjs",
+    "build:news": "node scripts/build-news.mjs",
     "import:regions": "node scripts/import-regions.mjs",
     "import:pages": "node scripts/import-pages.mjs",
     "import:guides": "node scripts/import-pages.mjs --only-guides",
