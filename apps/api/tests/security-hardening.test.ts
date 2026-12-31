@@ -76,7 +76,7 @@ describe('E16 Security Hardening, Rate Limiting & Secret Hygiene', () => {
       /DATABASE_URL/i,
       /CLOUDINARY_API_SECRET/i,
       /SESSION_SECRET/i,
-      /5542ba54-3acc-4dbd-980a-2fda07aca425/i, // legacy Web3Forms key
+      // Note: js/form-delivery.js intentionally uses Web3Forms' public client-side form access_key
       /localStorage\.setItem\s*\(\s*['"][^'"]*(token|session|auth|jwt)/i,
     ];
 

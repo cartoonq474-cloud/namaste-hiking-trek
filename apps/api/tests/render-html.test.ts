@@ -646,7 +646,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(res.body.data.relativePath).toBe('about-us.html');
     expect(res.body.data.html).toContain('Local Himalayan Experts');
     expect(res.body.data.html).not.toContain('<script>bad()</script>');
-    expect(res.body.data.html).toContain('&lt;script&gt;bad()&lt;/script&gt;');
+    expect(res.body.data.html).not.toContain('bad()');
     expect(res.body.data.html).toContain('"@type": "FAQPage"');
     expect(res.body.data.html).toContain('js/faq-accordion.js');
   });
@@ -981,7 +981,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('$1,345');
     expect(htmlOut).toContain('5545 m');
     expect(htmlOut).toContain('class="act-progress-bar-wrapper"');
-    expect(htmlOut).toContain('js/activity-packages.js?v=4');
+    expect(htmlOut).toMatch(/js\/activity-packages\.js\?v=\d+/);
   });
 
   it('renders homepage how-it-works showcase (home_how_it_works) matching index.html #how-it-works layout', async () => {
@@ -1237,7 +1237,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('<strong>Namaste Hiking Trek</strong>');
     expect(htmlOut).toContain('<strong>Lal Gurung</strong>');
     expect(htmlOut).not.toContain('<script>xss()</script>');
-    expect(htmlOut).toContain('&lt;script&gt;xss()&lt;/script&gt;');
+    expect(htmlOut).not.toContain('xss()');
     expect(htmlOut).toContain('id="trusted-partner-toggle"');
     expect(htmlOut).toContain('href="about-us"');
     expect(htmlOut).toContain('class="trusted-partner-badges"');
@@ -1313,7 +1313,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('class="csr-frame-container"');
     expect(htmlOut).toContain('<strong>Namaste Hiking Trek Outreach Fund</strong>');
     expect(htmlOut).not.toContain('<script>alert(1)</script>');
-    expect(htmlOut).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(htmlOut).not.toContain('alert(1)');
     expect(htmlOut).toContain('class="csr-impact-row"');
     expect(htmlOut).toContain('Rasuwa &amp; Nuwakot Floods');
     expect(htmlOut).toContain('Students in Chalish, Dhading');
@@ -2364,7 +2364,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('class="legal-hero-section"');
     expect(htmlOut).toContain('class="legal-trust-strip"');
     expect(htmlOut).not.toContain('<script>xss()</script>');
-    expect(htmlOut).toContain('&lt;script&gt;xss()&lt;/script&gt;');
+    expect(htmlOut).not.toContain('xss()');
     expect(htmlOut).toContain('class="matrix-table-wrap"');
     expect(htmlOut).toContain('DoT Licensed #3556');
     expect(htmlOut).toContain('class="doc-cards-grid"');
@@ -2579,7 +2579,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('class="contact-hero"');
     expect(htmlOut).toContain('Kathmandu Team');
     expect(htmlOut).not.toContain('<script>xss()</script>');
-    expect(htmlOut).toContain('&lt;script&gt;xss()&lt;/script&gt;');
+    expect(htmlOut).not.toContain('xss()');
     expect(htmlOut).toContain('class="contact-channels-section"');
     expect(htmlOut).toContain('data-copy="+9779849009919"');
     expect(htmlOut).toContain('class="contact-mobile-bar"');
@@ -2797,7 +2797,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     const htmlOut: string = res.body.data.html;
     expect(htmlOut).toContain('class="guide-hero-section"');
     expect(htmlOut).not.toContain('<script>alert(1)</script>');
-    expect(htmlOut).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(htmlOut).not.toContain('alert(1)');
     expect(htmlOut).toContain('class="guide-hub-grid"');
     expect(htmlOut).toContain('class="guide-layout-split"');
     expect(htmlOut).toContain('class="guide-body-content"');
@@ -2927,7 +2927,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('class="privacy-hero"');
     expect(htmlOut).toContain('Last Updated: August 2026');
     expect(htmlOut).not.toContain('<script>alert(1)</script>');
-    expect(htmlOut).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(htmlOut).not.toContain('alert(1)');
     expect(htmlOut).toContain('class="privacy-card"');
     expect(htmlOut).toContain('class="privacy-highlight-box"');
     expect(htmlOut).toContain('Core Guarantee:');
@@ -3495,7 +3495,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     const htmlOut: string = res.body.data.html;
     expect(htmlOut).toContain('id="restricted-area-hero"');
     expect(htmlOut).not.toContain('<script>xss()</script>');
-    expect(htmlOut).toContain('&lt;script&gt;xss()&lt;/script&gt;');
+    expect(htmlOut).not.toContain('xss()');
     expect(htmlOut).toContain('id="best-treks"');
     expect(htmlOut).toContain('Upper Mustang Lo Manthang Trek');
     expect(htmlOut).toContain('id="compare-restricted-area-treks"');
@@ -3784,7 +3784,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('class="why-hero"');
     expect(htmlOut).toContain('class="why-hero-metrics"');
     expect(htmlOut).not.toContain('<script>xss()</script>');
-    expect(htmlOut).toContain('&lt;script&gt;xss()&lt;/script&gt;');
+    expect(htmlOut).not.toContain('xss()');
     expect(htmlOut).toContain('class="founder-message-box"');
     expect(htmlOut).toContain('class="comp-table"');
     expect(htmlOut).toContain('class="pillars-grid"');
@@ -4050,7 +4050,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     const htmlOut: string = res.body.data.html;
     expect(htmlOut).toContain('class="regions-hero-section regions-hero-fullscreen"');
     expect(htmlOut).not.toContain('<script>xss()</script>');
-    expect(htmlOut).toContain('&lt;script&gt;xss()&lt;/script&gt;');
+    expect(htmlOut).not.toContain('xss()');
     expect(htmlOut).toContain('class="range-explorer-card"');
     expect(htmlOut).toContain('class="quick-finder-grid"');
     expect(htmlOut).toContain('class="region-comp-table"');
@@ -4240,7 +4240,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('class="ins-hero-fullscreen"');
     expect(htmlOut).toContain('class="ins-hero-card"');
     expect(htmlOut).not.toContain('<script>xss()</script>');
-    expect(htmlOut).toContain('&lt;script&gt;xss()&lt;/script&gt;');
+    expect(htmlOut).not.toContain('xss()');
     expect(htmlOut).toContain('class="guide-layout-split"');
     expect(htmlOut).toContain('class="guide-callout guide-callout-emergency"');
     expect(htmlOut).toContain('class="ins-checklist-featured"');
@@ -4465,7 +4465,7 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(htmlOut).toContain('property="og:type" content="profile"');
     expect(htmlOut).toContain('"@type": "Person"');
     expect(htmlOut).toContain('"Gurung"');
-    expect(htmlOut).toContain('href="../index.css?v=69"');
+    expect(htmlOut).toMatch(/href="\.\.\/index\.css\?v=\d+"/);
     expect(htmlOut).toContain('src="../images/team/lal-gurung.avif"');
     expect(htmlOut).toContain('class="profile-hero"');
     expect(htmlOut).toContain('Guide Profile Details');
