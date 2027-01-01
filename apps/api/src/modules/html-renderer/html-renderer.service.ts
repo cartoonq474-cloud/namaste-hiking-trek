@@ -7681,7 +7681,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   }
   if (hasFixedDeparturesPageSections) {
     pageScripts.push(`<script src="${rootPrefix}js/api-client.js?v=2" defer></script>`);
-    pageScripts.push(`<script type="module" src="${rootPrefix}js/fixed-departures.js?v=2"></script>`);
+    pageScripts.push(`<script type="module" src="${rootPrefix}js/fixed-departures.js?v=3"></script>`);
   }
   if (needsCmsSync) {
     pageScripts.push(`<script defer src="${rootPrefix}js/api-client.js"></script>`);
@@ -7707,7 +7707,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     ? `\n  ${bundledPageAssets.inlineScripts}`
     : '';
   const fixedDeparturesStylesheet = hasFixedDeparturesPageSections
-    ? `\n  <link rel="stylesheet" href="${rootPrefix}css/fixed-departures.css?v=6" />`
+    ? `\n  <link rel="stylesheet" href="${rootPrefix}css/fixed-departures.css?v=7" />`
     : '';
   const newsFilterFallbackScript =
     hasNewsPageSections && !(bundledPageAssets?.inlineScripts || '').includes('news-filter-btn')

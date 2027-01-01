@@ -861,6 +861,9 @@ function initFixedDeparturesPage() {
     if (sidebarClearBtn) {
       sidebarClearBtn.hidden = activeCount === 0;
     }
+    if (sidebarEl.scrollTop !== 0) {
+      sidebarEl.scrollTop = 0;
+    }
   }
 
   function renderTimeBar() {

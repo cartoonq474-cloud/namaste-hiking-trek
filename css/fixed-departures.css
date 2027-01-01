@@ -217,21 +217,34 @@
 .fd-sidebar {
   position: sticky;
   top: 96px;
-  max-height: calc(100vh - 114px);
+  z-index: 20;
+  max-height: calc(100vh - 120px);
   display: flex;
   flex-direction: column;
   background: #FFFFFF;
   border: 1px solid #DDE5EE;
   border-radius: 18px;
   box-shadow: 0 6px 24px rgba(12, 43, 78, 0.06);
-  overflow: hidden;
+  /* Use clip instead of hidden so the sticky sidebar never becomes a nested
+     scroll container or triggers Windows Chromium blank-layer GPU compositing */
+  overflow: clip;
+  isolation: isolate;
+}
+
+@media (min-width: 961px) {
+  html.nht-snow .fd-sidebar {
+    max-height: calc(100vh - 168px);
+  }
 }
 
 .fd-sidebar-header {
+  position: relative;
+  z-index: 2;
   flex-shrink: 0;
   padding: 18px 20px 14px;
   background: #FFFFFF;
   border-bottom: 1px solid #E8EEF5;
+  border-radius: 17px 17px 0 0;
 }
 
 .fd-sidebar-title-row {
@@ -365,9 +378,18 @@
 
 /* Scrollable body inside sticky sidebar */
 .fd-sidebar-scroll {
+  position: relative;
+  z-index: 1;
   flex: 1 1 auto;
+  min-height: 0;
+  background: #FFFFFF;
+  border-radius: 0 0 17px 17px;
+  padding-bottom: 12px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  transform: translateZ(0);
+  backface-visibility: hidden;
   scrollbar-width: thin;
   scrollbar-color: #CBD5E1 transparent;
 }
@@ -447,6 +469,7 @@
 }
 
 .fd-check-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -480,6 +503,8 @@
 
 .fd-check-input {
   position: absolute;
+  top: 0;
+  left: 0;
   opacity: 0;
   width: 1px;
   height: 1px;
@@ -2075,11 +2100,13 @@
     bottom: 0;
     width: min(92vw, 360px);
     max-height: 100vh;
+    max-height: 100dvh;
     border-radius: 0 20px 20px 0;
     z-index: 1210;
     transform: translateX(-105%);
     transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 20px 60px rgba(7, 29, 54, 0.35);
+    overflow: clip;
   }
 
   .fd-sidebar.is-mobile-open {
