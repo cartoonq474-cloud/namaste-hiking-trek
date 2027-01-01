@@ -1004,19 +1004,17 @@ const trekAltitudeProfiles = {
     ]
   },
   "annapurna_sanctuary": {
-    name: "Annapurna Sanctuary Trek (11 Days)",
+    name: "Annapurna Sanctuary Trek (9 Days)",
     points: [
       { day: "Day 1", spot: "Kathmandu", altitudeM: 1400 },
-      { day: "Day 2", spot: "Pokhara", altitudeM: 820 },
-      { day: "Day 3", spot: "Ghandruk", altitudeM: 1940 },
-      { day: "Day 4", spot: "Chhomrong", altitudeM: 2170 },
-      { day: "Day 5", spot: "Bamboo", altitudeM: 2310 },
-      { day: "Day 6", spot: "Deurali", altitudeM: 3230 },
-      { day: "Day 7", spot: "Annapurna BC", altitudeM: 4130 },
-      { day: "Day 8", spot: "Bamboo", altitudeM: 2310 },
-      { day: "Day 9", spot: "Jhinu Danda", altitudeM: 1780 },
-      { day: "Day 10", spot: "Pokhara", altitudeM: 820 },
-      { day: "Day 11", spot: "Kathmandu", altitudeM: 1400 }
+      { day: "Day 2", spot: "Chhomrong", altitudeM: 2170 },
+      { day: "Day 3", spot: "Bamboo", altitudeM: 2310 },
+      { day: "Day 4", spot: "Deurali", altitudeM: 3230 },
+      { day: "Day 5", spot: "Annapurna BC", altitudeM: 4130 },
+      { day: "Day 6", spot: "Bamboo", altitudeM: 2310 },
+      { day: "Day 7", spot: "Pokhara", altitudeM: 820 },
+      { day: "Day 8", spot: "Kathmandu", altitudeM: 1400 },
+      { day: "Day 9", spot: "Departure", altitudeM: 1400 }
     ]
   },
   "poon_hill_abc": {
@@ -1592,7 +1590,7 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
           <option value="pikey_peak" ${resolvedKey === 'pikey_peak' ? 'selected' : ''}>Pikey Peak Trek</option>
           <option value="abc" ${resolvedKey === 'abc' ? 'selected' : ''}>Annapurna Base Camp</option>
           <option value="abc_luxury" ${resolvedKey === 'abc_luxury' ? 'selected' : ''}>Annapurna Base Camp Luxury (13 Days)</option>
-          <option value="annapurna_sanctuary" ${resolvedKey === 'annapurna_sanctuary' ? 'selected' : ''}>Annapurna Sanctuary (11 Days)</option>
+          <option value="annapurna_sanctuary" ${resolvedKey === 'annapurna_sanctuary' ? 'selected' : ''}>Annapurna Sanctuary (9 Days)</option>
           <option value="poon_hill_abc" ${resolvedKey === 'poon_hill_abc' ? 'selected' : ''}>Poon Hill & ABC (14 Days)</option>
           <option value="annapurna_circuit" ${resolvedKey === 'annapurna_circuit' ? 'selected' : ''}>Annapurna Circuit</option>
           <option value="annapurna_circuit_tilicho" ${resolvedKey === 'annapurna_circuit_tilicho' ? 'selected' : ''}>Annapurna Circuit & Tilicho</option>

@@ -353,7 +353,7 @@ export const FIXED_DEPARTURE_TREKS = [
     "regionLabel": "Annapurna Region",
     "isPeak": false,
     "isPopular": false,
-    "durationDays": 11,
+    "durationDays": 9,
     "priceUsd": 765,
     "compareAtUsd": 920,
     "difficultyKey": "moderate",
