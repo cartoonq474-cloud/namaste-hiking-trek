@@ -88,8 +88,15 @@ export function FixedDeparturesWorkspaceSectionEditor({
 
       {/* Live Preview Callout */}
       <div className="about-studio-surface about-studio-surface--tint">
-        <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 16 }}>
-          <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(180px, 220px) 1fr', gap: 16 }}>
+          <div
+            role="button"
+            tabIndex={0}
+            className={`about-studio-zone${activeTab === 'labels' ? ' is-active' : ''}`}
+            style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 14 }}
+            onClick={() => setActiveTab('labels')}
+            onKeyDown={(e) => e.key === 'Enter' && setActiveTab('labels')}
+          >
             <div style={{ fontWeight: 700, fontSize: '0.88rem', marginBottom: 8 }}>{data.sidebarTitle}</div>
             <div
               style={{
@@ -112,7 +119,14 @@ export function FixedDeparturesWorkspaceSectionEditor({
           </div>
 
           <div style={{ display: 'grid', gap: 12 }}>
-            <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 14 }}>
+            <div
+              role="button"
+              tabIndex={0}
+              className={`about-studio-zone${activeTab === 'labels' ? ' is-active' : ''}`}
+              style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 14 }}
+              onClick={() => setActiveTab('labels')}
+              onKeyDown={(e) => e.key === 'Enter' && setActiveTab('labels')}
+            >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                 <div>
                   <div style={{ fontWeight: 800, color: '#0c2b4e' }}>{data.resultsTitle}</div>
@@ -126,6 +140,9 @@ export function FixedDeparturesWorkspaceSectionEditor({
 
             {data.privateBanner.enabled && (
               <div
+                role="button"
+                tabIndex={0}
+                className={`about-studio-zone about-studio-zone--dark${activeTab === 'private_banner' ? ' is-active' : ''}`}
                 style={{
                   background: 'linear-gradient(135deg, #071d36 0%, #0c2b4e 100%)',
                   color: '#fff',
@@ -137,6 +154,8 @@ export function FixedDeparturesWorkspaceSectionEditor({
                   gap: 14,
                   flexWrap: 'wrap',
                 }}
+                onClick={() => setActiveTab('private_banner')}
+                onKeyDown={(e) => e.key === 'Enter' && setActiveTab('private_banner')}
               >
                 <div style={{ maxWidth: 420 }}>
                   <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: 4 }}>{data.privateBanner.heading}</div>
@@ -177,64 +196,70 @@ export function FixedDeparturesWorkspaceSectionEditor({
       </div>
 
       {activeTab === 'private_banner' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 600, fontSize: '0.88rem' }}>
-            <input
-              type="checkbox"
-              checked={data.privateBanner.enabled}
-              onChange={(e) => updateBanner({ enabled: e.target.checked })}
-            />
-            Show Private Departure Fallback Banner below departures feed
-          </label>
-          <div className="form-group">
+        <div className="about-studio-panel">
+          <div style={{ marginBottom: 14 }}>
+            <label className="about-studio-check">
+              <input
+                type="checkbox"
+                checked={data.privateBanner.enabled}
+                onChange={(e) => updateBanner({ enabled: e.target.checked })}
+              />
+              <span>Show Private Departure Fallback Banner below departures feed</span>
+            </label>
+          </div>
+          <div className="form-field">
             <label>Banner Heading</label>
             <input
               type="text"
               value={data.privateBanner.heading}
               onChange={(e) => updateBanner({ heading: e.target.value })}
+              placeholder="Don't see your ideal departure date?"
             />
           </div>
-          <div className="form-group">
+          <div className="form-field">
             <label>Banner Description</label>
             <RichTextarea
               value={data.privateBanner.description}
               onChange={(e) => updateBanner({ description: e.target.value })}
               rows={2}
+              placeholder="Start any of our 39 Nepal treks privately on the exact day you land..."
             />
           </div>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+          <div className="cms-form-grid">
+            <div className="form-field">
               <label>Primary Inquiry Button Label</label>
               <input
                 type="text"
                 value={data.privateBanner.primaryCtaLabel}
                 onChange={(e) => updateBanner({ primaryCtaLabel: e.target.value })}
+                placeholder="Request Private Date"
               />
             </div>
-            <div className="form-group">
+            <div className="form-field">
               <label>Inquiry Modal Trip Title</label>
               <input
                 type="text"
                 value={data.privateBanner.inquiryTitle}
                 onChange={(e) => updateBanner({ inquiryTitle: e.target.value })}
+                placeholder="Custom Private Departure"
               />
             </div>
-          </div>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+            <div className="form-field" style={{ marginBottom: 0 }}>
               <label>WhatsApp Button Label</label>
               <input
                 type="text"
                 value={data.privateBanner.whatsappLabel}
                 onChange={(e) => updateBanner({ whatsappLabel: e.target.value })}
+                placeholder="Chat on WhatsApp"
               />
             </div>
-            <div className="form-group">
+            <div className="form-field" style={{ marginBottom: 0 }}>
               <label>WhatsApp URL</label>
               <input
                 type="text"
                 value={data.privateBanner.whatsappUrl}
                 onChange={(e) => updateBanner({ whatsappUrl: e.target.value })}
+                placeholder="https://wa.me/9779849009919"
               />
             </div>
           </div>
@@ -242,58 +267,60 @@ export function FixedDeparturesWorkspaceSectionEditor({
       )}
 
       {activeTab === 'labels' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+        <div className="about-studio-panel">
+          <div className="cms-form-grid">
+            <div className="form-field">
               <label>Sidebar Heading</label>
               <input
                 type="text"
                 value={data.sidebarTitle}
                 onChange={(e) => update({ sidebarTitle: e.target.value })}
+                placeholder="Filter Departures"
               />
             </div>
-            <div className="form-group">
+            <div className="form-field">
               <label>Search Input Placeholder</label>
               <input
                 type="text"
                 value={data.searchPlaceholder}
                 onChange={(e) => update({ searchPlaceholder: e.target.value })}
+                placeholder="Search trek packages…"
               />
             </div>
-          </div>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+            <div className="form-field">
               <label>Results Feed Title</label>
               <input
                 type="text"
                 value={data.resultsTitle}
                 onChange={(e) => update({ resultsTitle: e.target.value })}
+                placeholder="Upcoming Fixed Departures"
               />
             </div>
-            <div className="form-group">
+            <div className="form-field">
               <label>Peak Season Legend</label>
               <input
                 type="text"
                 value={data.seasonLegend}
                 onChange={(e) => update({ seasonLegend: e.target.value })}
+                placeholder="Peak Nepal Trekking Season (Mar–May & Sep–Nov)"
               />
             </div>
-          </div>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+            <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Show All Packages Button</label>
               <input
                 type="text"
                 value={data.showAllTreksLabel}
                 onChange={(e) => update({ showAllTreksLabel: e.target.value })}
+                placeholder="Show all 39 packages"
               />
             </div>
-            <div className="form-group">
+            <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Load More Button Label</label>
               <input
                 type="text"
                 value={data.loadMoreLabel}
                 onChange={(e) => update({ loadMoreLabel: e.target.value })}
+                placeholder="Show More Departures"
               />
             </div>
           </div>

@@ -95,9 +95,44 @@ export function FixedDeparturesHowItWorksSectionEditor({
         </div>
       </div>
 
-      <div className="nht-sec-fields">
-        <div className="nht-sec-grid-2">
-          <div className="form-group">
+      {/* Live Preview */}
+      <div className="about-studio-surface about-studio-surface--tint">
+        <div style={{ textAlign: 'center', marginBottom: 14 }}>
+          <h3 style={{ margin: '0 0 4px', fontSize: '1.1rem', color: '#0c2b4e' }}>{data.heading}</h3>
+          {data.subtitle && (
+            <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>{data.subtitle}</p>
+          )}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(3, Math.max(1, data.steps.length))}, minmax(0, 1fr))`, gap: 12 }}>
+          {data.steps.map((step, idx) => (
+            <div key={idx} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 14 }}>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 28,
+                  height: 28,
+                  borderRadius: 999,
+                  background: '#ecfdf5',
+                  color: '#047857',
+                  fontWeight: 800,
+                  fontSize: '0.82rem',
+                  marginBottom: 8,
+                }}
+              >
+                {step.stepNumber || idx + 1}
+              </span>
+              <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0c2b4e', marginBottom: 4 }}>{step.title}</div>
+              <div style={{ fontSize: '0.78rem', color: '#64748b', lineHeight: 1.45 }}>{step.description}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="about-studio-panel">
+        <div className="cms-form-grid">
+          <div className="form-field">
             <label>Section Heading</label>
             <input
               type="text"
@@ -105,7 +140,7 @@ export function FixedDeparturesHowItWorksSectionEditor({
               onChange={(e) => update({ heading: e.target.value })}
             />
           </div>
-          <div className="form-group">
+          <div className="form-field">
             <label>Section Subtitle</label>
             <input
               type="text"
@@ -117,9 +152,9 @@ export function FixedDeparturesHowItWorksSectionEditor({
 
         <div style={{ display: 'grid', gap: 12 }}>
           {data.steps.map((step, idx) => (
-            <div key={idx} className="cms-card" style={{ padding: 14, marginBottom: 0 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <strong style={{ fontSize: '0.86rem', color: '#0c2b4e' }}>Step {step.stepNumber || idx + 1}</strong>
+            <div key={idx} className="nht-repeat-item">
+              <div className="nht-repeat-item-head">
+                <span>Step #{step.stepNumber || idx + 1}</span>
                 <button
                   type="button"
                   className="nht-icon-btn"
@@ -129,8 +164,8 @@ export function FixedDeparturesHowItWorksSectionEditor({
                   <Trash2 size={14} />
                 </button>
               </div>
-              <div className="nht-sec-grid-2">
-                <div className="form-group">
+              <div className="cms-form-grid">
+                <div className="form-field">
                   <label>Step Number</label>
                   <input
                     type="text"
@@ -138,7 +173,7 @@ export function FixedDeparturesHowItWorksSectionEditor({
                     onChange={(e) => updateStep(idx, { stepNumber: e.target.value })}
                   />
                 </div>
-                <div className="form-group">
+                <div className="form-field">
                   <label>Step Title</label>
                   <input
                     type="text"
@@ -147,7 +182,7 @@ export function FixedDeparturesHowItWorksSectionEditor({
                   />
                 </div>
               </div>
-              <div className="form-group" style={{ marginBottom: 0 }}>
+              <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Description</label>
                 <RichTextarea
                   value={step.description}
@@ -159,7 +194,7 @@ export function FixedDeparturesHowItWorksSectionEditor({
           ))}
         </div>
 
-        <div>
+        <div style={{ marginTop: 12 }}>
           <button type="button" className="btn btn-secondary btn-sm" onClick={addStep}>
             <Plus size={14} /> Add Step
           </button>

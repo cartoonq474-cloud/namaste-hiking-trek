@@ -81,7 +81,7 @@ export function NewsHeroSectionEditor({
             <span>Section 1 · News Editorial Hero Studio</span>
           </div>
           <p className="home-hero-studio-desc">
-            Mirrors <code>section.news-hero</code> on <code>news.html</code> — centered navy gradient backdrop, two-tone display H1, trail desk intro, and primary + glass CTA buttons.
+            Mirrors <code>section.news-hero</code> on <code>news.html</code> — centered navy gradient backdrop, two-tone display H1, trail desk intro, and primary + glass CTA buttons. Click any preview zone to edit.
           </p>
         </div>
         <div className="home-hero-studio-actions">
@@ -186,26 +186,28 @@ export function NewsHeroSectionEditor({
       </div>
 
       {activeTab === 'copy' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
-              <label>Title Prefix (White)</label>
+        <div className="about-studio-panel">
+          <div className="cms-form-grid">
+            <div className="form-field">
+              <label>Headline Lead Text (White)</label>
               <input
                 type="text"
                 value={data.titlePrefix}
                 onChange={(e) => update({ titlePrefix: e.target.value })}
+                placeholder="Himalayan Trekking News &"
               />
             </div>
-            <div className="form-group">
-              <label>Highlighted Span (Emerald)</label>
+            <div className="form-field">
+              <label>Highlighted Span (Emerald #6EE7B7)</label>
               <input
                 type="text"
                 value={data.titleHighlight}
                 onChange={(e) => update({ titleHighlight: e.target.value })}
+                placeholder="Trail Updates"
               />
             </div>
           </div>
-          <div className="form-group">
+          <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Lead Description</label>
             <RichTextarea
               value={data.description}
@@ -217,36 +219,34 @@ export function NewsHeroSectionEditor({
       )}
 
       {activeTab === 'actions' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
-              <label>Primary CTA Label</label>
+        <div className="about-studio-panel">
+          <div className="cms-form-grid">
+            <div className="form-field">
+              <label>Primary Emerald Pill Label</label>
               <input
                 type="text"
                 value={data.primaryCtaLabel}
                 onChange={(e) => update({ primaryCtaLabel: e.target.value })}
               />
             </div>
-            <div className="form-group">
-              <label>Primary CTA URL</label>
+            <div className="form-field">
+              <label>Primary Pill Link</label>
               <input
                 type="text"
                 value={data.primaryCtaUrl}
                 onChange={(e) => update({ primaryCtaUrl: e.target.value })}
               />
             </div>
-          </div>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
-              <label>Secondary Glass CTA Label</label>
+            <div className="form-field" style={{ marginBottom: 0 }}>
+              <label>Secondary Glass Pill Label</label>
               <input
                 type="text"
                 value={data.secondaryCtaLabel}
                 onChange={(e) => update({ secondaryCtaLabel: e.target.value })}
               />
             </div>
-            <div className="form-group">
-              <label>Secondary Glass CTA URL</label>
+            <div className="form-field" style={{ marginBottom: 0 }}>
+              <label>Secondary Pill Link / Anchor</label>
               <input
                 type="text"
                 value={data.secondaryCtaUrl}
@@ -258,31 +258,33 @@ export function NewsHeroSectionEditor({
       )}
 
       {activeTab === 'backdrop' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <div className="form-group">
-            <label>Background Image URL</label>
-            <div style={{ display: 'flex', gap: 8 }}>
+        <div className="about-studio-panel">
+          <div className="form-field">
+            <label>Himalayan Backdrop Image URL</label>
+            <div className="nht-img-field-row">
+              {bgUrl && <img src={bgUrl} alt="" className="nht-img-preview" />}
               <input
                 type="text"
                 value={data.backgroundImageUrl}
                 onChange={(e) => update({ backgroundImageUrl: e.target.value })}
+                placeholder="images/himalayan-bg.jpg"
               />
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
                 onClick={() => setShowMediaPicker(true)}
               >
-                <ImagePlus size={14} /> Browse
+                <ImagePlus size={14} /> Media Library
               </button>
             </div>
           </div>
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 600, fontSize: '0.88rem' }}>
+          <label className="about-studio-check">
             <input
               type="checkbox"
               checked={data.showEmeraldGlow}
               onChange={(e) => update({ showEmeraldGlow: e.target.checked })}
             />
-            Enable subtle emerald horizon glow
+            <span>Show radial emerald top glow &amp; bottom hairline divider</span>
           </label>
         </div>
       )}

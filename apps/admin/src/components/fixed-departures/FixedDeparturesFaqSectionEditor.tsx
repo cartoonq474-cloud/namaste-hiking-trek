@@ -95,9 +95,9 @@ export function FixedDeparturesFaqSectionEditor({
         </div>
       </div>
 
-      <div className="nht-sec-fields">
-        <div className="nht-sec-grid-2">
-          <div className="form-group">
+      <div className="about-studio-panel">
+        <div className="cms-form-grid">
+          <div className="form-field">
             <label>FAQ Section Heading</label>
             <input
               type="text"
@@ -105,7 +105,7 @@ export function FixedDeparturesFaqSectionEditor({
               onChange={(e) => update({ heading: e.target.value })}
             />
           </div>
-          <div className="form-group">
+          <div className="form-field">
             <label>FAQ Section Subtitle</label>
             <input
               type="text"
@@ -117,9 +117,9 @@ export function FixedDeparturesFaqSectionEditor({
 
         <div style={{ display: 'grid', gap: 12 }}>
           {data.items.map((item, idx) => (
-            <div key={idx} className="cms-card" style={{ padding: 14, marginBottom: 0 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <strong style={{ fontSize: '0.84rem', color: '#0c2b4e' }}>Question #{idx + 1}</strong>
+            <div key={idx} className="nht-repeat-item">
+              <div className="nht-repeat-item-head">
+                <span>Question #{idx + 1}</span>
                 <div style={{ display: 'flex', gap: 4 }}>
                   <button
                     type="button"
@@ -149,7 +149,7 @@ export function FixedDeparturesFaqSectionEditor({
                   </button>
                 </div>
               </div>
-              <div className="form-group">
+              <div className="form-field">
                 <label>Question</label>
                 <input
                   type="text"
@@ -157,7 +157,7 @@ export function FixedDeparturesFaqSectionEditor({
                   onChange={(e) => updateItem(idx, { question: e.target.value })}
                 />
               </div>
-              <div className="form-group" style={{ marginBottom: 0 }}>
+              <div className="form-field" style={{ marginBottom: 0 }}>
                 <label>Answer</label>
                 <RichTextarea
                   value={item.answer}
@@ -169,7 +169,7 @@ export function FixedDeparturesFaqSectionEditor({
           ))}
         </div>
 
-        <div>
+        <div style={{ marginTop: 12 }}>
           <button type="button" className="btn btn-secondary btn-sm" onClick={addItem}>
             <Plus size={14} /> Add FAQ Question
           </button>
