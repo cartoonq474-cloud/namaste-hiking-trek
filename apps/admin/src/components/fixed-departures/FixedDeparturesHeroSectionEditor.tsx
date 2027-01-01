@@ -141,13 +141,30 @@ export function FixedDeparturesHeroSectionEditor({
               ● {data.eyebrow}
             </span>
           )}
-          <h3 style={{ margin: '0 0 10px', fontSize: '1.65rem', fontWeight: 800, color: '#fff' }}>
-            {data.title}
-          </h3>
-          <p style={{ margin: '0 0 16px', color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.55 }}>
-            {data.subtitle}
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: data.showPopularBar ? 14 : 0 }}>
+          <div
+            role="button"
+            tabIndex={0}
+            className={`about-studio-zone about-studio-zone--dark${activeTab === 'copy' ? ' is-active' : ''}`}
+            style={{ padding: 6, marginBottom: 10 }}
+            onClick={() => setActiveTab('copy')}
+            onKeyDown={(e) => e.key === 'Enter' && setActiveTab('copy')}
+          >
+            <h3 style={{ margin: '0 0 8px', fontSize: '1.65rem', fontWeight: 800, color: '#fff' }}>
+              {data.title}
+            </h3>
+            <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.55 }}>
+              {data.subtitle}
+            </p>
+          </div>
+
+          <div
+            role="button"
+            tabIndex={0}
+            className={`about-studio-zone about-studio-zone--dark${activeTab === 'trust' ? ' is-active' : ''}`}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 14, padding: 6, marginBottom: data.showPopularBar ? 12 : 0 }}
+            onClick={() => setActiveTab('trust')}
+            onKeyDown={(e) => e.key === 'Enter' && setActiveTab('trust')}
+          >
             {data.trustItems.map((it, idx) => (
               <span
                 key={idx}
@@ -167,8 +184,16 @@ export function FixedDeparturesHeroSectionEditor({
               </span>
             ))}
           </div>
+
           {data.showPopularBar && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.12)' }}>
+            <div
+              role="button"
+              tabIndex={0}
+              className={`about-studio-zone about-studio-zone--dark${activeTab === 'shortcuts' ? ' is-active' : ''}`}
+              style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', padding: '10px 6px 4px', borderTop: '1px solid rgba(255,255,255,0.12)' }}
+              onClick={() => setActiveTab('shortcuts')}
+              onKeyDown={(e) => e.key === 'Enter' && setActiveTab('shortcuts')}
+            >
               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8' }}>{data.popularLabel}</span>
               {['All Departures', 'Everest Base Camp', 'Annapurna Base Camp', 'Manaslu Circuit'].map((pill) => (
                 <span
@@ -210,9 +235,9 @@ export function FixedDeparturesHeroSectionEditor({
       </div>
 
       {activeTab === 'copy' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+        <div className="about-studio-panel">
+          <div className="cms-form-grid">
+            <div className="form-field">
               <label>Schedule Eyebrow Pill</label>
               <input
                 type="text"
@@ -221,7 +246,7 @@ export function FixedDeparturesHeroSectionEditor({
                 placeholder="Live 2027–2028 Group Schedule"
               />
             </div>
-            <div className="form-group">
+            <div className="form-field">
               <label>Page H1 Title</label>
               <input
                 type="text"
@@ -231,7 +256,7 @@ export function FixedDeparturesHeroSectionEditor({
               />
             </div>
           </div>
-          <div className="form-group">
+          <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Hero Subtitle</label>
             <RichTextarea
               value={data.subtitle}
@@ -244,51 +269,58 @@ export function FixedDeparturesHeroSectionEditor({
       )}
 
       {activeTab === 'trust' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          {data.trustItems.map((item, idx) => (
-            <div key={idx} className="nht-sec-grid-2" style={{ alignItems: 'end' }}>
-              <div className="form-group">
-                <label>Icon #{idx + 1}</label>
-                <select
-                  value={item.icon}
-                  onChange={(e) => updateTrust(idx, { icon: e.target.value as FixedDeparturesTrustIcon })}
-                >
-                  <option value="shield">Shield Check (Guaranteed)</option>
-                  <option value="users">Users (Small Groups)</option>
-                  <option value="calendar">Calendar (24h Hold / Dates)</option>
-                  <option value="star">Star (Rating)</option>
-                </select>
-              </div>
-              <div className="form-group" style={{ display: 'flex', gap: 8, alignItems: 'end' }}>
-                <div style={{ flex: 1 }}>
-                  <label>Trust Label</label>
-                  <input
-                    type="text"
-                    value={item.label}
-                    onChange={(e) => updateTrust(idx, { label: e.target.value })}
-                  />
+        <div className="about-studio-panel">
+          <div style={{ display: 'grid', gap: 12 }}>
+            {data.trustItems.map((item, idx) => (
+              <div key={idx} className="nht-repeat-item">
+                <div className="nht-repeat-item-head">
+                  <span>Trust Badge #{idx + 1}</span>
+                  <button
+                    type="button"
+                    className="nht-icon-btn"
+                    title="Remove trust item"
+                    onClick={() => removeTrust(idx)}
+                  >
+                    <Trash2 size={14} />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  className="nht-icon-btn"
-                  title="Remove trust item"
-                  onClick={() => removeTrust(idx)}
-                >
-                  <Trash2 size={14} />
-                </button>
+                <div className="cms-form-grid">
+                  <div className="form-field" style={{ marginBottom: 0 }}>
+                    <label>Icon</label>
+                    <select
+                      value={item.icon}
+                      onChange={(e) => updateTrust(idx, { icon: e.target.value as FixedDeparturesTrustIcon })}
+                    >
+                      <option value="shield">Shield Check (Guaranteed)</option>
+                      <option value="users">Users (Small Groups)</option>
+                      <option value="calendar">Calendar (24h Hold / Dates)</option>
+                      <option value="star">Star (Rating)</option>
+                    </select>
+                  </div>
+                  <div className="form-field" style={{ marginBottom: 0 }}>
+                    <label>Trust Label</label>
+                    <input
+                      type="text"
+                      value={item.label}
+                      onChange={(e) => updateTrust(idx, { label: e.target.value })}
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
-          <button type="button" className="btn btn-secondary btn-sm" onClick={addTrust}>
-            <Plus size={14} /> Add Trust Item
-          </button>
+            ))}
+          </div>
+          <div style={{ marginTop: 12 }}>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={addTrust}>
+              <Plus size={14} /> Add Trust Item
+            </button>
+          </div>
         </div>
       )}
 
       {activeTab === 'shortcuts' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+        <div className="about-studio-panel">
+          <div className="cms-form-grid">
+            <div className="form-field">
               <label>Breadcrumb Current Label</label>
               <input
                 type="text"
@@ -296,7 +328,7 @@ export function FixedDeparturesHeroSectionEditor({
                 onChange={(e) => update({ breadcrumbCurrent: e.target.value })}
               />
             </div>
-            <div className="form-group">
+            <div className="form-field">
               <label>Popular Shortcuts Prefix Label</label>
               <input
                 type="text"
@@ -305,13 +337,13 @@ export function FixedDeparturesHeroSectionEditor({
               />
             </div>
           </div>
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 600, fontSize: '0.88rem' }}>
+          <label className="about-studio-check">
             <input
               type="checkbox"
               checked={data.showPopularBar}
               onChange={(e) => update({ showPopularBar: e.target.checked })}
             />
-            Show Popular Trek Quick Filter Pills in Hero
+            <span>Show Popular Trek Quick Filter Pills in Hero</span>
           </label>
         </div>
       )}

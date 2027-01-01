@@ -174,7 +174,15 @@ export function NewsFeaturedStorySectionEditor({
           <select
             value={selectedCmsId}
             onChange={(e) => handleFillFromCmsNews(e.target.value)}
-            style={{ padding: '5px 10px', borderRadius: 8, border: '1px solid #6ee7b7', fontSize: '0.82rem', flex: 1, minWidth: 220 }}
+            style={{
+              padding: '6px 10px',
+              borderRadius: 8,
+              border: '1px solid #6ee7b7',
+              fontSize: '0.82rem',
+              flex: 1,
+              minWidth: 220,
+              background: '#fff',
+            }}
           >
             <option value="">Choose a news dispatch…</option>
             {cmsNews.map((n) => (
@@ -223,7 +231,14 @@ export function NewsFeaturedStorySectionEditor({
               <p className="blogs-studio-featured-excerpt">{data.excerpt}</p>
             </div>
             {bylineText && (
-              <div style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600, margin: '8px 6px 14px' }}>
+              <div
+                role="button"
+                tabIndex={0}
+                className={`about-studio-zone${activeTab === 'byline' ? ' is-active' : ''}`}
+                style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600, margin: '8px 6px 14px', padding: 4 }}
+                onClick={() => setActiveTab('byline')}
+                onKeyDown={(e) => e.key === 'Enter' && setActiveTab('byline')}
+              >
                 {bylineText}
               </div>
             )}
@@ -255,26 +270,28 @@ export function NewsFeaturedStorySectionEditor({
       </div>
 
       {activeTab === 'content' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+        <div className="about-studio-panel">
+          <div className="cms-form-grid">
+            <div className="form-field">
               <label>Category Badge</label>
               <input
                 type="text"
                 value={data.categoryBadge}
                 onChange={(e) => update({ categoryBadge: e.target.value })}
+                placeholder="Trail & Permits"
               />
             </div>
-            <div className="form-group">
+            <div className="form-field">
               <label>CTA Button Label</label>
               <input
                 type="text"
                 value={data.ctaLabel}
                 onChange={(e) => update({ ctaLabel: e.target.value })}
+                placeholder="Read Full Story →"
               />
             </div>
           </div>
-          <div className="form-group">
+          <div className="form-field">
             <label>Featured Headline</label>
             <input
               type="text"
@@ -282,7 +299,7 @@ export function NewsFeaturedStorySectionEditor({
               onChange={(e) => update({ title: e.target.value })}
             />
           </div>
-          <div className="form-group">
+          <div className="form-field">
             <label>Summary Excerpt</label>
             <RichTextarea
               value={data.excerpt}
@@ -290,7 +307,7 @@ export function NewsFeaturedStorySectionEditor({
               rows={3}
             />
           </div>
-          <div className="form-group">
+          <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Target Story URL</label>
             <input
               type="text"
@@ -303,10 +320,11 @@ export function NewsFeaturedStorySectionEditor({
       )}
 
       {activeTab === 'image' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <div className="form-group">
+        <div className="about-studio-panel">
+          <div className="form-field">
             <label>Cover Image URL</label>
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div className="nht-img-field-row">
+              {coverPreview && <img src={coverPreview} alt="" className="nht-img-preview" />}
               <input
                 type="text"
                 value={data.imageUrl}
@@ -317,12 +335,12 @@ export function NewsFeaturedStorySectionEditor({
                 className="btn btn-secondary btn-sm"
                 onClick={() => setShowMediaPicker(true)}
               >
-                <ImagePlus size={14} /> Browse
+                <ImagePlus size={14} /> Media Library
               </button>
             </div>
           </div>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+          <div className="cms-form-grid">
+            <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Image Alt Text</label>
               <input
                 type="text"
@@ -330,7 +348,7 @@ export function NewsFeaturedStorySectionEditor({
                 onChange={(e) => update({ imageAlt: e.target.value })}
               />
             </div>
-            <div className="form-group">
+            <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Crop Position (CSS object-position)</label>
               <input
                 type="text"
@@ -344,9 +362,9 @@ export function NewsFeaturedStorySectionEditor({
       )}
 
       {activeTab === 'byline' && (
-        <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-          <div className="nht-sec-grid-2">
-            <div className="form-group">
+        <div className="about-studio-panel">
+          <div className="cms-form-grid">
+            <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Reporter / Author Name</label>
               <input
                 type="text"
@@ -354,7 +372,7 @@ export function NewsFeaturedStorySectionEditor({
                 onChange={(e) => update({ authorName: e.target.value })}
               />
             </div>
-            <div className="form-group">
+            <div className="form-field" style={{ marginBottom: 0 }}>
               <label>Published Label</label>
               <input
                 type="text"

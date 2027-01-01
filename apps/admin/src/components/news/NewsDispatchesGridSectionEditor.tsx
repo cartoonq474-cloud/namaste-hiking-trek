@@ -219,7 +219,7 @@ export function NewsDispatchesGridSectionEditor({
         </div>
       </div>
 
-      {/* Preview */}
+      {/* Live Preview */}
       <div className="about-studio-surface about-studio-surface--tint">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
           <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#0c2b4e' }}>{data.heading}</h3>
@@ -292,10 +292,10 @@ export function NewsDispatchesGridSectionEditor({
         </div>
       </div>
 
-      {/* Section Header & Actions */}
-      <div className="nht-sec-fields" style={{ marginTop: 14 }}>
-        <div className="nht-sec-grid-2">
-          <div className="form-group">
+      {/* Section Header Settings */}
+      <div className="about-studio-panel">
+        <div className="cms-form-grid">
+          <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Section Heading</label>
             <input
               type="text"
@@ -303,32 +303,48 @@ export function NewsDispatchesGridSectionEditor({
               onChange={(e) => update({ heading: e.target.value })}
             />
           </div>
-          <div className="form-group">
+          <div className="form-field" style={{ marginBottom: 0 }}>
             <label>Grid Columns</label>
             <select
-              value={data.columns}
-              onChange={(e) => update({ columns: Number(e.target.value) === 2 ? 2 : 3 })}
+              value={String(data.columns)}
+              onChange={(e) => update({ columns: e.target.value === '2' ? 2 : 3 })}
             >
-              <option value={3}>3 Columns (Default)</option>
-              <option value={2}>2 Columns</option>
+              <option value="3">3 Columns (Default news.html)</option>
+              <option value="2">2 Columns</option>
             </select>
           </div>
         </div>
+      </div>
 
-        {/* Add Dispatch Controls */}
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={addBlankDispatch}>
-            <Plus size={14} /> Add Dispatch Card
-          </button>
+      {/* Card Selector & Editor */}
+      <div className="about-studio-panel">
+        <div className="blogs-studio-card-toolbar">
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+            {data.dispatches.map((d, idx) => (
+              <button
+                key={d.id || idx}
+                type="button"
+                className={`btn btn-sm ${safeIdx === idx ? 'btn-primary' : 'btn-secondary'}`}
+                onClick={() => setSelectedIdx(idx)}
+              >
+                Dispatch #{idx + 1}
+              </button>
+            ))}
+            <button type="button" className="btn btn-secondary btn-sm" onClick={addBlankDispatch}>
+              <Plus size={14} /> Add Card
+            </button>
+          </div>
+
           {cmsNews.length > 0 && (
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-              <Newspaper size={14} style={{ color: '#047857' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <Newspaper size={14} style={{ color: '#059669' }} />
               <select
+                aria-label="Append card from CMS news"
                 value=""
                 onChange={(e) => {
                   if (e.target.value) addFromCmsNews(e.target.value);
                 }}
-                style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid var(--nht-border)', fontSize: '0.82rem' }}
+                style={{ width: 'auto', minWidth: 205 }}
               >
                 <option value="">+ Add from CMS News…</option>
                 {cmsNews.map((n) => (
@@ -341,13 +357,12 @@ export function NewsDispatchesGridSectionEditor({
           )}
         </div>
 
-        {/* Active Card Editor */}
-        {activeCard && (
-          <div className="cms-card" style={{ padding: 16, marginBottom: 0 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <strong style={{ color: '#0c2b4e' }}>
-                Editing Card #{safeIdx + 1} of {data.dispatches.length}
-              </strong>
+        {activeCard && safeIdx >= 0 ? (
+          <div className="nht-repeat-item is-selected-card" style={{ marginTop: 12 }}>
+            <div className="nht-repeat-item-head">
+              <span>
+                Editing Dispatch Card #{safeIdx + 1} of {data.dispatches.length}
+              </span>
               <div style={{ display: 'flex', gap: 4 }}>
                 <button
                   type="button"
@@ -356,7 +371,7 @@ export function NewsDispatchesGridSectionEditor({
                   onClick={() => moveDispatch(safeIdx, -1)}
                   title="Move earlier"
                 >
-                  <ArrowUp size={13} />
+                  <ArrowUp size={14} />
                 </button>
                 <button
                   type="button"
@@ -365,7 +380,7 @@ export function NewsDispatchesGridSectionEditor({
                   onClick={() => moveDispatch(safeIdx, 1)}
                   title="Move later"
                 >
-                  <ArrowDown size={13} />
+                  <ArrowDown size={14} />
                 </button>
                 <button
                   type="button"
@@ -373,13 +388,13 @@ export function NewsDispatchesGridSectionEditor({
                   onClick={() => removeDispatch(safeIdx)}
                   title="Remove card"
                 >
-                  <Trash2 size={13} />
+                  <Trash2 size={14} />
                 </button>
               </div>
             </div>
 
-            <div className="nht-sec-grid-2">
-              <div className="form-group">
+            <div className="cms-form-grid">
+              <div className="form-field">
                 <label>Category Label</label>
                 <input
                   type="text"
@@ -392,7 +407,7 @@ export function NewsDispatchesGridSectionEditor({
                   }
                 />
               </div>
-              <div className="form-group">
+              <div className="form-field">
                 <label>Filter Key (matches category pill)</label>
                 <input
                   type="text"
@@ -400,10 +415,7 @@ export function NewsDispatchesGridSectionEditor({
                   onChange={(e) => updateDispatch(safeIdx, { categoryKey: e.target.value })}
                 />
               </div>
-            </div>
-
-            <div className="nht-sec-grid-2">
-              <div className="form-group">
+              <div className="form-field">
                 <label>Card Title</label>
                 <input
                   type="text"
@@ -411,7 +423,7 @@ export function NewsDispatchesGridSectionEditor({
                   onChange={(e) => updateDispatch(safeIdx, { title: e.target.value })}
                 />
               </div>
-              <div className="form-group">
+              <div className="form-field">
                 <label>Published Date</label>
                 <input
                   type="text"
@@ -422,7 +434,7 @@ export function NewsDispatchesGridSectionEditor({
               </div>
             </div>
 
-            <div className="form-group">
+            <div className="form-field">
               <label>Excerpt</label>
               <RichTextarea
                 value={activeCard.excerpt}
@@ -431,16 +443,8 @@ export function NewsDispatchesGridSectionEditor({
               />
             </div>
 
-            <div className="nht-sec-grid-2">
-              <div className="form-group">
-                <label>Link URL</label>
-                <input
-                  type="text"
-                  value={activeCard.linkUrl}
-                  onChange={(e) => updateDispatch(safeIdx, { linkUrl: e.target.value })}
-                />
-              </div>
-              <div className="form-group">
+            <div className="cms-form-grid">
+              <div className="form-field">
                 <label>Link Label</label>
                 <input
                   type="text"
@@ -448,11 +452,26 @@ export function NewsDispatchesGridSectionEditor({
                   onChange={(e) => updateDispatch(safeIdx, { linkLabel: e.target.value })}
                 />
               </div>
+              <div className="form-field">
+                <label>Target Story URL</label>
+                <input
+                  type="text"
+                  value={activeCard.linkUrl}
+                  onChange={(e) => updateDispatch(safeIdx, { linkUrl: e.target.value })}
+                />
+              </div>
             </div>
 
-            <div className="form-group" style={{ marginBottom: 0 }}>
-              <label>Cover Image URL</label>
-              <div style={{ display: 'flex', gap: 8 }}>
+            <div className="form-field" style={{ marginBottom: 0 }}>
+              <label>Cover Image</label>
+              <div className="nht-img-field-row">
+                {resolveNewsPreviewUrl(activeCard.imageUrl) && (
+                  <img
+                    src={resolveNewsPreviewUrl(activeCard.imageUrl)}
+                    alt=""
+                    className="nht-img-preview"
+                  />
+                )}
                 <input
                   type="text"
                   value={activeCard.imageUrl}
@@ -463,38 +482,29 @@ export function NewsDispatchesGridSectionEditor({
                   className="btn btn-secondary btn-sm"
                   onClick={() => setMediaIdx(safeIdx)}
                 >
-                  <ImagePlus size={14} /> Browse
+                  <ImagePlus size={14} /> Media Library
                 </button>
               </div>
             </div>
           </div>
+        ) : (
+          <div className="nht-empty-state" style={{ marginTop: 12 }}>
+            No dispatch cards yet. Click <strong>Add Card</strong> above.
+          </div>
         )}
+      </div>
 
-        {/* Category Filter Pills Editor */}
-        <details style={{ marginTop: 8 }}>
-          <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: '0.84rem', color: '#0c2b4e' }}>
+      {/* Category Filter Pills Editor */}
+      <div className="about-studio-panel">
+        <details>
+          <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: '0.86rem', color: '#0c2b4e' }}>
             Category Filter Pills ({data.filters.length})
           </summary>
-          <div style={{ display: 'grid', gap: 8, marginTop: 10 }}>
+          <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
             {data.filters.map((f, idx) => (
-              <div key={idx} className="nht-sec-grid-2" style={{ alignItems: 'end' }}>
-                <div className="form-group" style={{ marginBottom: 0 }}>
-                  <label>Filter Key</label>
-                  <input
-                    type="text"
-                    value={f.key}
-                    onChange={(e) => updateFilter(idx, { key: e.target.value })}
-                  />
-                </div>
-                <div className="form-group" style={{ marginBottom: 0, display: 'flex', gap: 8, alignItems: 'end' }}>
-                  <div style={{ flex: 1 }}>
-                    <label>Pill Label</label>
-                    <input
-                      type="text"
-                      value={f.label}
-                      onChange={(e) => updateFilter(idx, { label: e.target.value })}
-                    />
-                  </div>
+              <div key={idx} className="nht-repeat-item">
+                <div className="nht-repeat-item-head">
+                  <span>Filter Pill #{idx + 1}</span>
                   <button
                     type="button"
                     className="nht-icon-btn"
@@ -504,6 +514,24 @@ export function NewsDispatchesGridSectionEditor({
                   >
                     <Trash2 size={13} />
                   </button>
+                </div>
+                <div className="cms-form-grid">
+                  <div className="form-field" style={{ marginBottom: 0 }}>
+                    <label>Filter Key</label>
+                    <input
+                      type="text"
+                      value={f.key}
+                      onChange={(e) => updateFilter(idx, { key: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-field" style={{ marginBottom: 0 }}>
+                    <label>Pill Label</label>
+                    <input
+                      type="text"
+                      value={f.label}
+                      onChange={(e) => updateFilter(idx, { label: e.target.value })}
+                    />
+                  </div>
                 </div>
               </div>
             ))}
