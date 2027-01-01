@@ -7,7 +7,7 @@ import { sendSuccess } from '../../utils/response';
 
 interface SearchResultItem {
   id: string;
-  type: 'trek' | 'tour' | 'blog' | 'page' | 'inquiry' | 'booking';
+  type: 'trek' | 'tour' | 'blog' | 'news' | 'page' | 'inquiry' | 'booking';
   title: string;
   subtitle: string;
   route: string;
@@ -100,16 +100,22 @@ export function createAdminSearchRouter(): Router {
                 ],
               },
               take: 5,
-              select: { id: true, title: true, status: true },
+              select: { id: true, title: true, status: true, contentJson: true },
             })
             .then((rows) => {
               for (const r of rows) {
+                const isNews = Boolean(
+                  r.contentJson &&
+                    typeof r.contentJson === 'object' &&
+                    !Array.isArray(r.contentJson) &&
+                    (r.contentJson as Record<string, unknown>).postType === 'news'
+                );
                 results.push({
                   id: r.id,
-                  type: 'blog',
+                  type: isNews ? 'news' : 'blog',
                   title: r.title,
-                  subtitle: `Blog article · ${r.status.toLowerCase()}`,
-                  route: `/blogs`,
+                  subtitle: `${isNews ? 'News dispatch' : 'Blog article'} · ${r.status.toLowerCase()}`,
+                  route: isNews ? '/news' : '/blogs',
                 });
               }
             })

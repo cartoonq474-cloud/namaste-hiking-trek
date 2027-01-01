@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, CalendarCheck, Compass, FileText, Mail, Mountain, Search, X } from 'lucide-react';
+import { ArrowRight, BookOpen, CalendarCheck, Compass, FileText, Mail, Mountain, Newspaper, Search, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { apiRequest } from '../../lib/api';
 
@@ -12,7 +12,7 @@ export interface QuickNavTarget {
 
 interface SearchHit {
   id: string;
-  type: 'trek' | 'tour' | 'blog' | 'page' | 'inquiry' | 'booking';
+  type: 'trek' | 'tour' | 'blog' | 'news' | 'page' | 'inquiry' | 'booking';
   title: string;
   subtitle: string;
   route: string;
@@ -22,6 +22,7 @@ const HIT_META: Record<SearchHit['type'], { label: string; Icon: React.Component
   trek: { label: 'Trek', Icon: Mountain },
   tour: { label: 'Tour', Icon: Compass },
   blog: { label: 'Blog', Icon: BookOpen },
+  news: { label: 'News', Icon: Newspaper },
   page: { label: 'Page', Icon: FileText },
   inquiry: { label: 'Inquiry', Icon: Mail },
   booking: { label: 'Booking', Icon: CalendarCheck },

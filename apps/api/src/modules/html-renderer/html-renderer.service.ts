@@ -8888,9 +8888,15 @@ export async function renderLiveHtmlByPath(rawPath: string): Promise<LiveRendere
     if (slug && !slug.includes('/')) {
       const blog = await prisma.blogPost.findFirst({
         where: { slug, status: PublicationStatus.PUBLISHED, deletedAt: null },
-        select: { id: true, slug: true, updatedAt: true },
+        select: { id: true, slug: true, updatedAt: true, contentJson: true },
       });
-      if (blog) {
+      const isNewsPost = Boolean(
+        blog?.contentJson &&
+          typeof blog.contentJson === 'object' &&
+          !Array.isArray(blog.contentJson) &&
+          (blog.contentJson as Record<string, unknown>).postType === 'news'
+      );
+      if (blog && isNewsPost === isNewsRoute) {
         entityType = 'blog';
         entityId = blog.id;
         entitySlug = blog.slug;

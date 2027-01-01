@@ -22,7 +22,7 @@ export function createPublicBlogsRouter(options?: { defaultPostType?: 'blog' | '
 
   router.get('/:slug', validate({ params: blogSlugParamSchema }), async (req, res, next) => {
     try {
-      const post = await getPublicBlogBySlug(String(req.params.slug));
+      const post = await getPublicBlogBySlug(String(req.params.slug), options?.defaultPostType);
       sendSuccess(res, post);
     } catch (err) {
       next(err);

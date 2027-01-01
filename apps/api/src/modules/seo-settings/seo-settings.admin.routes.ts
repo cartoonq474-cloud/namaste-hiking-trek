@@ -46,14 +46,23 @@ interface HydratedEntity {
   updatedAt: Date;
 }
 
-function buildPublicPath(entityType: SeoEntityType, slug: string): string {
+function isNewsBlogPost(contentJson: unknown): boolean {
+  return Boolean(
+    contentJson &&
+      typeof contentJson === 'object' &&
+      !Array.isArray(contentJson) &&
+      (contentJson as Record<string, unknown>).postType === 'news'
+  );
+}
+
+function buildPublicPath(entityType: SeoEntityType, slug: string, isNews = false): string {
   switch (entityType) {
     case SeoEntityType.TREKKING_PACKAGE:
       return `/treks/${slug}/`;
     case SeoEntityType.TOUR_PACKAGE:
       return `/tour/${slug}/`;
     case SeoEntityType.BLOG_POST:
-      return `/blog/${slug}`;
+      return isNews ? `/news/${slug}` : `/blog/${slug}`;
     case SeoEntityType.DESTINATION:
       return `/${slug}/`;
     case SeoEntityType.REGION:
@@ -306,6 +315,7 @@ async function fetchAllActiveEntities(): Promise<HydratedEntity[]> {
             excerpt: true,
             status: true,
             updatedAt: true,
+            contentJson: true,
             featuredImage: { select: { secureUrl: true } },
           },
         })
@@ -316,7 +326,11 @@ async function fetchAllActiveEntities(): Promise<HydratedEntity[]> {
               entityType: SeoEntityType.BLOG_POST,
               title: row.title,
               slug: row.slug,
-              publicPath: buildPublicPath(SeoEntityType.BLOG_POST, row.slug),
+              publicPath: buildPublicPath(
+                SeoEntityType.BLOG_POST,
+                row.slug,
+                isNewsBlogPost(row.contentJson)
+              ),
               status: row.status,
               fallbackDescription: row.excerpt || null,
               fallbackImageUrl: row.featuredImage?.secureUrl || null,
@@ -467,6 +481,7 @@ export function createAdminSeoRouter(): Router {
                 slug: true,
                 status: true,
                 excerpt: true,
+                contentJson: true,
                 featuredImage: { select: { secureUrl: true } },
               },
             })
@@ -475,7 +490,11 @@ export function createAdminSeoRouter(): Router {
                 entityMap.set(`${SeoEntityType.BLOG_POST}:${row.id}`, {
                   title: row.title,
                   slug: row.slug,
-                  publicPath: buildPublicPath(SeoEntityType.BLOG_POST, row.slug),
+                  publicPath: buildPublicPath(
+                    SeoEntityType.BLOG_POST,
+                    row.slug,
+                    isNewsBlogPost(row.contentJson)
+                  ),
                   status: row.status,
                   fallbackDescription: row.excerpt || null,
                   fallbackImageUrl: row.featuredImage?.secureUrl || null,
@@ -866,7 +885,7 @@ export function createAdminSeoRouter(): Router {
               },
               take: perTypeLimit,
               orderBy: { title: 'asc' },
-              select: { id: true, title: true, slug: true, excerpt: true },
+              select: { id: true, title: true, slug: true, excerpt: true, contentJson: true },
             })
             .then((rows) => {
               for (const r of rows) {
@@ -875,7 +894,11 @@ export function createAdminSeoRouter(): Router {
                   title: r.title,
                   slug: r.slug,
                   entityType: SeoEntityType.BLOG_POST,
-                  publicPath: buildPublicPath(SeoEntityType.BLOG_POST, r.slug),
+                  publicPath: buildPublicPath(
+                    SeoEntityType.BLOG_POST,
+                    r.slug,
+                    isNewsBlogPost(r.contentJson)
+                  ),
                   hasSeo: seoSet.has(`${SeoEntityType.BLOG_POST}:${r.id}`),
                   fallbackDescription: r.excerpt || null,
                 });

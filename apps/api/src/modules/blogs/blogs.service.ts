@@ -74,7 +74,18 @@ function deriveReadingTimeMinutes(sanitizedHtml: string | undefined, contentJson
   return estimateReadingTimeMinutes(candidate);
 }
 
-function buildPostTypeWhere(postType?: 'blog' | 'news' | 'all'): Prisma.BlogPostWhereInput {
+function isNewsContentJson(contentJson: unknown): boolean {
+  return Boolean(
+    contentJson &&
+      typeof contentJson === 'object' &&
+      !Array.isArray(contentJson) &&
+      (contentJson as Record<string, unknown>).postType === 'news'
+  );
+}
+
+async function resolvePostTypeWhere(
+  postType?: 'blog' | 'news' | 'all'
+): Promise<Prisma.BlogPostWhereInput> {
   if (postType === 'news') {
     return {
       contentJson: {
@@ -84,14 +95,21 @@ function buildPostTypeWhere(postType?: 'blog' | 'news' | 'all'): Prisma.BlogPost
     };
   }
   if (postType === 'blog') {
-    return {
-      NOT: {
+    // PostgreSQL evaluates `NOT (content_json #> '{postType}' = '"news"')` as NULL (dropped)
+    // when `postType` is absent from `contentJson` (legacy blog posts). Querying positive news
+    // IDs first and excluding them via `id: { notIn }` is SQL-safe for missing/null keys.
+    const newsRows = await prisma.blogPost.findMany({
+      where: {
+        deletedAt: null,
         contentJson: {
           path: ['postType'],
           equals: 'news',
         },
       },
-    };
+      select: { id: true },
+    });
+    const newsIds = newsRows.map((row) => row.id);
+    return newsIds.length > 0 ? { id: { notIn: newsIds } } : {};
   }
   return {};
 }
@@ -110,7 +128,7 @@ export async function listPublicBlogs(filter: {
 
   const where: Prisma.BlogPostWhereInput = {
     ...buildPublishedWhere(now),
-    ...buildPostTypeWhere(filter.postType),
+    ...(await resolvePostTypeWhere(filter.postType)),
     ...(filter.category ? { category: { slug: filter.category } } : {}),
     ...(filter.tag ? { postTags: { some: { blogTag: { slug: filter.tag } } } } : {}),
     ...(filter.featured !== undefined ? { isFeatured: filter.featured } : {}),
@@ -182,7 +200,7 @@ export async function listPublicBlogs(filter: {
   return { data, meta: buildPaginationMeta(filter.page, filter.limit, total) };
 }
 
-export async function getPublicBlogBySlug(slug: string) {
+export async function getPublicBlogBySlug(slug: string, expectedPostType?: 'blog' | 'news') {
   const now = new Date();
   const post = await prisma.blogPost.findFirst({
     where: { slug, ...buildPublishedWhere(now) },
@@ -217,12 +235,21 @@ export async function getPublicBlogBySlug(slug: string) {
     throw new NotFoundError(`Published blog article '${slug}' not found`, 'BLOG_NOT_FOUND');
   }
 
+  const isNews = isNewsContentJson(post.contentJson);
+  if (expectedPostType === 'news' && !isNews) {
+    throw new NotFoundError(`Published news article '${slug}' not found`, 'NEWS_NOT_FOUND');
+  }
+  if (expectedPostType === 'blog' && isNews) {
+    throw new NotFoundError(`Published blog article '${slug}' not found`, 'BLOG_NOT_FOUND');
+  }
+
   const seo = await prisma.seoMetadata.findUnique({
     where: { entityType_entityId: { entityType: SeoEntityType.BLOG_POST, entityId: post.id } },
   });
 
   return {
     ...post,
+    postType: isNews ? ('news' as const) : ('blog' as const),
     relatedPosts: post.relatedPosts
       .map((r) => r.relatedPost)
       .filter((p) => p && p.status === PublicationStatus.PUBLISHED && !p.deletedAt),
@@ -242,7 +269,7 @@ export async function listAdminBlogs(filter: {
   const { skip, take } = getPaginationOffsets(filter.page, filter.limit);
   const where: Prisma.BlogPostWhereInput = {
     deletedAt: null,
-    ...buildPostTypeWhere(filter.postType),
+    ...(await resolvePostTypeWhere(filter.postType)),
     ...(filter.status ? { status: filter.status } : {}),
     ...(filter.featured !== undefined ? { isFeatured: filter.featured } : {}),
     ...(filter.category

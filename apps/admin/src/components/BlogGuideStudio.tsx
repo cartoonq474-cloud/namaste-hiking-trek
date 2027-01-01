@@ -886,7 +886,7 @@ export function BlogGuideStudio({
           )}
           {mode === 'edit' && (
             <a
-              href={`${SITE_BASE_URL}/blog/${previewSlug}`}
+              href={`${SITE_BASE_URL}/${urlPrefix}/${previewSlug}`}
               target="_blank"
               rel="noopener noreferrer"
               className="blog-studio-ghost-btn"
@@ -1047,7 +1047,7 @@ export function BlogGuideStudio({
                     placeholder="Everest Base Camp vs. Annapurna Circuit: Which Trek Should You Choose?"
                   />
                   <div style={{ fontSize: '0.78rem', color: 'var(--nht-muted)', marginTop: 4 }}>
-                    URL: <code>/blog/{previewSlug}</code>{' '}
+                    URL: <code>/{urlPrefix}/{previewSlug}</code>{' '}
                     <button
                       type="button"
                       style={{ background: 'none', border: 'none', color: '#059669', cursor: 'pointer', padding: 0, fontWeight: 600 }}

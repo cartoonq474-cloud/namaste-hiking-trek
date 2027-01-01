@@ -201,6 +201,7 @@
     var res = await window.NhtApi.getBlogs({ limit: 100 });
     var items = (res && res.data) || [];
     items.forEach(function (item) {
+      if (!item || item.postType === 'news') return;
       var slug = String(item.slug || '').toLowerCase();
       if (!slug || existing.has(slug)) return;
       container.insertAdjacentHTML('beforeend', buildBlogCardHtml(item));
