@@ -15,6 +15,18 @@ const NEWSLETTER_THEME_BG: Record<string, string> = {
   emerald: 'linear-gradient(135deg, #064E3B 0%, #047857 100%)',
 };
 
+function sanitizeFeaturedCtaLabel(rawLabel: string, title: string): string {
+  const trimmed = rawLabel.trim();
+  if (!trimmed) return 'Read Full Story →';
+  if (title && trimmed.length > 80 && trimmed.includes(title)) {
+    const trailingMatch = trimmed.match(
+      /(Read\s+(?:Full\s+)?(?:Story|Advisory|Update|More)\s*→?)$/i
+    );
+    return trailingMatch ? trailingMatch[1].trim() : 'Read Full Story →';
+  }
+  return trimmed;
+}
+
 export function renderNewsPageStructuredSection(
   section: {
     sectionKey: string;
@@ -99,8 +111,13 @@ export function renderNewsPageStructuredSection(
       );
       const alt = String(data.imageAlt || title).trim();
       const pos = String(data.imageObjectPosition || 'center').trim();
-      const ctaLabel = String(data.ctaLabel || 'Read Full Story →').trim();
-      const ctaUrl = String(data.ctaUrl || 'news').trim();
+      const ctaLabel = sanitizeFeaturedCtaLabel(String(data.ctaLabel || ''), title);
+      const linkedNewsSlug = String(data.linkedNewsSlug || '')
+        .trim()
+        .replace(/^\/+|\/+$/g, '');
+      const ctaUrl = String(
+        data.ctaUrl || (linkedNewsSlug ? `news/${linkedNewsSlug}` : 'news')
+      ).trim();
 
       return `<section id="${secId}" class="section-padding" style="padding-bottom: 40px;">
       <div class="container">

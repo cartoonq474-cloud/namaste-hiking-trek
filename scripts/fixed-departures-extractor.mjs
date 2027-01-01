@@ -158,7 +158,7 @@ export function extractFixedDeparturesSections(topSections) {
     const pbInquiryTitle = pbBtnMatch
       ? attr(`<button ${pbBtnMatch[1]}>`, 'data-trek-title') || 'Custom Private Departure'
       : 'Custom Private Departure';
-    const pbWaMatch = pbBlock.match(/<a([^>]*)>([\s\S]*?)<\/a>/i);
+    const pbWaMatch = pbBlock.match(/<a\b([^>]*)>([\s\S]*?)<\/a>/i);
     const pbWhatsappLabel = pbWaMatch ? stripTags(pbWaMatch[2]) : 'Chat on WhatsApp';
     const pbWhatsappUrl = pbWaMatch
       ? attr(`<a ${pbWaMatch[1]}>`, 'href') || 'https://wa.me/9779849009919'

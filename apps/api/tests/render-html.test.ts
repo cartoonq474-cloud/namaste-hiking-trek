@@ -4904,4 +4904,87 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(articleHtml).toContain('Reported by');
     expect(articleHtml).toContain('Published: 1 January 2027');
   });
+
+  it('recovers clean featured news CTA label/URL from corrupted extractor data and preserves custom labels', async () => {
+    const title = 'Nepal Trekking Permits, Lukla Flight Logistics & Spring 2027 Trail Update';
+    const corruptedLabel =
+      'Trail & Permits Nepal Trekking Permits, Lukla Flight Logistics & Spring 2027 Trail Update Essential pre-season advisory covering Everest, Annapurna, Manaslu, and Langtang permits, Ramechhap (Manthali) peak-season Lukla transfers, and buffer-day planning. By Lal Gurung · Published Jan 1, 2027 Read Full Story →';
+
+    mockPrisma.page.findFirst.mockResolvedValueOnce({
+      id: pageId,
+      title: 'News & Trail Updates',
+      slug: 'news',
+      templateKey: 'directory',
+      status: PublicationStatus.PUBLISHED,
+      sections: [
+        {
+          sectionKey: 'featured-news',
+          blockType: 'text_block',
+          heading: title,
+          subheading: 'Essential pre-season advisory.',
+          contentJson: {
+            layoutStyle: 'news_featured_story',
+            categoryBadge: 'Trail & Permits',
+            title,
+            excerpt: 'Essential pre-season advisory.',
+            authorName: 'Lal Gurung',
+            publishedLabel: 'Published Jan 1, 2027',
+            ctaLabel: corruptedLabel,
+            ctaUrl: '',
+            linkedNewsSlug: 'nepal-trekking-permits-and-flight-logistics-update-2027',
+          },
+          sortOrder: 0,
+          isVisible: true,
+        },
+      ],
+    });
+
+    const corruptedRes = await request(app)
+      .post('/api/v1/admin/render-html')
+      .set('Cookie', `nht_sid=${fullToken}`)
+      .set('X-CSRF-Token', fullCsrf)
+      .send({ entityType: 'page', entityId: pageId, writeToDisk: false });
+
+    expect(corruptedRes.status).toBe(200);
+    const corruptedHtml: string = corruptedRes.body.data.html;
+    expect(corruptedHtml).toContain(
+      '<a href="news/nepal-trekking-permits-and-flight-logistics-update-2027" class="btn btn-primary" style="padding: 10px 22px;">Read Full Story →</a>'
+    );
+    expect(corruptedHtml).not.toContain('Essential pre-season advisory covering Everest');
+
+    mockPrisma.page.findFirst.mockResolvedValueOnce({
+      id: pageId,
+      title: 'News & Trail Updates',
+      slug: 'news',
+      templateKey: 'directory',
+      status: PublicationStatus.PUBLISHED,
+      sections: [
+        {
+          sectionKey: 'featured-news',
+          blockType: 'text_block',
+          heading: title,
+          subheading: 'Essential pre-season advisory.',
+          contentJson: {
+            layoutStyle: 'news_featured_story',
+            categoryBadge: 'Trail & Permits',
+            title,
+            excerpt: 'Essential pre-season advisory.',
+            ctaLabel: 'Read Full Spring 2027 Advisory →',
+            ctaUrl: 'news/nepal-trekking-permits-and-flight-logistics-update-2027',
+          },
+          sortOrder: 0,
+          isVisible: true,
+        },
+      ],
+    });
+
+    const customRes = await request(app)
+      .post('/api/v1/admin/render-html')
+      .set('Cookie', `nht_sid=${fullToken}`)
+      .set('X-CSRF-Token', fullCsrf)
+      .send({ entityType: 'page', entityId: pageId, writeToDisk: false });
+
+    expect(customRes.status).toBe(200);
+    expect(customRes.body.data.html).toContain('>Read Full Spring 2027 Advisory →</a>');
+  });
 });

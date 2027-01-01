@@ -224,18 +224,32 @@ export const DEFAULT_NEWS_FEATURED_STORY_DATA: NewsFeaturedStoryData = {
   linkedNewsSlug: 'nepal-trekking-permits-and-flight-logistics-update-2027',
 };
 
+function sanitizeFeaturedCtaLabel(rawLabel: string, title: string): string {
+  const trimmed = rawLabel.trim();
+  if (!trimmed) return 'Read Full Story →';
+  if (title && trimmed.length > 80 && trimmed.includes(title)) {
+    const trailingMatch = trimmed.match(
+      /(Read\s+(?:Full\s+)?(?:Story|Advisory|Update|More)\s*→?)$/i
+    );
+    return trailingMatch ? trailingMatch[1].trim() : 'Read Full Story →';
+  }
+  return trimmed;
+}
+
 export function normalizeNewsFeaturedStoryData(
   contentJson: Record<string, unknown> | null | undefined,
   heading?: string | null,
   subheading?: string | null
 ): NewsFeaturedStoryData {
   const c = asObj(contentJson);
+  const title = asStr(c.title) || asStr(heading) || DEFAULT_NEWS_FEATURED_STORY_DATA.title;
+  const linkedNewsSlug = asStr(c.linkedNewsSlug).trim().replace(/^\/+|\/+$/g, '');
   return {
     layoutStyle: 'news_featured_story',
     categoryBadge:
       asStr(c.categoryBadge || c.badge || c.eyebrow) ||
       DEFAULT_NEWS_FEATURED_STORY_DATA.categoryBadge,
-    title: asStr(c.title) || asStr(heading) || DEFAULT_NEWS_FEATURED_STORY_DATA.title,
+    title,
     excerpt: asStr(c.excerpt) || asStr(subheading) || DEFAULT_NEWS_FEATURED_STORY_DATA.excerpt,
     authorName:
       typeof c.authorName === 'string'
@@ -249,9 +263,11 @@ export function normalizeNewsFeaturedStoryData(
     imageAlt:
       asStr(c.imageAlt) || asStr(c.title) || asStr(heading) || DEFAULT_NEWS_FEATURED_STORY_DATA.imageAlt,
     imageObjectPosition: asStr(c.imageObjectPosition) || 'center',
-    ctaLabel: asStr(c.ctaLabel) || DEFAULT_NEWS_FEATURED_STORY_DATA.ctaLabel,
-    ctaUrl: asStr(c.ctaUrl) || DEFAULT_NEWS_FEATURED_STORY_DATA.ctaUrl,
-    linkedNewsSlug: asStr(c.linkedNewsSlug),
+    ctaLabel: sanitizeFeaturedCtaLabel(asStr(c.ctaLabel), title),
+    ctaUrl:
+      asStr(c.ctaUrl) ||
+      (linkedNewsSlug ? `news/${linkedNewsSlug}` : DEFAULT_NEWS_FEATURED_STORY_DATA.ctaUrl),
+    linkedNewsSlug,
   };
 }
 

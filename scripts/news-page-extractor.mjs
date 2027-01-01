@@ -82,7 +82,7 @@ export function extractNewsPageSections(topSections, fullHtml = '') {
     );
 
     const primaryMatch = html.match(
-      /<a([^>]*)class="[^"]*news-hero-btn-primary[^"]*"([^>]*)>([\s\S]*?)<\/a>/i
+      /<a\b([^>]*)class="[^"]*news-hero-btn-primary[^"]*"([^>]*)>([\s\S]*?)<\/a>/i
     );
     const primaryCtaUrl = primaryMatch
       ? cleanHref(attr(`<a ${primaryMatch[1]} ${primaryMatch[2]}>`, 'href'))
@@ -92,7 +92,7 @@ export function extractNewsPageSections(topSections, fullHtml = '') {
       : 'Read Latest Advisory';
 
     const secondaryMatch = html.match(
-      /<a([^>]*)class="[^"]*news-hero-btn-glass[^"]*"([^>]*)>([\s\S]*?)<\/a>/i
+      /<a\b([^>]*)class="[^"]*news-hero-btn-glass[^"]*"([^>]*)>([\s\S]*?)<\/a>/i
     );
     const secondaryCtaUrl = secondaryMatch
       ? cleanHref(attr(`<a ${secondaryMatch[1]} ${secondaryMatch[2]}>`, 'href'))
@@ -153,7 +153,7 @@ export function extractNewsPageSections(topSections, fullHtml = '') {
     const authorName = (bylineParts[0] || '').replace(/^by\s+/i, '').trim();
     const publishedLabel = bylineParts[1] || '';
 
-    const linkMatch = html.match(/<a([^>]*)>([\s\S]*?)<\/a>/i);
+    const linkMatch = html.match(/<a\b([^>]*)>([\s\S]*?)<\/a>/i);
     const ctaUrl = linkMatch ? cleanHref(attr(`<a ${linkMatch[1]}>`, 'href')) : '';
     const ctaLabel = linkMatch ? stripTags(linkMatch[2]) : 'Read Full Story →';
     const linkedNewsSlug = ctaUrl.startsWith('news/') ? ctaUrl.slice('news/'.length) : '';
@@ -223,7 +223,7 @@ export function extractNewsPageSections(topSections, fullHtml = '') {
       );
       const title = stripTags((chunk.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || '');
       const excerpt = stripTags((chunk.match(/<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '');
-      const linkMatch = chunk.match(/<a([^>]*)>([\s\S]*?)<\/a>/i);
+      const linkMatch = chunk.match(/<a\b([^>]*)>([\s\S]*?)<\/a>/i);
       const linkUrl = linkMatch ? cleanHref(attr(`<a ${linkMatch[1]}>`, 'href')) : '';
       const linkLabel = linkMatch ? stripTags(linkMatch[2]) : 'Read Story →';
       if (!title) continue;
