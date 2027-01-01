@@ -1520,18 +1520,16 @@ export function ReviewsDestinationsEditor({
                       {card.badge || (card.durationDays ? `${card.durationDays} Days` : cleanRegion)}
                     </span>
                     <div className="trek-rev-yml-card-overlay-btns">
-                      {mediaItems.length > 0 && (
-                        <button
-                          type="button"
-                          className="trek-pack-mini-btn"
-                          title="Choose image from Media Library"
-                          onClick={() =>
-                            setYmlMediaPickerIdx(ymlMediaPickerIdx === idx ? null : idx)
-                          }
-                        >
-                          <ImageIcon size={12} />
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        className="trek-pack-mini-btn"
+                        title="Choose image from Media Library"
+                        onClick={() =>
+                          setYmlMediaPickerIdx(ymlMediaPickerIdx === idx ? null : idx)
+                        }
+                      >
+                        <ImageIcon size={12} />
+                      </button>
                       <button
                         type="button"
                         className="trek-pack-mini-btn danger"
@@ -1545,28 +1543,6 @@ export function ReviewsDestinationsEditor({
                       </button>
                     </div>
                   </div>
-
-                  {ymlMediaPickerIdx === idx && (
-                    <div className="trek-rev-media-strip" style={{ padding: 8 }}>
-                      {mediaItems.slice(0, 10).map((m) => (
-                        <button
-                          key={m.id}
-                          type="button"
-                          className="trek-rev-media-thumb-btn"
-                          onClick={() => {
-                            onRelatedTreksChange(
-                              relatedTreks.map((item, i) =>
-                                i === idx ? { ...item, imageSrc: m.secureUrl } : item
-                              )
-                            );
-                            setYmlMediaPickerIdx(null);
-                          }}
-                        >
-                          <img src={m.variants?.thumb || m.secureUrl} alt={m.altText || ''} />
-                        </button>
-                      ))}
-                    </div>
-                  )}
 
                   <div className="trek-rev-yml-card-body">
                     <input
@@ -1624,6 +1600,20 @@ export function ReviewsDestinationsEditor({
                         }
                       />
                     </div>
+                    <input
+                      aria-label={`Related trek #${idx + 1} cover image URL`}
+                      className="trek-rev-yml-micro-input"
+                      style={{ width: '100%', marginTop: 6 }}
+                      placeholder="Cover image URL (e.g. images/treks/... or https://...)"
+                      value={card.imageSrc}
+                      onChange={(e) =>
+                        onRelatedTreksChange(
+                          relatedTreks.map((item, i) =>
+                            i === idx ? { ...item, imageSrc: e.target.value } : item
+                          )
+                        )
+                      }
+                    />
 
                     <div className="trek-rev-yml-card-footer">
                       <div>
@@ -1696,6 +1686,21 @@ export function ReviewsDestinationsEditor({
             toast.success('Reviewer photo added. Remember to save changes!');
           }}
           onClose={() => setPlatformCardAvatarTarget(null)}
+        />
+      )}
+      {ymlMediaPickerIdx !== null && (
+        <MediaPickerModal
+          title="Choose Related Trek Cover Photo"
+          onSelect={(item) => {
+            onRelatedTreksChange(
+              relatedTreks.map((card, i) =>
+                i === ymlMediaPickerIdx ? { ...card, imageSrc: item.secureUrl } : card
+              )
+            );
+            setYmlMediaPickerIdx(null);
+            toast.success('Related trek cover photo updated. Remember to save changes!');
+          }}
+          onClose={() => setYmlMediaPickerIdx(null)}
         />
       )}
     </section>
