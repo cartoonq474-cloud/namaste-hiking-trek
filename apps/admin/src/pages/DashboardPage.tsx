@@ -11,6 +11,7 @@ import {
   Image,
   Mail,
   Mountain,
+  Newspaper,
   UserCheck,
   UserX,
 } from 'lucide-react';
@@ -199,6 +200,12 @@ export function DashboardPage() {
           <button type="button" className="nht-quick-action-btn" onClick={() => navigate('/blogs')}>
             <BookOpen size={16} />
             <span>Write Blog Post</span>
+          </button>
+        )}
+        {hasPermission('blogs:create') && (
+          <button type="button" className="nht-quick-action-btn" onClick={() => navigate('/news')}>
+            <Newspaper size={16} />
+            <span>News &amp; Updates</span>
           </button>
         )}
         {hasPermission('pages:read') && (

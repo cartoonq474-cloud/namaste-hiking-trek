@@ -10,6 +10,7 @@ const PackagesPage = lazy(() => import('./pages/PackagesPage').then((m) => ({ de
 const ToursPage = lazy(() => import('./pages/ToursPage').then((m) => ({ default: m.ToursPage })));
 const DestinationsPage = lazy(() => import('./pages/DestinationsPage').then((m) => ({ default: m.DestinationsPage })));
 const BlogsPage = lazy(() => import('./pages/BlogsPage').then((m) => ({ default: m.BlogsPage })));
+const NewsPage = lazy(() => import('./pages/NewsPage').then((m) => ({ default: m.NewsPage })));
 const PagesPage = lazy(() => import('./pages/PagesPage').then((m) => ({ default: m.PagesPage })));
 const GuidesPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage })));
 const MediaPage = lazy(() => import('./pages/MediaPage').then((m) => ({ default: m.MediaPage })));
@@ -53,6 +54,7 @@ export function App() {
                 <Route path="/tours" element={<ToursPage />} />
                 <Route path="/destinations" element={<DestinationsPage />} />
                 <Route path="/blogs" element={<BlogsPage />} />
+                <Route path="/news" element={<NewsPage />} />
                 <Route path="/pages" element={<PagesPage />} />
                 <Route path="/guides" element={<GuidesPage />} />
                 <Route path="/media" element={<MediaPage />} />

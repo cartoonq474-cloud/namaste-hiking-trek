@@ -12,6 +12,8 @@ import {
   serializeContactWorkspaceContent,
 } from './contactPresets';
 import { buildDefaultBlogsPageSections } from './blogsPagePresets';
+import { buildDefaultFixedDeparturesSections } from './fixedDeparturesPresets';
+import { buildDefaultNewsPageSections } from './newsPagePresets';
 import { buildCustomPlanStarterSections } from './customPlanPresets';
 import { buildTrekkingRegionsStarterSections } from './trekkingRegionsPresets';
 import { buildDefaultTravelGuideSections } from './travelGuidePresets';
@@ -202,7 +204,17 @@ export function getPageCategory(templateKey?: string | null, slug?: string): Exc
   }
   const meta = getTemplateMeta(templateKey);
   if (templateKey && templateKey !== 'standard') return meta.category;
-  if (s === 'home' || s === 'index' || s.includes('packages') || s.includes('regions') || s === 'blogs' || s.includes('climbing') || s.includes('restricted')) {
+  if (
+    s === 'home' ||
+    s === 'index' ||
+    s.includes('packages') ||
+    s.includes('regions') ||
+    s === 'blogs' ||
+    s === 'news' ||
+    s === 'fixed-departures' ||
+    s.includes('climbing') ||
+    s.includes('restricted')
+  ) {
     return 'core';
   }
   if (s.includes('visa') || s.includes('guide') || s.includes('checklist') || s.includes('insurance') || s.includes('medical')) {
@@ -232,6 +244,12 @@ export function buildStarterSectionsForTemplate(
   const normalizedSlug = String(slug || '').trim().toLowerCase();
   if (normalizedSlug === 'blogs' || normalizedSlug === 'blog') {
     return buildDefaultBlogsPageSections();
+  }
+  if (normalizedSlug === 'fixed-departures' || normalizedSlug === 'fixed_departures') {
+    return buildDefaultFixedDeparturesSections();
+  }
+  if (normalizedSlug === 'news') {
+    return buildDefaultNewsPageSections();
   }
   if (normalizedSlug === 'reviews' || normalizedSlug === 'review' || normalizedSlug === 'testimonials') {
     return buildDefaultReviewsPageSections();

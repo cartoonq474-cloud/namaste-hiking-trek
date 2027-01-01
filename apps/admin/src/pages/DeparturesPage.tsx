@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Compass,
   Edit3,
+  ExternalLink,
   Layers,
   Mountain,
   Plus,
@@ -15,6 +16,7 @@ import {
   SlidersHorizontal,
   Trash2,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Modal } from '../components/Modal';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { useToast } from '../components/ui/ToastContext';
@@ -736,6 +738,26 @@ export function DeparturesPage() {
           </p>
         </div>
         <div className="dep-header-actions">
+          {hasPermission('pages:read') && (
+            <Link
+              to="/pages?open=fixed-departures"
+              className="btn btn-secondary"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            >
+              <Layers size={15} />
+              <span>Edit /fixed-departures Page</span>
+            </Link>
+          )}
+          <a
+            href="https://www.namastehikingtrek.com/fixed-departures"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+          >
+            <ExternalLink size={15} />
+            <span>Live Page</span>
+          </a>
           <button type="button" className="btn btn-secondary" onClick={() => void loadDepartures()} disabled={loading}>
             <RefreshCw size={15} />
             <span>Refresh</span>

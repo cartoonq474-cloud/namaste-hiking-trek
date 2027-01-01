@@ -16,6 +16,8 @@ import { BUNDLED_PAGE_ASSETS } from './bundled-page-assets';
 import { renderNepalTourPackagesStructuredSection } from './nepal-tour-packages.renderer';
 import { renderAboutUsStructuredSection } from './about-us.renderer';
 import { renderBlogsPageStructuredSection } from './blogs-page.renderer';
+import { renderFixedDeparturesStructuredSection } from './fixed-departures.renderer';
+import { renderNewsPageStructuredSection } from './news-page.renderer';
 import { renderCareersStructuredSection } from './careers.renderer';
 import { renderCsrStructuredSection } from './csr.renderer';
 import {
@@ -3486,9 +3488,13 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
     bodyCoverFallback?.alt ||
     post.title;
 
+  const isNewsPost = doc.postType === 'news';
+  const postDir = isNewsPost ? 'news' : 'blog';
+  const hubSlug = isNewsPost ? 'news' : 'blogs';
+  const hubBreadcrumbLabel = isNewsPost ? 'News' : 'Blog';
   const seoTitle = post.seo?.metaTitle || `${post.title} — Namaste Hiking Trek`;
   const seoDescription = post.seo?.metaDescription || post.excerpt || stripHtmlPlain(doc.lead || '') || post.title;
-  const canonicalUrl = post.seo?.canonicalUrl || `${SITE_ORIGIN}/blog/${post.slug}`;
+  const canonicalUrl = post.seo?.canonicalUrl || `${SITE_ORIGIN}/${postDir}/${post.slug}`;
   const isPublished = post.status === PublicationStatus.PUBLISHED;
   const robots = isPublished
     ? post.seo?.robotsDirective || 'index, follow'
@@ -3694,63 +3700,75 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
   const sidebarEnabled = rawSidebar.enabled !== false;
   const sidebarBullets: string[] = Array.isArray(rawSidebar.bullets) && rawSidebar.bullets.length > 0
     ? rawSidebar.bullets.map((b: unknown) => String(b ?? '').trim()).filter(Boolean)
-    : [
-        'Honest route & season recommendations',
-        'Safe acclimatization & pacing plans',
-        'Clear permit, gear & cost guidance',
-      ];
+    : isNewsPost
+      ? [
+          'Verified permit & park entry updates',
+          'Current trail & seasonal weather advice',
+          'Flexible departure & flight planning',
+        ]
+      : [
+          'Honest route & season recommendations',
+          'Safe acclimatization & pacing plans',
+          'Clear permit, gear & cost guidance',
+        ];
   const sidebarHtml = sidebarEnabled
-    ? `<aside class="bp-right-aside" aria-label="Trip planning">
+    ? `<aside class="bp-right-aside" aria-label="${isNewsPost ? 'Trail desk contact' : 'Trip planning'}">
             <div class="bp-audit-cta">
-              <span class="bp-audit-badge">${escapeHtml(rawSidebar.badge || 'Ask a Local Guide')}</span>
-              <h3>${escapeHtml(rawSidebar.heading || 'Need Help Planning Your Nepal Trek?')}</h3>
-              <p>${escapeHtml(rawSidebar.description || 'Share your travel dates and questions—our Kathmandu guides reply with honest, practical advice.')}</p>
+              <span class="bp-audit-badge">${escapeHtml(rawSidebar.badge || (isNewsPost ? 'Kathmandu Operations Desk' : 'Ask a Local Guide'))}</span>
+              <h3>${escapeHtml(rawSidebar.heading || (isNewsPost ? 'Questions About Trail Conditions or Permits?' : 'Need Help Planning Your Nepal Trek?'))}</h3>
+              <p>${escapeHtml(rawSidebar.description || (isNewsPost ? 'Get live updates on permits, Lukla flights, and route conditions directly from our licensed Kathmandu team.' : 'Share your travel dates and questions—our Kathmandu guides reply with honest, practical advice.'))}</p>
               <ul class="bp-audit-list">
                 ${sidebarBullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('\n                ')}
               </ul>
-              <a href="${escapeAttr(rawSidebar.buttonHref || `${rootPrefix}contact`)}" class="bp-cta-btn">${escapeHtml(rawSidebar.buttonLabel || 'Get Free Trek Advice →')}</a>
+              <a href="${escapeAttr(rawSidebar.buttonHref || `${rootPrefix}contact`)}" class="bp-cta-btn">${escapeHtml(rawSidebar.buttonLabel || (isNewsPost ? 'Get Live Trail Advice →' : 'Get Free Trek Advice →'))}</a>
               <span class="bp-audit-trust">${escapeHtml(rawSidebar.trustNote || 'Licensed team · Replies within 4 hrs')}</span>
             </div>
           </aside>`
     : '';
 
-  // Related Guides Strip (prefer contentJson.relatedGuides, fallback to DB relatedPosts)
+  // Related Guides / News Strip (prefer contentJson.relatedNews / relatedGuides, fallback to DB relatedPosts)
+  const rawRelatedList =
+    Array.isArray(doc.relatedNews) && doc.relatedNews.length > 0
+      ? doc.relatedNews
+      : Array.isArray(doc.relatedGuides) && doc.relatedGuides.length > 0
+        ? doc.relatedGuides
+        : [];
   let relatedGuideCards: Array<{ category: string; title: string; description: string; image: string; alt: string; href: string }> = [];
-  if (Array.isArray(doc.relatedGuides) && doc.relatedGuides.length > 0) {
-    relatedGuideCards = doc.relatedGuides
+  if (rawRelatedList.length > 0) {
+    relatedGuideCards = rawRelatedList
       .filter((g: any) => String(g?.title || '').trim())
       .map((g: any) => ({
-        category: String(g.category || 'Travel Guide'),
+        category: String(g.category || (isNewsPost ? 'News' : 'Travel Guide')),
         title: String(g.title),
         description: String(g.description || ''),
         image: resolveAssetUrl(g.image, rootPrefix, 'images/hero-himalayas.jpg'),
         alt: String(g.alt || g.title),
-        href: String(g.href || `${rootPrefix}blogs`),
+        href: String(g.href || `${rootPrefix}${hubSlug}`),
       }));
   } else if (Array.isArray((post as any).relatedPosts) && (post as any).relatedPosts.length > 0) {
     relatedGuideCards = (post as any).relatedPosts
       .map((rp: any) => rp.relatedPost || rp)
       .filter((rp: any) => rp && rp.title && rp.slug)
       .map((rp: any) => ({
-        category: rp.category?.name || 'Travel Guide',
+        category: rp.category?.name || (isNewsPost ? 'News' : 'Travel Guide'),
         title: rp.title,
         description: rp.excerpt || '',
         image: resolveAssetUrl(rp.featuredImage?.secureUrl, rootPrefix, 'images/hero-himalayas.jpg'),
         alt: rp.featuredImage?.altText || rp.title,
-        href: `${rootPrefix}blog/${rp.slug}`,
+        href: `${rootPrefix}${postDir}/${rp.slug}`,
       }));
   }
 
   const relatedGuidesHtml =
     relatedGuideCards.length > 0
-      ? `<section class="bp-related-section" aria-label="Related guides">
+      ? `<section class="bp-related-section" aria-label="${isNewsPost ? 'Related news' : 'Related guides'}">
       <div class="bp-container">
         <div class="bp-related-header">
           <div>
-            <div class="bp-related-eyebrow">Keep Reading</div>
-            <h2>Related Himalayan Guides</h2>
+            <div class="bp-related-eyebrow">${isNewsPost ? 'More Dispatches' : 'Keep Reading'}</div>
+            <h2>${isNewsPost ? 'Latest Himalayan News' : 'Related Himalayan Guides'}</h2>
           </div>
-          <a href="${rootPrefix}blogs" class="bp-related-all">Explore all guides →</a>
+          <a href="${rootPrefix}${hubSlug}" class="bp-related-all">${isNewsPost ? 'Explore all news →' : 'Explore all guides →'}</a>
         </div>
         <div class="bp-related-grid">
           ${relatedGuideCards
@@ -3763,7 +3781,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
               <span class="bp-related-cat">${escapeHtml(guide.category)}</span>
               <h3>${escapeHtml(guide.title)}</h3>
               <p>${escapeHtml(guide.description)}</p>
-              <span class="bp-related-more">Read guide →</span>
+              <span class="bp-related-more">${isNewsPost ? 'Read story →' : 'Read guide →'}</span>
             </div>
           </a>`
             )
@@ -3775,13 +3793,14 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
 
   const graph: Array<Record<string, unknown>> = [
     {
-      '@type': 'BlogPosting',
+      '@type': isNewsPost ? 'NewsArticle' : 'BlogPosting',
       '@id': `${canonicalUrl}#article`,
       headline: post.title,
       description: seoDescription,
       image: [ogImage],
       datePublished: isoDate,
       dateModified: post.updatedAt ? post.updatedAt.toISOString().slice(0, 10) : isoDate,
+      ...(isNewsPost && post.category?.name ? { articleSection: post.category.name } : {}),
       author: {
         '@type': 'Person',
         name: authorName,
@@ -3807,7 +3826,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
       '@id': `${canonicalUrl}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_ORIGIN}/blogs` },
+        { '@type': 'ListItem', position: 2, name: hubBreadcrumbLabel, item: `${SITE_ORIGIN}/${hubSlug}` },
         { '@type': 'ListItem', position: 3, name: post.title, item: canonicalUrl },
       ],
     },
@@ -3889,7 +3908,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
           <nav class="bp-breadcrumb" aria-label="Breadcrumb">
             <a href="${rootPrefix}">Home</a>
             <span class="bp-breadcrumb-sep" aria-hidden="true">/</span>
-            <a href="${rootPrefix}blogs">Blog</a>
+            <a href="${rootPrefix}${hubSlug}">${hubBreadcrumbLabel}</a>
           </nav>
         </div>
         <h1 class="bp-title">${escapeHtml(post.title)}</h1>
@@ -3900,7 +3919,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
             <div class="bp-byline">
               <img src="${escapeAttr(authorAvatar)}" alt="${escapeAttr(authorName)}" class="bp-byline-avatar" width="44" height="44">
               <div class="bp-byline-text">
-                <span class="bp-byline-label">Written by</span>
+                <span class="bp-byline-label">${isNewsPost ? 'Reported by' : 'Written by'}</span>
                 <a href="${escapeAttr(authorProfileUrl)}" class="bp-byline-name">${escapeHtml(authorName)}</a>
                 <span class="bp-byline-role">${escapeHtml(authorRole)}</span>
               </div>
@@ -3909,7 +3928,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
             <div class="bp-signals">
               <span class="bp-signal-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span>Last updated: ${escapeHtml(updatedDate)}</span>
+                <span>${isNewsPost ? 'Published' : 'Last updated'}: ${escapeHtml(updatedDate)}</span>
               </span>
               <span class="bp-signal-item bp-signal-item--time">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -3959,8 +3978,8 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                   </span>
                   <div class="bp-share-bar-text">
-                    <h3>Found this guide useful?</h3>
-                    <p>Share it with a trekking partner or bookmark it for planning.</p>
+                    <h3>${isNewsPost ? 'Found this update helpful?' : 'Found this guide useful?'}</h3>
+                    <p>${isNewsPost ? 'Share it with your trekking group or bookmark it for trip planning.' : 'Share it with a trekking partner or bookmark it for planning.'}</p>
                   </div>
                 </div>
                 <div class="bp-share-btn-row">
@@ -3997,7 +4016,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
                 </div>
                 <div class="bp-author-content">
                   <div class="bp-author-top-row">
-                    <div class="bp-author-eyebrow">Written by</div>
+                    <div class="bp-author-eyebrow">${isNewsPost ? 'Reported by' : 'Written by'}</div>
                     ${authorBadgeHtml}
                   </div>
                   <h3 class="bp-author-name">${escapeHtml(authorName)}</h3>
@@ -4055,7 +4074,7 @@ async function renderBlogPostHtml(id: string, repoRoot: string | null): Promise<
     warnings.push('Static partials directory not mounted; rendered with embedded fallback header/footer.');
   }
 
-  const relativePath = `blog/${post.slug}.html`;
+  const relativePath = `${postDir}/${post.slug}.html`;
   return {
     entityType: 'blog',
     entityId: post.id,
@@ -4105,6 +4124,20 @@ function renderStaticPageSection(section: {
     resolveAssetUrl,
   });
   if (blogsPageHtml !== null) return blogsPageHtml;
+
+  const fixedDeparturesHtml = renderFixedDeparturesStructuredSection(section, rootPrefix, {
+    escapeHtml,
+    escapeAttr,
+    resolveAssetUrl,
+  });
+  if (fixedDeparturesHtml !== null) return fixedDeparturesHtml;
+
+  const newsPageHtml = renderNewsPageStructuredSection(section, rootPrefix, {
+    escapeHtml,
+    escapeAttr,
+    resolveAssetUrl,
+  });
+  if (newsPageHtml !== null) return newsPageHtml;
 
   const reviewsPageHtml = renderReviewsPageStructuredSection(section, rootPrefix, {
     escapeHtml,
@@ -7373,6 +7406,32 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
         ).startsWith('nepal_tour_packages_')
     );
 
+  const hasFixedDeparturesPageSections =
+    page.slug === 'fixed-departures' ||
+    visibleSections.some(
+      (s) =>
+        s.contentJson &&
+        typeof s.contentJson === 'object' &&
+        String(
+          (s.contentJson as Record<string, unknown>).layoutStyle ||
+            (s.contentJson as Record<string, unknown>).heroStyle ||
+            ''
+        ).startsWith('fixed_departures_')
+    );
+
+  const hasNewsPageSections =
+    page.slug === 'news' ||
+    visibleSections.some(
+      (s) =>
+        s.contentJson &&
+        typeof s.contentJson === 'object' &&
+        String(
+          (s.contentJson as Record<string, unknown>).layoutStyle ||
+            (s.contentJson as Record<string, unknown>).heroStyle ||
+            ''
+        ).startsWith('news_')
+    );
+
   const needsCmsSync =
     isRootPage ||
     page.slug === 'reviews' ||
@@ -7614,6 +7673,10 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   if (isRootPage) {
     pageScripts.push(`<script type="module" src="${rootPrefix}js/schema-generator.js"></script>`);
   }
+  if (hasFixedDeparturesPageSections) {
+    pageScripts.push(`<script src="${rootPrefix}js/api-client.js" defer></script>`);
+    pageScripts.push(`<script type="module" src="${rootPrefix}js/fixed-departures.js"></script>`);
+  }
   if (needsCmsSync) {
     pageScripts.push(`<script defer src="${rootPrefix}js/api-client.js"></script>`);
     pageScripts.push(`<script defer src="${rootPrefix}js/cms-sync.js"></script>`);
@@ -7622,15 +7685,44 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   pageScripts.push(`<script defer src="${rootPrefix}js/festive.js?v=2"></script>`);
 
   const bundledPageAssets = BUNDLED_PAGE_ASSETS[isRootPage ? 'home' : page.slug];
-  const mergedBodyClass = [travelInsuranceComposition?.bodyClass, bundledPageAssets?.bodyClass]
-    .filter(Boolean)
-    .join(' ');
+  const mergedBodyClass = Array.from(
+    new Set(
+      [
+        travelInsuranceComposition?.bodyClass,
+        hasFixedDeparturesPageSections ? 'fd-page-body' : '',
+        bundledPageAssets?.bodyClass,
+      ].filter(Boolean)
+    )
+  ).join(' ');
   const bundledInlineStyles = bundledPageAssets?.inlineStyles
     ? `\n  ${bundledPageAssets.inlineStyles}`
     : '';
   const bundledInlineScripts = bundledPageAssets?.inlineScripts
     ? `\n  ${bundledPageAssets.inlineScripts}`
     : '';
+  const fixedDeparturesStylesheet = hasFixedDeparturesPageSections
+    ? `\n  <link rel="stylesheet" href="${rootPrefix}css/fixed-departures.css?v=5" />`
+    : '';
+  const newsFilterFallbackScript =
+    hasNewsPageSections && !(bundledPageAssets?.inlineScripts || '').includes('news-filter-btn')
+      ? `\n  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.news-filter-btn'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#news-container .news-card'));
+      if (!buttons.length || !cards.length) return;
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter') || 'all';
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          cards.forEach(function (card) {
+            var category = card.getAttribute('data-category') || '';
+            card.hidden = filter !== 'all' && category !== filter;
+          });
+        });
+      });
+    })();
+  </script>`
+      : '';
 
   const effectiveAboutHeroBtnStyle =
     hasAboutUsPageSections && !bundledPageAssets?.inlineStyles ? aboutHeroBtnStyle : '';
@@ -7664,7 +7756,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
   <meta property="og:image" content="${escapeAttr(ogImageUrl)}" />
   <link rel="icon" href="${rootPrefix}favicon.ico" sizes="any" />${fontsBlock}
   <link rel="stylesheet" href="${rootPrefix}index.css?v=74" />
-  <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2" />${effectiveAboutHeroBtnStyle}${hasTeamPageSections ? `\n  ${TEAM_PAGE_INLINE_STYLE}` : ''}${guideProfileComposition ? `\n  ${guideProfileComposition.inlineStyle}` : ''}${hasPeakClimbingPageSections ? `\n  ${PEAK_CLIMBING_INLINE_STYLE}` : ''}${hasRestrictedAreaPageSections ? `\n  ${RESTRICTED_AREA_INLINE_STYLE}` : ''}${bundledInlineStyles}${personJsonLd}${faqJsonLd}
+  <link rel="stylesheet" href="${rootPrefix}css/festive.css?v=2" />${fixedDeparturesStylesheet}${effectiveAboutHeroBtnStyle}${hasTeamPageSections ? `\n  ${TEAM_PAGE_INLINE_STYLE}` : ''}${guideProfileComposition ? `\n  ${guideProfileComposition.inlineStyle}` : ''}${hasPeakClimbingPageSections ? `\n  ${PEAK_CLIMBING_INLINE_STYLE}` : ''}${hasRestrictedAreaPageSections ? `\n  ${RESTRICTED_AREA_INLINE_STYLE}` : ''}${bundledInlineStyles}${personJsonLd}${faqJsonLd}
 </head>
 <body${mergedBodyClass ? ` class="${escapeAttr(mergedBodyClass)}"` : ''}>
   ${headerHtml}
@@ -7672,7 +7764,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     ${bodySectionsHtml}
   </main>
   ${footerHtml}
-  ${pageScripts.join('\n  ')}${hasTreksHubPageSections ? TREKS_HUB_FILTER_INLINE_SCRIPT : ''}${equipmentComposition ? equipmentComposition.inlineScript : ''}${aboutInquiryWidgetScript}${bundledInlineScripts}
+  ${pageScripts.join('\n  ')}${hasTreksHubPageSections ? TREKS_HUB_FILTER_INLINE_SCRIPT : ''}${equipmentComposition ? equipmentComposition.inlineScript : ''}${aboutInquiryWidgetScript}${newsFilterFallbackScript}${bundledInlineScripts}
 </body>
 </html>
 `;
@@ -8513,7 +8605,7 @@ export async function syncEntityHtmlIfSafe(
   slug: string,
   status: string,
   actor: RenderActor,
-  options?: { allowInTest?: boolean }
+  options?: { allowInTest?: boolean; relativePathOverride?: string }
 ): Promise<FrontendSyncResult> {
   if (env.NODE_ENV === 'test' && !options?.allowInTest) {
     return { written: false, removed: false, path: null, reason: 'workspace_unavailable' };
@@ -8522,7 +8614,7 @@ export async function syncEntityHtmlIfSafe(
   const repoRoot = resolveRepoRoot();
   if (!repoRoot) {
     if (process.env.VERCEL) {
-      const expectedRel = getExpectedRelativePath(entityType, slug);
+      const expectedRel = options?.relativePathOverride || getExpectedRelativePath(entityType, slug);
       if (status !== PublicationStatus.PUBLISHED) {
         return {
           written: false,
@@ -8543,7 +8635,7 @@ export async function syncEntityHtmlIfSafe(
   }
 
   try {
-    const expectedRel = getExpectedRelativePath(entityType, slug);
+    const expectedRel = options?.relativePathOverride || getExpectedRelativePath(entityType, slug);
     const { safeRel, absTarget } = resolveSafeTargetPath(repoRoot, expectedRel);
     const exists = fs.existsSync(absTarget);
 
@@ -8607,7 +8699,7 @@ export async function syncEntityHtmlIfSafe(
 export async function removeCmsGeneratedHtmlIfExists(
   entityType: RenderEntityType,
   slug: string,
-  options?: { allowInTest?: boolean }
+  options?: { allowInTest?: boolean; relativePathOverride?: string }
 ): Promise<FrontendSyncResult> {
   if (env.NODE_ENV === 'test' && !options?.allowInTest) {
     return { written: false, removed: false, path: null, reason: 'workspace_unavailable' };
@@ -8616,7 +8708,7 @@ export async function removeCmsGeneratedHtmlIfExists(
   const repoRoot = resolveRepoRoot();
   if (!repoRoot) {
     if (process.env.VERCEL) {
-      const expectedRel = getExpectedRelativePath(entityType, slug);
+      const expectedRel = options?.relativePathOverride || getExpectedRelativePath(entityType, slug);
       return {
         written: false,
         removed: true,
@@ -8627,7 +8719,7 @@ export async function removeCmsGeneratedHtmlIfExists(
     return { written: false, removed: false, path: null, reason: 'workspace_unavailable' };
   }
   try {
-    const expectedRel = getExpectedRelativePath(entityType, slug);
+    const expectedRel = options?.relativePathOverride || getExpectedRelativePath(entityType, slug);
     const { safeRel, absTarget } = resolveSafeTargetPath(repoRoot, expectedRel);
     if (!fs.existsSync(absTarget)) {
       return { written: false, removed: false, path: safeRel, reason: 'not_published' };
@@ -8790,8 +8882,9 @@ export async function renderLiveHtmlByPath(rawPath: string): Promise<LiveRendere
         updatedAt = tour.updatedAt;
       }
     }
-  } else if (normalized.startsWith('/blog/')) {
-    const slug = normalized.slice('/blog/'.length);
+  } else if (normalized.startsWith('/blog/') || normalized.startsWith('/news/')) {
+    const isNewsRoute = normalized.startsWith('/news/');
+    const slug = normalized.slice(isNewsRoute ? '/news/'.length : '/blog/'.length);
     if (slug && !slug.includes('/')) {
       const blog = await prisma.blogPost.findFirst({
         where: { slug, status: PublicationStatus.PUBLISHED, deletedAt: null },

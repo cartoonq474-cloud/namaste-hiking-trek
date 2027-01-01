@@ -74,11 +74,34 @@ function deriveReadingTimeMinutes(sanitizedHtml: string | undefined, contentJson
   return estimateReadingTimeMinutes(candidate);
 }
 
+function buildPostTypeWhere(postType?: 'blog' | 'news' | 'all'): Prisma.BlogPostWhereInput {
+  if (postType === 'news') {
+    return {
+      contentJson: {
+        path: ['postType'],
+        equals: 'news',
+      },
+    };
+  }
+  if (postType === 'blog') {
+    return {
+      NOT: {
+        contentJson: {
+          path: ['postType'],
+          equals: 'news',
+        },
+      },
+    };
+  }
+  return {};
+}
+
 export async function listPublicBlogs(filter: {
   page: number;
   limit: number;
   category?: string;
   tag?: string;
+  postType?: 'blog' | 'news' | 'all';
   featured?: boolean;
   q?: string;
 }) {
@@ -87,6 +110,7 @@ export async function listPublicBlogs(filter: {
 
   const where: Prisma.BlogPostWhereInput = {
     ...buildPublishedWhere(now),
+    ...buildPostTypeWhere(filter.postType),
     ...(filter.category ? { category: { slug: filter.category } } : {}),
     ...(filter.tag ? { postTags: { some: { blogTag: { slug: filter.tag } } } } : {}),
     ...(filter.featured !== undefined ? { isFeatured: filter.featured } : {}),
@@ -144,9 +168,11 @@ export async function listPublicBlogs(filter: {
       null;
     const updatedDateLabel =
       (typeof json?.updatedDate === 'string' && json.updatedDate) || null;
+    const postType: 'blog' | 'news' = json?.postType === 'news' ? 'news' : 'blog';
     const { contentJson: _omitted, ...rest } = row;
     return {
       ...rest,
+      postType,
       coverImageUrl,
       authorDisplayName,
       updatedDateLabel,
@@ -209,12 +235,14 @@ export async function listAdminBlogs(filter: {
   limit: number;
   status?: PublicationStatus;
   category?: string;
+  postType?: 'blog' | 'news' | 'all';
   featured?: boolean;
   q?: string;
 }) {
   const { skip, take } = getPaginationOffsets(filter.page, filter.limit);
   const where: Prisma.BlogPostWhereInput = {
     deletedAt: null,
+    ...buildPostTypeWhere(filter.postType),
     ...(filter.status ? { status: filter.status } : {}),
     ...(filter.featured !== undefined ? { isFeatured: filter.featured } : {}),
     ...(filter.category

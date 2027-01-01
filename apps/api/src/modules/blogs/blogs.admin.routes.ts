@@ -39,6 +39,15 @@ function ensureCanPublishBlog(req: Express.Request, targetStatus?: PublicationSt
   }
 }
 
+function resolveBlogRelativePath(post: { slug: string; contentJson?: unknown }): string {
+  const json =
+    post.contentJson && typeof post.contentJson === 'object' && !Array.isArray(post.contentJson)
+      ? (post.contentJson as Record<string, unknown>)
+      : null;
+  const dir = json?.postType === 'news' ? 'news' : 'blog';
+  return `${dir}/${post.slug}.html`;
+}
+
 export function createAdminBlogsRouter(): Router {
   const router = Router();
   router.use(requireAuth, requireCsrf);
@@ -105,7 +114,9 @@ export function createAdminBlogsRouter(): Router {
         userAgent: req.header('User-Agent'),
       };
       const created = await createBlogPost(req.body, actor);
-      const frontendSync = await syncEntityHtmlIfSafe('blog', created.id, created.slug, created.status, actor);
+      const frontendSync = await syncEntityHtmlIfSafe('blog', created.id, created.slug, created.status, actor, {
+        relativePathOverride: resolveBlogRelativePath(created),
+      });
       sendCreated(res, { ...created, frontendSync });
     } catch (err) {
       next(err);
@@ -131,10 +142,14 @@ export function createAdminBlogsRouter(): Router {
       };
       const previous = await getAdminBlogById(String(req.params.id)).catch(() => null);
       const updated = await updateBlogPost(String(req.params.id), req.body, actor);
-      if (previous && previous.slug !== updated.slug) {
-        await removeCmsGeneratedHtmlIfExists('blog', previous.slug);
+      const prevRel = previous ? resolveBlogRelativePath(previous) : null;
+      const nextRel = resolveBlogRelativePath(updated);
+      if (previous && prevRel && prevRel !== nextRel) {
+        await removeCmsGeneratedHtmlIfExists('blog', previous.slug, { relativePathOverride: prevRel });
       }
-      const frontendSync = await syncEntityHtmlIfSafe('blog', updated.id, updated.slug, updated.status, actor);
+      const frontendSync = await syncEntityHtmlIfSafe('blog', updated.id, updated.slug, updated.status, actor, {
+        relativePathOverride: nextRel,
+      });
       sendSuccess(res, { ...updated, frontendSync });
     } catch (err) {
       next(err);
@@ -150,7 +165,9 @@ export function createAdminBlogsRouter(): Router {
         userAgent: req.header('User-Agent'),
       };
       const updated = await updateBlogStatus(String(req.params.id), req.body.status, req.body.scheduledAt, actor);
-      const frontendSync = await syncEntityHtmlIfSafe('blog', updated.id, updated.slug, updated.status, actor);
+      const frontendSync = await syncEntityHtmlIfSafe('blog', updated.id, updated.slug, updated.status, actor, {
+        relativePathOverride: resolveBlogRelativePath(updated),
+      });
       sendSuccess(res, { ...updated, frontendSync });
     } catch (err) {
       next(err);
@@ -166,7 +183,9 @@ export function createAdminBlogsRouter(): Router {
         userAgent: req.header('User-Agent'),
       });
       if (previous) {
-        await removeCmsGeneratedHtmlIfExists('blog', previous.slug);
+        await removeCmsGeneratedHtmlIfExists('blog', previous.slug, {
+          relativePathOverride: resolveBlogRelativePath(previous),
+        });
       }
       sendNoContent(res);
     } catch (err) {

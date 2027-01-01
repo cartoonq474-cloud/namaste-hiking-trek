@@ -4658,4 +4658,250 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(mixedHtml).toContain(`Apr 10 – Apr 23, ${futureYear} (14 Days)`);
     expect(mixedHtml).not.toContain(`data-start-date="${pastYear}-08-05"`);
   });
+
+  it('renders structured Fixed Departures page with stylesheet, body class, interactive script, and FAQPage schema', async () => {
+    mockPrisma.page.findFirst.mockResolvedValueOnce({
+      id: pageId,
+      title: 'Fixed Departure Treks in Nepal',
+      slug: 'fixed-departures',
+      templateKey: 'directory',
+      status: PublicationStatus.PUBLISHED,
+      sections: [
+        {
+          sectionKey: 'hero',
+          blockType: 'hero_banner',
+          heading: 'Fixed Departure Treks in Nepal',
+          subheading: 'Browse guaranteed group dates.',
+          contentJson: {
+            layoutStyle: 'fixed_departures_hero',
+            eyebrow: 'Live 2027–2028 Group Schedule',
+            title: 'Fixed Departure Treks in Nepal',
+            subtitle: 'Browse guaranteed group dates.',
+            trustItems: [{ icon: 'shield', label: 'Guaranteed to Run' }],
+            showPopularBar: true,
+            popularLabel: 'Popular:',
+          },
+          sortOrder: 0,
+          isVisible: true,
+        },
+        {
+          sectionKey: 'departures-workspace',
+          blockType: 'feature_grid',
+          heading: 'Upcoming Fixed Departures',
+          subheading: null,
+          contentJson: {
+            layoutStyle: 'fixed_departures_workspace',
+            sidebarTitle: 'Filter Departures',
+            privateBanner: {
+              enabled: true,
+              heading: "Don't see your ideal departure date?",
+              description: 'Start any trek privately.',
+              primaryCtaLabel: 'Request Private Date',
+              inquiryTitle: 'Custom Private Departure',
+              whatsappLabel: 'Chat on WhatsApp',
+              whatsappUrl: 'https://wa.me/9779849009919',
+            },
+          },
+          sortOrder: 1,
+          isVisible: true,
+        },
+        {
+          sectionKey: 'how-it-works',
+          blockType: 'timeline_steps',
+          heading: 'How Fixed Departures Work',
+          subheading: 'Simple 3-step booking.',
+          contentJson: {
+            layoutStyle: 'fixed_departures_how_it_works',
+            heading: 'How Fixed Departures Work',
+            subtitle: 'Simple 3-step booking.',
+            steps: [{ stepNumber: '1', title: 'Choose Your Trek', description: 'Pick your dates.' }],
+          },
+          sortOrder: 2,
+          isVisible: true,
+        },
+        {
+          sectionKey: 'faq',
+          blockType: 'faq_list',
+          heading: 'Fixed Departure FAQs',
+          subheading: 'Common questions.',
+          contentJson: {
+            layoutStyle: 'fixed_departures_faq',
+            heading: 'Fixed Departure FAQs',
+            subtitle: 'Common questions.',
+            items: [
+              { question: 'Are departures guaranteed?', answer: 'Yes, all marked Guaranteed run.' },
+            ],
+          },
+          sortOrder: 3,
+          isVisible: true,
+        },
+      ],
+    });
+
+    const res = await request(app)
+      .post('/api/v1/admin/render-html')
+      .set('Cookie', `nht_sid=${fullToken}`)
+      .set('X-CSRF-Token', fullCsrf)
+      .send({ entityType: 'page', entityId: pageId, writeToDisk: false });
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.relativePath).toBe('fixed-departures.html');
+    const html: string = res.body.data.html;
+    expect(html).toContain('css/fixed-departures.css');
+    expect(html).toContain('class="fd-page-body"');
+    expect(html).toContain('id="fd-departures-feed"');
+    expect(html).toContain('js/fixed-departures.js');
+    expect(html).toContain('How Fixed Departures Work');
+    expect(html).toContain('"@type": "FAQPage"');
+  });
+
+  it('renders structured News hub page and NewsArticle dispatches under news/<slug>.html', async () => {
+    mockPrisma.page.findFirst.mockResolvedValueOnce({
+      id: pageId,
+      title: 'News & Trail Updates',
+      slug: 'news',
+      templateKey: 'directory',
+      status: PublicationStatus.PUBLISHED,
+      sections: [
+        {
+          sectionKey: 'hero',
+          blockType: 'hero_banner',
+          heading: 'Himalayan Trekking News & Trail Updates',
+          subheading: 'Official trail advisories.',
+          contentJson: {
+            layoutStyle: 'news_hero_showcase',
+            titlePrefix: 'Himalayan Trekking News &',
+            titleHighlight: 'Trail Updates',
+            description: 'Official trail advisories.',
+            primaryCtaLabel: 'Read Latest Advisory',
+            primaryCtaUrl: 'news/nepal-trekking-permits-and-flight-logistics-update-2027',
+          },
+          sortOrder: 0,
+          isVisible: true,
+        },
+        {
+          sectionKey: 'featured-news',
+          blockType: 'text_block',
+          heading: 'Spring 2027 Trail Update',
+          subheading: 'Essential permit advisory.',
+          contentJson: {
+            layoutStyle: 'news_featured_story',
+            categoryBadge: 'Trail & Permits',
+            title: 'Spring 2027 Trail Update',
+            excerpt: 'Essential permit advisory.',
+            authorName: 'Lal Gurung',
+            publishedLabel: 'Published Jan 1, 2027',
+            ctaLabel: 'Read Full Story →',
+            ctaUrl: 'news/nepal-trekking-permits-and-flight-logistics-update-2027',
+          },
+          sortOrder: 1,
+          isVisible: true,
+        },
+        {
+          sectionKey: 'latest-news',
+          blockType: 'feature_grid',
+          heading: 'Latest News & Dispatches',
+          subheading: null,
+          contentJson: {
+            layoutStyle: 'news_dispatches_grid',
+            heading: 'Latest News & Dispatches',
+            columns: 3,
+            filters: [
+              { key: 'all', label: 'All News' },
+              { key: 'trail-permits', label: 'Trail & Permits' },
+            ],
+            dispatches: [
+              {
+                id: 'd1',
+                category: 'Trail & Permits',
+                categoryKey: 'trail-permits',
+                publishedDate: 'Jan 1, 2027',
+                title: 'Permit & Lukla Update',
+                excerpt: 'Manthali flight advice.',
+                imageUrl: 'images/hero-himalayas.jpg',
+                imageAlt: 'Lukla update',
+                linkLabel: 'Read Story →',
+                linkUrl: 'news/nepal-trekking-permits-and-flight-logistics-update-2027',
+              },
+            ],
+          },
+          sortOrder: 2,
+          isVisible: true,
+        },
+        {
+          sectionKey: 'news-newsletter',
+          blockType: 'cta_banner',
+          heading: 'Subscribe to Himalayan Trail Updates',
+          subheading: 'Get trail alerts.',
+          contentJson: {
+            layoutStyle: 'news_newsletter_cta',
+            heading: 'Subscribe to Himalayan Trail Updates',
+            description: 'Get trail alerts.',
+            formId: 'news-newsletter-form',
+          },
+          sortOrder: 3,
+          isVisible: true,
+        },
+      ],
+    });
+
+    const hubRes = await request(app)
+      .post('/api/v1/admin/render-html')
+      .set('Cookie', `nht_sid=${fullToken}`)
+      .set('X-CSRF-Token', fullCsrf)
+      .send({ entityType: 'page', entityId: pageId, writeToDisk: false });
+
+    expect(hubRes.status).toBe(200);
+    expect(hubRes.body.data.relativePath).toBe('news.html');
+    const hubHtml: string = hubRes.body.data.html;
+    expect(hubHtml).toContain('class="news-hero"');
+    expect(hubHtml).toContain('class="card news-featured-card"');
+    expect(hubHtml).toContain('id="news-container"');
+    expect(hubHtml).toContain('news-filter-btn');
+    expect(hubHtml).toContain('id="news-newsletter-form"');
+
+    mockPrisma.blogPost.findFirst.mockResolvedValueOnce({
+      id: blogId,
+      title: 'Nepal Trekking Permits & Flight Update 2027',
+      slug: 'nepal-trekking-permits-and-flight-logistics-update-2027',
+      excerpt: 'Essential pre-season advisory.',
+      contentJson: {
+        schemaVersion: 2,
+        postType: 'news',
+        editorMode: 'richtext',
+        lead: 'Essential pre-season advisory.',
+        updatedDate: '1 January 2027',
+        isoDate: '2027-01-01',
+      },
+      contentHtmlSanitized: '<h2>Permit Overview</h2><p>Permits are required across all regions.</p>',
+      readingTimeMin: 4,
+      isFeatured: true,
+      status: PublicationStatus.PUBLISHED,
+      publishedAt: new Date('2027-01-01T00:00:00Z'),
+      createdAt: new Date('2027-01-01T00:00:00Z'),
+      updatedAt: new Date('2027-01-01T00:00:00Z'),
+      author: { id: 'u1', fullName: 'Lal Gurung', avatarUrl: null },
+      category: { id: 'c1', name: 'Trail & Permits', slug: 'trail-permits' },
+      featuredImage: null,
+      postTags: [],
+      galleryImages: [],
+      relatedPosts: [],
+    });
+
+    const newsArticleRes = await request(app)
+      .post('/api/v1/admin/render-html')
+      .set('Cookie', `nht_sid=${fullToken}`)
+      .set('X-CSRF-Token', fullCsrf)
+      .send({ entityType: 'blog', entityId: blogId, writeToDisk: false });
+
+    expect(newsArticleRes.status).toBe(200);
+    expect(newsArticleRes.body.data.relativePath).toBe(
+      'news/nepal-trekking-permits-and-flight-logistics-update-2027.html'
+    );
+    const articleHtml: string = newsArticleRes.body.data.html;
+    expect(articleHtml).toContain('"@type": "NewsArticle"');
+    expect(articleHtml).toContain('href="../news">News</a>');
+    expect(articleHtml).toContain('Reported by');
+    expect(articleHtml).toContain('Published: 1 January 2027');
+  });
 });

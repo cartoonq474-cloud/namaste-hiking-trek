@@ -97,7 +97,7 @@ export function BlogsPage() {
     setError(null);
     try {
       const [blogsRes, catsRes, tagsRes] = await Promise.all([
-        apiRequest<BlogRow[]>('/api/v1/admin/blogs?page=1&limit=100'),
+        apiRequest<BlogRow[]>('/api/v1/admin/blogs?postType=blog&page=1&limit=100'),
         apiRequest<BlogCategoryOption[]>('/api/v1/admin/blogs/categories'),
         apiRequest<BlogTagOption[]>('/api/v1/admin/blogs/tags'),
       ]);

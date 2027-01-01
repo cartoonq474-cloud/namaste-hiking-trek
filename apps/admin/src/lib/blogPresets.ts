@@ -87,8 +87,11 @@ export interface BlogRelatedGuideCard {
   href: string;
 }
 
+export type BlogPostType = 'blog' | 'news';
+
 export interface BlogEditorialDocument {
   schemaVersion: 2;
+  postType?: BlogPostType;
   editorMode: BlogEditorMode;
   lead: string;
   intro: string[];
@@ -236,6 +239,22 @@ export const DEFAULT_SIDEBAR_CTA: BlogSidebarCta = {
   trustNote: 'Licensed team · Replies within 4 hrs',
 };
 
+export const DEFAULT_NEWS_SIDEBAR_CTA: BlogSidebarCta = {
+  enabled: true,
+  badge: 'Kathmandu Operations Desk',
+  heading: 'Questions About Trail Conditions or Permits?',
+  description:
+    'Get live updates on permits, Lukla flights, and route conditions directly from our licensed Kathmandu team.',
+  bullets: [
+    'Verified permit & park entry updates',
+    'Current trail & seasonal weather advice',
+    'Flexible departure & flight planning',
+  ],
+  buttonLabel: 'Get Live Trail Advice →',
+  buttonHref: '../contact',
+  trustNote: 'Licensed team · Replies within 4 hrs',
+};
+
 export const BLOCK_TYPE_OPTIONS: Array<{
   type: BlogEditorialBlock['type'];
   label: string;
@@ -350,7 +369,10 @@ export function createEmptyBlock(type: BlogEditorialBlock['type']): BlogEditoria
   }
 }
 
-export function buildEmptyEditorialDocument(fallbackAuthorName?: string): BlogEditorialDocument {
+export function buildEmptyEditorialDocument(
+  fallbackAuthorName?: string,
+  postType: BlogPostType = 'blog'
+): BlogEditorialDocument {
   const defaultAuthor = TEAM_AUTHOR_PRESETS[0].profile;
   const author: BlogAuthorProfile = fallbackAuthorName
     ? {
@@ -360,9 +382,11 @@ export function buildEmptyEditorialDocument(fallbackAuthorName?: string): BlogEd
       }
     : { ...defaultAuthor, credentials: [...defaultAuthor.credentials] };
 
+  const sidebarDefault = postType === 'news' ? DEFAULT_NEWS_SIDEBAR_CTA : DEFAULT_SIDEBAR_CTA;
   const today = new Date();
   return {
     schemaVersion: 2,
+    postType,
     editorMode: 'richtext',
     lead: '',
     intro: [],
@@ -378,7 +402,7 @@ export function buildEmptyEditorialDocument(fallbackAuthorName?: string): BlogEd
       items: [''],
     },
     sections: [],
-    sidebarCta: { ...DEFAULT_SIDEBAR_CTA, bullets: [...DEFAULT_SIDEBAR_CTA.bullets] },
+    sidebarCta: { ...sidebarDefault, bullets: [...sidebarDefault.bullets] },
     relatedGuides: STATIC_RELATED_GUIDE_PRESETS.slice(0, 3).map((g) => ({ ...g })),
   };
 }
@@ -752,9 +776,11 @@ export function normalizeBlogEditorialDoc(
 
   const isoDate = String(obj.isoDate || formatIsoDateOnly(fallback?.updatedAt));
   const updatedDate = String(obj.updatedDate || formatReadableDate(isoDate));
+  const postType: BlogPostType = obj.postType === 'news' ? 'news' : 'blog';
 
   return {
     schemaVersion: 2,
+    postType,
     editorMode,
     lead,
     intro,

@@ -28,6 +28,14 @@ import {
   resolveBlogsPageSectionKind,
 } from '../../lib/blogsPagePresets';
 import {
+  FIXED_DEPARTURES_SECTION_LABELS,
+  resolveFixedDeparturesSectionKind,
+} from '../../lib/fixedDeparturesPresets';
+import {
+  NEWS_PAGE_SECTION_LABELS,
+  resolveNewsPageSectionKind,
+} from '../../lib/newsPagePresets';
+import {
   CAREERS_SECTION_LABELS,
   resolveCareersSectionKind,
 } from '../../lib/careersPresets';
@@ -107,6 +115,8 @@ import { ContactSectionDispatcher } from '../contact/ContactSectionDispatcher';
 import { TourPackagesSectionDispatcher } from '../tour-packages/TourPackagesSectionDispatcher';
 import { AboutUsSectionDispatcher } from '../about/AboutUsSectionDispatcher';
 import { BlogsPageSectionDispatcher } from '../blogs/BlogsPageSectionDispatcher';
+import { FixedDeparturesSectionDispatcher } from '../fixed-departures/FixedDeparturesSectionDispatcher';
+import { NewsPageSectionDispatcher } from '../news/NewsPageSectionDispatcher';
 import { CareersSectionDispatcher } from '../careers/CareersSectionDispatcher';
 import { CustomPlanSectionDispatcher } from '../custom-plan/CustomPlanSectionDispatcher';
 import { CsrSectionDispatcher } from '../csr/CsrSectionDispatcher';
@@ -595,6 +605,14 @@ export function PageSectionBuilder({
             const blogsSectionKind = !aboutSectionKind
               ? resolveBlogsPageSectionKind(sec, pageSlug)
               : null;
+            const fixedDeparturesSectionKind =
+              !aboutSectionKind && !blogsSectionKind
+                ? resolveFixedDeparturesSectionKind(sec, pageSlug)
+                : null;
+            const newsPageSectionKind =
+              !aboutSectionKind && !blogsSectionKind && !fixedDeparturesSectionKind
+                ? resolveNewsPageSectionKind(sec, pageSlug)
+                : null;
             const fallbackBlogsKind =
               !aboutSectionKind &&
               !blogsSectionKind &&
@@ -1341,7 +1359,11 @@ export function PageSectionBuilder({
                         ? ABOUT_US_SECTION_LABELS[aboutSectionKind]
                         : blogsSectionKind
                           ? BLOGS_PAGE_SECTION_LABELS[blogsSectionKind]
-                          : careersSectionKind
+                          : fixedDeparturesSectionKind
+                            ? FIXED_DEPARTURES_SECTION_LABELS[fixedDeparturesSectionKind]
+                            : newsPageSectionKind
+                              ? NEWS_PAGE_SECTION_LABELS[newsPageSectionKind]
+                              : careersSectionKind
                             ? CAREERS_SECTION_LABELS[careersSectionKind]
                             : customPlanSectionKind
                               ? CUSTOM_PLAN_SECTION_LABELS[customPlanSectionKind]
@@ -1496,6 +1518,36 @@ export function PageSectionBuilder({
                     ) : blogsSectionKind ? (
                       <BlogsPageSectionDispatcher
                         kind={blogsSectionKind}
+                        heading={sec.heading}
+                        subheading={sec.subheading}
+                        contentJson={content}
+                        onChange={(patch) => updateSection(idx, patch)}
+                        allowModeSwitch
+                        onSwitchToStandard={() =>
+                          updateContent(idx, {
+                            layoutStyle: 'standard',
+                            ...(sec.blockType === 'hero_banner' ? { heroStyle: 'standard' } : {}),
+                          })
+                        }
+                      />
+                    ) : fixedDeparturesSectionKind ? (
+                      <FixedDeparturesSectionDispatcher
+                        kind={fixedDeparturesSectionKind}
+                        heading={sec.heading}
+                        subheading={sec.subheading}
+                        contentJson={content}
+                        onChange={(patch) => updateSection(idx, patch)}
+                        allowModeSwitch
+                        onSwitchToStandard={() =>
+                          updateContent(idx, {
+                            layoutStyle: 'standard',
+                            ...(sec.blockType === 'hero_banner' ? { heroStyle: 'standard' } : {}),
+                          })
+                        }
+                      />
+                    ) : newsPageSectionKind ? (
+                      <NewsPageSectionDispatcher
+                        kind={newsPageSectionKind}
                         heading={sec.heading}
                         subheading={sec.subheading}
                         contentJson={content}

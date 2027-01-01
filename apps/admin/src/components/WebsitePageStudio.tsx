@@ -32,6 +32,14 @@ import {
   resolveBlogsPageSectionKind,
 } from '../lib/blogsPagePresets';
 import {
+  FIXED_DEPARTURES_SECTION_LABELS,
+  resolveFixedDeparturesSectionKind,
+} from '../lib/fixedDeparturesPresets';
+import {
+  NEWS_PAGE_SECTION_LABELS,
+  resolveNewsPageSectionKind,
+} from '../lib/newsPagePresets';
+import {
   CAREERS_SECTION_LABELS,
   resolveCareersSectionKind,
 } from '../lib/careersPresets';
@@ -414,6 +422,13 @@ export function WebsitePageStudio({
                   const contactKind = !tourPackagesKind ? resolveContactSectionKind(sec, slug) : null;
                   const aboutKind = !contactKind ? resolveAboutUsSectionKind(sec, slug) : null;
                   const blogsKind = resolveBlogsPageSectionKind(sec, slug);
+                  const fixedDeparturesKind = !blogsKind
+                    ? resolveFixedDeparturesSectionKind(sec, slug)
+                    : null;
+                  const newsPageKind =
+                    !blogsKind && !fixedDeparturesKind
+                      ? resolveNewsPageSectionKind(sec, slug)
+                      : null;
                   const careersKind = resolveCareersSectionKind(sec, slug);
                   const customPlanKind =
                     !aboutKind && !blogsKind && !careersKind
@@ -652,7 +667,11 @@ export function WebsitePageStudio({
                             ? ABOUT_US_SECTION_LABELS[aboutKind]
                             : blogsKind
                               ? BLOGS_PAGE_SECTION_LABELS[blogsKind]
-                              : careersKind
+                              : fixedDeparturesKind
+                                ? FIXED_DEPARTURES_SECTION_LABELS[fixedDeparturesKind]
+                                : newsPageKind
+                                  ? NEWS_PAGE_SECTION_LABELS[newsPageKind]
+                                  : careersKind
                                 ? CAREERS_SECTION_LABELS[careersKind]
                                 : customPlanKind
                                   ? CUSTOM_PLAN_SECTION_LABELS[customPlanKind]

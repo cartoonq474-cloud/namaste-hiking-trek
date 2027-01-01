@@ -6,6 +6,7 @@ import { isValidSlug } from '../../utils/slug';
 export const publicBlogsQuerySchema = paginationQuerySchema.extend({
   category: z.string().trim().max(120).optional(),
   tag: z.string().trim().max(80).optional(),
+  postType: z.enum(['blog', 'news', 'all']).optional(),
   featured: z
     .enum(['true', 'false'])
     .transform((v) => v === 'true')

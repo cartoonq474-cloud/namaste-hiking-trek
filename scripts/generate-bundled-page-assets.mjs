@@ -17,6 +17,8 @@ const CONFIG = [
   { slug: 'nepal-visa', file: 'nepal-visa.html', styles: true, scripts: false, bodyClass: false },
   { slug: 'recommended-medical-kit', file: 'recommended-medical-kit.html', styles: true, scripts: false, bodyClass: false },
   { slug: 'blogs', file: 'blogs.html', styles: true, scripts: false, bodyClass: false },
+  { slug: 'news', file: 'news.html', styles: true, scripts: true, bodyClass: false },
+  { slug: 'fixed-departures', file: 'fixed-departures.html', styles: false, scripts: false, bodyClass: true },
   { slug: 'privacy-policy', file: 'privacy-policy.html', styles: true, scripts: false, bodyClass: false },
   { slug: 'terms-and-conditions', file: 'terms-and-conditions.html', styles: true, scripts: false, bodyClass: false },
   { slug: 'legal-documents', file: 'legal-documents.html', styles: false, scripts: true, bodyClass: false },

@@ -15,6 +15,7 @@ import {
   Menu,
   MessageSquareQuote,
   Mountain,
+  Newspaper,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
@@ -78,6 +79,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/tours', label: 'Tours', icon: Compass, permission: 'tours:read', section: 'Trips & Places', keywords: 'tour packages cultural safari heli' },
   { to: '/destinations', label: 'Regions & Places', icon: MapPin, permission: 'destinations:read', section: 'Trips & Places', keywords: 'destinations regions nepal' },
   { to: '/blogs', label: 'Blog & Guides', icon: BookOpen, permission: 'blogs:read', section: 'Website Content', keywords: 'articles posts stories' },
+  { to: '/news', label: 'News & Updates', icon: Newspaper, permission: 'blogs:read', section: 'Website Content', keywords: 'news trail updates permits lukla dispatches announcements' },
   { to: '/pages', label: 'Website Pages', icon: FileText, permission: 'pages:read', section: 'Website Content', keywords: 'about contact static pages' },
   { to: '/guides', label: 'Leaders & Guides', icon: UserCheck, permission: 'pages:read', section: 'Website Content', keywords: 'leaders guides team profiles sherpa gurung bio' },
   {

@@ -95,6 +95,7 @@ type MediaTarget =
 
 interface BlogGuideStudioProps {
   mode: 'create' | 'edit';
+  postType?: 'blog' | 'news';
   post: BlogStudioDetail;
   categories: BlogCategoryOption[];
   tags: BlogTagOption[];
@@ -430,6 +431,7 @@ function toDatetimeLocalValue(iso?: string | null): string {
 
 export function BlogGuideStudio({
   mode,
+  postType,
   post,
   categories,
   tags,
@@ -490,6 +492,11 @@ export function BlogGuideStudio({
       }),
     [post]
   );
+
+  const effectivePostType: 'blog' | 'news' =
+    postType || (initialNormalized.postType === 'news' ? 'news' : 'blog');
+  const isNews = effectivePostType === 'news';
+  const urlPrefix = isNews ? 'news' : 'blog';
 
   // Rich Text article body (merges Cover + Intro + Key Takeaways + Sections into Main Article Body)
   const [richHtml, setRichHtml] = useState(() => {
@@ -753,6 +760,7 @@ export function BlogGuideStudio({
     const normalizedDoc: BlogEditorialDocument = {
       ...doc,
       schemaVersion: 2,
+      postType: effectivePostType,
       editorMode: 'richtext',
       intro: [],
       coverImageUrl: featuredImage?.secureUrl || doc.coverImageUrl || extractedCover?.src || '',
@@ -822,16 +830,32 @@ export function BlogGuideStudio({
             type="button"
             className="blog-studio-topbar-back"
             onClick={onCancel}
-            title="Back to Blog Articles"
+            title={isNews ? 'Back to News Dispatches' : 'Back to Blog Articles'}
           >
             <ArrowLeft size={14} />
             <span>Back</span>
           </button>
           <h1
             className="trek-studio-topbar-title"
-            title={title.trim() || (mode === 'create' ? 'New Blog Guide' : 'Edit Blog Guide')}
+            title={
+              title.trim() ||
+              (mode === 'create'
+                ? isNews
+                  ? 'New News Dispatch'
+                  : 'New Blog Guide'
+                : isNews
+                  ? 'Edit News Dispatch'
+                  : 'Edit Blog Guide')
+            }
           >
-            {title.trim() || (mode === 'create' ? 'New Blog Guide' : 'Edit Blog Guide')}
+            {title.trim() ||
+              (mode === 'create'
+                ? isNews
+                  ? 'New News Dispatch'
+                  : 'New Blog Guide'
+                : isNews
+                  ? 'Edit News Dispatch'
+                  : 'Edit Blog Guide')}
           </h1>
           <span className="trek-studio-topbar-badge" style={statusTone}>
             {status}
@@ -843,8 +867,8 @@ export function BlogGuideStudio({
           >
             {readinessScore}% Ready · {metrics.words.toLocaleString()} words · {metrics.readTimeMin} min
           </span>
-          <code className="blog-studio-topbar-slug" title={`/blog/${previewSlug}`}>
-            /blog/{previewSlug}
+          <code className="blog-studio-topbar-slug" title={`/${urlPrefix}/${previewSlug}`}>
+            /{urlPrefix}/{previewSlug}
           </code>
         </div>
 
@@ -1712,7 +1736,7 @@ export function BlogGuideStudio({
                           description: found.excerpt || '',
                           image: found.featuredImage?.secureUrl || 'images/himalayan-bg.jpg',
                           alt: found.featuredImage?.altText || found.title,
-                          href: `../blog/${found.slug}`,
+                          href: `../${urlPrefix}/${found.slug}`,
                         };
                         patchDoc({ relatedGuides: [...doc.relatedGuides, card] });
                       }}
@@ -1895,7 +1919,7 @@ export function BlogGuideStudio({
               {/* Live Google SERP Preview */}
               <div className="nht-google-preview" style={{ marginBottom: 18 }}>
                 <div className="nht-google-url">
-                  {canonicalUrl || `${SITE_BASE_URL}/blog/${previewSlug}`}
+                  {canonicalUrl || `${SITE_BASE_URL}/${urlPrefix}/${previewSlug}`}
                 </div>
                 <div className="nht-google-title">
                   {metaTitle || (title ? `${title} — Namaste Hiking Trek` : 'Article Headline — Namaste Hiking Trek')}
@@ -1940,7 +1964,7 @@ export function BlogGuideStudio({
                     id="bs-canonical"
                     value={canonicalUrl}
                     onChange={(e) => setCanonicalUrl(e.target.value)}
-                    placeholder={`${SITE_BASE_URL}/blog/${previewSlug}`}
+                    placeholder={`${SITE_BASE_URL}/${urlPrefix}/${previewSlug}`}
                   />
                 </div>
                 <div className="form-field">

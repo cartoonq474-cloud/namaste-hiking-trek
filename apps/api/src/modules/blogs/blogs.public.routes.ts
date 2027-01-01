@@ -4,12 +4,16 @@ import { sendSuccess } from '../../utils/response';
 import { getPublicBlogBySlug, listPublicBlogs } from './blogs.service';
 import { blogSlugParamSchema, publicBlogsQuerySchema } from './blogs.validator';
 
-export function createPublicBlogsRouter(): Router {
+export function createPublicBlogsRouter(options?: { defaultPostType?: 'blog' | 'news' }): Router {
   const router = Router();
 
   router.get('/', validate({ query: publicBlogsQuerySchema }), async (req, res, next) => {
     try {
-      const result = await listPublicBlogs(req.query as any);
+      const query = req.query as any;
+      const result = await listPublicBlogs({
+        ...query,
+        postType: query.postType || options?.defaultPostType,
+      });
       sendSuccess(res, result.data, 200, result.meta);
     } catch (err) {
       next(err);

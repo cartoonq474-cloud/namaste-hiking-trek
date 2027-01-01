@@ -70,6 +70,7 @@ export function createApiV1Router(): Router {
   router.use('/tours', createPublicToursRouter());
   router.use('/destinations', createPublicDestinationsRouter());
   router.use('/blogs', createPublicBlogsRouter());
+  router.use('/news', createPublicBlogsRouter({ defaultPostType: 'news' }));
   router.use('/pages', createPublicPagesRouter());
   router.use('/faqs', createPublicFaqsRouter());
   router.use('/testimonials', createPublicTestimonialsRouter());
