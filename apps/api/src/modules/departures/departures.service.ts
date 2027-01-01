@@ -814,8 +814,8 @@ export async function replacePackageDepartures(
     .map((d) => normalizeDeparture(d))
     .filter((d) => d.startDate && d.endDate);
 
-  if (normalized.length > 40) {
-    throw new BadRequestError('A package can have at most 40 departure dates', 'MAX_DEPARTURES_EXCEEDED');
+  if (normalized.length > 60) {
+    throw new BadRequestError('A package can have at most 60 departure dates', 'MAX_DEPARTURES_EXCEEDED');
   }
 
   const { sections, bookingDates } = extractBookingDates(existing.sectionsData);
@@ -865,9 +865,9 @@ export async function appendPackageDepartures(
   const { sections, bookingDates, departures } = extractBookingDates(existing.sectionsData);
   const additions = input.items.map((d) => normalizeDeparture(d)).filter((d) => d.startDate && d.endDate);
 
-  if (departures.length + additions.length > 40) {
+  if (departures.length + additions.length > 60) {
     throw new BadRequestError(
-      `Cannot add ${additions.length} departure(s): package already has ${departures.length}/40 departures`,
+      `Cannot add ${additions.length} departure(s): package already has ${departures.length}/60 departures`,
       'MAX_DEPARTURES_EXCEEDED'
     );
   }

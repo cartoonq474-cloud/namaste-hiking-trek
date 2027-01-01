@@ -99,7 +99,7 @@ interface FlatDepartureRow {
   sortTimestamp: number;
 }
 
-const MAX_DEPARTURES_PER_PACKAGE = 40;
+const MAX_DEPARTURES_PER_PACKAGE = 60;
 
 function todayMidnightMs(): number {
   const now = new Date();
@@ -1493,7 +1493,7 @@ export function DeparturesPage() {
                       min={1}
                       max={selectedPkgForAdd ? Math.max(1, MAX_DEPARTURES_PER_PACKAGE - selectedPkgForAdd.stats.total) : 20}
                       value={batchCount}
-                      onChange={(e) => setBatchCount(Math.max(1, Math.min(40, Number(e.target.value) || 1)))}
+                      onChange={(e) => setBatchCount(Math.max(1, Math.min(MAX_DEPARTURES_PER_PACKAGE, Number(e.target.value) || 1)))}
                     />
                   </div>
                 </div>

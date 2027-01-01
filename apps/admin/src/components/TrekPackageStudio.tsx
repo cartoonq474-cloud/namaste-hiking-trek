@@ -4408,7 +4408,7 @@ export function TrekPackageStudio({
                   : `${yearsList[0]}–${yearsList[yearsList.length - 1].slice(-2)}`;
             const tripDaysNum = Math.max(1, Number(durationDays) || 11);
             const defaultPriceStr = priceAmount.trim() ? `$${formatBookingPrice(priceAmount)}` : '$590';
-            const canAddDeparture = departures.length < 40;
+            const canAddDeparture = departures.length < 60;
 
             const rollPastDeparturesForward = () => {
               const todayTime = todayStart.getTime();
@@ -4550,7 +4550,7 @@ export function TrekPackageStudio({
                     <h2 className="trek-studio-section-title">
                       7. Booking Dates &amp; Group Availability
                       <span className="trek-facts-canvas-pill" style={{ marginLeft: 10 }}>
-                        {departures.length} / 40 departures
+                        {departures.length} / 60 departures
                       </span>
                     </h2>
                     <div className="trek-studio-accent-bar" />
@@ -4697,7 +4697,7 @@ export function TrekPackageStudio({
                                 ? quickAddIsoDate
                                   ? `Auto-creates a ${tripDaysNum}-day departure row starting ${quickAddIsoDate}`
                                   : `Auto-creates a ${tripDaysNum}-day departure row (uses next available start date)`
-                                : 'Maximum 40 departure rows reached'
+                                : 'Maximum 60 departure rows reached'
                             }
                           >
                             + Add {tripDaysNum}d Row

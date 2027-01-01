@@ -291,6 +291,28 @@ describe('Admin Departures Management API', () => {
     expect(trekStore.sectionsData.hero).toEqual({ regionPill: 'Everest' });
   });
 
+  it('allows up to 60 departures per package (e.g., 48 for a 12-month x 4/month schedule)', async () => {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const departures = months.flatMap((m) =>
+      [4, 11, 18, 25].map((day) => ({
+        startDate: `${m} ${day}`,
+        endDate: `${m} ${Math.min(day + 5, 28)}, 2027`,
+        status: 'AVAILABLE',
+        spotsLeft: 'Available',
+        price: '$1,390',
+      }))
+    );
+
+    const res = await request(app)
+      .put(`/api/v1/admin/departures/trek/${trekId}`)
+      .set('Cookie', `nht_sid=${adminToken}`)
+      .set('X-CSRF-Token', adminCsrf)
+      .send({ departures });
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.departures).toHaveLength(48);
+  });
+
   it('supports bulk status updates across trek and tour packages', async () => {
     const res = await request(app)
       .post('/api/v1/admin/departures/bulk-update')

@@ -251,7 +251,7 @@ export function generateRecurringDepartures(params: {
 }): DepartureItem[] {
   const start = parseIsoDateInput(params.startIso);
   if (!start) return [];
-  const count = Math.max(1, Math.min(40, Math.floor(params.count) || 1));
+  const count = Math.max(1, Math.min(60, Math.floor(params.count) || 1));
   const results: DepartureItem[] = [];
 
   let cursor = new Date(start.getFullYear(), start.getMonth(), start.getDate());

@@ -33,11 +33,11 @@ export const departurePackageParamsSchema = z.object({
 export const departureItemParamsSchema = z.object({
   entityType: departureEntityTypeSchema,
   packageId: z.string().uuid(),
-  index: z.coerce.number().int().min(0).max(39),
+  index: z.coerce.number().int().min(0).max(59),
 });
 
 export const replacePackageDeparturesSchema = z.object({
-  departures: z.array(departureItemSchema).max(40, 'Maximum 40 departure dates per package'),
+  departures: z.array(departureItemSchema).max(60, 'Maximum 60 departure dates per package'),
   privateDatesEnabled: z.boolean().optional(),
   privateNote: z.string().trim().max(600).optional(),
   heading: z.string().trim().max(220).optional(),
@@ -46,7 +46,7 @@ export const replacePackageDeparturesSchema = z.object({
 });
 
 export const appendPackageDeparturesSchema = z.object({
-  items: z.array(departureItemSchema).min(1).max(40),
+  items: z.array(departureItemSchema).min(1).max(60),
   sortChronologically: z.boolean().optional().default(true),
   expectedUpdatedAt: z.string().datetime().optional(),
 });
@@ -76,7 +76,7 @@ export const bulkUpdateDeparturesSchema = z.object({
       z.object({
         entityType: departureEntityTypeSchema,
         packageId: z.string().uuid(),
-        index: z.number().int().min(0).max(39),
+        index: z.number().int().min(0).max(59),
       })
     )
     .min(1)
