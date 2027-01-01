@@ -25,14 +25,17 @@ import { apiRequest } from '../lib/api';
 import {
   computeEndDateFromStart,
   DEPARTURE_MONTH_ABBRS,
+  DEPARTURE_MONTH_SHORT,
   DEPARTURE_STATUS_PRESETS,
   DepartureItem,
   DepartureStatusTone,
   formatDepartureRange,
   formatPackageDefaultPrice,
   formatShortMonthDay,
+  generateMonthlyScheduleDepartures,
   generateRecurringDepartures,
   getDepartureStatusTone,
+  MonthlySchedulePattern,
   parseDepartureDateParts,
   parseIsoDateInput,
   ScheduleCadence,
@@ -187,6 +190,25 @@ export function DeparturesPage() {
   const [pkgDraftPrivateNote, setPkgDraftPrivateNote] = useState('');
   const [pkgQuickIso, setPkgQuickIso] = useState('');
   const [pkgSaving, setPkgSaving] = useState(false);
+
+  // Bulk Generate Schedule Across Packages Modal
+  const [bulkSchedOpen, setBulkSchedOpen] = useState(false);
+  const [bulkSchedScope, setBulkSchedScope] = useState<'published_all' | 'all' | 'published_trek' | 'published_tour'>('published_all');
+  const [bulkSchedMode, setBulkSchedMode] = useState<'replace' | 'append'>('replace');
+  const [bulkSchedYear, setBulkSchedYear] = useState(() => new Date().getFullYear());
+  const [bulkSchedMonth, setBulkSchedMonth] = useState(() => new Date().getMonth());
+  const [bulkSchedMonths, setBulkSchedMonths] = useState(12);
+  const [bulkSchedPattern, setBulkSchedPattern] = useState<MonthlySchedulePattern>('weekly_4_4_11_18_25');
+  const [bulkSchedStatus, setBulkSchedStatus] = useState('AVAILABLE');
+  const [bulkSchedSpots, setBulkSchedSpots] = useState('Available');
+  const [bulkSchedRunning, setBulkSchedRunning] = useState(false);
+  const [bulkSchedProgress, setBulkSchedProgress] = useState<{
+    done: number;
+    total: number;
+    currentTitle: string;
+    succeeded: number;
+    failed: Array<{ title: string; message: string }>;
+  } | null>(null);
 
   const loadDepartures = useCallback(async () => {
     setLoading(true);
@@ -722,6 +744,137 @@ export function DeparturesPage() {
   const trekPackagesList = useMemo(() => editablePackages.filter((p) => p.entityType === 'trek'), [editablePackages]);
   const tourPackagesList = useMemo(() => editablePackages.filter((p) => p.entityType === 'tour'), [editablePackages]);
 
+  const bulkSchedTargetPackages = useMemo(() => {
+    return editablePackages.filter((pkg) => {
+      if (bulkSchedScope === 'all') return true;
+      if (pkg.status !== 'PUBLISHED') return false;
+      if (bulkSchedScope === 'published_trek') return pkg.entityType === 'trek';
+      if (bulkSchedScope === 'published_tour') return pkg.entityType === 'tour';
+      return true;
+    });
+  }, [editablePackages, bulkSchedScope]);
+
+  const bulkSchedSampleDates = useMemo(() => {
+    return generateMonthlyScheduleDepartures({
+      startYear: bulkSchedYear,
+      startMonthIndex: bulkSchedMonth,
+      months: bulkSchedMonths,
+      pattern: bulkSchedPattern,
+      durationDays: 10,
+      status: bulkSchedStatus,
+      spotsLeft: bulkSchedSpots,
+      price: '',
+      maxCount: MAX_DEPARTURES_PER_PACKAGE,
+    });
+  }, [bulkSchedYear, bulkSchedMonth, bulkSchedMonths, bulkSchedPattern, bulkSchedStatus, bulkSchedSpots]);
+
+  async function handleRunBulkSchedule(e: FormEvent) {
+    e.preventDefault();
+    if (bulkSchedTargetPackages.length === 0) {
+      toast.error('No matching packages found for the selected scope.');
+      return;
+    }
+
+    setBulkSchedRunning(true);
+    const failed: Array<{ title: string; message: string }> = [];
+    let succeeded = 0;
+
+    setBulkSchedProgress({
+      done: 0,
+      total: bulkSchedTargetPackages.length,
+      currentTitle: bulkSchedTargetPackages[0].title,
+      succeeded: 0,
+      failed: [],
+    });
+
+    for (let i = 0; i < bulkSchedTargetPackages.length; i += 1) {
+      const pkg = bulkSchedTargetPackages[i];
+      setBulkSchedProgress({
+        done: i,
+        total: bulkSchedTargetPackages.length,
+        currentTitle: pkg.title,
+        succeeded,
+        failed: [...failed],
+      });
+
+      const defaultPrice = formatPackageDefaultPrice(pkg.priceAmount, pkg.currency);
+      const maxSlots =
+        bulkSchedMode === 'replace'
+          ? MAX_DEPARTURES_PER_PACKAGE
+          : Math.max(0, MAX_DEPARTURES_PER_PACKAGE - pkg.departures.length);
+
+      if (maxSlots === 0) {
+        failed.push({ title: pkg.title, message: `Already at ${MAX_DEPARTURES_PER_PACKAGE}/${MAX_DEPARTURES_PER_PACKAGE} departures.` });
+        continue;
+      }
+
+      const generated = generateMonthlyScheduleDepartures({
+        startYear: bulkSchedYear,
+        startMonthIndex: bulkSchedMonth,
+        months: bulkSchedMonths,
+        pattern: bulkSchedPattern,
+        durationDays: pkg.durationDays,
+        status: bulkSchedStatus,
+        spotsLeft: bulkSchedSpots,
+        price: defaultPrice,
+        maxCount: maxSlots,
+      });
+
+      try {
+        if (bulkSchedMode === 'replace') {
+          await apiRequest(`/api/v1/admin/departures/${pkg.entityType}/${pkg.id}`, {
+            method: 'PUT',
+            body: {
+              departures: generated,
+              expectedUpdatedAt: pkg.updatedAt,
+            },
+          });
+        } else {
+          await apiRequest(`/api/v1/admin/departures/${pkg.entityType}/${pkg.id}/items`, {
+            method: 'POST',
+            body: {
+              items: generated,
+              sortChronologically: true,
+              expectedUpdatedAt: pkg.updatedAt,
+            },
+          });
+        }
+        succeeded += 1;
+      } catch (err) {
+        failed.push({
+          title: pkg.title,
+          message: formatApiError(err, 'Failed to update schedule.').message,
+        });
+      }
+
+      if (i + 1 < bulkSchedTargetPackages.length) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+    }
+
+    setBulkSchedProgress({
+      done: bulkSchedTargetPackages.length,
+      total: bulkSchedTargetPackages.length,
+      currentTitle: '',
+      succeeded,
+      failed,
+    });
+
+    await loadDepartures();
+    setBulkSchedRunning(false);
+
+    if (failed.length === 0) {
+      toast.success(
+        `Scheduled ${bulkSchedSampleDates.length} departures each across all ${succeeded} packages.`
+      );
+      setBulkSchedOpen(false);
+    } else {
+      toast.error(
+        `Updated ${succeeded}/${bulkSchedTargetPackages.length} packages; ${failed.length} failed (see modal details).`
+      );
+    }
+  }
+
   return (
     <div>
       <datalist id="dep-status-presets-global">
@@ -762,6 +915,19 @@ export function DeparturesPage() {
             <RefreshCw size={15} />
             <span>Refresh</span>
           </button>
+          {canUpdateAny && (
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => {
+                setBulkSchedProgress(null);
+                setBulkSchedOpen(true);
+              }}
+            >
+              <CalendarDays size={15} />
+              <span>Bulk Schedule</span>
+            </button>
+          )}
           {canUpdateAny && (
             <button type="button" className="btn btn-primary" onClick={() => openAddModal(undefined, 'single')}>
               <CalendarPlus size={16} />
@@ -1982,6 +2148,221 @@ export function DeparturesPage() {
           onConfirm={() => void handleRollAllPastConfirm()}
           onCancel={() => setRollPastConfirmOpen(false)}
         />
+      )}
+
+      {/* BULK GENERATE SCHEDULE ACROSS PACKAGES MODAL */}
+      {bulkSchedOpen && (
+        <Modal
+          title="Bulk Generate Package Schedules"
+          maxWidth={680}
+          onClose={() => !bulkSchedRunning && setBulkSchedOpen(false)}
+        >
+          <form onSubmit={(e) => void handleRunBulkSchedule(e)}>
+            <div className="dep-form-grid-2">
+              <div className="form-field">
+                <label htmlFor="dep-bulk-scope">Target Packages</label>
+                <select
+                  id="dep-bulk-scope"
+                  value={bulkSchedScope}
+                  disabled={bulkSchedRunning}
+                  onChange={(e) =>
+                    setBulkSchedScope(e.target.value as 'published_all' | 'all' | 'published_trek' | 'published_tour')
+                  }
+                >
+                  <option value="published_all">All Published Trek &amp; Tour Packages</option>
+                  <option value="all">All Editable Packages (Any Status)</option>
+                  <option value="published_trek">Published Trekking Packages Only</option>
+                  <option value="published_tour">Published Tour Packages Only</option>
+                </select>
+              </div>
+              <div className="form-field">
+                <label htmlFor="dep-bulk-mode">Existing Departures</label>
+                <select
+                  id="dep-bulk-mode"
+                  value={bulkSchedMode}
+                  disabled={bulkSchedRunning}
+                  onChange={(e) => setBulkSchedMode(e.target.value as 'replace' | 'append')}
+                >
+                  <option value="replace">Replace existing departures (clean schedule)</option>
+                  <option value="append">Append to existing departures</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="dep-form-grid-3">
+              <div className="form-field">
+                <label htmlFor="dep-bulk-month">Start Month</label>
+                <select
+                  id="dep-bulk-month"
+                  value={bulkSchedMonth}
+                  disabled={bulkSchedRunning}
+                  onChange={(e) => setBulkSchedMonth(Number(e.target.value))}
+                >
+                  {DEPARTURE_MONTH_SHORT.map((label, idx) => (
+                    <option key={label} value={idx}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-field">
+                <label htmlFor="dep-bulk-year">Start Year</label>
+                <input
+                  id="dep-bulk-year"
+                  type="number"
+                  min={2025}
+                  max={2035}
+                  value={bulkSchedYear}
+                  disabled={bulkSchedRunning}
+                  onChange={(e) => setBulkSchedYear(Number(e.target.value) || new Date().getFullYear())}
+                />
+              </div>
+              <div className="form-field">
+                <label htmlFor="dep-bulk-months">Months to Schedule</label>
+                <input
+                  id="dep-bulk-months"
+                  type="number"
+                  min={1}
+                  max={15}
+                  value={bulkSchedMonths}
+                  disabled={bulkSchedRunning}
+                  onChange={(e) => setBulkSchedMonths(Math.max(1, Math.min(15, Number(e.target.value) || 12)))}
+                />
+              </div>
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="dep-bulk-pattern">Monthly Cadence</label>
+              <select
+                id="dep-bulk-pattern"
+                value={bulkSchedPattern}
+                disabled={bulkSchedRunning}
+                onChange={(e) => setBulkSchedPattern(e.target.value as MonthlySchedulePattern)}
+              >
+                <option value="weekly_4_4_11_18_25">4 per month — 1 week apart (4th, 11th, 18th, 25th)</option>
+                <option value="weekly_4_1_8_15_22">4 per month — 1 week apart (1st, 8th, 15th, 22nd)</option>
+                <option value="twice_monthly">2 per month (1st &amp; 15th)</option>
+                <option value="monthly_1">1 per month (1st of month)</option>
+              </select>
+            </div>
+
+            <div className="dep-form-grid-2">
+              <div className="form-field">
+                <label htmlFor="dep-bulk-status">Default Status Pill</label>
+                <input
+                  id="dep-bulk-status"
+                  list="dep-status-presets-global"
+                  value={bulkSchedStatus}
+                  disabled={bulkSchedRunning}
+                  onChange={(e) => setBulkSchedStatus(e.target.value)}
+                />
+              </div>
+              <div className="form-field">
+                <label htmlFor="dep-bulk-spots">Default Spots / Note</label>
+                <input
+                  id="dep-bulk-spots"
+                  value={bulkSchedSpots}
+                  disabled={bulkSchedRunning}
+                  onChange={(e) => setBulkSchedSpots(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div
+              style={{
+                background: 'var(--nht-bg-subtle, #f8fafc)',
+                border: '1px solid var(--nht-border)',
+                borderRadius: 10,
+                padding: '12px 14px',
+                fontSize: '0.84rem',
+                marginBottom: 14,
+              }}
+            >
+              <div style={{ fontWeight: 600, marginBottom: 4 }}>
+                Schedule Preview: {bulkSchedTargetPackages.length} packages × {bulkSchedSampleDates.length} dates ={' '}
+                {(bulkSchedTargetPackages.length * bulkSchedSampleDates.length).toLocaleString()} departures
+              </div>
+              <div style={{ color: 'var(--nht-muted)' }}>
+                Treks: {bulkSchedTargetPackages.filter((p) => p.entityType === 'trek').length} · Tours:{' '}
+                {bulkSchedTargetPackages.filter((p) => p.entityType === 'tour').length} · Uses each package&apos;s
+                duration &amp; default price · Range:{' '}
+                {bulkSchedSampleDates.length > 0
+                  ? `${bulkSchedSampleDates[0].startDate} → ${bulkSchedSampleDates[bulkSchedSampleDates.length - 1].startDate}`
+                  : 'None'}
+              </div>
+              {bulkSchedMode === 'replace' && (
+                <div style={{ color: '#b45309', marginTop: 6, fontWeight: 500 }}>
+                  Replaces existing group departures on all {bulkSchedTargetPackages.length} matching packages (private
+                  date settings are preserved).
+                </div>
+              )}
+            </div>
+
+            {bulkSchedProgress && (
+              <div
+                style={{
+                  border: '1px solid var(--nht-border)',
+                  borderRadius: 10,
+                  padding: '12px 14px',
+                  marginBottom: 14,
+                  fontSize: '0.84rem',
+                }}
+              >
+                <div style={{ fontWeight: 600, marginBottom: 6 }}>
+                  {bulkSchedRunning
+                    ? `Updating ${bulkSchedProgress.done + 1} / ${bulkSchedProgress.total}: ${bulkSchedProgress.currentTitle}…`
+                    : `Completed: ${bulkSchedProgress.succeeded} / ${bulkSchedProgress.total} packages updated`}
+                </div>
+                <div
+                  style={{
+                    height: 8,
+                    background: '#e2e8f0',
+                    borderRadius: 999,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: `${Math.round((bulkSchedProgress.done / Math.max(1, bulkSchedProgress.total)) * 100)}%`,
+                      height: '100%',
+                      background: bulkSchedProgress.failed.length > 0 ? '#d97706' : '#059669',
+                      transition: 'width 0.15s ease',
+                    }}
+                  />
+                </div>
+                {bulkSchedProgress.failed.length > 0 && (
+                  <div style={{ marginTop: 8, color: 'var(--nht-danger)', maxHeight: 120, overflowY: 'auto' }}>
+                    {bulkSchedProgress.failed.map((f, idx) => (
+                      <div key={idx}>
+                        • {f.title}: {f.message}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="cms-modal-footer">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={bulkSchedRunning}
+                onClick={() => setBulkSchedOpen(false)}
+              >
+                {bulkSchedProgress && !bulkSchedRunning ? 'Close' : 'Cancel'}
+              </button>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={bulkSchedRunning || bulkSchedTargetPackages.length === 0 || bulkSchedSampleDates.length === 0}
+              >
+                {bulkSchedRunning
+                  ? `Generating (${bulkSchedProgress?.done ?? 0}/${bulkSchedTargetPackages.length})…`
+                  : `Apply to ${bulkSchedTargetPackages.length} Packages`}
+              </button>
+            </div>
+          </form>
+        </Modal>
       )}
     </div>
   );
