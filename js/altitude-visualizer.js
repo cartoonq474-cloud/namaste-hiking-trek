@@ -747,21 +747,20 @@ const trekAltitudeProfiles = {
     ]
   },
   "abc_luxury": {
-    name: "Annapurna Base Camp Luxury Trek (13 Days)",
+    name: "Annapurna Base Camp Luxury Trek (12 Days)",
     points: [
       { day: "Day 1", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 },
-      { day: "Day 2", spot: "Kathmandu (Sightseeing)", altitudeM: 1400, altitudeFt: 4593 },
-      { day: "Day 3", spot: "Pokhara", altitudeM: 820, altitudeFt: 2690 },
-      { day: "Day 4", spot: "Ghorepani", altitudeM: 2874, altitudeFt: 9429 },
-      { day: "Day 5", spot: "Poon Hill / Chuile", altitudeM: 3210, altitudeFt: 10531 },
-      { day: "Day 6", spot: "Sinuwa", altitudeM: 2360, altitudeFt: 7743 },
-      { day: "Day 7", spot: "Deurali", altitudeM: 3200, altitudeFt: 10498 },
-      { day: "Day 8", spot: "Annapurna BC", altitudeM: 4130, altitudeFt: 13549 },
-      { day: "Day 9", spot: "Bamboo", altitudeM: 2310, altitudeFt: 7578 },
-      { day: "Day 10", spot: "Jhinu Danda", altitudeM: 1780, altitudeFt: 5840 },
-      { day: "Day 11", spot: "Pokhara", altitudeM: 820, altitudeFt: 2690 },
-      { day: "Day 12", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 },
-      { day: "Day 13", spot: "Kathmandu (Departure)", altitudeM: 1400, altitudeFt: 4593 }
+      { day: "Day 2", spot: "Pokhara", altitudeM: 820, altitudeFt: 2690 },
+      { day: "Day 3", spot: "Ghorepani", altitudeM: 2860, altitudeFt: 9383 },
+      { day: "Day 4", spot: "Poon Hill / Tadapani", altitudeM: 3210, altitudeFt: 10531 },
+      { day: "Day 5", spot: "Chhomrong", altitudeM: 2170, altitudeFt: 7119 },
+      { day: "Day 6", spot: "Bamboo", altitudeM: 2310, altitudeFt: 7579 },
+      { day: "Day 7", spot: "Deurali", altitudeM: 3230, altitudeFt: 10597 },
+      { day: "Day 8", spot: "Annapurna BC", altitudeM: 4130, altitudeFt: 13550 },
+      { day: "Day 9", spot: "Bamboo", altitudeM: 2310, altitudeFt: 7579 },
+      { day: "Day 10", spot: "Pokhara", altitudeM: 820, altitudeFt: 2690 },
+      { day: "Day 11", spot: "Kathmandu", altitudeM: 1400, altitudeFt: 4593 },
+      { day: "Day 12", spot: "Departure", altitudeM: 1400, altitudeFt: 4593 }
     ]
   },
   "annapurna_circuit_tilicho": {
@@ -1589,7 +1588,7 @@ export function renderAltitudeChart(containerId, trekKey = "ebc") {
           <option value="mera-peak" ${resolvedKey === 'mera-peak' ? 'selected' : ''}>Mera Peak Climbing</option>
           <option value="pikey_peak" ${resolvedKey === 'pikey_peak' ? 'selected' : ''}>Pikey Peak Trek</option>
           <option value="abc" ${resolvedKey === 'abc' ? 'selected' : ''}>Annapurna Base Camp</option>
-          <option value="abc_luxury" ${resolvedKey === 'abc_luxury' ? 'selected' : ''}>Annapurna Base Camp Luxury (13 Days)</option>
+          <option value="abc_luxury" ${resolvedKey === 'abc_luxury' ? 'selected' : ''}>Annapurna Base Camp Luxury (12 Days)</option>
           <option value="annapurna_sanctuary" ${resolvedKey === 'annapurna_sanctuary' ? 'selected' : ''}>Annapurna Sanctuary (9 Days)</option>
           <option value="poon_hill_abc" ${resolvedKey === 'poon_hill_abc' ? 'selected' : ''}>Poon Hill & ABC (14 Days)</option>
           <option value="annapurna_circuit" ${resolvedKey === 'annapurna_circuit' ? 'selected' : ''}>Annapurna Circuit</option>
