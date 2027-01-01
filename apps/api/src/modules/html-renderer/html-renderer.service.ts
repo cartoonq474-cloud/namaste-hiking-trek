@@ -571,6 +571,7 @@ function getDeparturePillMeta(statusRaw?: string): { text: string; tone: string;
 
 function renderDatesSectionHtml(params: {
   title: string;
+  slug?: string;
   durationDays: number;
   defaultPriceText: string;
   isTour: boolean;
@@ -588,7 +589,7 @@ function renderDatesSectionHtml(params: {
     }>;
   } | null;
 }): string {
-  const { title, defaultPriceText, isTour, bookingDates } = params;
+  const { title, slug, defaultPriceText, isTour, bookingDates } = params;
   const durationDays = Math.max(1, Number(params.durationDays) || 1);
   const daysWord = durationDays === 1 ? 'Day' : 'Days';
   const heading = String(bookingDates?.heading || '').trim() || `Booking Dates & Availability for ${title}`;
@@ -829,12 +830,15 @@ function renderDatesSectionHtml(params: {
   const introHtml = intro ? `\n            <p class="dates-section-intro">${escapeHtml(intro)}</p>` : '';
   const privateDesc = `Plan your ${title}: Select your preferred departure date for this ${durationDays} ${durationDays === 1 ? 'day' : 'days'} journey, and our Kathmandu team will arrange your private departure.${privateNote ? ` ${privateNote}` : ''}`;
 
+  const entityAttr = ` data-entity-type="${isTour ? 'tour' : 'trek'}"`;
+  const slugAttr = slug ? ` data-package-slug="${escapeAttr(slug)}"` : '';
+
   return `<div class="dates-section-header">
               <h2 class="trek-section-title" style="margin-bottom: 0;">${escapeHtml(heading)}</h2>${modeToggleHtml}
             </div>${introHtml}
 
             <div class="dates-card-container">
-              <div id="dates-group-view" class="dates-view-pane active"${hasCmsDepartures ? ' data-cms-departures="true"' : ''}>
+              <div id="dates-group-view" class="dates-view-pane active" data-cms-departures="true"${entityAttr}${slugAttr}>
                 ${yearTabsHtml}
                 <div class="dates-group-topbar">
                   <div class="dates-month-tabs">
@@ -2495,6 +2499,7 @@ async function renderTrekPackageHtml(id: string, repoRoot: string | null): Promi
 
   const datesSectionHtml = renderDatesSectionHtml({
     title: trek.title,
+    slug: trek.slug,
     durationDays: trek.durationDays,
     defaultPriceText: priceText,
     isTour: false,
@@ -2831,6 +2836,7 @@ async function renderTourPackageHtml(id: string, repoRoot: string | null): Promi
 
   const datesSectionHtml = renderDatesSectionHtml({
     title: tour.title,
+    slug: tour.slug,
     durationDays: tour.durationDays,
     defaultPriceText: priceText,
     isTour: true,
@@ -7674,8 +7680,8 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     pageScripts.push(`<script type="module" src="${rootPrefix}js/schema-generator.js"></script>`);
   }
   if (hasFixedDeparturesPageSections) {
-    pageScripts.push(`<script src="${rootPrefix}js/api-client.js" defer></script>`);
-    pageScripts.push(`<script type="module" src="${rootPrefix}js/fixed-departures.js"></script>`);
+    pageScripts.push(`<script src="${rootPrefix}js/api-client.js?v=2" defer></script>`);
+    pageScripts.push(`<script type="module" src="${rootPrefix}js/fixed-departures.js?v=2"></script>`);
   }
   if (needsCmsSync) {
     pageScripts.push(`<script defer src="${rootPrefix}js/api-client.js"></script>`);
@@ -7701,7 +7707,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     ? `\n  ${bundledPageAssets.inlineScripts}`
     : '';
   const fixedDeparturesStylesheet = hasFixedDeparturesPageSections
-    ? `\n  <link rel="stylesheet" href="${rootPrefix}css/fixed-departures.css?v=5" />`
+    ? `\n  <link rel="stylesheet" href="${rootPrefix}css/fixed-departures.css?v=6" />`
     : '';
   const newsFilterFallbackScript =
     hasNewsPageSections && !(bundledPageAssets?.inlineScripts || '').includes('news-filter-btn')

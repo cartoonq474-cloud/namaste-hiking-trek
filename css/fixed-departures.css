@@ -1306,6 +1306,57 @@
   color: #0369A1;
 }
 
+.fd-status-pill--soldout {
+  background: #F1F5F9;
+  color: #64748B;
+}
+
+.fd-dep-card--soldout {
+  opacity: 0.88;
+}
+
+.fd-seats-fill--soldout {
+  background: #CBD5E1;
+}
+
+.fd-btn-soldout,
+.fd-btn-soldout:hover {
+  background: #E2E8F0 !important;
+  color: #64748B !important;
+  border-color: #CBD5E1 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.fd-loading-state {
+  background: #FFFFFF;
+  border: 1px solid #DDE5EE;
+  border-radius: 16px;
+  padding: 52px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.fd-loading-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #E2E8F0;
+  border-top-color: #047857;
+  animation: fdSpin 0.8s linear infinite;
+}
+
+@keyframes fdSpin {
+  to { transform: rotate(360deg); }
+}
+
 @keyframes fdPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.45; transform: scale(1.25); }
@@ -1610,6 +1661,14 @@
 
 .fd-tbl-status-line--open svg {
   color: #0284C7;
+}
+
+.fd-tbl-status-line--soldout {
+  color: #64748B;
+}
+
+.fd-tbl-status-line--soldout svg {
+  color: #94A3B8;
 }
 
 .fd-tbl-seats {

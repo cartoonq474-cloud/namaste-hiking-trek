@@ -326,4 +326,75 @@ describe('Admin Departures Management API', () => {
     expect(rolledRow).toBeDefined();
     expect(rolledRow.endDate).not.toContain('2024');
   });
+
+  it('serves only real upcoming CMS departures on public GET /api/v1/departures and reflects admin mutations immediately', async () => {
+    const publicRes = await request(app).get('/api/v1/departures');
+    expect(publicRes.status).toBe(200);
+    expect(publicRes.headers['cache-control']).toContain('no-store');
+    expect(publicRes.body.data.packages).toHaveLength(2);
+    // Past 2024 departure on EBC must be excluded; only real upcoming 2028 dates remain
+    expect(publicRes.body.data.summary.totalDepartures).toBe(2);
+    expect(publicRes.body.data.summary.guaranteedDepartures).toBe(1);
+    expect(publicRes.body.data.summary.limitedDepartures).toBe(1);
+
+    const ebcPkg = publicRes.body.data.packages.find((p: any) => p.slug === 'everest-base-camp-trek');
+    expect(ebcPkg).toBeDefined();
+    expect(ebcPkg.regionKey).toBe('everest');
+    expect(ebcPkg.url).toBe('treks/everest-base-camp-trek');
+    expect(ebcPkg.departures).toHaveLength(1);
+    expect(ebcPkg.departures[0]).toMatchObject({
+      startIso: '2028-10-05',
+      endIso: '2028-10-16',
+      status: 'GUARANTEED',
+      statusTone: 'guaranteed',
+      seatsLeft: 4,
+      priceUsd: 1390,
+    });
+
+    // Add a new real departure via Admin API and verify public endpoint immediately reflects it
+    const addRes = await request(app)
+      .post(`/api/v1/admin/departures/trek/${trekId}/items`)
+      .set('Cookie', `nht_sid=${adminToken}`)
+      .set('X-CSRF-Token', adminCsrf)
+      .send({
+        items: [
+          {
+            startDate: 'Nov 12',
+            endDate: 'Nov 23, 2028',
+            status: 'AVAILABLE',
+            spotsLeft: '8 spots left',
+            price: '$1,420',
+          },
+        ],
+      });
+    expect(addRes.status).toBe(201);
+
+    const filteredRes = await request(app)
+      .get('/api/v1/departures')
+      .query({ entityType: 'trek', slug: 'everest-base-camp-trek' });
+    expect(filteredRes.status).toBe(200);
+    expect(filteredRes.body.data.packages).toHaveLength(1);
+    expect(filteredRes.body.data.packages[0].departures).toHaveLength(2);
+    expect(filteredRes.body.data.packages[0].departures[1]).toMatchObject({
+      startIso: '2028-11-12',
+      endIso: '2028-11-23',
+      seatsLeft: 8,
+      priceUsd: 1420,
+    });
+
+    // Delete the tour's only departure and verify public endpoint returns 0 departures (no random dates)
+    const delTourRes = await request(app)
+      .delete(`/api/v1/admin/departures/tour/${tourId}/items/0`)
+      .set('Cookie', `nht_sid=${adminToken}`)
+      .set('X-CSRF-Token', adminCsrf);
+    expect(delTourRes.status).toBe(200);
+
+    const tourPublicRes = await request(app)
+      .get('/api/v1/departures')
+      .query({ entityType: 'tour', slug: 'kathmandu-pokhara-tour' });
+    expect(tourPublicRes.status).toBe(200);
+    expect(tourPublicRes.body.data.packages).toHaveLength(1);
+    expect(tourPublicRes.body.data.packages[0].departures).toHaveLength(0);
+    expect(tourPublicRes.body.data.summary.totalDepartures).toBe(0);
+  });
 });

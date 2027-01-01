@@ -11,6 +11,7 @@ import { createAdminBookingsRouter } from '../modules/bookings/bookings.admin.ro
 import { createPublicBookingsRouter } from '../modules/bookings/bookings.public.routes';
 import { createDashboardRouter } from '../modules/dashboard/dashboard.routes';
 import { createAdminDeparturesRouter } from '../modules/departures/departures.admin.routes';
+import { createPublicDeparturesRouter } from '../modules/departures/departures.public.routes';
 import {
   createAdminDestinationsRouter,
   createAdminRegionsRouter,
@@ -68,6 +69,7 @@ export function createApiV1Router(): Router {
   router.use('/treks', publicTreksRouter);
   router.use('/packages', publicTreksRouter);
   router.use('/tours', createPublicToursRouter());
+  router.use('/departures', createPublicDeparturesRouter());
   router.use('/destinations', createPublicDestinationsRouter());
   router.use('/blogs', createPublicBlogsRouter({ defaultPostType: 'blog' }));
   router.use('/news', createPublicBlogsRouter({ defaultPostType: 'news' }));

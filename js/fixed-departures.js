@@ -1,13 +1,13 @@
 /**
- * Namaste Hiking Trek — Fixed Departures Interactive Schedule & Facet Engine
+ * Namaste Hiking Trek — Fixed Departures Live Schedule & Facet Engine
  *
  * Features:
- * - Rolling auto-expiring 24-month fixed departure schedule across all 39 packages
- * - Optional non-destructive live CMS sync from /api/v1/treks when available
+ * - 100% live CMS-backed departures from GET /api/v1/departures (zero random/synthetic dates)
+ * - Automatically reflects departures added, edited, or removed from Admin (both Treks & Tours)
+ * - Auto-refreshes when returning to the tab so Admin changes appear immediately
  * - Multi-facet sticky sidebar filtering with live cross-facet counts
  * - Bi-directional Popular Quick Pills, Year/Month temporal bar & URL query sync
- * - Card View (elevated Screenshot 3) & Compact Table View (elevated Screenshot 2)
- * - Selected-Trek Spotlight card, Hold 24h / Book Now modal prefill & WhatsApp links
+ * - Card View & Compact Table View, Selected-Package Spotlight, Hold 24h / Book Now & WhatsApp
  * - Responsive mobile slide-over filter drawer
  */
 
@@ -26,11 +26,12 @@ const WHATSAPP_NUMBER = '9779849009919';
 const INITIAL_VISIBLE = 18;
 const LOAD_MORE_STEP = 18;
 const DEFAULT_VISIBLE_PACKAGES = 12;
+const REFRESH_THROTTLE_MS = 5000;
 
 const STATUS_OPTIONS = [
   { key: 'guaranteed', label: 'Guaranteed to Run', sub: 'Confirmed departure' },
-  { key: 'filling-fast', label: 'Filling Fast', sub: '4 or fewer seats left' },
-  { key: 'open', label: 'Open Fixed Date', sub: 'Plenty of spaces left' },
+  { key: 'filling-fast', label: 'Filling Fast', sub: 'Limited spaces left' },
+  { key: 'open', label: 'Available', sub: 'Open for group joining' },
   { key: 'discounted', label: 'Group Savings', sub: 'Save vs small-group rate' },
 ];
 
@@ -62,9 +63,15 @@ const POPULAR_PILLS = [
   { id: 'manaslu-circuit-trek', label: 'Manaslu Circuit', type: 'trek', value: 'manaslu-circuit-trek' },
   { id: 'annapurna-circuit-trek', label: 'Annapurna Circuit', type: 'trek', value: 'annapurna-circuit-trek' },
   { id: 'langtang-valley-trek', label: 'Langtang Valley', type: 'trek', value: 'langtang-valley-trek' },
-  { id: 'short-treks', label: 'Short Treks (≤8d)', type: 'duration', value: 'short' },
+  { id: 'short-treks', label: 'Short Treks (≤7d)', type: 'duration', value: 'short' },
   { id: 'guaranteed-only', label: 'Guaranteed Only', type: 'status', value: 'guaranteed' },
 ];
+
+const TOURS_REGION_OPTION = {
+  key: 'tours',
+  label: 'Nepal Tours',
+  shortLabel: 'Tours',
+};
 
 /* --------------------------------------------------------------------------
    SVG Icons
@@ -110,6 +117,13 @@ function toIsoDate(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+function parseIsoDateLocal(iso) {
+  const match = String(iso || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return null;
+  const dt = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return Number.isNaN(dt.getTime()) ? null : dt;
+}
+
 function getOrdinal(n) {
   const mod100 = n % 100;
   if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
@@ -122,15 +136,6 @@ function getOrdinal(n) {
 
 function formatUsd(amount) {
   return `US$${Math.round(Number(amount) || 0).toLocaleString('en-US')}`;
-}
-
-function hashString(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i += 1) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
 }
 
 function getDurationBucket(days) {
@@ -161,52 +166,157 @@ function getSeasonMeta(monthIndex) {
 }
 
 function buildWhatsAppUrl(trekTitle, rangeLabel, priceUsd) {
-  const text = `Hi Namaste Hiking Trek! I'm interested in the fixed departure for ${trekTitle} (${rangeLabel}) at ${formatUsd(priceUsd)} per person. Are seats still available?`;
+  const pricePart = priceUsd > 0 ? ` at ${formatUsd(priceUsd)} per person` : '';
+  const text = `Hi Namaste Hiking Trek! I'm interested in the fixed departure for ${trekTitle} (${rangeLabel})${pricePart}. Are seats still available?`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-/* --------------------------------------------------------------------------
-   Rolling Auto-Expiring Schedule Generator
-   -------------------------------------------------------------------------- */
-function getDepartureDaysForMonth(profile, monthIndex, slugHash) {
-  const isPeak = PEAK_MONTHS.has(monthIndex);
-  const isWinter = WINTER_MONTHS.has(monthIndex);
-  const isMonsoon = monthIndex >= 5 && monthIndex <= 7; // Jun-Aug
-  const shift = slugHash % 3; // Slight natural offset across packages
+function resolveApiBase() {
+  if (typeof window.NHT_API_BASE_URL === 'string' && window.NHT_API_BASE_URL.trim()) {
+    return window.NHT_API_BASE_URL.trim().replace(/\/+$/, '');
+  }
+  const meta = document.querySelector('meta[name="nht-api-base"]');
+  if (meta && meta.content && meta.content.trim()) {
+    return meta.content.trim().replace(/\/+$/, '');
+  }
+  const host = window.location && window.location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1') {
+    return '';
+  }
+  return 'https://api.namastehikingtrek.com';
+}
 
-  switch (profile) {
-    case 'popular-classic':
-      if (isPeak) return [2 + shift, 9 + shift, 17 + shift, 24 + shift];
-      if (isWinter) return [5 + shift, 19 + shift];
-      return [];
-    case 'year-round':
-      if (isPeak) return [3 + shift, 13 + shift, 23 + shift];
-      if (isWinter) return [6 + shift, 20 + shift];
-      if (isMonsoon) return [10 + shift];
-      return [];
-    case 'rain-shadow':
-      if (isPeak || isMonsoon) return [4 + shift, 14 + shift, 24 + shift];
-      return [];
-    case 'expedition':
-      if (monthIndex === 2 || monthIndex === 8) return [18 + shift];
-      if (monthIndex === 3 || monthIndex === 4 || monthIndex === 9 || monthIndex === 10) {
-        return [6 + shift, 20 + shift];
-      }
-      return [];
-    case 'classic':
-    default:
-      if (isPeak) return [4 + shift, 18 + shift];
-      if (monthIndex === 1 || monthIndex === 11) return [11 + shift];
-      return [];
+async function fetchLiveDeparturesPayload() {
+  if (window.NhtApi && typeof window.NhtApi.getDepartures === 'function') {
+    const res = await window.NhtApi.getDepartures();
+    return (res && res.data) || res || { packages: [] };
+  }
+
+  const base = resolveApiBase();
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
+  try {
+    const res = await fetch(`${base}/api/v1/departures`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+      signal: controller ? controller.signal : undefined,
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const json = await res.json();
+    return (json && json.data) || json || { packages: [] };
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
 }
 
-function buildDepartureRecord(trek, startDate, overrides = null) {
-  const startMs = startDate.getTime();
+function parseMaxGroupCapacity(groupSize, durationDays) {
+  const nums = String(groupSize || '').match(/\d+/g);
+  if (nums && nums.length) {
+    const maxNum = Math.max(...nums.map(Number).filter((n) => Number.isFinite(n) && n > 0));
+    if (maxNum >= 2 && maxNum <= 30) return maxNum;
+  }
+  return durationDays <= 14 ? 12 : 10;
+}
+
+function mapStatusPresentation(statusTone, rawStatus) {
+  if (statusTone === 'soldout') {
+    return { statusKey: 'soldout', statusLabel: 'Sold Out' };
+  }
+  if (statusTone === 'limited') {
+    return { statusKey: 'filling-fast', statusLabel: 'Filling Fast' };
+  }
+  if (statusTone === 'guaranteed') {
+    return { statusKey: 'guaranteed', statusLabel: 'Guaranteed' };
+  }
+  const clean = String(rawStatus || '').trim().toUpperCase();
+  if (clean.includes('SOLD') || clean.includes('FULL') || clean.includes('CLOSED')) {
+    return { statusKey: 'soldout', statusLabel: 'Sold Out' };
+  }
+  if (clean.includes('LIMIT') || clean.includes('FAST') || clean.includes('FEW') || clean.includes('LAST')) {
+    return { statusKey: 'filling-fast', statusLabel: 'Filling Fast' };
+  }
+  if (clean.includes('GUARANT')) {
+    return { statusKey: 'guaranteed', statusLabel: 'Guaranteed' };
+  }
+  return { statusKey: 'open', statusLabel: 'Available' };
+}
+
+function formatSpotsDisplay(spotsLeftRaw, seatsLeft, capacity, statusKey) {
+  if (statusKey === 'soldout') return 'Sold out';
+  const trimmed = String(spotsLeftRaw || '').trim();
+  if (trimmed) {
+    if (/^\d+$/.test(trimmed)) {
+      const n = Number(trimmed);
+      return `${n} ${n === 1 ? 'space' : 'spaces'} left`;
+    }
+    return trimmed;
+  }
+  if (typeof seatsLeft === 'number' && Number.isFinite(seatsLeft)) {
+    return `${seatsLeft} of ${Math.max(capacity, seatsLeft)} spaces left`;
+  }
+  return 'Spaces available';
+}
+
+/* --------------------------------------------------------------------------
+   Build Real Departures From Live CMS Payload
+   -------------------------------------------------------------------------- */
+const staticMetaBySlug = new Map(FIXED_DEPARTURE_TREKS.map((t) => [t.slug, t]));
+
+function normalizePackageRecord(apiPkg) {
+  const slug = String(apiPkg.slug || '').trim().toLowerCase();
+  const fallback = staticMetaBySlug.get(slug);
+  const entityType = apiPkg.entityType === 'tour' ? 'tour' : 'trek';
+  const durationDays = Math.max(1, Number(apiPkg.durationDays) || fallback?.durationDays || 1);
+  const priceUsd = Number(apiPkg.priceUsd) || fallback?.priceUsd || 0;
+  const compareAtUsd = fallback?.compareAtUsd && fallback.compareAtUsd > priceUsd ? fallback.compareAtUsd : 0;
+  const maxAltitudeM = Number(apiPkg.maxAltitudeM) || fallback?.maxAltitudeM || 0;
+  const maxAltitudeLabel =
+    apiPkg.maxAltitudeLabel ||
+    fallback?.maxAltitudeLabel ||
+    (maxAltitudeM ? `${maxAltitudeM.toLocaleString('en-US')} m` : '');
+
+  return {
+    id: apiPkg.id || slug,
+    entityType,
+    slug,
+    title: String(apiPkg.title || fallback?.title || slug).trim(),
+    regionKey: String(apiPkg.regionKey || fallback?.regionKey || (entityType === 'tour' ? 'tours' : 'remote')),
+    regionLabel: String(apiPkg.regionLabel || fallback?.regionLabel || (entityType === 'tour' ? 'Nepal Tours' : 'Remote & Wilderness')),
+    isPeak: Boolean(apiPkg.isPeak ?? fallback?.isPeak),
+    isPopular: Boolean(apiPkg.isPopular ?? fallback?.isPopular),
+    durationDays,
+    priceUsd,
+    compareAtUsd,
+    difficultyKey: String(apiPkg.difficultyKey || fallback?.difficultyKey || 'moderate'),
+    difficultyLabel: String(apiPkg.difficultyLabel || fallback?.difficultyLabel || 'Moderate'),
+    maxAltitudeM,
+    maxAltitudeLabel,
+    seasonLabel: String(apiPkg.seasonLabel || fallback?.seasonLabel || 'Mar–May & Sep–Nov'),
+    groupSize: String(apiPkg.groupSize || '').trim(),
+    coverImg: String(apiPkg.coverImg || fallback?.coverImg || 'images/hero-himalayas.jpg'),
+    url: String(apiPkg.url || fallback?.url || (entityType === 'tour' ? `tour/${slug}` : `treks/${slug}`)),
+    privateDatesEnabled: apiPkg.privateDatesEnabled !== false,
+  };
+}
+
+function buildLiveDepartureRecord(pkg, dep, depIdx) {
+  const startDate = parseIsoDateLocal(dep.startIso);
+  if (!startDate) return null;
+
   const year = startDate.getFullYear();
   const monthIndex = startDate.getMonth();
   const day = startDate.getDate();
-  const endDate = new Date(year, monthIndex, day + Math.max(1, trek.durationDays) - 1);
+  const startMs = startDate.getTime();
+
+  const parsedEnd = parseIsoDateLocal(dep.endIso);
+  const endDate =
+    parsedEnd && parsedEnd.getTime() >= startMs
+      ? parsedEnd
+      : new Date(year, monthIndex, day + Math.max(1, pkg.durationDays) - 1);
+
   const startIso = toIsoDate(startDate);
   const endIso = toIsoDate(endDate);
   const sameYear = endDate.getFullYear() === year;
@@ -223,49 +333,21 @@ function buildDepartureRecord(trek, startDate, overrides = null) {
     ? `${MONTH_SHORT[monthIndex]} ${day} – ${MONTH_SHORT[endDate.getMonth()]} ${endDate.getDate()}, ${year}`
     : `${MONTH_SHORT[monthIndex]} ${day}, ${year} – ${MONTH_SHORT[endDate.getMonth()]} ${endDate.getDate()}, ${endDate.getFullYear()}`;
 
-  const h = hashString(`${trek.slug}|${startIso}`);
-  const capacity = trek.isPopular || trek.durationDays <= 14 ? 12 : 10;
-
-  let seatsLeft;
-  let statusKey;
-  let statusLabel;
-
-  if (overrides) {
-    seatsLeft = overrides.seatsLeft ?? capacity;
-    statusKey = overrides.statusKey || 'guaranteed';
-    statusLabel = overrides.statusLabel || 'Guaranteed';
-  } else {
-    const monthsAway = Math.max(
-      0,
-      (year - getTodayMidnight().getFullYear()) * 12 + (monthIndex - getTodayMidnight().getMonth())
-    );
-    const roll = h % 100;
-    if (monthsAway <= 4 && roll < 34) {
-      statusKey = 'filling-fast';
-      statusLabel = 'Filling Fast';
-      seatsLeft = 2 + (h % 3); // 2-4 seats left
-    } else if (roll < 74 || trek.isPopular) {
-      statusKey = 'guaranteed';
-      statusLabel = 'Guaranteed';
-      seatsLeft = 4 + (h % Math.max(1, capacity - 5)); // 4..(capacity-2)
-    } else {
-      statusKey = 'open';
-      statusLabel = 'Available';
-      seatsLeft = Math.max(capacity - 2, 8);
-    }
-    if (seatsLeft > capacity) seatsLeft = capacity;
-  }
-
-  const priceUsd = overrides?.priceUsd || trek.priceUsd;
-  const compareAtUsd = overrides?.compareAtUsd !== undefined
-    ? overrides.compareAtUsd
-    : trek.compareAtUsd;
-  const savingsUsd = compareAtUsd && compareAtUsd > priceUsd ? compareAtUsd - priceUsd : 0;
+  const { statusKey, statusLabel } = mapStatusPresentation(dep.statusTone, dep.status);
+  const capacity = parseMaxGroupCapacity(pkg.groupSize, pkg.durationDays);
+  const seatsLeft = typeof dep.seatsLeft === 'number' && Number.isFinite(dep.seatsLeft)
+    ? dep.seatsLeft
+    : null;
+  const spotsDisplay = formatSpotsDisplay(dep.spotsLeft, seatsLeft, capacity, statusKey);
+  const priceUsd = Number(dep.priceUsd) || pkg.priceUsd || 0;
+  const compareAtUsd = pkg.compareAtUsd && pkg.compareAtUsd > priceUsd ? pkg.compareAtUsd : 0;
+  const savingsUsd = compareAtUsd > priceUsd ? compareAtUsd - priceUsd : 0;
 
   return {
-    id: `${trek.slug}-${startIso}`,
-    slug: trek.slug,
-    trek,
+    id: `${pkg.entityType}-${pkg.slug}-${startIso}-${depIdx}`,
+    slug: pkg.slug,
+    entityType: pkg.entityType,
+    trek: pkg,
     startIso,
     endIso,
     startMs,
@@ -282,137 +364,70 @@ function buildDepartureRecord(trek, startDate, overrides = null) {
     modalRange,
     capacity,
     seatsLeft,
-    bookedCount: Math.max(0, capacity - seatsLeft),
+    spotsDisplay,
     statusKey,
     statusLabel,
     priceUsd,
     compareAtUsd,
     savingsUsd,
     isDiscounted: savingsUsd > 0,
-    durationBucket: getDurationBucket(trek.durationDays),
+    durationBucket: getDurationBucket(pkg.durationDays),
     priceBucket: getPriceBucket(priceUsd),
-    whatsappUrl: buildWhatsAppUrl(trek.title, modalRange, priceUsd),
-    isCmsBacked: Boolean(overrides),
+    whatsappUrl: buildWhatsAppUrl(pkg.title, modalRange, priceUsd),
+    isCmsBacked: true,
   };
 }
 
-function generateSchedule(treks) {
-  const today = getTodayMidnight();
-  const todayMs = today.getTime();
-  const baseYear = today.getFullYear();
-  const baseMonth = today.getMonth();
-  const rows = [];
+function hydrateCatalogFromPayload(payload) {
+  const todayMs = getTodayMidnight().getTime();
+  const apiPackages = Array.isArray(payload?.packages) ? payload.packages : [];
 
-  for (const trek of treks) {
-    const slugHash = hashString(trek.slug);
-    for (let offset = 0; offset < 24; offset += 1) {
-      const mDate = new Date(baseYear, baseMonth + offset, 1);
-      const y = mDate.getFullYear();
-      const m = mDate.getMonth();
-      const days = getDepartureDaysForMonth(trek.scheduleProfile, m, slugHash);
-      const maxDay = new Date(y, m + 1, 0).getDate();
+  const packages = [];
+  const departures = [];
+  let hasTourRegion = false;
 
-      for (const rawDay of days) {
-        const day = Math.min(rawDay, maxDay);
-        const startDate = new Date(y, m, day);
-        if (startDate.getTime() <= todayMs) continue;
-        rows.push(buildDepartureRecord(trek, startDate));
-      }
-    }
+  for (const rawPkg of apiPackages) {
+    const pkg = normalizePackageRecord(rawPkg);
+    if (pkg.regionKey === 'tours') hasTourRegion = true;
+
+    const rawDeps = Array.isArray(rawPkg.departures) ? rawPkg.departures : [];
+    let activeCount = 0;
+
+    rawDeps.forEach((dep, idx) => {
+      const record = buildLiveDepartureRecord(pkg, dep, idx);
+      if (!record) return;
+      // Show today and upcoming real departures only
+      if (record.startMs < todayMs) return;
+      departures.push(record);
+      activeCount += 1;
+    });
+
+    packages.push({ ...pkg, activeDepartureCount: activeCount });
   }
 
-  rows.sort((a, b) => {
+  // Sort sidebar packages so packages with real upcoming departures appear first
+  packages.sort((a, b) => {
+    const aHas = a.activeDepartureCount > 0 ? 1 : 0;
+    const bHas = b.activeDepartureCount > 0 ? 1 : 0;
+    if (aHas !== bHas) return bHas - aHas;
+    if (a.isPopular !== b.isPopular) return a.isPopular ? -1 : 1;
+    if (a.activeDepartureCount !== b.activeDepartureCount) {
+      return b.activeDepartureCount - a.activeDepartureCount;
+    }
+    return a.title.localeCompare(b.title);
+  });
+
+  departures.sort((a, b) => {
     if (a.startMs !== b.startMs) return a.startMs - b.startMs;
     if (a.trek.isPopular !== b.trek.isPopular) return a.trek.isPopular ? -1 : 1;
     return a.trek.title.localeCompare(b.trek.title);
   });
 
-  return rows;
-}
+  const regions = hasTourRegion
+    ? [...FIXED_DEPARTURE_REGIONS, TOURS_REGION_OPTION]
+    : [...FIXED_DEPARTURE_REGIONS];
 
-/* --------------------------------------------------------------------------
-   Optional Non-Destructive Live CMS Departures Sync
-   -------------------------------------------------------------------------- */
-function parseCmsDate(raw) {
-  const str = String(raw || '').trim();
-  if (!str) return null;
-  if (/^\d{4}-\d{2}-\d{2}/.test(str)) {
-    const [y, m, d] = str.slice(0, 10).split('-').map(Number);
-    const dt = new Date(y, m - 1, d);
-    return Number.isNaN(dt.getTime()) ? null : dt;
-  }
-  const parsed = new Date(str);
-  if (Number.isNaN(parsed.getTime())) return null;
-  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
-}
-
-function parseCmsPrice(val, fallback) {
-  const match = String(val || '').match(/([\d,]+(?:\.\d+)?)/);
-  if (!match) return fallback;
-  const num = Math.round(Number(match[1].replace(/,/g, '')));
-  return Number.isFinite(num) && num > 0 ? num : fallback;
-}
-
-async function trySyncLiveCmsDepartures(currentDepartures, trekBySlug, onUpdated) {
-  if (!window.NhtApi || typeof window.NhtApi.getTreks !== 'function') return;
-  try {
-    const res = await window.NhtApi.getTreks({ limit: 100 });
-    const items = (res && res.data) || [];
-    if (!Array.isArray(items) || !items.length) return;
-
-    const todayMs = getTodayMidnight().getTime();
-    const replacements = new Map();
-
-    for (const item of items) {
-      const slug = String(item?.slug || '').toLowerCase();
-      const trek = trekBySlug.get(slug);
-      const cmsDeps = item?.sectionsData?.datesSection?.departures;
-      if (!trek || !Array.isArray(cmsDeps) || !cmsDeps.length) continue;
-
-      const built = [];
-      for (const dep of cmsDeps) {
-        const dt = parseCmsDate(dep?.startDate);
-        if (!dt || dt.getTime() <= todayMs) continue;
-        const statusRaw = String(dep?.status || 'GUARANTEED').toUpperCase();
-        if (statusRaw.includes('SOLD') || statusRaw.includes('FULL')) continue;
-        const spotsMatch = String(dep?.spotsLeft || '').match(/(\d+)/);
-        const seatsLeft = spotsMatch ? Number(spotsMatch[1]) : 8;
-        const statusKey = statusRaw.includes('LIMIT') || seatsLeft <= 4
-          ? 'filling-fast'
-          : statusRaw.includes('GUARANT')
-            ? 'guaranteed'
-            : 'open';
-        const statusLabel = statusKey === 'filling-fast'
-          ? 'Filling Fast'
-          : statusKey === 'guaranteed'
-            ? 'Guaranteed'
-            : 'Available';
-        built.push(
-          buildDepartureRecord(trek, dt, {
-            seatsLeft,
-            statusKey,
-            statusLabel,
-            priceUsd: parseCmsPrice(dep?.price, trek.priceUsd),
-          })
-        );
-      }
-
-      if (built.length > 0) {
-        replacements.set(slug, built);
-      }
-    }
-
-    if (replacements.size === 0) return;
-
-    const nextRows = currentDepartures.filter((row) => !replacements.has(row.slug));
-    replacements.forEach((list) => {
-      nextRows.push(...list);
-    });
-    nextRows.sort((a, b) => a.startMs - b.startMs);
-    onUpdated(nextRows);
-  } catch {
-    // Fail open silently: keep generated catalog departures visible
-  }
+  return { packages, departures, regions };
 }
 
 /* --------------------------------------------------------------------------
@@ -423,9 +438,13 @@ function initFixedDeparturesPage() {
   const feedEl = document.getElementById('fd-departures-feed');
   if (!sidebarEl || !feedEl) return;
 
-  const trekBySlug = new Map(FIXED_DEPARTURE_TREKS.map((t) => [t.slug, t]));
-  const regionByKey = new Map(FIXED_DEPARTURE_REGIONS.map((r) => [r.key, r]));
-  let allDepartures = generateSchedule(FIXED_DEPARTURE_TREKS);
+  let catalogPackages = [];
+  let catalogRegions = [...FIXED_DEPARTURE_REGIONS];
+  let trekBySlug = new Map(FIXED_DEPARTURE_TREKS.map((t) => [t.slug, t]));
+  let regionByKey = new Map(catalogRegions.map((r) => [r.key, r]));
+  let allDepartures = [];
+  let loadState = 'loading'; // 'loading' | 'ready' | 'error'
+  let lastFetchMs = 0;
 
   // DOM References
   const popularPillsEl = document.getElementById('fd-popular-pills');
@@ -482,16 +501,16 @@ function initFixedDeparturesPage() {
     const trekParam = params.get('trek');
     if (trekParam) {
       trekParam.split(',').forEach((s) => {
-        const clean = s.trim();
-        if (trekBySlug.has(clean)) state.selectedTreks.add(clean);
+        const clean = s.trim().toLowerCase();
+        if (clean) state.selectedTreks.add(clean);
       });
       if (state.selectedTreks.size > 0) state.showAllPackages = true;
     }
     const regionParam = params.get('region');
     if (regionParam) {
       regionParam.split(',').forEach((r) => {
-        const clean = r.trim();
-        if (regionByKey.has(clean)) state.selectedRegions.add(clean);
+        const clean = r.trim().toLowerCase();
+        if (regionByKey.has(clean) || clean === 'tours') state.selectedRegions.add(clean);
       });
     }
     const statusParam = params.get('status');
@@ -615,9 +634,15 @@ function initFixedDeparturesPage() {
       case 'price-desc':
         copy.sort((a, b) => b.priceUsd - a.priceUsd || a.startMs - b.startMs);
         break;
-      case 'seats-asc':
-        copy.sort((a, b) => a.seatsLeft - b.seatsLeft || a.startMs - b.startMs);
+      case 'seats-asc': {
+        const rank = (r) => {
+          if (r.statusKey === 'soldout') return 10000;
+          if (typeof r.seatsLeft === 'number') return r.seatsLeft;
+          return r.statusKey === 'filling-fast' ? 4 : 999;
+        };
+        copy.sort((a, b) => rank(a) - rank(b) || a.startMs - b.startMs);
         break;
+      }
       case 'duration-asc':
         copy.sort((a, b) => a.trek.durationDays - b.trek.durationDays || a.startMs - b.startMs);
         break;
@@ -669,7 +694,9 @@ function initFixedDeparturesPage() {
   }
 
   function renderSidebar() {
-    // 1. Trekking Packages (with live search)
+    const sourcePackages = catalogPackages.length > 0 ? catalogPackages : FIXED_DEPARTURE_TREKS;
+
+    // 1. Packages (with live search)
     const trekCounts = new Map();
     for (const row of allDepartures) {
       if (matchesFacet(row, 'trek')) {
@@ -678,7 +705,7 @@ function initFixedDeparturesPage() {
     }
 
     const q = state.packageSearch.trim().toLowerCase();
-    let matchingTreks = FIXED_DEPARTURE_TREKS.filter((t) => {
+    const matchingTreks = sourcePackages.filter((t) => {
       if (!q) return true;
       return (
         t.title.toLowerCase().includes(q) ||
@@ -693,14 +720,14 @@ function initFixedDeparturesPage() {
 
     if (packagesListEl) {
       if (!visibleTreks.length) {
-        packagesListEl.innerHTML = `<div class="fd-sidebar-empty-search">No trek packages match “${esc(state.packageSearch)}”.</div>`;
+        packagesListEl.innerHTML = `<div class="fd-sidebar-empty-search">No packages match “${esc(state.packageSearch)}”.</div>`;
       } else {
         packagesListEl.innerHTML = visibleTreks.map((t) =>
           renderCheckRow({
             name: 'trek',
             value: t.slug,
             label: t.title,
-            sub: `${t.durationDays} days · ${t.regionLabel.replace(' Region', '')}`,
+            sub: `${t.durationDays} ${t.durationDays === 1 ? 'day' : 'days'} · ${t.regionLabel.replace(' Region', '')}`,
             count: trekCounts.get(t.slug) || 0,
             checked: state.selectedTreks.has(t.slug),
           })
@@ -714,7 +741,7 @@ function initFixedDeparturesPage() {
       } else {
         toggleAllTreksBtn.hidden = false;
         toggleAllTreksBtn.textContent = state.showAllPackages
-          ? 'Show popular packages only'
+          ? 'Show top packages only'
           : `Show all ${matchingTreks.length} packages`;
       }
     }
@@ -730,7 +757,7 @@ function initFixedDeparturesPage() {
       }
     }
     if (regionsListEl) {
-      regionsListEl.innerHTML = FIXED_DEPARTURE_REGIONS.map((r) =>
+      regionsListEl.innerHTML = catalogRegions.map((r) =>
         renderCheckRow({
           name: 'region',
           value: r.key,
@@ -888,7 +915,7 @@ function initFixedDeparturesPage() {
 
     state.selectedTreks.forEach((slug) => {
       const trek = trekBySlug.get(slug);
-      if (trek) addChip('trek', slug, trek.title);
+      addChip('trek', slug, trek ? trek.title : slug);
     });
     state.selectedRegions.forEach((key) => {
       const reg = regionByKey.get(key);
@@ -937,6 +964,10 @@ function initFixedDeparturesPage() {
       return;
     }
 
+    const altHtml = trek.maxAltitudeLabel
+      ? `<span class="fd-spotlight-stat">${ICONS.mountain} Max ${esc(trek.maxAltitudeLabel)}</span>`
+      : '';
+
     spotlightEl.innerHTML = `
       <div class="fd-spotlight-card">
         <div class="fd-spotlight-img-wrap">
@@ -946,8 +977,8 @@ function initFixedDeparturesPage() {
           <span class="fd-spotlight-region">${esc(trek.regionLabel)} · ${totalMatching} Upcoming Departure${totalMatching === 1 ? '' : 's'}</span>
           <h3 class="fd-spotlight-title">${esc(trek.title)}</h3>
           <div class="fd-spotlight-stats">
-            <span class="fd-spotlight-stat">${ICONS.clock} ${trek.durationDays} Days</span>
-            <span class="fd-spotlight-stat">${ICONS.mountain} Max ${esc(trek.maxAltitudeLabel)}</span>
+            <span class="fd-spotlight-stat">${ICONS.clock} ${trek.durationDays} ${trek.durationDays === 1 ? 'Day' : 'Days'}</span>
+            ${altHtml}
             <span class="fd-spotlight-stat">${ICONS.activity} ${esc(trek.difficultyLabel)}</span>
             <span class="fd-spotlight-stat">${ICONS.calendar} ${esc(trek.seasonLabel)}</span>
           </div>
@@ -963,14 +994,40 @@ function initFixedDeparturesPage() {
   }
 
   function renderDepartureCard(row) {
-    const percentRemaining = Math.max(8, Math.min(100, Math.round((row.seatsLeft / row.capacity) * 100)));
-    const isLowSeats = row.seatsLeft <= 4;
-    const cardToneClass = row.statusKey === 'guaranteed' ? ' fd-dep-card--guaranteed' : '';
+    const isSoldOut = row.statusKey === 'soldout';
+    const percentRemaining = isSoldOut
+      ? 0
+      : typeof row.seatsLeft === 'number'
+        ? Math.max(8, Math.min(100, Math.round((row.seatsLeft / Math.max(row.capacity, row.seatsLeft, 1)) * 100)))
+        : row.statusKey === 'filling-fast'
+          ? 28
+          : 82;
+    const isLowSeats = !isSoldOut && (row.statusKey === 'filling-fast' || (typeof row.seatsLeft === 'number' && row.seatsLeft <= 4));
+    const cardToneClass = row.statusKey === 'guaranteed'
+      ? ' fd-dep-card--guaranteed'
+      : isSoldOut
+        ? ' fd-dep-card--soldout'
+        : '';
     const compareHtml = row.savingsUsd > 0
       ? `<div class="fd-price-compare-row"><span class="fd-price-was">${formatUsd(row.compareAtUsd)}</span><span class="fd-save-badge">Save ${formatUsd(row.savingsUsd)}</span></div>`
       : '';
 
     const dataAttrs = `data-trek-title="${esc(row.trek.title)}" data-start-date="${esc(row.startIso)}" data-departure-range="${esc(row.modalRange)}" data-departure-price="${esc(formatUsd(row.priceUsd))}"`;
+    const altMeta = row.trek.maxAltitudeLabel ? ` · Max ${esc(row.trek.maxAltitudeLabel)}` : '';
+
+    const ctaButtonsHtml = isSoldOut
+      ? `<div class="fd-cta-row">
+            <button type="button" class="fd-btn-hold open-inquiry-btn" data-booking-mode="private" data-trek-title="${esc(row.trek.title)} (Private Date — ${esc(row.modalRange)})">
+              ${ICONS.calendar}<span>Request Private Date</span>
+            </button>
+            <button type="button" class="fd-btn-book fd-btn-soldout" disabled>Sold Out</button>
+          </div>`
+      : `<div class="fd-cta-row">
+            <button type="button" class="fd-btn-hold open-inquiry-btn" data-booking-mode="hold" ${dataAttrs}>
+              ${ICONS.calendar}<span>Hold 24h, no deposit</span>
+            </button>
+            <button type="button" class="fd-btn-book open-inquiry-btn" data-booking-mode="book" ${dataAttrs}>Book Now</button>
+          </div>`;
 
     return `
       <article class="fd-dep-card${cardToneClass}">
@@ -983,13 +1040,13 @@ function initFixedDeparturesPage() {
         <div class="fd-dep-main">
           <div class="fd-dep-top-meta">
             <span class="fd-dep-region-tag">${esc(row.trek.regionLabel)}</span>
-            <span class="fd-dep-difficulty-tag">${esc(row.trek.difficultyLabel)} · Max ${esc(row.trek.maxAltitudeLabel)}</span>
+            <span class="fd-dep-difficulty-tag">${esc(row.trek.difficultyLabel)}${altMeta}</span>
           </div>
           <h3 class="fd-dep-title"><a href="${esc(row.trek.url)}">${esc(row.trek.title)}</a></h3>
           <div class="fd-dep-schedule-row">
             <span class="fd-dep-range">${esc(row.arrowRange)}</span>
-            <span class="fd-dep-duration-pill">${row.trek.durationDays} days</span>
-            <span class="fd-dep-instant">${ICONS.bolt} Instant confirmation</span>
+            <span class="fd-dep-duration-pill">${row.trek.durationDays} ${row.trek.durationDays === 1 ? 'day' : 'days'}</span>
+            ${isSoldOut ? '' : `<span class="fd-dep-instant">${ICONS.bolt} Instant confirmation</span>`}
           </div>
 
           <div class="fd-capacity-block">
@@ -997,16 +1054,16 @@ function initFixedDeparturesPage() {
               <span class="fd-status-pill fd-status-pill--${esc(row.statusKey)}">
                 <span class="fd-status-dot"></span>${esc(row.statusLabel)}
               </span>
-              <span class="fd-seats-text">${row.seatsLeft} of ${row.capacity} spaces left</span>
+              <span class="fd-seats-text">${esc(row.spotsDisplay)}</span>
             </div>
             <div class="fd-seats-track" aria-hidden="true">
-              <div class="fd-seats-fill${isLowSeats ? ' fd-seats-fill--low' : ''}" style="width: ${percentRemaining}%;"></div>
+              <div class="fd-seats-fill${isSoldOut ? ' fd-seats-fill--soldout' : isLowSeats ? ' fd-seats-fill--low' : ''}" style="width: ${percentRemaining}%;"></div>
             </div>
           </div>
 
           <div class="fd-dep-guarantees">
-            <span class="fd-dep-guarantee-item">${ICONS.shieldCheck} Guaranteed to run</span>
-            <span class="fd-dep-guarantee-item">${ICONS.circleCheck} Licensed Sherpa guide</span>
+            <span class="fd-dep-guarantee-item">${ICONS.shieldCheck} ${row.statusKey === 'guaranteed' ? 'Guaranteed to run' : 'Small-group departure'}</span>
+            <span class="fd-dep-guarantee-item">${ICONS.circleCheck} Licensed local guide</span>
           </div>
         </div>
 
@@ -1016,12 +1073,7 @@ function initFixedDeparturesPage() {
             <span class="fd-price-unit">per person</span>
             ${compareHtml}
           </div>
-          <div class="fd-cta-row">
-            <button type="button" class="fd-btn-hold open-inquiry-btn" data-booking-mode="hold" ${dataAttrs}>
-              ${ICONS.calendar}<span>Hold 24h, no deposit</span>
-            </button>
-            <button type="button" class="fd-btn-book open-inquiry-btn" data-booking-mode="book" ${dataAttrs}>Book Now</button>
-          </div>
+          ${ctaButtonsHtml}
           <div class="fd-micro-trust-row">
             <span>Free date shift · 20% deposit</span>
             <a href="${esc(row.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="fd-wa-inline-link">
@@ -1034,24 +1086,31 @@ function initFixedDeparturesPage() {
 
   function renderTableView(visibleRows) {
     const rowsHtml = visibleRows.map((row) => {
+      const isSoldOut = row.statusKey === 'soldout';
       const dataAttrs = `data-trek-title="${esc(row.trek.title)}" data-start-date="${esc(row.startIso)}" data-departure-range="${esc(row.modalRange)}" data-departure-price="${esc(formatUsd(row.priceUsd))}"`;
       const wasHtml = row.savingsUsd > 0
         ? `<span class="fd-tbl-price-was">Was ${formatUsd(row.compareAtUsd)}</span>`
         : '';
+
+      const actionHtml = isSoldOut
+        ? `<button type="button" class="fd-tbl-join-btn fd-btn-soldout" disabled>Sold Out</button>`
+        : `<button type="button" class="fd-tbl-icon-btn open-inquiry-btn" title="Hold 24h, no deposit" aria-label="Hold 24 hours with no deposit for ${esc(row.trek.title)}" data-booking-mode="hold" ${dataAttrs}>${ICONS.calendar}</button>
+           <a href="${esc(row.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="fd-tbl-icon-btn" title="Ask on WhatsApp" aria-label="Ask on WhatsApp about ${esc(row.trek.title)}">${ICONS.whatsapp}</a>
+           <button type="button" class="fd-tbl-join-btn open-inquiry-btn" data-booking-mode="book" ${dataAttrs}>Join this trip</button>`;
 
       return `
         <tr>
           <td>
             <a href="${esc(row.trek.url)}" class="fd-tbl-trek-name">${esc(row.trek.title)}</a>
             <div class="fd-tbl-date-range">
-              <span class="fd-tbl-duration">${String(row.trek.durationDays).padStart(2, '0')} Days</span>
+              <span class="fd-tbl-duration">${String(row.trek.durationDays).padStart(2, '0')} ${row.trek.durationDays === 1 ? 'Day' : 'Days'}</span>
               <span>${esc(row.ordinalRange)}</span>
             </div>
           </td>
           <td>
             <div class="fd-tbl-status-wrap">
               <span class="fd-tbl-status-line fd-tbl-status-line--${esc(row.statusKey)}">${ICONS.circleCheck} ${esc(row.statusLabel)}</span>
-              <span class="fd-tbl-seats">${row.seatsLeft} Seat${row.seatsLeft === 1 ? '' : 's'} Left</span>
+              <span class="fd-tbl-seats">${esc(row.spotsDisplay)}</span>
             </div>
           </td>
           <td>
@@ -1060,9 +1119,7 @@ function initFixedDeparturesPage() {
           </td>
           <td>
             <div class="fd-tbl-actions">
-              <button type="button" class="fd-tbl-icon-btn open-inquiry-btn" title="Hold 24h, no deposit" aria-label="Hold 24 hours with no deposit for ${esc(row.trek.title)}" data-booking-mode="hold" ${dataAttrs}>${ICONS.calendar}</button>
-              <a href="${esc(row.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="fd-tbl-icon-btn" title="Ask on WhatsApp" aria-label="Ask on WhatsApp about ${esc(row.trek.title)}">${ICONS.whatsapp}</a>
-              <button type="button" class="fd-tbl-join-btn open-inquiry-btn" data-booking-mode="book" ${dataAttrs}>Join this trip</button>
+              ${actionHtml}
             </div>
           </td>
         </tr>`;
@@ -1130,6 +1187,39 @@ function initFixedDeparturesPage() {
   }
 
   function renderFeed() {
+    if (loadState === 'loading') {
+      if (resultsTitleEl) resultsTitleEl.textContent = 'Loading Fixed Departures…';
+      if (resultsSubEl) resultsSubEl.textContent = 'Fetching live scheduled departures from our Kathmandu operations calendar.';
+      if (mobileResultStat) mobileResultStat.textContent = 'Loading…';
+      if (spotlightEl) spotlightEl.innerHTML = '';
+      if (loadMoreWrap) loadMoreWrap.hidden = true;
+      feedEl.innerHTML = `
+        <div class="fd-loading-state" role="status" aria-live="polite">
+          <div class="fd-loading-spinner" aria-hidden="true"></div>
+          <p>Loading live scheduled departures…</p>
+        </div>`;
+      return;
+    }
+
+    if (loadState === 'error') {
+      if (resultsTitleEl) resultsTitleEl.textContent = 'Unable to Load Live Departures';
+      if (resultsSubEl) resultsSubEl.textContent = 'Please retry or contact our Kathmandu team directly for upcoming group dates.';
+      if (mobileResultStat) mobileResultStat.textContent = 'Unavailable';
+      if (spotlightEl) spotlightEl.innerHTML = '';
+      if (loadMoreWrap) loadMoreWrap.hidden = true;
+      feedEl.innerHTML = `
+        <div class="fd-empty-state">
+          <div class="fd-empty-icon">${ICONS.calendar}</div>
+          <h3>Couldn’t load the live departure schedule</h3>
+          <p>We couldn’t reach our live departure calendar right now. Please try again or message our team for instant availability.</p>
+          <div class="fd-empty-actions">
+            <button type="button" class="btn btn-primary" data-action="retry-load">Try Again</button>
+            <button type="button" class="btn btn-outline open-inquiry-btn" data-trek-title="Fixed Departure Availability Inquiry">Request Private Date</button>
+          </div>
+        </div>`;
+      return;
+    }
+
     const filtered = sortRows(allDepartures.filter((row) => matchesFacet(row, null)));
     const total = filtered.length;
     const visible = filtered.slice(0, state.visibleLimit);
@@ -1138,15 +1228,19 @@ function initFixedDeparturesPage() {
     if (resultsTitleEl) {
       if (state.selectedTreks.size === 1) {
         const trek = trekBySlug.get(Array.from(state.selectedTreks)[0]);
-        resultsTitleEl.textContent = `${trek ? trek.title : 'Selected Trek'} — ${total} Departure${total === 1 ? '' : 's'}`;
+        resultsTitleEl.textContent = `${trek ? trek.title : 'Selected Package'} — ${total} Departure${total === 1 ? '' : 's'}`;
       } else {
         resultsTitleEl.textContent = `Showing ${total} Upcoming Departure${total === 1 ? '' : 's'}`;
       }
     }
     if (resultsSubEl) {
-      resultsSubEl.textContent = total > 0
-        ? 'All dates are guaranteed small-group departures with licensed Sherpa guides. Past dates expire automatically.'
-        : 'No departures matched this exact combination of filters.';
+      if (allDepartures.length === 0) {
+        resultsSubEl.textContent = 'No group dates are currently published. Private custom departures operate every day of the year.';
+      } else if (total > 0) {
+        resultsSubEl.textContent = 'Live departure dates synced directly from our Kathmandu operations calendar. Past dates expire automatically.';
+      } else {
+        resultsSubEl.textContent = 'No departures matched this exact combination of filters.';
+      }
     }
     if (mobileResultStat) {
       mobileResultStat.textContent = `${total} departure${total === 1 ? '' : 's'}`;
@@ -1156,6 +1250,21 @@ function initFixedDeparturesPage() {
     }
 
     renderSpotlight(total);
+
+    if (allDepartures.length === 0) {
+      feedEl.innerHTML = `
+        <div class="fd-empty-state">
+          <div class="fd-empty-icon">${ICONS.calendar}</div>
+          <h3>No scheduled group departures yet</h3>
+          <p>Our Kathmandu team is updating the upcoming group calendar. You can still start any Nepal trek or tour privately on your exact dates.</p>
+          <div class="fd-empty-actions">
+            <button type="button" class="btn btn-primary open-inquiry-btn" data-trek-title="Custom Private Departure">Request Private Date</button>
+            <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Chat on WhatsApp</a>
+          </div>
+        </div>`;
+      if (loadMoreWrap) loadMoreWrap.hidden = true;
+      return;
+    }
 
     if (total === 0) {
       feedEl.innerHTML = `
@@ -1238,6 +1347,36 @@ function initFixedDeparturesPage() {
     }
   }
 
+  async function loadLiveDepartures({ silent = false } = {}) {
+    if (!silent) {
+      loadState = 'loading';
+      renderAll({ updateUrl: false });
+    }
+    try {
+      lastFetchMs = Date.now();
+      const payload = await fetchLiveDeparturesPayload();
+      const hydrated = hydrateCatalogFromPayload(payload);
+
+      catalogPackages = hydrated.packages;
+      catalogRegions = hydrated.regions;
+      trekBySlug = new Map(
+        [...FIXED_DEPARTURE_TREKS, ...catalogPackages].map((p) => [p.slug, p])
+      );
+      regionByKey = new Map(catalogRegions.map((r) => [r.key, r]));
+      allDepartures = hydrated.departures;
+      loadState = 'ready';
+
+      ensureMonthStillValid();
+      renderAll({ updateUrl: false });
+    } catch {
+      if (!silent) {
+        loadState = 'error';
+        allDepartures = [];
+        renderAll({ updateUrl: false });
+      }
+    }
+  }
+
   /* ------------------------------------------------------------------------
      Mobile Filter Drawer Helpers
      ------------------------------------------------------------------------ */
@@ -1256,7 +1395,6 @@ function initFixedDeparturesPage() {
   /* ------------------------------------------------------------------------
      Event Bindings
      ------------------------------------------------------------------------ */
-  // Accordion group toggles
   sidebarEl.querySelectorAll('.fd-filter-group-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('aria-controls');
@@ -1267,7 +1405,6 @@ function initFixedDeparturesPage() {
     });
   });
 
-  // Checkbox facet delegation
   sidebarEl.addEventListener('change', (e) => {
     const input = e.target.closest('.fd-check-input');
     if (!input) return;
@@ -1284,7 +1421,6 @@ function initFixedDeparturesPage() {
     renderAll();
   });
 
-  // Package search input
   if (searchInput) {
     searchInput.addEventListener('input', () => {
       state.packageSearch = searchInput.value;
@@ -1314,7 +1450,6 @@ function initFixedDeparturesPage() {
     sidebarClearBtn.addEventListener('click', resetAllFilters);
   }
 
-  // Popular quick pills
   if (popularPillsEl) {
     popularPillsEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fd-quick-pill');
@@ -1345,7 +1480,6 @@ function initFixedDeparturesPage() {
     });
   }
 
-  // Year tabs
   if (yearTabsEl) {
     yearTabsEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fd-year-btn');
@@ -1357,7 +1491,6 @@ function initFixedDeparturesPage() {
     });
   }
 
-  // Month tabs
   if (monthTabsEl) {
     monthTabsEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fd-month-btn');
@@ -1368,7 +1501,6 @@ function initFixedDeparturesPage() {
     });
   }
 
-  // Sort selector
   if (sortSelect) {
     sortSelect.addEventListener('change', () => {
       state.sortBy = sortSelect.value;
@@ -1376,7 +1508,6 @@ function initFixedDeparturesPage() {
     });
   }
 
-  // View toggle
   viewBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const nextView = btn.getAttribute('data-view');
@@ -1387,7 +1518,6 @@ function initFixedDeparturesPage() {
     });
   });
 
-  // Active chips removal & global reset-all delegation
   document.addEventListener('click', (e) => {
     const removeBtn = e.target.closest('.fd-chip-remove');
     if (removeBtn) {
@@ -1407,10 +1537,15 @@ function initFixedDeparturesPage() {
     const resetBtn = e.target.closest('[data-action="reset-all"]');
     if (resetBtn) {
       resetAllFilters();
+      return;
+    }
+
+    const retryBtn = e.target.closest('[data-action="retry-load"]');
+    if (retryBtn) {
+      loadLiveDepartures({ silent: false });
     }
   });
 
-  // Load more
   if (loadMoreBtn) {
     loadMoreBtn.addEventListener('click', () => {
       state.visibleLimit += LOAD_MORE_STEP;
@@ -1418,7 +1553,6 @@ function initFixedDeparturesPage() {
     });
   }
 
-  // Mobile drawer
   if (mobileFilterOpenBtn) mobileFilterOpenBtn.addEventListener('click', openDrawer);
   if (mobileFilterCloseBtn) mobileFilterCloseBtn.addEventListener('click', closeDrawer);
   if (mobileApplyBtn) mobileApplyBtn.addEventListener('click', closeDrawer);
@@ -1429,17 +1563,16 @@ function initFixedDeparturesPage() {
     }
   });
 
-  // Initial hydrate & render
-  hydrateFromUrl();
-  ensureMonthStillValid();
-  renderAll({ updateUrl: false });
-
-  // Optional non-destructive live CMS sync in background
-  trySyncLiveCmsDepartures(allDepartures, trekBySlug, (updatedRows) => {
-    allDepartures = updatedRows;
-    ensureMonthStillValid();
-    renderAll({ updateUrl: false });
+  // Auto-refresh live departures when returning to the tab (e.g. right after updating in Admin)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastFetchMs >= REFRESH_THROTTLE_MS) {
+      loadLiveDepartures({ silent: loadState === 'ready' });
+    }
   });
+
+  // Hydrate URL filters & load real departures from live CMS API
+  hydrateFromUrl();
+  loadLiveDepartures({ silent: false });
 }
 
 if (document.readyState === 'loading') {

@@ -18,6 +18,13 @@ export const listAdminDeparturesQuerySchema = z.object({
   region: z.string().trim().max(160).optional(),
 });
 
+export const listPublicDeparturesQuerySchema = z.object({
+  entityType: z.enum(['all', 'trek', 'tour']).optional().default('all'),
+  slug: z.string().trim().max(160).optional(),
+  region: z.string().trim().max(160).optional(),
+  includePast: z.coerce.boolean().optional().default(false),
+});
+
 export const departurePackageParamsSchema = z.object({
   entityType: departureEntityTypeSchema,
   packageId: z.string().uuid(),
