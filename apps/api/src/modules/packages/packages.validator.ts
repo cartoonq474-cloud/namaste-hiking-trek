@@ -163,7 +163,7 @@ export const trekSectionsDataSchema = z
               price: z.string().trim().max(60).optional().default(''),
             })
           )
-          .max(40)
+          .max(60)
           .optional()
           .default([]),
       })

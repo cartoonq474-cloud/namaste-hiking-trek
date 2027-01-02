@@ -34,6 +34,13 @@ export interface ListDeparturesFilter {
   region?: string;
 }
 
+export interface ListPublicDeparturesFilter {
+  entityType: 'all' | 'trek' | 'tour';
+  slug?: string;
+  region?: string;
+  includePast?: boolean;
+}
+
 const MONTH_ABBRS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'] as const;
 const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
 
@@ -286,6 +293,310 @@ function buildPackageDepartureRecord(
   };
 }
 
+export function parseDepartureDateRange(
+  startDate: string,
+  endDate: string,
+  durationDays: number
+): { start: ParsedDateInfo; end: ParsedDateInfo } {
+  const start = parseDeparturePair(startDate, endDate);
+  let end = parseDateToken((endDate || '').trim(), start.year ?? undefined);
+
+  if (
+    start.timestamp !== null &&
+    end.timestamp !== null &&
+    end.timestamp < start.timestamp &&
+    start.year !== null &&
+    !/\b20\d{2}\b/.test((endDate || '').trim())
+  ) {
+    const nextYear = start.year + 1;
+    const dt = new Date(nextYear, end.monthIndex, end.day);
+    end = {
+      ...end,
+      year: nextYear,
+      iso: `${nextYear}-${String(end.monthIndex + 1).padStart(2, '0')}-${String(end.day).padStart(2, '0')}`,
+      timestamp: dt.getTime(),
+    };
+  }
+
+  if (end.timestamp === null && start.timestamp !== null && start.year !== null) {
+    const dt = new Date(start.year, start.monthIndex, start.day + Math.max(1, Number(durationDays) || 1) - 1);
+    const y = dt.getFullYear();
+    const mIdx = dt.getMonth();
+    const d = dt.getDate();
+    end = {
+      year: y,
+      monthIndex: mIdx,
+      monthAbbr: MONTH_ABBRS[mIdx],
+      day: d,
+      iso: `${y}-${String(mIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`,
+      timestamp: dt.getTime(),
+    };
+  }
+
+  return { start, end };
+}
+
+function mapPublicRegionMeta(
+  entityType: DepartureEntityType,
+  region: { name: string; slug: string } | null | undefined,
+  slug: string,
+  title: string
+) {
+  const combined = `${region?.slug || ''} ${region?.name || ''} ${slug} ${title}`.toLowerCase();
+  const isPeak =
+    /\b(peak|climbing|island-peak|mera-peak|lobuche-peak|pisang-peak|chulu|dhampus-peak|yala-peak)\b/.test(
+      `${slug} ${title}`.toLowerCase()
+    );
+
+  if (combined.includes('everest') || combined.includes('khumbu') || combined.includes('gokyo') || combined.includes('pikey')) {
+    return { regionKey: 'everest', regionLabel: region?.name || 'Everest Region', isPeak };
+  }
+  if (
+    combined.includes('annapurna') ||
+    combined.includes('mardi') ||
+    combined.includes('poon-hill') ||
+    combined.includes('ghorepani') ||
+    combined.includes('khopra') ||
+    combined.includes('mohare') ||
+    combined.includes('tilicho') ||
+    combined.includes('nar-phu') ||
+    combined.includes('narphu')
+  ) {
+    return { regionKey: 'annapurna', regionLabel: region?.name || 'Annapurna Region', isPeak };
+  }
+  if (combined.includes('manaslu') || combined.includes('tsum')) {
+    return { regionKey: 'manaslu', regionLabel: region?.name || 'Manaslu Region', isPeak };
+  }
+  if (
+    combined.includes('langtang') ||
+    combined.includes('helambu') ||
+    combined.includes('gosaikunda') ||
+    combined.includes('tamang')
+  ) {
+    return { regionKey: 'langtang', regionLabel: region?.name || 'Langtang & Helambu', isPeak };
+  }
+  if (combined.includes('mustang')) {
+    return { regionKey: 'mustang', regionLabel: region?.name || 'Mustang Region', isPeak };
+  }
+  if (entityType === 'tour') {
+    return { regionKey: 'tours', regionLabel: region?.name || 'Nepal Tours', isPeak: false };
+  }
+  return { regionKey: 'remote', regionLabel: region?.name || 'Remote & Wilderness', isPeak };
+}
+
+function mapPublicDifficulty(difficulty?: string | null): { difficultyKey: string; difficultyLabel: string } {
+  const clean = String(difficulty || 'MODERATE').trim().toUpperCase();
+  if (clean === 'EASY') return { difficultyKey: 'easy', difficultyLabel: 'Easy' };
+  if (clean === 'CHALLENGING') return { difficultyKey: 'challenging', difficultyLabel: 'Challenging' };
+  if (clean === 'STRENUOUS' || clean === 'EXTREME') {
+    return { difficultyKey: 'strenuous', difficultyLabel: 'Strenuous / Alpine' };
+  }
+  return { difficultyKey: 'moderate', difficultyLabel: 'Moderate' };
+}
+
+function parsePublicPriceUsd(rawPrice: string | undefined, fallbackAmount: Prisma.Decimal | string | number): number {
+  const match = String(rawPrice || '').match(/([\d,]+(?:\.\d+)?)/);
+  if (match) {
+    const parsed = Math.round(Number(match[1].replace(/,/g, '')));
+    if (Number.isFinite(parsed) && parsed > 0) return parsed;
+  }
+  const fallbackNum = Math.round(Number(fallbackAmount) || 0);
+  return Number.isFinite(fallbackNum) && fallbackNum > 0 ? fallbackNum : 0;
+}
+
+function formatPublicPriceLabel(rawPrice: string | undefined, priceUsd: number, currency: string): string {
+  const trimmed = String(rawPrice || '').trim();
+  if (trimmed) return trimmed;
+  if (priceUsd <= 0) return '';
+  const prefix = (currency || 'USD').toUpperCase() === 'USD' ? '$' : `${currency.toUpperCase()} `;
+  return `${prefix}${priceUsd.toLocaleString('en-US')}`;
+}
+
+function parsePublicSpotsNumber(spotsLeft: string, tone: 'available' | 'guaranteed' | 'limited' | 'soldout'): number | null {
+  if (tone === 'soldout') return 0;
+  const match = String(spotsLeft || '').match(/(\d+)/);
+  if (!match) return null;
+  const n = Number(match[1]);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+function extractPublicCoverImg(
+  featuredImage: { secureUrl: string } | null | undefined,
+  sectionsData: unknown
+): string {
+  if (featuredImage?.secureUrl) return featuredImage.secureUrl;
+  const sections =
+    sectionsData && typeof sectionsData === 'object' && !Array.isArray(sectionsData)
+      ? (sectionsData as Record<string, any>)
+      : null;
+  const heroSrc = sections?.hero?.galleryUrls?.[0]?.src;
+  if (typeof heroSrc === 'string' && heroSrc.trim()) {
+    return heroSrc.trim().replace(/^(\.\.\/)+/, '');
+  }
+  return '';
+}
+
+export async function listPublicDepartures(filter: ListPublicDeparturesFilter) {
+  const now = new Date();
+  const todayMidnightMs = getTodayMidnightMs();
+  // Keep a 1-day server timezone buffer so western-timezone visitors still see today's departure
+  const serverCutoffMs = todayMidnightMs - 86_400_000;
+
+  const includeTreks = filter.entityType === 'all' || filter.entityType === 'trek';
+  const includeTours = filter.entityType === 'all' || filter.entityType === 'tour';
+
+  const publishedWhere = {
+    deletedAt: null,
+    OR: [
+      { status: PublicationStatus.PUBLISHED },
+      { status: PublicationStatus.SCHEDULED, scheduledAt: { lte: now } },
+    ],
+    ...(filter.slug ? { slug: filter.slug } : {}),
+    ...(filter.region ? { region: { slug: filter.region } } : {}),
+  };
+
+  const selectFields = {
+    id: true,
+    title: true,
+    slug: true,
+    durationDays: true,
+    priceAmount: true,
+    currency: true,
+    difficulty: true,
+    maxAltitudeM: true,
+    bestSeason: true,
+    groupSize: true,
+    isFeatured: true,
+    displayOrder: true,
+    sectionsData: true,
+    updatedAt: true,
+    region: { select: { id: true, name: true, slug: true } },
+    featuredImage: { select: { secureUrl: true } },
+  };
+
+  const [treks, tours] = await Promise.all([
+    includeTreks
+      ? prisma.trekkingPackage.findMany({
+          where: publishedWhere,
+          orderBy: [{ isFeatured: 'desc' }, { displayOrder: 'asc' }, { title: 'asc' }],
+          select: selectFields,
+        })
+      : Promise.resolve([]),
+    includeTours
+      ? prisma.tourPackage.findMany({
+          where: publishedWhere,
+          orderBy: [{ isFeatured: 'desc' }, { displayOrder: 'asc' }, { title: 'asc' }],
+          select: selectFields,
+        })
+      : Promise.resolve([]),
+  ]);
+
+  const mapRow = (entityType: DepartureEntityType, row: any) => {
+    const { departures, privateDatesEnabled, privateNote, heading, intro } = extractBookingDates(row.sectionsData);
+    const regionMeta = mapPublicRegionMeta(entityType, row.region, row.slug, row.title);
+    const diffMeta = mapPublicDifficulty(row.difficulty);
+    const basePriceUsd = parsePublicPriceUsd(undefined, row.priceAmount);
+    const currency = row.currency || 'USD';
+    const maxAltNum = Number(row.maxAltitudeM) || 0;
+
+    const normalizedDeps = departures
+      .map((dep, idx) => {
+        const { start, end } = parseDepartureDateRange(dep.startDate, dep.endDate, row.durationDays);
+        const tone = getStatusTone(dep.status);
+        const priceUsd = parsePublicPriceUsd(dep.price, row.priceAmount);
+        const priceText = formatPublicPriceLabel(dep.price, priceUsd, currency);
+        const seatsLeft = parsePublicSpotsNumber(dep.spotsLeft, tone);
+        const isPast = start.timestamp !== null && start.timestamp < serverCutoffMs;
+
+        return {
+          _idx: idx,
+          _sortMs: start.timestamp ?? Number.MAX_SAFE_INTEGER,
+          isPast,
+          startDate: dep.startDate,
+          endDate: dep.endDate,
+          startIso: start.iso,
+          endIso: end.iso,
+          year: start.year,
+          monthIndex: start.monthIndex,
+          monthCode: start.monthAbbr,
+          day: start.day < 99 ? start.day : null,
+          spotsLeft: dep.spotsLeft,
+          seatsLeft,
+          status: dep.status,
+          statusTone: tone,
+          price: priceText,
+          priceUsd,
+        };
+      })
+      .filter((d) => filter.includePast || !d.isPast)
+      .sort((a, b) => a._sortMs - b._sortMs || a._idx - b._idx)
+      .map(({ _idx, _sortMs, isPast, ...clean }) => clean);
+
+    return {
+      id: row.id,
+      entityType,
+      title: row.title,
+      slug: row.slug,
+      url: entityType === 'tour' ? `tour/${row.slug}` : `treks/${row.slug}`,
+      regionKey: regionMeta.regionKey,
+      regionLabel: regionMeta.regionLabel,
+      isPeak: regionMeta.isPeak,
+      isPopular: Boolean(row.isFeatured),
+      durationDays: Math.max(1, Number(row.durationDays) || 1),
+      priceUsd: basePriceUsd,
+      currency,
+      difficultyKey: diffMeta.difficultyKey,
+      difficultyLabel: diffMeta.difficultyLabel,
+      maxAltitudeM: maxAltNum || null,
+      maxAltitudeLabel: maxAltNum ? `${maxAltNum.toLocaleString('en-US')} m` : '',
+      seasonLabel: String(row.bestSeason || '').trim() || 'Mar–May & Sep–Nov',
+      groupSize: String(row.groupSize || '').trim(),
+      coverImg: extractPublicCoverImg(row.featuredImage, row.sectionsData),
+      privateDatesEnabled,
+      privateNote,
+      heading,
+      intro,
+      updatedAt: row.updatedAt ? new Date(row.updatedAt).toISOString() : new Date().toISOString(),
+      departures: normalizedDeps,
+    };
+  };
+
+  const packages = [
+    ...treks.map((t) => mapRow('trek', t)),
+    ...tours.map((t) => mapRow('tour', t)),
+  ];
+
+  let totalDepartures = 0;
+  let guaranteedDepartures = 0;
+  let limitedDepartures = 0;
+  let availableDepartures = 0;
+  let soldOutDepartures = 0;
+
+  for (const pkg of packages) {
+    for (const dep of pkg.departures) {
+      totalDepartures += 1;
+      if (dep.statusTone === 'guaranteed') guaranteedDepartures += 1;
+      else if (dep.statusTone === 'limited') limitedDepartures += 1;
+      else if (dep.statusTone === 'soldout') soldOutDepartures += 1;
+      else availableDepartures += 1;
+    }
+  }
+
+  return {
+    packages,
+    summary: {
+      totalPackages: packages.length,
+      packagesWithDepartures: packages.filter((p) => p.departures.length > 0).length,
+      totalDepartures,
+      guaranteedDepartures,
+      limitedDepartures,
+      availableDepartures,
+      soldOutDepartures,
+    },
+    generatedAt: now.toISOString(),
+  };
+}
+
 export async function listAdminDepartures(filter: ListDeparturesFilter, scope: DepartureAccessScope) {
   const includeTreks = scope.canReadTreks && (filter.entityType === 'all' || filter.entityType === 'trek');
   const includeTours = scope.canReadTours && (filter.entityType === 'all' || filter.entityType === 'tour');
@@ -503,8 +814,8 @@ export async function replacePackageDepartures(
     .map((d) => normalizeDeparture(d))
     .filter((d) => d.startDate && d.endDate);
 
-  if (normalized.length > 40) {
-    throw new BadRequestError('A package can have at most 40 departure dates', 'MAX_DEPARTURES_EXCEEDED');
+  if (normalized.length > 60) {
+    throw new BadRequestError('A package can have at most 60 departure dates', 'MAX_DEPARTURES_EXCEEDED');
   }
 
   const { sections, bookingDates } = extractBookingDates(existing.sectionsData);
@@ -554,9 +865,9 @@ export async function appendPackageDepartures(
   const { sections, bookingDates, departures } = extractBookingDates(existing.sectionsData);
   const additions = input.items.map((d) => normalizeDeparture(d)).filter((d) => d.startDate && d.endDate);
 
-  if (departures.length + additions.length > 40) {
+  if (departures.length + additions.length > 60) {
     throw new BadRequestError(
-      `Cannot add ${additions.length} departure(s): package already has ${departures.length}/40 departures`,
+      `Cannot add ${additions.length} departure(s): package already has ${departures.length}/60 departures`,
       'MAX_DEPARTURES_EXCEEDED'
     );
   }

@@ -427,9 +427,16 @@ describe('Admin Render HTML Endpoint (/api/v1/admin/render-html)', () => {
     expect(res.body.data.html).toContain('class="detail-accordion-content-inner"');
     expect(res.body.data.html).not.toContain('detail-accordion-inner');
     expect(res.body.data.html).toContain('class="review-tabs-container"');
-    expect(res.body.data.html).toContain('id="reviews-video-pane"');
-    expect(res.body.data.html).toContain('id="reviews-customer-pane"');
-    expect(res.body.data.html).toContain('id="reviews-platform-pane"');
+    expect(res.body.data.html).toContain('class="review-tab-btn active" data-target="reviews-platform-pane"');
+    expect(res.body.data.html).toContain('id="reviews-platform-pane" class="review-pane-content active"');
+    expect(res.body.data.html).toContain('id="reviews-customer-pane" class="review-pane-content" style="display: none;"');
+    expect(res.body.data.html).toContain('id="reviews-video-pane" class="review-pane-content" style="display: none;"');
+    expect(res.body.data.html.indexOf('data-target="reviews-platform-pane"')).toBeLessThan(
+      res.body.data.html.indexOf('data-target="reviews-customer-pane"')
+    );
+    expect(res.body.data.html.indexOf('data-target="reviews-customer-pane"')).toBeLessThan(
+      res.body.data.html.indexOf('data-target="reviews-video-pane"')
+    );
     expect(res.body.data.html).toContain('class="platform-sub-tabs"');
     expect(res.body.data.html).toContain('class="platform-summary-card"');
     expect(res.body.data.html).toContain('id="video-review-modal"');

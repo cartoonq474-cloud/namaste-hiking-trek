@@ -643,11 +643,9 @@ function setupDatesAndAvailability() {
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'
   ];
-  const PEAK_MONTH_INDICES = new Set([2, 3, 4, 8, 9, 10]); // Mar-May, Sep-Nov
-  const PEAK_DAYS = [3, 8, 13, 18, 23, 28];
-  const OFFPEAK_DAYS = [5, 15, 25];
   const YEARS_TO_SHOW = 4;
   const INITIAL_VISIBLE = 4;
+  const LIVE_SYNC_THROTTLE_MS = 5000;
 
   const escapeAttr = (str) => String(str || '')
     .replace(/&/g, '&amp;')
@@ -667,7 +665,42 @@ function setupDatesAndAvailability() {
 
   const toDateKey = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
 
-  // Extract trek metadata cleanly from the existing page DOM so this upgrades all trek pages automatically
+  const resolveApiBase = () => {
+    if (typeof window.NHT_API_BASE_URL === 'string' && window.NHT_API_BASE_URL.trim()) {
+      return window.NHT_API_BASE_URL.trim().replace(/\/+$/, '');
+    }
+    const meta = document.querySelector('meta[name="nht-api-base"]');
+    if (meta && meta.content && meta.content.trim()) {
+      return meta.content.trim().replace(/\/+$/, '');
+    }
+    const host = window.location && window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return '';
+    }
+    return 'https://api.namastehikingtrek.com';
+  };
+
+  const detectPackageIdentity = () => {
+    const attrEntity = (groupView.getAttribute('data-entity-type') || '').trim().toLowerCase();
+    const attrSlug = (groupView.getAttribute('data-package-slug') || '').trim().toLowerCase();
+    if ((attrEntity === 'trek' || attrEntity === 'tour') && attrSlug) {
+      return { entityType: attrEntity, slug: attrSlug };
+    }
+    const path = String((window.location && window.location.pathname) || '')
+      .replace(/\/+$/, '')
+      .replace(/\.html$/i, '');
+    const trekMatch = path.match(/(?:^|\/)treks\/([^/]+)$/i);
+    if (trekMatch) {
+      return { entityType: 'trek', slug: decodeURIComponent(trekMatch[1]).toLowerCase() };
+    }
+    const tourMatch = path.match(/(?:^|\/)tour\/([^/]+)$/i);
+    if (tourMatch) {
+      return { entityType: 'tour', slug: decodeURIComponent(tourMatch[1]).toLowerCase() };
+    }
+    return null;
+  };
+
+  // Extract trek metadata cleanly from the existing page DOM
   const calendarMount = document.getElementById('dual-calendar-mount');
   const durationDays = Math.max(1, parseInt((calendarMount && calendarMount.getAttribute('data-duration')) || '14', 10) || 14);
   const heroTitleEl = document.querySelector('.trek-hero-title, h1');
@@ -675,57 +708,78 @@ function setupDatesAndAvailability() {
   const existingPriceEl = groupView.querySelector('.departure-price .price-val') ||
     document.querySelector('.sidebar-price-value, .booking-price-amount');
   const priceText = (existingPriceEl && existingPriceEl.textContent.trim()) || '$1,345';
+  const packageIdentity = detectPackageIdentity();
 
-  const buildUpcomingSchedule = (todayMidnight) => {
-    const todayTime = todayMidnight.getTime();
-    const startYear = todayMidnight.getFullYear();
-    const years = [];
+  const mapApiDeparturesToRows = (pkg) => {
+    const deps = Array.isArray(pkg && pkg.departures) ? pkg.departures : [];
+    const pkgTitle = (pkg && pkg.title) || trekTitle;
+    const pkgDuration = Math.max(1, Number(pkg && pkg.durationDays) || durationDays);
+    const daysWord = pkgDuration === 1 ? 'Day' : 'Days';
+    const pkgDefaultPrice = pkg && Number(pkg.priceUsd) > 0
+      ? `$${Math.round(Number(pkg.priceUsd)).toLocaleString('en-US')}`
+      : priceText;
 
-    for (let y = startYear; years.length < YEARS_TO_SHOW && y <= startYear + 10; y++) {
-      const months = [];
-      for (let m = 0; m < 12; m++) {
-        const candidateDays = PEAK_MONTH_INDICES.has(m) ? PEAK_DAYS : OFFPEAK_DAYS;
-        const departures = [];
-        for (const day of candidateDays) {
-          const startDate = new Date(y, m, day);
-          // Strictly future dates only: auto-remove expired dates (today or earlier)
-          if (startDate.getTime() <= todayTime) continue;
+    return deps.map((d) => {
+      const startIso = String(d.startIso || '').trim();
+      const endIso = String(d.endIso || '').trim();
+      let startDt = null;
+      let endDt = null;
 
-          const endDate = new Date(y, m, day + durationDays - 1);
-          const sameYear = endDate.getFullYear() === y;
-          const rangeLabel = sameYear
-            ? `${MONTH_SHORT[m]} ${day} – ${MONTH_SHORT[endDate.getMonth()]} ${endDate.getDate()}, ${y}`
-            : `${MONTH_SHORT[m]} ${day}, ${y} – ${MONTH_SHORT[endDate.getMonth()]} ${endDate.getDate()}, ${endDate.getFullYear()}`;
-          const inquiryRange = rangeLabel.replace('–', '-');
-
-          departures.push({
-            year: y,
-            monthIndex: m,
-            monthCode: MONTH_CODES[m],
-            dayPadded: String(day).padStart(2, '0'),
-            rangeLabel,
-            inquiryTitle: `${trekTitle} (${inquiryRange})`
-          });
-        }
-
-        // Only keep months with at least one non-expired departure
-        if (departures.length > 0) {
-          months.push({
-            monthIndex: m,
-            monthCode: MONTH_CODES[m],
-            monthShort: MONTH_SHORT[m],
-            departures
-          });
-        }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(startIso)) {
+        const [sy, sm, sd] = startIso.split('-').map(Number);
+        startDt = new Date(sy, sm - 1, sd);
+      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(endIso)) {
+        const [ey, em, ed] = endIso.split('-').map(Number);
+        endDt = new Date(ey, em - 1, ed);
+      } else if (startDt) {
+        endDt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + pkgDuration - 1);
       }
 
-      // Only keep years with at least one active month
-      if (months.length > 0) {
-        years.push({ year: y, months });
+      let rangeText = '';
+      if (startDt && endDt) {
+        rangeText = startDt.getFullYear() === endDt.getFullYear()
+          ? `${MONTH_SHORT[startDt.getMonth()]} ${startDt.getDate()} – ${MONTH_SHORT[endDt.getMonth()]} ${endDt.getDate()}, ${endDt.getFullYear()}`
+          : `${MONTH_SHORT[startDt.getMonth()]} ${startDt.getDate()}, ${startDt.getFullYear()} – ${MONTH_SHORT[endDt.getMonth()]} ${endDt.getDate()}, ${endDt.getFullYear()}`;
+      } else if (d.startDate && d.endDate) {
+        rangeText = `${d.startDate} – ${d.endDate}`;
+      } else {
+        rangeText = d.startDate || d.endDate || 'Flexible Date';
       }
-    }
 
-    return years;
+      const yearNum = startDt ? startDt.getFullYear() : (Number(d.year) || 0);
+      const monthIndex = startDt
+        ? startDt.getMonth()
+        : (typeof d.monthIndex === 'number' && d.monthIndex >= 0 && d.monthIndex < 12 ? d.monthIndex : 99);
+      const monthCode = monthIndex < 12
+        ? MONTH_CODES[monthIndex]
+        : String(d.monthCode || 'TBD').trim().toUpperCase();
+      const dayPadded = startDt
+        ? String(startDt.getDate()).padStart(2, '0')
+        : (d.day ? String(d.day).padStart(2, '0') : '--');
+
+      const toneRaw = String(d.statusTone || 'available').toLowerCase();
+      const statusTone = toneRaw === 'available' ? '' : toneRaw;
+      const statusText = String(d.status || 'AVAILABLE').trim().toUpperCase();
+      const spotsLeft = String(d.spotsLeft || '').trim();
+      const rowPrice = String(d.price || '').trim() || pkgDefaultPrice;
+      const inquiryRange = rangeText.replace('–', '-');
+
+      return {
+        startIso,
+        year: yearNum,
+        yearKey: yearNum ? String(yearNum) : 'OPEN',
+        monthIndex,
+        monthCode,
+        dayPadded,
+        rangeLabel: `${rangeText} (${pkgDuration} ${daysWord})`,
+        statusText,
+        statusTone,
+        spotsLeft,
+        priceVal: rowPrice,
+        inquiryTitle: `${pkgTitle} (${inquiryRange})`
+      };
+    });
   };
 
   // 1. Toggle between Group Joining & Private Date mode
@@ -780,7 +834,9 @@ function setupDatesAndAvailability() {
   const departureListEl = groupView.querySelector('.dates-departure-list');
   const loadMoreWrapper = groupView.querySelector('.dates-load-more-wrapper');
   const loadMoreBtn = document.getElementById('btn-load-more-dates');
-  const useCmsDepartures = groupView.getAttribute('data-cms-departures') === 'true';
+  let useCmsDepartures = groupView.getAttribute('data-cms-departures') === 'true';
+  let liveDeparturesLoaded = useCmsDepartures;
+  let lastLiveSyncMs = 0;
 
   const parseCmsDepartures = () => {
     if (!useCmsDepartures || !departureListEl) return [];
@@ -817,60 +873,20 @@ function setupDatesAndAvailability() {
     return parsed;
   };
 
-  const cmsRawDepartures = parseCmsDepartures();
-
-  const shiftYearTokens = (text, deltaYears) => {
-    if (!deltaYears) return String(text || '');
-    return String(text || '').replace(/\b(20\d{2})\b/g, (_, yr) => String(Number(yr) + deltaYears));
-  };
-
-  const rollDepartureForwardToUpcoming = (dep, todayTime) => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(dep.startIso)) return dep;
-    const [origYear, monthNum, origDay] = dep.startIso.split('-').map(Number);
-    let shiftYears = 0;
-    let targetYear = origYear;
-    let clampedDay = origDay;
-    let candidate = new Date(targetYear, monthNum - 1, clampedDay);
-
-    while (candidate.getTime() < todayTime && shiftYears < 10) {
-      shiftYears += 1;
-      targetYear = origYear + shiftYears;
-      const maxDayInMonth = new Date(targetYear, monthNum, 0).getDate();
-      clampedDay = Math.min(origDay, maxDayInMonth);
-      candidate = new Date(targetYear, monthNum - 1, clampedDay);
-    }
-
-    if (shiftYears === 0) return dep;
-
-    const nextStartIso = `${targetYear}-${String(monthNum).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
-    const nextDayPadded = String(clampedDay).padStart(2, '0');
-    return {
-      ...dep,
-      startIso: nextStartIso,
-      year: targetYear,
-      yearKey: String(targetYear),
-      dayPadded: nextDayPadded,
-      rangeLabel: shiftYearTokens(dep.rangeLabel, shiftYears),
-      inquiryTitle: shiftYearTokens(dep.inquiryTitle, shiftYears)
-    };
-  };
+  let cmsRawDepartures = parseCmsDepartures();
 
   const buildCmsSchedule = (todayMidnight) => {
     if (!cmsRawDepartures.length) return [];
     const todayTime = todayMidnight.getTime();
 
-    const upcomingDeps = cmsRawDepartures.filter((dep) => {
+    const effectiveDeps = cmsRawDepartures.filter((dep) => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dep.startIso)) return true;
       const [y, m, d] = dep.startIso.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       return dt.getTime() >= todayTime;
     });
 
-    // If all CMS-configured departures are in the past (e.g., last year's schedule still in Admin),
-    // automatically roll them forward to the next upcoming year so the frontend never goes blank.
-    const effectiveDeps = upcomingDeps.length > 0
-      ? upcomingDeps
-      : cmsRawDepartures.map((dep) => rollDepartureForwardToUpcoming(dep, todayTime));
+    if (!effectiveDeps.length) return [];
 
     const yearMap = new Map();
     for (const dep of effectiveDeps) {
@@ -916,12 +932,31 @@ function setupDatesAndAvailability() {
   let expanded = false;
 
   function renderGroupSchedule() {
+    if (!liveDeparturesLoaded && packageIdentity) {
+      yearTabsContainer.innerHTML = '';
+      if (monthTabsContainer) monthTabsContainer.innerHTML = '';
+      if (summaryEl) summaryEl.textContent = 'Loading live departures…';
+      if (departureListEl) {
+        departureListEl.innerHTML = '<div style="text-align:center; padding: 28px 16px; color: var(--color-neutral-500);">Loading scheduled group departures…</div>';
+      }
+      if (loadMoreWrapper) loadMoreWrapper.style.display = 'none';
+      return;
+    }
+
     if (!schedule.length) {
       yearTabsContainer.innerHTML = '';
       if (monthTabsContainer) monthTabsContainer.innerHTML = '';
       if (summaryEl) summaryEl.textContent = '';
       if (departureListEl) {
-        departureListEl.innerHTML = '<div style="text-align:center; padding: 28px 16px; color: var(--color-neutral-500);">No upcoming group departures found. Switch to Private Date to pick your own dates.</div>';
+        const hasPrivateBtn = Array.from(modeBtns).some((b) => b.getAttribute('data-mode') === 'private');
+        departureListEl.innerHTML = `<div style="text-align:center; padding: 28px 16px; color: var(--color-neutral-500);">No upcoming group departures are currently scheduled for this trip.${hasPrivateBtn ? ' <button type="button" class="btn-switch-private-inline" style="background:none;border:none;color:#047857;font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit;">Switch to Private Date</button> to pick your own dates.' : ' Click <strong>Make an Enquiry</strong> to pick your preferred dates.'}</div>`;
+        const switchBtn = departureListEl.querySelector('.btn-switch-private-inline');
+        if (switchBtn) {
+          switchBtn.addEventListener('click', () => {
+            const privateModeBtn = Array.from(modeBtns).find((b) => b.getAttribute('data-mode') === 'private');
+            if (privateModeBtn) privateModeBtn.click();
+          });
+        }
       }
       if (loadMoreWrapper) loadMoreWrapper.style.display = 'none';
       return;
@@ -996,6 +1031,10 @@ function setupDatesAndAvailability() {
           ? `\n                      <span class="departure-spots-meta">${escapeAttr(dep.spotsLeft)}</span>`
           : '';
         const rowPrice = dep.priceVal || priceText;
+        const isSoldOut = dep.statusTone === 'soldout';
+        const actionBtnHtml = isSoldOut
+          ? `<button type="button" class="btn-book-now" disabled style="opacity:0.55;cursor:not-allowed;">Sold Out</button>`
+          : `<button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="${escapeAttr(dep.inquiryTitle)}">Book Now</button>`;
         return `
                   <div class="departure-item-row${isExtra ? ' extra-date' : ''}" data-year="${dep.yearKey || dep.year}" data-month="${dep.monthCode}"${dep.startIso ? ` data-start-date="${escapeAttr(dep.startIso)}"` : ''}${dep.statusTone ? ` data-status-tone="${escapeAttr(dep.statusTone)}"` : ''}${dep.spotsLeft ? ` data-spots-left="${escapeAttr(dep.spotsLeft)}"` : ''}${hideAttr}>
                     <div class="departure-date-badge">
@@ -1009,7 +1048,7 @@ function setupDatesAndAvailability() {
                     </div>
                     <div class="departure-action">
                       <div class="departure-price"><span class="price-val">${escapeAttr(rowPrice)}</span> <span class="price-unit">pp</span></div>
-                      <button type="button" class="btn-book-now open-inquiry-btn" data-trek-title="${escapeAttr(dep.inquiryTitle)}">Book Now</button>
+                      ${actionBtnHtml}
                     </div>
                   </div>`;
       }).join('');
@@ -1193,6 +1232,55 @@ function setupDatesAndAvailability() {
     });
   }
 
+  async function syncLivePackageDepartures() {
+    if (!packageIdentity) {
+      liveDeparturesLoaded = true;
+      renderGroupSchedule();
+      return;
+    }
+    lastLiveSyncMs = Date.now();
+    try {
+      const base = resolveApiBase();
+      const qs = new URLSearchParams({
+        entityType: packageIdentity.entityType,
+        slug: packageIdentity.slug,
+      }).toString();
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : null;
+      let json = null;
+      try {
+        const res = await fetch(`${base}/api/v1/departures?${qs}`, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store',
+          signal: controller ? controller.signal : undefined,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        json = await res.json();
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+      }
+
+      const payload = (json && json.data) || json;
+      const pkgs = Array.isArray(payload && payload.packages) ? payload.packages : [];
+      const matched = pkgs.find((p) => String(p.slug || '').toLowerCase() === packageIdentity.slug) || pkgs[0];
+
+      if (matched) {
+        cmsRawDepartures = mapApiDeparturesToRows(matched);
+        useCmsDepartures = true;
+        groupView.setAttribute('data-cms-departures', 'true');
+      }
+      liveDeparturesLoaded = true;
+      schedule = buildCmsSchedule(todayMidnight);
+      renderGroupSchedule();
+    } catch {
+      // Keep any SSR CMS departures visible, or show clean empty state if none
+      liveDeparturesLoaded = true;
+      schedule = buildCmsSchedule(todayMidnight);
+      renderGroupSchedule();
+    }
+  }
+
   function refreshIfDateChanged(force = false) {
     const freshToday = getTodayMidnight();
     const freshKey = toDateKey(freshToday);
@@ -1200,7 +1288,7 @@ function setupDatesAndAvailability() {
 
     todayMidnight = freshToday;
     lastDateKey = freshKey;
-    schedule = useCmsDepartures ? buildCmsSchedule(todayMidnight) : buildUpcomingSchedule(todayMidnight);
+    schedule = buildCmsSchedule(todayMidnight);
     renderGroupSchedule();
 
     if (selectedStartDate && selectedStartDate.getTime() <= todayMidnight.getTime()) {
@@ -1223,10 +1311,14 @@ function setupDatesAndAvailability() {
   }
 
   refreshIfDateChanged(true);
+  syncLivePackageDepartures();
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       refreshIfDateChanged(false);
+      if (Date.now() - lastLiveSyncMs >= LIVE_SYNC_THROTTLE_MS) {
+        syncLivePackageDepartures();
+      }
     }
   });
   setInterval(() => refreshIfDateChanged(false), 60000);

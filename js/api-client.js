@@ -35,6 +35,7 @@
         method: (options && options.method) || 'GET',
         headers: Object.assign({ Accept: 'application/json' }, (options && options.headers) || {}),
         body: options && options.body !== undefined ? JSON.stringify(options.body) : undefined,
+        cache: options && options.cache ? options.cache : undefined,
         signal: controller ? controller.signal : undefined,
       });
       if (!res.ok) {
@@ -70,6 +71,9 @@
     },
     getTourBySlug: function (slug) {
       return request('/api/v1/tours/' + encodeURIComponent(slug));
+    },
+    getDepartures: function (params) {
+      return request('/api/v1/departures' + toQuery(params), { cache: 'no-store' });
     },
     getDestinations: function (params) {
       return request('/api/v1/destinations' + toQuery(params));

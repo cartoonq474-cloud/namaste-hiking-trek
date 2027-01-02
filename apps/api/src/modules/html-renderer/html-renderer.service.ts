@@ -571,6 +571,7 @@ function getDeparturePillMeta(statusRaw?: string): { text: string; tone: string;
 
 function renderDatesSectionHtml(params: {
   title: string;
+  slug?: string;
   durationDays: number;
   defaultPriceText: string;
   isTour: boolean;
@@ -588,7 +589,7 @@ function renderDatesSectionHtml(params: {
     }>;
   } | null;
 }): string {
-  const { title, defaultPriceText, isTour, bookingDates } = params;
+  const { title, slug, defaultPriceText, isTour, bookingDates } = params;
   const durationDays = Math.max(1, Number(params.durationDays) || 1);
   const daysWord = durationDays === 1 ? 'Day' : 'Days';
   const heading = String(bookingDates?.heading || '').trim() || `Booking Dates & Availability for ${title}`;
@@ -829,12 +830,15 @@ function renderDatesSectionHtml(params: {
   const introHtml = intro ? `\n            <p class="dates-section-intro">${escapeHtml(intro)}</p>` : '';
   const privateDesc = `Plan your ${title}: Select your preferred departure date for this ${durationDays} ${durationDays === 1 ? 'day' : 'days'} journey, and our Kathmandu team will arrange your private departure.${privateNote ? ` ${privateNote}` : ''}`;
 
+  const entityAttr = ` data-entity-type="${isTour ? 'tour' : 'trek'}"`;
+  const slugAttr = slug ? ` data-package-slug="${escapeAttr(slug)}"` : '';
+
   return `<div class="dates-section-header">
               <h2 class="trek-section-title" style="margin-bottom: 0;">${escapeHtml(heading)}</h2>${modeToggleHtml}
             </div>${introHtml}
 
             <div class="dates-card-container">
-              <div id="dates-group-view" class="dates-view-pane active"${hasCmsDepartures ? ' data-cms-departures="true"' : ''}>
+              <div id="dates-group-view" class="dates-view-pane active" data-cms-departures="true"${entityAttr}${slugAttr}>
                 ${yearTabsHtml}
                 <div class="dates-group-topbar">
                   <div class="dates-month-tabs">
@@ -1906,10 +1910,9 @@ function renderReviewsSectionHtml(params: {
                 </div>`;
   };
 
-  // Tab 1 data: Video Reviews
+  // Tab 3 data: Video Reviews
   const videoReviews = Array.isArray(reviews.videoReviews) ? reviews.videoReviews : [];
   const hasVideos = videoReviews.length > 0;
-  const activeTab: 'video' | 'customer' = hasVideos ? 'video' : 'customer';
 
   const videoCardsHtml = videoReviews
     .map((vr: any) => {
@@ -1945,13 +1948,13 @@ function renderReviewsSectionHtml(params: {
     .join('\n                ');
 
   const videoPaneHtml = hasVideos
-    ? `<div id="reviews-video-pane" class="review-pane-content${activeTab === 'video' ? ' active' : ''}"${activeTab === 'video' ? '' : ' style="display: none;"'}>
+    ? `<div id="reviews-video-pane" class="review-pane-content" style="display: none;">
               <div class="video-reviews-grid">
                 ${videoCardsHtml}
               </div>
             </div>`
     : `<div id="reviews-video-pane" class="review-pane-content" style="display: none;">
-              <p style="color: var(--color-neutral-600); padding: 16px 0;">Video stories for ${escapeHtml(title)} are being updated. Explore verified written reviews in the Customer Reviews and Platform Reviews tabs.</p>
+              <p style="color: var(--color-neutral-600); padding: 16px 0;">Video stories for ${escapeHtml(title)} are being updated. Explore verified written reviews in the Platform Reviews and Customer Reviews tabs.</p>
             </div>`;
 
   // Tab 2 data: Customer Reviews
@@ -2120,39 +2123,29 @@ function renderReviewsSectionHtml(params: {
 
             <!-- 3-Pill Tab Switcher Navigation -->
             <div class="review-tabs-container">
-              <button type="button" class="review-tab-btn${activeTab === 'video' ? ' active' : ''}" data-target="reviews-video-pane">
+              <button type="button" class="review-tab-btn active" data-target="reviews-platform-pane">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#EAB308" stroke="#EAB308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                Platform Reviews
+              </button>
+              <button type="button" class="review-tab-btn" data-target="reviews-customer-pane">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Customer Reviews
+              </button>
+              <button type="button" class="review-tab-btn" data-target="reviews-video-pane">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M23 7l-7 5 7 5V7z"></path>
                   <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
                 </svg>
                 Video Reviews
               </button>
-              <button type="button" class="review-tab-btn${activeTab === 'customer' ? ' active' : ''}" data-target="reviews-customer-pane">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                Customer Reviews
-              </button>
-              <button type="button" class="review-tab-btn" data-target="reviews-platform-pane">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#EAB308" stroke="#EAB308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-                Platform Reviews
-              </button>
             </div>
 
-            <!-- Tab 1: Video Reviews Grid/Carousel -->
-            ${videoPaneHtml}
-
-            <!-- Tab 2: Customer Written Reviews -->
-            <div id="reviews-customer-pane" class="review-pane-content${activeTab === 'customer' ? ' active' : ''}"${activeTab === 'customer' ? '' : ' style="display: none;"'}>
-              <div class="customer-reviews-stack">
-                ${customerCardsHtml}
-              </div>
-            </div>
-
-            <!-- Tab 3: Platform Reviews -->
-            <div id="reviews-platform-pane" class="review-pane-content" style="display: none;">
+            <!-- Tab 1: Platform Reviews -->
+            <div id="reviews-platform-pane" class="review-pane-content active">
               <div class="platform-sub-tabs-wrapper">
                 <div class="platform-sub-tabs">
                   ${platformTabsHtml}
@@ -2172,6 +2165,16 @@ function renderReviewsSectionHtml(params: {
                 ${platformCardsHtml}
               </div>
             </div>
+
+            <!-- Tab 2: Customer Written Reviews -->
+            <div id="reviews-customer-pane" class="review-pane-content" style="display: none;">
+              <div class="customer-reviews-stack">
+                ${customerCardsHtml}
+              </div>
+            </div>
+
+            <!-- Tab 3: Video Reviews Grid/Carousel -->
+            ${videoPaneHtml}
 
             <!-- Video Player Lightbox Modal -->
             <div id="video-review-modal" class="video-modal-overlay">
@@ -2495,6 +2498,7 @@ async function renderTrekPackageHtml(id: string, repoRoot: string | null): Promi
 
   const datesSectionHtml = renderDatesSectionHtml({
     title: trek.title,
+    slug: trek.slug,
     durationDays: trek.durationDays,
     defaultPriceText: priceText,
     isTour: false,
@@ -2831,6 +2835,7 @@ async function renderTourPackageHtml(id: string, repoRoot: string | null): Promi
 
   const datesSectionHtml = renderDatesSectionHtml({
     title: tour.title,
+    slug: tour.slug,
     durationDays: tour.durationDays,
     defaultPriceText: priceText,
     isTour: true,
@@ -7674,8 +7679,8 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     pageScripts.push(`<script type="module" src="${rootPrefix}js/schema-generator.js"></script>`);
   }
   if (hasFixedDeparturesPageSections) {
-    pageScripts.push(`<script src="${rootPrefix}js/api-client.js" defer></script>`);
-    pageScripts.push(`<script type="module" src="${rootPrefix}js/fixed-departures.js"></script>`);
+    pageScripts.push(`<script src="${rootPrefix}js/api-client.js?v=2" defer></script>`);
+    pageScripts.push(`<script type="module" src="${rootPrefix}js/fixed-departures.js?v=3"></script>`);
   }
   if (needsCmsSync) {
     pageScripts.push(`<script defer src="${rootPrefix}js/api-client.js"></script>`);
@@ -7701,7 +7706,7 @@ async function renderStaticPageHtml(id: string, repoRoot: string | null): Promis
     ? `\n  ${bundledPageAssets.inlineScripts}`
     : '';
   const fixedDeparturesStylesheet = hasFixedDeparturesPageSections
-    ? `\n  <link rel="stylesheet" href="${rootPrefix}css/fixed-departures.css?v=5" />`
+    ? `\n  <link rel="stylesheet" href="${rootPrefix}css/fixed-departures.css?v=7" />`
     : '';
   const newsFilterFallbackScript =
     hasNewsPageSections && !(bundledPageAssets?.inlineScripts || '').includes('news-filter-btn')

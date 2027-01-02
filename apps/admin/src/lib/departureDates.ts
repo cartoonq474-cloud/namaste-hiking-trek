@@ -251,7 +251,7 @@ export function generateRecurringDepartures(params: {
 }): DepartureItem[] {
   const start = parseIsoDateInput(params.startIso);
   if (!start) return [];
-  const count = Math.max(1, Math.min(40, Math.floor(params.count) || 1));
+  const count = Math.max(1, Math.min(60, Math.floor(params.count) || 1));
   const results: DepartureItem[] = [];
 
   let cursor = new Date(start.getFullYear(), start.getMonth(), start.getDate());
@@ -287,6 +287,58 @@ export function generateRecurringDepartures(params: {
       spotsLeft: params.spotsLeft.trim() || 'Available',
       price: params.price.trim(),
     });
+  }
+
+  return results;
+}
+
+export type MonthlySchedulePattern =
+  | 'weekly_4_4_11_18_25'
+  | 'weekly_4_1_8_15_22'
+  | 'twice_monthly'
+  | 'monthly_1';
+
+export const MONTHLY_PATTERN_DAYS: Record<MonthlySchedulePattern, number[]> = {
+  weekly_4_4_11_18_25: [4, 11, 18, 25],
+  weekly_4_1_8_15_22: [1, 8, 15, 22],
+  twice_monthly: [1, 15],
+  monthly_1: [1],
+};
+
+export function generateMonthlyScheduleDepartures(params: {
+  startYear: number;
+  startMonthIndex: number;
+  months: number;
+  pattern: MonthlySchedulePattern;
+  durationDays: number;
+  status: string;
+  spotsLeft: string;
+  price: string;
+  maxCount?: number;
+}): DepartureItem[] {
+  const maxCount = Math.max(1, Math.min(60, params.maxCount ?? 60));
+  const totalMonths = Math.max(1, Math.min(15, Math.floor(params.months) || 12));
+  const daysOfMonth = MONTHLY_PATTERN_DAYS[params.pattern] || [4, 11, 18, 25];
+  const results: DepartureItem[] = [];
+
+  for (let offset = 0; offset < totalMonths; offset += 1) {
+    const monthDate = new Date(params.startYear, params.startMonthIndex + offset, 1);
+    const y = monthDate.getFullYear();
+    const m = monthDate.getMonth();
+    const lastDay = new Date(y, m + 1, 0).getDate();
+
+    for (const d of daysOfMonth) {
+      if (results.length >= maxCount) return results;
+      const clampedDay = Math.min(d, lastDay);
+      const start = new Date(y, m, clampedDay);
+      results.push({
+        startDate: formatShortMonthDay(start),
+        endDate: computeEndDateFromStart(start, params.durationDays),
+        status: params.status.trim() || 'AVAILABLE',
+        spotsLeft: params.spotsLeft.trim() || 'Available',
+        price: params.price.trim(),
+      });
+    }
   }
 
   return results;
