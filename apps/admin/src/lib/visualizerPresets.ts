@@ -2266,51 +2266,51 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
     ]
   },
   "manaslu": {
-    "name": "Manaslu Circuit Trek (14 Days)",
+    "name": "Manaslu Circuit Trek (15 Days)",
     "points": [
       {
         "day": "Day 1",
+        "spot": "Kathmandu",
+        "altitudeM": 1355
+      },
+      {
+        "day": "Day 2",
+        "spot": "Kathmandu",
+        "altitudeM": 1355
+      },
+      {
+        "day": "Day 3",
         "spot": "Machha Khola",
         "altitudeM": 900
       },
       {
-        "day": "Day 2",
+        "day": "Day 4",
         "spot": "Jagat",
         "altitudeM": 1340
       },
       {
-        "day": "Day 3",
+        "day": "Day 5",
         "spot": "Deng",
         "altitudeM": 1860
       },
       {
-        "day": "Day 4",
-        "spot": "Namrung",
-        "altitudeM": 2630
-      },
-      {
-        "day": "Day 5",
-        "spot": "Lho",
-        "altitudeM": 3180
-      },
-      {
         "day": "Day 6",
-        "spot": "Samagaon",
-        "altitudeM": 3530
+        "spot": "Namrung",
+        "altitudeM": 2660
       },
       {
         "day": "Day 7",
-        "spot": "Samagaon (Acclim)",
+        "spot": "Sama Gaon",
         "altitudeM": 3530
       },
       {
         "day": "Day 8",
-        "spot": "Samdo",
-        "altitudeM": 3860
+        "spot": "Sama Gaon (Acclim)",
+        "altitudeM": 3530
       },
       {
         "day": "Day 9",
-        "spot": "Samdo (Acclim)",
+        "spot": "Samdo",
         "altitudeM": 3860
       },
       {
@@ -2320,23 +2320,28 @@ export const ALTITUDE_PROFILES: Record<string, AltitudeProfilePreset> = {
       },
       {
         "day": "Day 11",
-        "spot": "Larkya La / Bimthang",
+        "spot": "Larkya La / Bhimtang",
         "altitudeM": 5106
       },
       {
         "day": "Day 12",
-        "spot": "Dharapani",
-        "altitudeM": 1860
+        "spot": "Goa",
+        "altitudeM": 2560
       },
       {
         "day": "Day 13",
-        "spot": "Kathmandu",
-        "altitudeM": 1400
+        "spot": "Dharapani / Besisahar",
+        "altitudeM": 1860
       },
       {
         "day": "Day 14",
+        "spot": "Kathmandu",
+        "altitudeM": 1355
+      },
+      {
+        "day": "Day 15",
         "spot": "Departure",
-        "altitudeM": 1400
+        "altitudeM": 1355
       }
     ]
   },

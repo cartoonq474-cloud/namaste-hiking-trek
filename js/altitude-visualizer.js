@@ -845,22 +845,23 @@ const trekAltitudeProfiles = {
     ]
   },
   "manaslu": {
-    name: "Manaslu Circuit Trek (14 Days)",
+    name: "Manaslu Circuit Trek (15 Days)",
     points: [
-      { day: "Day 1", spot: "Machha Khola", altitudeM: 900 },
-      { day: "Day 2", spot: "Jagat", altitudeM: 1340 },
-      { day: "Day 3", spot: "Deng", altitudeM: 1860 },
-      { day: "Day 4", spot: "Namrung", altitudeM: 2630 },
-      { day: "Day 5", spot: "Lho", altitudeM: 3180 },
-      { day: "Day 6", spot: "Samagaon", altitudeM: 3530 },
-      { day: "Day 7", spot: "Samagaon (Acclim)", altitudeM: 3530 },
-      { day: "Day 8", spot: "Samdo", altitudeM: 3860 },
-      { day: "Day 9", spot: "Samdo (Acclim)", altitudeM: 3860 },
+      { day: "Day 1", spot: "Kathmandu", altitudeM: 1355 },
+      { day: "Day 2", spot: "Kathmandu", altitudeM: 1355 },
+      { day: "Day 3", spot: "Machha Khola", altitudeM: 900 },
+      { day: "Day 4", spot: "Jagat", altitudeM: 1340 },
+      { day: "Day 5", spot: "Deng", altitudeM: 1860 },
+      { day: "Day 6", spot: "Namrung", altitudeM: 2660 },
+      { day: "Day 7", spot: "Sama Gaon", altitudeM: 3530 },
+      { day: "Day 8", spot: "Sama Gaon (Acclim)", altitudeM: 3530 },
+      { day: "Day 9", spot: "Samdo", altitudeM: 3860 },
       { day: "Day 10", spot: "Dharamsala", altitudeM: 4460 },
-      { day: "Day 11", spot: "Larkya La / Bimthang", altitudeM: 5106 },
-      { day: "Day 12", spot: "Dharapani", altitudeM: 1860 },
-      { day: "Day 13", spot: "Kathmandu", altitudeM: 1400 },
-      { day: "Day 14", spot: "Departure", altitudeM: 1400 }
+      { day: "Day 11", spot: "Larkya La / Bhimtang", altitudeM: 5106 },
+      { day: "Day 12", spot: "Goa", altitudeM: 2560 },
+      { day: "Day 13", spot: "Dharapani / Besisahar", altitudeM: 1860 },
+      { day: "Day 14", spot: "Kathmandu", altitudeM: 1355 },
+      { day: "Day 15", spot: "Departure", altitudeM: 1355 }
     ]
   },
   "langtang-gosaikunda": {

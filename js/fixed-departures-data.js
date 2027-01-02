@@ -87,7 +87,7 @@ export const FIXED_DEPARTURE_TREKS = [
     "regionLabel": "Manaslu Region",
     "isPeak": false,
     "isPopular": true,
-    "durationDays": 14,
+    "durationDays": 15,
     "priceUsd": 1130,
     "compareAtUsd": 1245,
     "difficultyKey": "challenging",
