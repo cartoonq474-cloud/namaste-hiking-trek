@@ -303,6 +303,12 @@ export async function createTourPackage(
     if (input.seo) {
       const seoData = {
         ...input.seo,
+        ...(input.seo.metaTitle !== undefined && input.seo.ogTitle === undefined
+          ? { ogTitle: input.seo.metaTitle }
+          : {}),
+        ...(input.seo.metaDescription !== undefined && input.seo.ogDescription === undefined
+          ? { ogDescription: input.seo.metaDescription }
+          : {}),
         ...(input.seo.structuredDataJson === null ? { structuredDataJson: Prisma.JsonNull } : {}),
       };
       await tx.seoMetadata.create({
@@ -500,6 +506,12 @@ export async function updateTourPackage(
     if (input.seo) {
       const seoData = {
         ...input.seo,
+        ...(input.seo.metaTitle !== undefined && input.seo.ogTitle === undefined
+          ? { ogTitle: input.seo.metaTitle }
+          : {}),
+        ...(input.seo.metaDescription !== undefined && input.seo.ogDescription === undefined
+          ? { ogDescription: input.seo.metaDescription }
+          : {}),
         ...(input.seo.structuredDataJson === null ? { structuredDataJson: Prisma.JsonNull } : {}),
       };
       await tx.seoMetadata.upsert({

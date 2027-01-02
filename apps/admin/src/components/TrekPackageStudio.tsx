@@ -1936,6 +1936,8 @@ export function TrekPackageStudio({
       seo: {
         metaTitle: metaTitle.trim() || null,
         metaDescription: metaDescription.trim() || null,
+        ogTitle: metaTitle.trim() || null,
+        ogDescription: metaDescription.trim() || null,
         canonicalUrl: canonicalUrl.trim() || null,
         robotsDirective: robotsDirective.trim() || 'index,follow',
         structuredDataJson: useCustomJsonLd ? parsedCustomJsonLd : null,
