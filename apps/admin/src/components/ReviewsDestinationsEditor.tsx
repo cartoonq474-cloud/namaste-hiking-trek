@@ -494,12 +494,12 @@ export function ReviewsDestinationsEditor({
           <button
             type="button"
             role="tab"
-            aria-selected={activeReviewTab === 'video'}
-            className={`trek-rev-tab-btn ${activeReviewTab === 'video' ? 'active' : ''}`}
-            onClick={() => setActiveReviewTab('video')}
+            aria-selected={activeReviewTab === 'platform'}
+            className={`trek-rev-tab-btn ${activeReviewTab === 'platform' ? 'active' : ''}`}
+            onClick={() => setActiveReviewTab('platform')}
           >
-            <Video size={16} />
-            Video Reviews ({videoReviews.length})
+            <Star size={16} fill="#EAB308" stroke="#EAB308" />
+            Platform Reviews
           </button>
           <button
             type="button"
@@ -514,12 +514,12 @@ export function ReviewsDestinationsEditor({
           <button
             type="button"
             role="tab"
-            aria-selected={activeReviewTab === 'platform'}
-            className={`trek-rev-tab-btn ${activeReviewTab === 'platform' ? 'active' : ''}`}
-            onClick={() => setActiveReviewTab('platform')}
+            aria-selected={activeReviewTab === 'video'}
+            className={`trek-rev-tab-btn ${activeReviewTab === 'video' ? 'active' : ''}`}
+            onClick={() => setActiveReviewTab('video')}
           >
-            <Star size={16} fill="#EAB308" stroke="#EAB308" />
-            Platform Reviews
+            <Video size={16} />
+            Video Reviews ({videoReviews.length})
           </button>
         </div>
 
