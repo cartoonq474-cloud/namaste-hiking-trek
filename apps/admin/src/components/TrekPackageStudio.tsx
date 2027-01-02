@@ -423,7 +423,6 @@ export function createEmptyStudioData(): TrekPackageStudioInitialData {
           google: '1,549 Verified Reviews',
           tripadvisor: '380 Verified Reviews',
           trustpilot: '250 Verified Reviews',
-          sourceforge: '120 Verified Reviews',
         },
         videoReviews: [],
         customerReviews: [],
@@ -1448,11 +1447,13 @@ export function TrekPackageStudio({
     google: initial.sectionsData.reviews?.platformCounts?.google || '1,549 Verified Reviews',
     tripadvisor: initial.sectionsData.reviews?.platformCounts?.tripadvisor || '380 Verified Reviews',
     trustpilot: initial.sectionsData.reviews?.platformCounts?.trustpilot || '250 Verified Reviews',
-    sourceforge: initial.sectionsData.reviews?.platformCounts?.sourceforge || '120 Verified Reviews',
   }));
-  const [platformReviews, setPlatformReviews] = useState<PlatformReviewsMap>(
-    () => initial.sectionsData.reviews?.platformReviews || {}
-  );
+  const [platformReviews, setPlatformReviews] = useState<PlatformReviewsMap>(() => {
+    const raw = initial.sectionsData.reviews?.platformReviews || {};
+    return Object.fromEntries(
+      Object.entries(raw).filter(([k]) => k === 'google' || k === 'tripadvisor' || k === 'trustpilot')
+    ) as PlatformReviewsMap;
+  });
   const [videoReviews, setVideoReviews] = useState<VideoReviewCardItem[]>(
     () => initial.sectionsData.reviews?.videoReviews || []
   );
@@ -1904,13 +1905,15 @@ export function TrekPackageStudio({
           averageScore: averageScore.trim() || '4.9',
           platformCounts,
           platformReviews: Object.fromEntries(
-            Object.entries(platformReviews).map(([k, cfg]) => [
-              k,
-              {
-                ...cfg,
-                cards: (cfg?.cards || []).filter((c) => c.authorName.trim() && c.content.trim()),
-              },
-            ])
+            Object.entries(platformReviews)
+              .filter(([k]) => k === 'google' || k === 'tripadvisor' || k === 'trustpilot')
+              .map(([k, cfg]) => [
+                k,
+                {
+                  ...cfg,
+                  cards: (cfg?.cards || []).filter((c) => c.authorName.trim() && c.content.trim()),
+                },
+              ])
           ),
           videoReviews: videoReviews.filter((vr) => vr.trekker.trim()),
           customerReviews: customerReviews.filter(

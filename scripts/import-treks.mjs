@@ -938,7 +938,6 @@ function extractReviewsAndYml(reviewsHtml, ymlHtml, regionName, resolveImageUrl)
       google: statsSummary,
       tripadvisor: '380 Verified Reviews',
       trustpilot: '250 Verified Reviews',
-      sourceforge: '120 Verified Reviews',
     },
     videoReviews,
     customerReviews,

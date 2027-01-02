@@ -1972,7 +1972,7 @@ function renderReviewsSectionHtml(params: {
 
   // Tab 3 data: Platform Reviews
   const platformDefs: Array<{
-    key: 'google' | 'tripadvisor' | 'trustpilot' | 'sourceforge';
+    key: 'google' | 'tripadvisor' | 'trustpilot';
     label: string;
     defaultCount: string;
     defaultScore: string;
@@ -2043,25 +2043,6 @@ function renderReviewsSectionHtml(params: {
           title: 'Transparent & Reliable Company',
           content: 'No hidden costs, 100% transparent pricing, and instant communication. Best local operator in Nepal hands down!',
           avatarUrl: 'images/avatar-brenna.png',
-        },
-      ],
-    },
-    {
-      key: 'sourceforge',
-      label: 'SourceForge',
-      defaultCount: '120 Verified Reviews',
-      defaultScore: '4.9',
-      badgeBg: '#EE5A24',
-      iconSvg:
-        '<svg width="18" height="18" viewBox="0 0 24 24" fill="#EE5A24" aria-hidden="true"><polygon points="12 2 7 12 12 22 7 12 2"/><polygon points="2 17 12 22 22 17 12 12 2 17"/></svg>',
-      defaultCards: [
-        {
-          authorName: 'Mark Roberts',
-          rating: '5.0',
-          dateLabel: '1st January 2025',
-          title: 'Well-Organized Nepal Specialists',
-          content: 'Detailed itinerary, punctual drivers, comfortable hotels, and a genuinely responsive Kathmandu support team. Highly recommended!',
-          avatarUrl: 'images/avatar-madeline.png',
         },
       ],
     },

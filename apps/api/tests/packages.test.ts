@@ -375,7 +375,6 @@ describe('E05 Trekking Packages Public & Admin API', () => {
               google: '1,549 Verified Reviews',
               tripadvisor: '380 Verified Reviews',
               trustpilot: '250 Verified Reviews',
-              sourceforge: '120 Verified Reviews',
             },
             videoReviews: [
               {

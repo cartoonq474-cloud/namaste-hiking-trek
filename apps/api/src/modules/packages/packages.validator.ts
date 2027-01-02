@@ -228,35 +228,38 @@ export const trekSectionsDataSchema = z
             google: z.string().trim().max(80).optional().default('1,549 Verified Reviews'),
             tripadvisor: z.string().trim().max(80).optional().default('380 Verified Reviews'),
             trustpilot: z.string().trim().max(80).optional().default('250 Verified Reviews'),
-            sourceforge: z.string().trim().max(80).optional().default('120 Verified Reviews'),
           })
           .optional(),
-        platformReviews: z
-          .record(
-            z.enum(['google', 'tripadvisor', 'trustpilot', 'sourceforge']),
-            z.object({
-              score: z.string().trim().max(16).optional().default('4.9'),
-              countLabel: z.string().trim().max(80).optional().default(''),
-              leaveReviewLabel: z.string().trim().max(60).optional().default('Leave a Review'),
-              leaveReviewUrl: z.string().trim().max(500).optional().default(''),
-              cards: z
-                .array(
-                  z.object({
-                    authorName: z.string().trim().min(1).max(120),
-                    rating: z.string().trim().max(16).optional().default('5.0'),
-                    dateLabel: z.string().trim().max(60).optional().default(''),
-                    title: z.string().trim().max(200).optional().default(''),
-                    content: z.string().trim().min(1).max(2500),
-                    reviewUrl: z.string().trim().max(500).optional().default(''),
-                    avatarUrl: z.string().trim().max(1000).optional().default(''),
-                  })
-                )
-                .max(20)
-                .optional()
-                .default([]),
+        platformReviews: (() => {
+          const platformReviewEntry = z.object({
+            score: z.string().trim().max(16).optional().default('4.9'),
+            countLabel: z.string().trim().max(80).optional().default(''),
+            leaveReviewLabel: z.string().trim().max(60).optional().default('Leave a Review'),
+            leaveReviewUrl: z.string().trim().max(500).optional().default(''),
+            cards: z
+              .array(
+                z.object({
+                  authorName: z.string().trim().min(1).max(120),
+                  rating: z.string().trim().max(16).optional().default('5.0'),
+                  dateLabel: z.string().trim().max(60).optional().default(''),
+                  title: z.string().trim().max(200).optional().default(''),
+                  content: z.string().trim().min(1).max(2500),
+                  reviewUrl: z.string().trim().max(500).optional().default(''),
+                  avatarUrl: z.string().trim().max(1000).optional().default(''),
+                })
+              )
+              .max(20)
+              .optional()
+              .default([]),
+          });
+          return z
+            .object({
+              google: platformReviewEntry.optional(),
+              tripadvisor: platformReviewEntry.optional(),
+              trustpilot: platformReviewEntry.optional(),
             })
-          )
-          .optional(),
+            .optional();
+        })(),
         videoReviews: z
           .array(
             z.object({

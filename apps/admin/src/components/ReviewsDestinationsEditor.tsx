@@ -41,7 +41,6 @@ export interface PlatformCountsMap {
   google: string;
   tripadvisor: string;
   trustpilot: string;
-  sourceforge: string;
 }
 
 export interface PlatformReviewCardItem {
@@ -273,22 +272,6 @@ function buildDefaultPlatformReviews(trekName: string): PlatformReviewsMap {
         },
       ],
     },
-    sourceforge: {
-      score: '4.9',
-      countLabel: '120 Verified Reviews',
-      leaveReviewLabel: 'Leave a Review',
-      leaveReviewUrl: '',
-      cards: [
-        {
-          authorName: 'Mark Roberts',
-          rating: '5.0',
-          dateLabel: '1st January 2025',
-          title: 'Verified High Altitude Team',
-          content: 'Professional itinerary, detailed gear lists, and responsive customer support team. Highly recommended!',
-          avatarUrl: 'images/avatar-madeline.png',
-        },
-      ],
-    },
   };
 }
 
@@ -296,7 +279,6 @@ const PLATFORM_TABS: Array<{ key: keyof PlatformCountsMap; label: string; badgeC
   { key: 'google', label: 'Google Reviews', badgeColor: '#4285F4' },
   { key: 'tripadvisor', label: 'TripAdvisor', badgeColor: '#00AA6C' },
   { key: 'trustpilot', label: 'Trustpilot', badgeColor: '#00B67A' },
-  { key: 'sourceforge', label: 'SourceForge', badgeColor: '#EE5A24' },
 ];
 
 export function ReviewsDestinationsEditor({
